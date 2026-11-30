@@ -92,3 +92,23 @@
 .graph-roles{display:flex;flex-wrap:wrap;gap:8px 17px;padding:0 18px 13px}.graph-role{display:flex;align-items:center;gap:7px;font-size:14px}.graph-role i{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}
 .graph-scroll{overflow:auto;max-height:680px;overscroll-behavior:contain;border-top:1px solid #eef2ef;border-bottom:1px solid #eef2ef;scrollbar-width:thin;background:white}.action-graph-svg{display:block;width:100%;height:auto;min-width:0;font-family:Arial,sans-serif}.action-graph.zoomed .action-graph-svg{min-width:900px}.graph-node rect{stroke-width:2}.graph-node.required rect{stroke-width:2.4}.action-label{font-size:17px;font-weight:600;fill:#253d36}.graph-edge{fill:none;stroke:#71838f;stroke-width:1.9;stroke-linecap:round}.graph-edge.conditional{stroke:#8b7b94;stroke-dasharray:6 5}.graph-edge.repeat{stroke:#a77b32;stroke-dasharray:4 4}.edge-label{font-size:13px;fill:#5f6e68;stroke:white;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}.reading-mark{stroke:var(--actor-color);stroke-width:1.6;fill:white}.graph-phase{fill:#f4f7f5;stroke:#cbd8d0;stroke-width:1;stroke-dasharray:5 4}.phase-label{font-size:14px;fill:#5c7065}.action-graph.no-labels .graph-label{visibility:hidden}.graph-key{font-size:13px;line-height:1.55;color:#5e7067;padding:12px 18px;margin:0}.graph-details{padding:0 18px 16px;font-size:14px;line-height:1.55}.graph-details summary{cursor:pointer;font-weight:500}.graph-details p{margin:10px 0}.graph-details ul{padding-left:20px}.graph-details li{margin:7px 0}.graph-scroll:focus-visible{outline:3px solid #7ba491;outline-offset:-3px}
 @media(max-width:520px){.graph-heading{padding:14px 12px 10px;gap:8px;flex-wrap:wrap}.graph-controls{flex-direction:row;align-items:center;width:100%;justify-content:space-between}.graph-roles{padding:0 12px 12px;gap:7px 12px}.graph-role{font-size:13px}.graph-key{padding:12px}.graph-details{padding:0 12px 14px}.graph-scroll{max-height:510px}.action-graph.zoomed .action-graph-svg{min-width:720px}}
+/* Give the replay its own wide stage; details follow below it. */
+.page-shell{width:min(1360px,calc(100% - 48px))}
+.replay-layout,.established-replay-layout{display:flex;flex-direction:column;gap:18px}
+.replay-layout>.replay-panel,.established-replay-layout>.established-replay-panel{display:contents}
+.replay-layout>.replay-main,.established-replay-layout>.established-replay-main{order:1;width:100%;min-width:0}
+.replay-panel>.task-summary,.established-replay-panel>.task-summary{order:0;width:100%;max-width:none;margin:0}
+.replay-panel>.replay-state,.established-replay-panel>.established-replay-info{order:2;width:100%;max-width:none;margin:0}
+.established-replay-panel>.established-replay-info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.replay-layout .team-stage,.established-replay-layout .team-stage{max-width:none;width:100%}
+.replay-layout .scene-wrap>svg,.replay-layout .scene-wrap svg.mechanism-scene,.replay-layout .e113-scene svg.e113-map,.established-replay-layout .scene-wrap>svg{height:auto;max-height:none;aspect-ratio:auto}
+.graph-page{max-width:1100px;margin:auto}.graph-page .action-graph-svg{max-width:900px;margin:auto}.graph-page .graph-scroll{max-height:75vh}
+@media(min-width:900px){
+ .replay-layout .team-stage,.established-replay-layout .team-stage{display:grid;grid-template-columns:minmax(290px,.85fr) minmax(0,1.5fr);align-items:start}
+ .team-stage>.team-context{grid-column:1 / -1}
+ .replay-layout .team-stage>.communication-scene,.established-replay-layout .team-stage>.communication-scene{align-self:stretch}
+ .replay-layout .team-stage>.scene-wrap,.established-replay-layout .team-stage>.scene-wrap{border-top:0;border-left:1px solid #dce7df}
+ .replay-layout .team-stage>.action-explanation,.established-replay-layout .team-stage>.action-explanation{grid-column:1 / -1}
+ .replay-state>.action-list,.established-replay-info>.action-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+}
+@media(max-width:520px){.page-shell{width:calc(100% - 24px)}#workspace{padding:18px 12px}.tabs{gap:12px}.tab{font-size:13px}.graph-page .graph-scroll{max-height:70vh}}
