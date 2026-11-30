@@ -79,7 +79,7 @@
     role = data.world.actors[0]; drafts = Object.fromEntries(data.world.actors.map(a=>[a,WAIT()]));
     playTrace = []; lastResult = null; previousPlayState = null; lastSceneKey = null; observer = false;
   }
-  function buildReplay() {
+  function buildReplay(entryStep=null) {
     const record=selectedRecord(),useRecord=Boolean(record&&record.instance_index===instance);
     const engine=useRecord?new ChatWorld(data.world,data.contract,data.instances[instance]):new World(data.world,data.instances[instance]);
     const w=()=>useRecord?engine.world:engine;
@@ -89,7 +89,7 @@
       if(!engine.stepJoint(actions).ok)throw new Error('Сохранённое прохождение не соответствует правилам.');
       replayFrames.push(save(actions));
     }
-    replayStep=0;
+    setReplayStep(entryStep);
   }
   function communication(chats,round,selected=null,full=false,empty='',actions={},world=null){
     const roleNumbers=Object.fromEntries(data.world.actors.map((a,i)=>[a,i+1]));
@@ -122,7 +122,7 @@
     const n=currentInstance();
     $('#start-select').innerHTML=data.instances.map((_,i)=>`<option value="${i}" ${i===n?'selected':''}>${i+1} из ${data.instances.length}</option>`).join('');
     $('#start-select').disabled=false;$('#random-start').disabled=data.instances.length<2;
-    history.replaceState(null,'',`#env=${data.id}&mode=${mode}&start=${n+1}${mode==='about'&&!data.kind?'&replay='+replaySource:''}`);
+    history.replaceState(null,'',`#env=${data.id}&mode=${mode}&start=${n+1}${mode==='about'?`${!data.kind?'&replay='+replaySource:''}&step=${data.kind?window.EstablishedUI.getReplayStep():replayStep}`:''}`);
   }
   function selectInstance(value){
     stopPlayback();const n=validInstance(value);
@@ -176,7 +176,11 @@
     const parameters = data.world.actions.find(a=>a.id===id).parameters||{};
     return {id,args:Object.fromEntries([...document.querySelectorAll('[data-param]')].map(el=>[el.dataset.param,parameters[el.dataset.param][Number(el.value)]]))};
   }
-  function nextMessageStep(){return replayFrames.findIndex((f,i)=>i>replayStep&&Object.values(f.chats||{}).some(h=>h.some(b=>b.tick===f.round)));}
+  function nextMessageStep(after=replayStep){return replayFrames.findIndex((f,i)=>i>after&&Object.values(f.chats||{}).some(h=>h.some(b=>b.tick===f.round&&b.messages.length)));}
+  function setReplayStep(value){
+    const n=value===null||String(value).trim()===''?NaN:Number(value);
+    replayStep=Number.isInteger(n)&&n>=0&&n<replayFrames.length?n:Math.max(0,nextMessageStep(-1));
+  }
   function focusStage(){requestAnimationFrame(()=>document.querySelector('.replay-controls')?.scrollIntoView({block:'start',behavior:'instant'}));}
   function queueFrame(){
     const f=replayFrames[replayStep],talk=Object.values(f.chats||{}).some(h=>h.some(b=>b.tick===f.round));
@@ -207,7 +211,7 @@
     if(next==='about'&&!data.kind&&replaySource==='recorded'&&recorded?.instance_index!==instance){replaySource='cpu';resetGame();buildReplay();}
     mode=next;render();
   }
-  async function selectEnvironment(id, next='about', start=null, source='auto') {
+  async function selectEnvironment(id, next='about', start=null, source='auto', entryStep=null) {
     const entry=catalogue.find(x=>x.id===id)||catalogue[0], ticket=++loadNumber;
     stopPlayback();
     try {
@@ -215,7 +219,7 @@
         cache.set(entry.id,await readJSON(entry.data));
       }
       if(ticket!==loadNumber) return;
-      data=cache.get(entry.id); recorded=recordIDs.has(data.id)?await readJSON(`replays/${data.id}.json`):null;demos=entry.collection==='generated'?await readJSON(`demos/${data.id}.json`):null;if(ticket!==loadNumber)return;replaySource=source==='cpu'?'cpu':defaultSource();if(start===null&&replaySource==='recorded')start=recorded.instance_index; collection=entry.collection||'generated'; instance=validInstance(start==='random'?Math.floor(Math.random()*data.instances.length):start);if(!data.kind&&replaySource==='recorded'&&recorded?.instance_index!==instance)replaySource='cpu'; if(data.kind)window.EstablishedUI.load(data,render,instance);else {resetGame();buildReplay();} setMode(next); renderCatalogue();
+      data=cache.get(entry.id); recorded=recordIDs.has(data.id)?await readJSON(`replays/${data.id}.json`):null;demos=entry.collection==='generated'?await readJSON(`demos/${data.id}.json`):null;if(ticket!==loadNumber)return;replaySource=source==='cpu'?'cpu':defaultSource();if(start===null&&replaySource==='recorded')start=recorded.instance_index; collection=entry.collection||'generated'; instance=validInstance(start==='random'?Math.floor(Math.random()*data.instances.length):start);if(!data.kind&&replaySource==='recorded'&&recorded?.instance_index!==instance)replaySource='cpu'; if(data.kind)window.EstablishedUI.load(data,render,instance,entryStep);else {resetGame();buildReplay(entryStep);} setMode(next); renderCatalogue();
     } catch(error) { $('#workspace').innerHTML=`<div class="error-view"><h2>Среда не загрузилась</h2><p>${esc(error.message)}</p><button class="button secondary" onclick="location.reload()">Обновить страницу</button></div>`; }
   }
   $('#search').addEventListener('input',renderCatalogue);
@@ -242,7 +246,7 @@
     if(button.id==='about-data') {$('#data-dialog').showModal();return;}
     if(button.classList.contains('dialog-close')) {$('#data-dialog').close();return;}
     if(button.id==='share') {if(location.protocol==='file:'){toast('Это локальная копия: передайте коллегам файл offline.html.');return;}navigator.clipboard?.writeText(location.href).then(()=>toast('Ссылка скопирована.'),()=>toast('Скопируйте адрес из строки браузера.'));return;}
-    if(button.id==='restart') {stopPlayback();resetGame();buildReplay();render();return;}
+    if(button.id==='restart') {stopPlayback();resetGame();buildReplay(0);render();return;}
     if(button.id==='commit') {
       const actions=structuredClone(drafts); previousPlayState=structuredClone(game.world.state); lastResult=game.stepJoint(actions);
       playTrace.push({actions,feedback:structuredClone(lastResult),round:game.round});
@@ -274,12 +278,20 @@
   window.addEventListener('hashchange',()=>{
     const query=new URLSearchParams(location.hash.slice(1)), id=query.get('env'), next=query.get('mode')||'about', source=query.get('replay')||defaultSource(), requestedStart=query.has('start')?Number(query.get('start'))-1:null;
     const start=id===data?.id&&requestedStart===null&&source==='recorded'&&recorded?recorded.instance_index:requestedStart;
-    if(id===data?.id){if(source!==replaySource){selectEnvironment(id,next,start,query.get('replay'));return;}if(validInstance(start)!==currentInstance())selectInstance(start);setMode(next);}else selectEnvironment(id,next,start,query.get('replay'));
+    const entryStep=query.get('step');
+    if(id===data?.id){
+      if(source!==replaySource){selectEnvironment(id,next,start,query.get('replay'),entryStep);return;}
+      if(validInstance(start)!==currentInstance())selectInstance(start);
+      if(next==='about'||next==='replay'){
+        if(data.kind)window.EstablishedUI.setReplayStep(entryStep);else setReplayStep(entryStep);
+      }
+      setMode(next);
+    }else selectEnvironment(id,next,start,query.get('replay'),entryStep);
   });
   async function start() {
     try {
       catalogue=(await readJSON('catalogue.json')).environments;renderCatalogue();
-      const query=new URLSearchParams(location.hash.slice(1));await selectEnvironment(query.get('env')||'GRAPH',query.get('mode')||'about',query.has('start')?Number(query.get('start'))-1:null,query.get('replay'));
+      const query=new URLSearchParams(location.hash.slice(1));await selectEnvironment(query.get('env')||'GRAPH',query.get('mode')||'about',query.has('start')?Number(query.get('start'))-1:null,query.get('replay'),query.get('step'));
     } catch(error) {$('#workspace').innerHTML=`<div class="error-view"><h2>Не удалось открыть каталог</h2><p>${esc(error.message)} Откройте страницу через HTTP-сервер или GitHub Pages.</p></div>`;}
   }
   start();

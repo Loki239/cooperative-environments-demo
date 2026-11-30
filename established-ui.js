@@ -122,7 +122,11 @@ function form(){const v=game.observe(role),disabled=game.done||(data.kind==='gra
 }
 function summaryCall(c){if(c.id)return label[c.id]||c.id;if(c.action)return (c.message?.text?'Сообщение обоим партнёрам + ':'')+label[c.action.tool];if(c.tool)return label[c.tool];if(c.press!==undefined)return c.press?'Нажать рычаг':'Подождать';return c.text!==undefined?'Запись на доске':'Пропустить запись';}
 function hasMessages(c){return data.kind==='capsule'?Boolean(c?.message?.text):Object.values(c||{}).some(a=>a.id==='send_message'||a.text!==undefined);}
-function nextMessageStep(){const n=data.examples[index].actions.findIndex((c,i)=>i>=step&&hasMessages(c));return n<0?-1:n+1;}
+function nextMessageStep(after=step){const n=data.examples[index].actions.findIndex((c,i)=>i>=after&&hasMessages(c));return n<0?-1:n+1;}
+function setReplayStep(value){
+ const n=value===null||value===undefined||String(value).trim()===''?NaN:Number(value);
+ step=Number.isInteger(n)&&n>=0&&n<data.examples[index].frames.length?n:Math.max(0,nextMessageStep(0));
+}
 function focusStage(){requestAnimationFrame(()=>document.querySelector('.replay-controls')?.scrollIntoView({block:'start',behavior:'instant'}));}
 function queueFrame(){timer=setTimeout(()=>{step++;if(step<data.examples[index].frames.length-1)queueFrame();else timer=null;redraw();},hasMessages(data.examples[index].actions[step-1])?3400:1800);}
 function view(mode){
@@ -173,7 +177,7 @@ document.addEventListener('click',event=>{
  if(cmd==='autoplay'){if(timer)stop();else{if(step===data.examples[index].frames.length-1)step=0;queueFrame();}redraw();focusStage();return;}
  redraw();
 });
-document.addEventListener('change',event=>{if(event.target.id==='native-instance'){stop();index=Number(event.target.value);newGame();redraw();}if(event.target.id==='native-observer'){observer=event.target.checked;redraw();}});
+document.addEventListener('change',event=>{if(event.target.id==='native-instance'){stop();index=Number(event.target.value);newGame();setReplayStep();redraw();}if(event.target.id==='native-observer'){observer=event.target.checked;redraw();}});
 document.addEventListener('input',event=>{if(event.target.id==='native-seek'){stop();step=Number(event.target.value);redraw();}});
-window.EstablishedUI={load(d,r,i=0){stop();data=d;index=i;redraw=r;newGame();},getInstance(){return index;},selectInstance(i){stop();index=i;newGame();redraw();},render:view,stop};
+window.EstablishedUI={load(d,r,i=0,entryStep=null){stop();data=d;index=i;redraw=r;newGame();setReplayStep(entryStep);},getInstance(){return index;},getReplayStep(){return step;},setReplayStep,selectInstance(i){stop();index=i;newGame();setReplayStep();redraw();},render:view,stop};
 })();
