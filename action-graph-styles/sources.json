@@ -1,0 +1,176 @@
+{
+  "environment": "E113 (перегрузка груза и ремонт машины)",
+  "scope": "Дизайн-предложение: фрагмент после выравнивания груза до обжатия пломбы. Не полный граф среды и не запись прохождения.",
+  "nodes": [
+    [
+      "expose_lock_window",
+      "B",
+      "Открыть окно",
+      false
+    ],
+    [
+      "drive_crosspin",
+      "D",
+      "Вставить штифт",
+      true
+    ],
+    [
+      "press_wedge",
+      "D",
+      "Вставить клин",
+      true
+    ],
+    [
+      "lower_onto_lock",
+      "A",
+      "Опустить груз",
+      false
+    ],
+    [
+      "ratchet_once",
+      "B",
+      "Подтянуть ленту",
+      true
+    ],
+    [
+      "crimp_seal",
+      "B",
+      "Обжать пломбу",
+      false
+    ]
+  ],
+  "edges": [
+    {
+      "source": "drive_crosspin",
+      "target": "lower_onto_lock",
+      "when": {
+        "lock_seat": "bore"
+      },
+      "cases": 16
+    },
+    {
+      "source": "expose_lock_window",
+      "target": "drive_crosspin",
+      "when": {
+        "lock_seat": "bore"
+      },
+      "cases": 16
+    },
+    {
+      "source": "expose_lock_window",
+      "target": "press_wedge",
+      "when": {
+        "lock_seat": "groove"
+      },
+      "cases": 16
+    },
+    {
+      "source": "lower_onto_lock",
+      "target": "crimp_seal",
+      "when": {
+        "strap_slack": "taut"
+      },
+      "cases": 16
+    },
+    {
+      "source": "lower_onto_lock",
+      "target": "ratchet_once",
+      "when": {
+        "strap_slack": "loose"
+      },
+      "cases": 16
+    },
+    {
+      "source": "press_wedge",
+      "target": "lower_onto_lock",
+      "when": {
+        "lock_seat": "groove"
+      },
+      "cases": 16
+    },
+    {
+      "source": "ratchet_once",
+      "target": "crimp_seal",
+      "when": {
+        "strap_slack": "loose"
+      },
+      "cases": 16
+    }
+  ],
+  "communication": {
+    "version": "tool-chat-v1",
+    "scheduler": "joint_tool_tick",
+    "actors": [
+      "dispatcher",
+      "driverB",
+      "driverC",
+      "technician"
+    ],
+    "edges": [
+      {
+        "members": [
+          "dispatcher",
+          "driverB"
+        ],
+        "confidential": false
+      },
+      {
+        "members": [
+          "dispatcher",
+          "driverC"
+        ],
+        "confidential": false
+      },
+      {
+        "members": [
+          "dispatcher",
+          "technician"
+        ],
+        "confidential": false
+      },
+      {
+        "members": [
+          "driverB",
+          "driverC"
+        ],
+        "confidential": false
+      },
+      {
+        "members": [
+          "driverB",
+          "technician"
+        ],
+        "confidential": false
+      },
+      {
+        "members": [
+          "driverC",
+          "technician"
+        ],
+        "confidential": false
+      }
+    ],
+    "channels": [
+      {
+        "id": "chat_0",
+        "members": [
+          "dispatcher",
+          "driverB",
+          "driverC",
+          "technician"
+        ],
+        "anonymous": false
+      }
+    ],
+    "payloads": null,
+    "horizon": 24,
+    "delay": 1,
+    "max_chars": 1600,
+    "max_messages": 24,
+    "max_recipient_copies": 72
+  },
+  "sources": [
+    "tmp/publish_public_gifs_20261123/data/E113.json",
+    "output/action_graph_definition_20261112/e113-cpu/extracted.json"
+  ]
+}

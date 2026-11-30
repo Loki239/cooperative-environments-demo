@@ -55,14 +55,16 @@ function channels(frame){const v=frame.observations[role];let rows=[];
  return `<section class="panel chat-panel"><h3>${data.kind==='levers'?'Ваши доски':'Переписка '+esc(role)}</h3><div class="chat-list">${rows.reverse().map(m=>`<article class="chat-message"><header>${esc(m.head)}</header><p>${esc(m.text)}</p></article>`).join('')||'<p class="empty">Записей пока нет.</p>'}</div></section>`;
 }
 function communication(frame,full,actions,replay){
- const c=data.cases[index],actors=data.world.actors,events=[];
+ const c=data.cases[index],actors=data.world.actors,events=[];let channels=[],topologyIncomplete=false;
  const before=replay?data.examples[index].frames[Math.max(0,step-1)]:previousFrame;
  const round=data.kind==='levers'?(replay?step:trace.length):(frame.state.round??frame.state.turns);
  if(data.kind==='graph'){
   const chats=Object.fromEntries(frame.observations[role].chats.map(ch=>[ch.id,ch.history]));
   if(full)for(const v of Object.values(frame.observations))for(const ch of v.chats)chats[ch.id]=ch.history;
   events.push(...window.CommunicationScene.fromChats(chats,c.contract.channels,role,full));
+  channels=full?c.contract.channels:frame.observations[role].chats.map(({id,members})=>({id,members}));topologyIncomplete=!full;
  }else if(data.kind==='capsule'){
+  channels=[{id:'broadcast',kind:'shared',members:actors}];
   const seen=new Set();
   for(const a of (full?actors:[role]))for(const m of frame.messages?.[a]||[]){
    const key=JSON.stringify([m.sender,m.sent_tick,m.text]);if(seen.has(key))continue;seen.add(key);
@@ -73,7 +75,11 @@ function communication(frame,full,actions,replay){
    const m=actions.message,recipients=actors.filter(b=>b!==role&&(frame.messages?.[b]||[]).some(n=>n.sender===role&&n.sent_tick===round-1&&n.text===m.text));
    if(recipients.length)events.push({tick:round,sender:role,recipients,channel:'Сообщение обоим партнёрам',text:m.text});
   }
- }else if(before){
+ }else {
+  if(data.kind==='levers'){
+   channels=full?c.edges.map((members,i)=>({id:`board:${i+1}`,kind:'board',members})):Object.keys(frame.observations[role].boards||{}).map(port=>({id:`local-board:${port}`,kind:'board',members:[role,`board:${port}`]}));topologyIncomplete=!full;
+  }
+  if(before){
   if(full){
    for(const [a,call] of Object.entries(actions)){
     if(call.text===undefined)continue;
@@ -90,6 +96,7 @@ function communication(frame,full,actions,replay){
     }
    }
   }
+  }
  }
  const roleNumbers=Object.fromEntries(actors.map((a,i)=>[a,i+1]));
  const actionCalls=data.kind==='capsule'?(actions.actor?{[actions.actor]:actions}:{}):actions;
@@ -98,7 +105,7 @@ function communication(frame,full,actions,replay){
   const described=feedback?.ok===false?{kind:'rejected',label:'Ход отклонён'}:window.ActionTargets.describe(data.id,a,call,{actors,public:{}});
   return {...described,actor:a,number:roleNumbers[a],color:color(a),roleName:a};
  });
- return window.CommunicationScene.render(events,{actors:data.kind==='levers'&&!full?[role,...Object.keys(frame.observations[role].boards||{}).map(p=>'board:'+p)]:actors,color,roleNumbers,actionRows,name:a=>a.startsWith('board:')?'Доска '+a.slice(6):a,round,key:`${data.id}/${index}/${replay?'replay':'play'}/${round}`,empty:data.kind==='levers'?'Новых записей на доступных досках в этом такте нет.':'В доступной истории сообщений пока нет.',timing:data.kind==='levers'?'Запись уже доступна участнику доски. Текст может содержать самопредставление; система не удостоверяет автора в локальном виде.':data.kind==='capsule'?'Сообщение выбрано до результата инструмента и доступно партнёрам перед их следующими ходами.':'Сообщение уже доставлено, доступно перед следующим выбором. Движение повторяет записанную передачу.'});
+ return window.CommunicationScene.render(events,{actors:data.kind==='levers'&&!full?[role,...Object.keys(frame.observations[role].boards||{}).map(p=>'board:'+p)]:actors,color,roleNumbers,actionRows,channels,selected:role,full,topologyIncomplete,name:a=>a.startsWith('board:')?'Доска '+a.slice(6):a,round,key:`${data.id}/${index}/${replay?'replay':'play'}/${round}`,empty:data.kind==='levers'?'Новых записей на доступных досках в этом такте нет.':'В доступной истории сообщений пока нет.',timing:data.kind==='levers'?'Запись уже доступна участнику доски. Текст может содержать самопредставление; система не удостоверяет автора в локальном виде.':data.kind==='capsule'?'Сообщение выбрано до результата инструмента и доступно партнёрам перед их следующими ходами.':'Сообщение уже доставлено, доступно перед следующим выбором. Движение повторяет эту передачу.'});
 }
 function toolbar(){return `<div class="work-toolbar"><span class="mode-note">${data.kind==='capsule'?'Участники ходят по очереди':data.kind==='levers'?'Нажатия и переписка отдельными фазами':'Одно действие на участника за такт'}</span><button class="button secondary" data-native="restart">Начать заново</button></div>`;}
 function form(){const v=game.observe(role),disabled=game.done||(data.kind==='graph'&&!active.has(role))||(data.kind==='capsule'&&role!==game.actors[game.turns%3]);let html='';

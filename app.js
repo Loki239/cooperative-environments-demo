@@ -95,7 +95,7 @@
     const roleNumbers=Object.fromEntries(data.world.actors.map((a,i)=>[a,i+1]));
     const actionRows=data.world.actors.filter(a=>(full||a===selected)&&actions[a]).map(a=>({...window.ActionTargets.describe(data.id,a,actions[a],{actors:data.world.actors,public:world?snapshot(world,null,false).public:{}}),actor:a,number:roleNumbers[a],color:roleColor(a),roleName:roleName(a)}));
     return window.CommunicationScene.render(window.CommunicationScene.fromChats(chats,data.contract.channels,selected,full),{
-      actors:data.world.actors,name:roleName,color:roleColor,roleNumbers,actionRows,round,key:`${data.id}/${instance}/${mode}/${round}/${replaySource}`,empty
+      actors:data.world.actors,name:roleName,color:roleColor,roleNumbers,actionRows,channels:data.contract.channels,selected,full,round,key:`${data.id}/${instance}/${mode}/${round}/${replaySource}`,empty
     });
   }
   function sourceControls(){
