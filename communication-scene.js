@@ -2,7 +2,7 @@
 (()=>{
 'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let current=null,lastKey=null;
+let current=null,mailMotion=true;
 const palette=['#3266c9','#087f8c','#a96620','#8556a8','#ae4b6e','#52744a'];
 const measure=document.createElement('canvas').getContext('2d');measure.font='15px Arial';
 function person(x,y,color,label,board=false,sending=false,actor="",row=null,wrap=18,roleWidth=120){
@@ -39,13 +39,14 @@ function diagram(events,options,animate){
  const color=id=>options.color?.(id)||palette[options.actors.indexOf(id)%palette.length]||'#627286';
  const name=id=>options.name?.(id)||id;
  const links=capabilityEdges(options.channels,options,ids);
- const capabilityPaths=links.map(({pair,kinds})=>`<path class="comm-capability-edge" data-pair="${esc(pair.join(' ↔ '))}" data-channel-kind="${esc([...kinds].join(' '))}" d="M ${x(pair[0])} ${y(pair[0])} L ${x(pair[1])} ${y(pair[1])}" fill="none" stroke="#b9c7d5" stroke-width="1.5"/>`).join('');
  const boundary=(id,toward)=>{const [px,py]=coordinates.get(id),[tx,ty]=coordinates.get(toward),dx=tx-px,dy=ty-py,rx=id.startsWith('board:')?22:26,ry=id.startsWith('board:')?30:48,norm=Math.hypot(dx/rx,dy/ry)||1;return [px+dx/norm,py+dy/norm];};
+ const route=(a,b)=>{const first=ids.indexOf(a)<ids.indexOf(b)?a:b,last=first===a?b:a,mx=(x(a)+x(b))/2,my=(y(a)+y(b))/2,dx=mx-cx,dy=my-cy,distance=Math.hypot(dx,dy),fallback=Math.hypot(x(last)-x(first),y(last)-y(first))||1,ux=distance>1?dx/distance:-(y(last)-y(first))/fallback,uy=distance>1?dy/distance:(x(last)-x(first))/fallback,bend=Math.min(mobile?35:60,Math.hypot(x(a)-x(b),y(a)-y(b))*.22),start=boundary(a,b),end=boundary(b,a);return {start,end,path:`M ${start[0]} ${start[1]} Q ${mx+ux*bend} ${my+uy*bend} ${end[0]} ${end[1]}`};};
+ const capabilityPaths=links.map(({pair,kinds})=>`<path class="comm-capability-edge" data-pair="${esc(pair.join(' ↔ '))}" data-channel-kind="${esc([...kinds].join(' '))}" d="${route(...pair).path}" fill="none" stroke="#b9c7d5" stroke-width="1.5"/>`).join('');
  let messagePaths='',envelopes='';
- events.forEach((event,n)=>event.recipients.forEach((r,ri)=>{
-  const start=boundary(event.sender,r),end=boundary(r,event.sender),dx=end[0]-start[0],dy=end[1]-start[1],length=Math.hypot(dx,dy)||1,bend=18+(n+ri)%3*8,side=(n+ri)%2?1:-1,control=[(start[0]+end[0])/2-dy/length*bend*side,(start[1]+end[1])/2+dx/length*bend*side],route=`M ${start[0]} ${start[1]} Q ${control[0]} ${control[1]} ${end[0]} ${end[1]}`;
-  messagePaths+=`<path class="comm-route" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" d="${route}" fill="none" stroke="${color(event.sender)}" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/>`;
-  envelopes+=`<g class="comm-envelope ${animate?'comm-moving':''}" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" transform="translate(${end[0]} ${end[1]})" style="--route:path('${route}')"><rect x="-11" y="-8" width="22" height="16" rx="2" fill="#fff" stroke="${color(event.sender)}" stroke-width="2"/><path d="m-10-7 10 8 10-8" fill="none" stroke="${color(event.sender)}" stroke-width="1.5"/></g>`;
+ events.forEach(event=>event.recipients.forEach(r=>{
+  const {end,path}=route(event.sender,r);
+  messagePaths+=`<path class="comm-route" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" d="${path}" fill="none" stroke="${color(event.sender)}" opacity=".65" stroke-width="2" stroke-dasharray="5 5"/>`;
+  envelopes+=`<g class="comm-envelope ${animate?'comm-moving':''}" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" transform="translate(${end[0]} ${end[1]})" style="--route:path('${path}')"><rect x="-14" y="-10" width="28" height="20" rx="3" fill="#fff" stroke="${color(event.sender)}" stroke-width="2.3"/><path d="m-13-9 13 10 13-10" fill="none" stroke="${color(event.sender)}" stroke-width="1.8"/></g>`;
  }));
  const people=ids.map(id=>{const [px,py]=coordinates.get(id),nearest=ids.filter(other=>other!==id).reduce((min,other)=>Math.min(min,Math.hypot(px-x(other),py-y(other))),120),roleWidth=Math.min(126,Math.max(62,nearest*.82)),wrap=Math.max(7,Math.floor(roleWidth/6.5));return person(px,py,color(id),name(id),id.startsWith('board:'),animate&&events.some(e=>e.sender===id),id,(options.actionRows||[]).find(r=>r.actor===id),wrap,roleWidth);}).join('');
  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Команда, доступные связи и фактические передачи сообщений">${capabilityPaths}${messagePaths}${people}${envelopes}</svg>`;
@@ -62,10 +63,9 @@ function communicationKey(options){
  return labels.join(' ');
 }
 function render(events,options){
- const key=options.key,animate=key!==lastKey;lastKey=key;
  const latest=events.length?Math.max(...events.map(e=>e.tick)):null,batch=events.filter(e=>e.tick===latest),name=options.name|| (x=>x);
  current={events:batch,options,selected:0};
- return `<section class="communication-scene"><div class="section-head"><h3>Команда</h3><small>${latest===null?'До первой передачи':latest===options.round?'Связь · такт '+latest:'Последняя связь · такт '+latest}</small></div><div class="comm-diagram">${diagram(batch,options,animate&&latest===options.round)}</div><p class="action-key">${esc(communicationKey(options))}</p>${(options.actionRows||[]).some(r=>r.kind==='physical'&&r.target)?'<p class="action-key">Цвет предмета совпадает с цветом исполнителя.</p>':''}${batch.length?`<div class="comm-events">${batch.map((e,i)=>`<article class="comm-event"><button type="button" class="comm-select ${i===0?'active':''}" data-comm="${i}" aria-pressed="${i===0}">${esc(name(e.sender))} → ${esc(e.recipients.map(name).join(', '))}<span>${esc(e.channel)}</span></button>${summary(e.text)?`<p class="comm-summary">${esc(summary(e.text))}</p>`:''}<p class="comm-preview">${esc(preview(e.text))}</p><details><summary>Полный текст и доставка</summary><p>${esc(e.text)}</p><p>${esc(options.timing||'Доставлено после указанного такта; доступно перед следующим выбором. Движение повторяет этот переход.')}</p></details></article>`).join('')}</div>`:`<p class="empty">${esc(options.empty||'Пока сообщений нет. Люди показаны на своих местах; передача появится после отправки.')}</p>`}</section>`;
+ return `<section class="communication-scene${mailMotion?'':' mail-paused'}"><div class="section-head"><h3>Команда</h3><small>${latest===null?'До первой передачи':'Повтор передачи · такт '+latest}</small>${batch.length?`<button class="mail-motion" data-mail-motion aria-pressed="${!mailMotion}">${mailMotion?'Пауза писем':'Продолжить письма'}</button>`:''}</div><div class="comm-diagram">${diagram(batch,options,true)}</div><p class="action-key">${esc(communicationKey(options))}</p>${(options.actionRows||[]).some(r=>r.kind==='physical'&&r.target)?'<p class="action-key">Цвет предмета совпадает с цветом исполнителя.</p>':''}${batch.length?`<div class="comm-events">${batch.map((e,i)=>`<article class="comm-event"><button type="button" class="comm-select ${i===0?'active':''}" data-comm="${i}" aria-pressed="${i===0}">${esc(name(e.sender))} → ${esc(e.recipients.map(name).join(', '))}<span>${esc(e.channel)}</span></button>${summary(e.text)?`<p class="comm-summary">${esc(summary(e.text))}</p>`:''}<p class="comm-preview">${esc(preview(e.text))}</p><details><summary>Полный текст и доставка</summary><p>${esc(e.text)}</p><p>${esc(options.timing||'Доставлено после указанного такта; доступно перед следующим выбором. Движение повторяет этот переход.')}</p></details></article>`).join('')}</div>`:`<p class="empty">${esc(options.empty||'Пока сообщений нет. Люди показаны на своих местах; передача появится после отправки.')}</p>`}</section>`;
 }
 function fromChats(chats,channels,selected=null,full=false){
  const events=[];
@@ -74,7 +74,7 @@ function fromChats(chats,channels,selected=null,full=false){
  }
  return events;
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-comm]');if(!b||!current)return;const n=Number(b.dataset.comm);if(n===current.selected)return;current.selected=n;document.querySelectorAll('[data-comm]').forEach((x,i)=>{x.classList.toggle('active',i===n);x.setAttribute('aria-pressed',String(i===n));});});
-window.addEventListener('resize',()=>{const d=document.querySelector('.comm-diagram');if(d&&current){d.innerHTML=diagram(current.events,current.options,false);window.ActionOverlay?.mount(current.options);}});
+document.addEventListener('click',e=>{const motion=e.target.closest('[data-mail-motion]');if(motion){mailMotion=!mailMotion;document.querySelector('.communication-scene')?.classList.toggle('mail-paused',!mailMotion);motion.textContent=mailMotion?'Пауза писем':'Продолжить письма';motion.setAttribute('aria-pressed',String(!mailMotion));return;}const b=e.target.closest('[data-comm]');if(!b||!current)return;const n=Number(b.dataset.comm);if(n===current.selected)return;current.selected=n;document.querySelectorAll('[data-comm]').forEach((x,i)=>{x.classList.toggle('active',i===n);x.setAttribute('aria-pressed',String(i===n));});});
+window.addEventListener('resize',()=>{const d=document.querySelector('.comm-diagram');if(d&&current){d.innerHTML=diagram(current.events,current.options,true);window.ActionOverlay?.mount(current.options);}});
 window.CommunicationScene={render,fromChats,mountActions(){if(current)window.ActionOverlay?.mount(current.options);}};
 })();

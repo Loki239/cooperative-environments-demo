@@ -64,7 +64,7 @@ test('a shared four-person channel draws all six capability links before people,
   assert.ok(html.indexOf('comm-capability-edge') < html.indexOf('team-person'));
   assert.match(html, /общего канала/iu);
   assert.doesNotMatch(html, /парный чат|доске/iu);
-  assert.match(html, /data-pair="A ↔ B"[^>]*d="M [\d.]+ [\d.]+ L [\d.]+ [\d.]+"/u);
+  assert.match(html, /data-pair="A ↔ B"[^>]*d="M [\d.]+ [\d.]+ Q [\d.-]+ [\d.-]+ [\d.]+ [\d.]+"/u);
   assert.equal(edges(render([{ id: 'team', members: ['A', 'B', 'C', 'D'] }], { selected: 'A', full: false })).length, 6);
 });
 
@@ -103,4 +103,16 @@ test('the no-message pre-state keeps its capability network and has no event rou
   assert.match(html, /До первой передачи/iu);
   assert.equal(edges(html).length, 6);
   assert.doesNotMatch(html, /comm-route|comm-envelope/);
+});
+
+test('a selected historical delivery keeps its replay animation on repeated renders', () => {
+  const options={actors:['A','B'],round:3,key:'same-paused-frame'};
+  const events=[{tick:1,sender:'A',recipients:['B'],channel:'team',text:'hello'}];
+  const channels=[{id:'team',members:['A','B']}];
+  for(let i=0;i<2;i++){
+    const html=render(channels,options,events);
+    assert.match(html,/comm-envelope comm-moving/);
+    assert.match(html,/Повтор передачи/);
+    assert.match(html,/data-mail-motion/);
+  }
 });
