@@ -11,14 +11,14 @@ function person(x,y,color,label,board=false,sending=false,actor="",row=null,wrap
  const lines=[''];for(const word of words){const n=lines.length-1;if(lines[n]&&!fits(lines[n]+' '+word))lines.push(word);else lines[n]+=(lines[n]?' ':'')+word;}
  if(lines.length>2){lines.length=2;while(!fits(lines[1]+'…'))lines[1]=lines[1].slice(0,-1);lines[1]+='…';}
  const shape=board?`<rect x="${x-22}" y="${y-27}" width="44" height="57" rx="4"/><path d="M${x-13} ${y-12}h26m-26 12h26m-26 12h18"/>`:`<circle cx="${x}" cy="${y-32}" r="13"/><path d="M${x} ${y-19}v10"/><rect x="${x-12}" y="${y-10}" width="24" height="35" rx="10"/><path d="M${x-11} ${y-2}l-17 18m39-18 17 ${sending?-7:18}M${x-6} ${y+25}l-8 23m20-23 8 23"/>`;
- return `<g class="team-person" data-person="${esc(label)}" data-actor="${esc(actor)}" ${row?.kind==='physical'&&row.target?`data-action-actor="${esc(actor)}" role="button" tabindex="0" aria-label="${esc(label+': '+row.label)}"`: ''} stroke="${color}" stroke-width="3.3" fill="#fff" stroke-linecap="round" stroke-linejoin="round">${shape}</g>${lines.map((s,i)=>`<text x="${x}" y="${y+70+i*18}" text-anchor="middle" fill="${color}" font-size="15" font-family="Arial,sans-serif">${esc(s)}</text>`).join('')}${actionCaption(row,actor,x,color,wrap)}`;
+ return `<g class="team-person" data-person="${esc(label)}" data-actor="${esc(actor)}" ${row?.kind==='physical'&&row.target?`data-action-actor="${esc(actor)}" role="button" tabindex="0" aria-label="${esc(label+': '+row.label)}"`: ''} stroke="${color}" stroke-width="3.3" fill="#fff" stroke-linecap="round" stroke-linejoin="round">${shape}</g>${lines.map((s,i)=>`<text x="${x}" y="${y+70+i*18}" text-anchor="middle" fill="${color}" font-size="15" font-family="Arial,sans-serif">${esc(s)}</text>`).join('')}${actionCaption(row,actor,x,color,wrap,y)}`;
 }
-function actionCaption(row,actor,x,color,wrap){
+function actionCaption(row,actor,x,color,wrap,y){
  if(!row?.label)return '';
  const visible=row.kind==='send'?'Сообщает':row.kind==='wait'?'Ждёт':row.label;
  const words=visible.split(' ').flatMap(word=>{const parts=[];while(word.length>wrap){parts.push(word.slice(0,wrap-1)+'‑');word=word.slice(wrap-1);}if(word)parts.push(word);return parts;}),lines=[''];for(const w of words){const n=lines.length-1;if(lines[n].length+w.length+1>wrap&&lines[n])lines.push(w);else lines[n]+=(lines[n]?' ':'')+w;}
  const shown=lines.slice(0,2);if(lines.length>2)shown[1]+='…';
- return `<g class="person-action" ${row.kind==='physical'&&row.target?`data-action-actor="${esc(actor)}" role="button" tabindex="0" aria-label="${esc(row.label)}"`:''}><title>${esc(row.label)}</title>${shown.map((line,i)=>`<text x="${x}" y="${195+i*14}" fill="${color}" font-size="12" text-anchor="middle" font-family="Arial,sans-serif">${esc(line)}</text>`).join('')}</g>`;
+ return `<g class="person-action" ${row.kind==='physical'&&row.target?`data-action-actor="${esc(actor)}" role="button" tabindex="0" aria-label="${esc(row.label)}"`:''}><title>${esc(row.label)}</title>${shown.map((line,i)=>`<text x="${x}" y="${y+112+i*14}" fill="${color}" font-size="12" text-anchor="middle" font-family="Arial,sans-serif">${esc(line)}</text>`).join('')}</g>`;
 }
 function capabilityEdges(channels,options,ids){
  const allowed=(channels||[]).filter(channel=>options.full||(options.selected&&channel.members?.includes(options.selected))),order=new Map(ids.map((id,i)=>[id,i])),edges=new Map();
@@ -33,16 +33,22 @@ function capabilityEdges(channels,options,ids){
 }
 function diagram(events,options,animate){
  const ids=[...new Set([...options.actors,...(options.channels||[]).flatMap(c=>c.members||[]),...events.flatMap(e=>[e.sender,...e.recipients])])];
- const width=window.innerWidth<600?360:600, margin=ids.length>5?34:ids.length===5?40:width===360?48:56, x=id=>ids.length===1?width/2:margin+ids.indexOf(id)*(width-2*margin)/(ids.length-1), yy=86;
+ const mobile=window.innerWidth<600,width=mobile?360:600,height=mobile?420:480,cx=width/2,cy=height*.39,rx=mobile?115:220,ry=height*.25;
+ const coordinates=new Map(ids.map((id,i)=>{const angle=ids.length===1?-Math.PI/2:-Math.PI/2+2*Math.PI*i/ids.length;return [id,ids.length===1?[cx,cy]:[cx+rx*Math.cos(angle),cy+ry*Math.sin(angle)]];}));
+ const x=id=>coordinates.get(id)[0],y=id=>coordinates.get(id)[1];
  const color=id=>options.color?.(id)||palette[options.actors.indexOf(id)%palette.length]||'#627286';
  const name=id=>options.name?.(id)||id;
  const links=capabilityEdges(options.channels,options,ids);
- let paths=links.map(({pair,kinds})=>{const [a,b]=pair,xa=x(a),xb=x(b),headY=yy-32,distance=Math.abs(ids.indexOf(b)-ids.indexOf(a));return `<path class="comm-capability-edge" data-pair="${esc(pair.join(' ↔ '))}" data-channel-kind="${esc([...kinds].join(' '))}" d="M ${xa+13} ${headY} Q ${(xa+xb)/2} ${26-12*distance} ${xb-13} ${headY}" fill="none" stroke="#b9c7d5" stroke-width="1.5"/>`;}).join('');
- events.forEach((event,n)=>event.recipients.forEach(r=>{
-  const direction=x(r)>x(event.sender)?1:-1,end=x(r)-13*direction,start=x(event.sender)+13*direction,route=`M ${start} ${yy-3} Q ${(start+end)/2} ${-16+n%3*17} ${end} ${yy-3}`;
-  paths+=`<path class="comm-route" d="${route}" fill="none" stroke="${color(event.sender)}" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/><g class="comm-envelope ${animate?'comm-moving':''}" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" transform="translate(${end} ${yy-3})" style="--route:path('${route}')"><rect x="-11" y="-8" width="22" height="16" rx="2" fill="#fff" stroke="${color(event.sender)}" stroke-width="2"/><path d="m-10-7 10 8 10-8" fill="none" stroke="${color(event.sender)}" stroke-width="1.5"/></g>`;
+ const capabilityPaths=links.map(({pair,kinds})=>`<path class="comm-capability-edge" data-pair="${esc(pair.join(' ↔ '))}" data-channel-kind="${esc([...kinds].join(' '))}" d="M ${x(pair[0])} ${y(pair[0])} L ${x(pair[1])} ${y(pair[1])}" fill="none" stroke="#b9c7d5" stroke-width="1.5"/>`).join('');
+ const boundary=(id,toward)=>{const [px,py]=coordinates.get(id),[tx,ty]=coordinates.get(toward),dx=tx-px,dy=ty-py,rx=id.startsWith('board:')?22:26,ry=id.startsWith('board:')?30:48,norm=Math.hypot(dx/rx,dy/ry)||1;return [px+dx/norm,py+dy/norm];};
+ let messagePaths='',envelopes='';
+ events.forEach((event,n)=>event.recipients.forEach((r,ri)=>{
+  const start=boundary(event.sender,r),end=boundary(r,event.sender),dx=end[0]-start[0],dy=end[1]-start[1],length=Math.hypot(dx,dy)||1,bend=18+(n+ri)%3*8,side=(n+ri)%2?1:-1,control=[(start[0]+end[0])/2-dy/length*bend*side,(start[1]+end[1])/2+dx/length*bend*side],route=`M ${start[0]} ${start[1]} Q ${control[0]} ${control[1]} ${end[0]} ${end[1]}`;
+  messagePaths+=`<path class="comm-route" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" d="${route}" fill="none" stroke="${color(event.sender)}" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/>`;
+  envelopes+=`<g class="comm-envelope ${animate?'comm-moving':''}" data-sender="${esc(event.sender)}" data-recipient="${esc(r)}" transform="translate(${end[0]} ${end[1]})" style="--route:path('${route}')"><rect x="-11" y="-8" width="22" height="16" rx="2" fill="#fff" stroke="${color(event.sender)}" stroke-width="2"/><path d="m-10-7 10 8 10-8" fill="none" stroke="${color(event.sender)}" stroke-width="1.5"/></g>`;
  }));
- return `<svg viewBox="0 0 ${width} 230" role="img" aria-label="Команда, доступные связи и фактические передачи сообщений">${paths}${ids.map(id=>person(x(id),yy,color(id),name(id),id.startsWith('board:'),animate&&events.some(e=>e.sender===id),id,(options.actionRows||[]).find(r=>r.actor===id),Math.max(7,Math.floor(Math.min(2*x(id)-8,2*(width-x(id))-8,(width-2*margin)/Math.max(1,ids.length-1)-10)/6.5)),Math.min(2*x(id)-6,2*(width-x(id))-6,(width-2*margin)/Math.max(1,ids.length-1)-2))).join('')}</svg>`;
+ const people=ids.map(id=>{const [px,py]=coordinates.get(id),nearest=ids.filter(other=>other!==id).reduce((min,other)=>Math.min(min,Math.hypot(px-x(other),py-y(other))),120),roleWidth=Math.min(126,Math.max(62,nearest*.82)),wrap=Math.max(7,Math.floor(roleWidth/6.5));return person(px,py,color(id),name(id),id.startsWith('board:'),animate&&events.some(e=>e.sender===id),id,(options.actionRows||[]).find(r=>r.actor===id),wrap,roleWidth);}).join('');
+ return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Команда, доступные связи и фактические передачи сообщений">${capabilityPaths}${messagePaths}${people}${envelopes}</svg>`;
 }
 function summary(text){try{if(text.startsWith('NETCERT1:')){const d=JSON.parse(text.slice(9));return `Сообщает известные связи для ${Object.keys(d.adjacency||{}).length} вершин.`;}const d=JSON.parse(text);if(typeof d.flow==='boolean'&&Object.hasOwn(d,'block'))return `Пробный поток ${d.flow?'проходит':'не проходит'}. Блок ${d.block}.`;}catch{}return '';}
 function preview(text){return text.length>210?text.slice(0,210)+'…':text;}
