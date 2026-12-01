@@ -1,0 +1,69 @@
+{
+  "repository": "https://github.com/nortem/multi-agent-communication-envs",
+  "branch": "atovmian-dev",
+  "commit": "20f423d7788fa8319790c067d351654195023b5a",
+  "observed_at_moscow": "2026-12-02T01:39:46+03:00",
+  "base_count": 468,
+  "sqlite_count": 415,
+  "working_count": 438,
+  "site_entry_count": 40,
+  "site_only_count": 4,
+  "downloads": [
+    {
+      "label": "SQLite: все таблицы карточек",
+      "path": "sources/cards.sqlite3",
+      "sha256": "5269a0a443c1df5a4d6df1cc219a5ed6e0c7b53a51fd65e7b5a4bf7fdbb6ef66",
+      "bytes": 6909952
+    },
+    {
+      "label": "Полный рабочий архив: 438 карточек",
+      "path": "sources/working_cards.zip",
+      "sha256": "9b39c499b61bed5c632950689eb950266e518f18a5df915105022fcb7c1fa839",
+      "bytes": 523646
+    },
+    {
+      "label": "Исходный отбор и 126 семейств",
+      "path": "sources/selection.json",
+      "sha256": "61215ef0d1e18c2d031746f0dc1cd4834b35f14d31da5ce90b65ade0e32ec3de",
+      "bytes": 673058
+    }
+  ],
+  "original_files": [
+    {
+      "path": "data/environment_catalogue/environments.sqlite3",
+      "url": "https://github.com/nortem/multi-agent-communication-envs/blob/20f423d7788fa8319790c067d351654195023b5a/data/environment_catalogue/environments.sqlite3",
+      "sha256": "b504d7e07271b4a12f1e536c5b391df42801f0866a9d8d5fc772fc782de36bad",
+      "bytes": 11526144
+    },
+    {
+      "path": "data/card_selection_428_20261111/working_cards.zip",
+      "url": "https://github.com/nortem/multi-agent-communication-envs/blob/20f423d7788fa8319790c067d351654195023b5a/data/card_selection_428_20261111/working_cards.zip",
+      "sha256": "9b39c499b61bed5c632950689eb950266e518f18a5df915105022fcb7c1fa839",
+      "bytes": 523646
+    },
+    {
+      "path": "data/card_selection_428_20261111/selection.json",
+      "url": "https://github.com/nortem/multi-agent-communication-envs/blob/20f423d7788fa8319790c067d351654195023b5a/data/card_selection_428_20261111/selection.json",
+      "sha256": "61215ef0d1e18c2d031746f0dc1cd4834b35f14d31da5ce90b65ade0e32ec3de",
+      "bytes": 673058
+    }
+  ],
+  "sqlite_export_tables": [
+    "environments",
+    "research_topic_entries",
+    "family_suggestions",
+    "adaptation_suggestions",
+    "scenario_template_suggestions",
+    "historical_implementation_claims",
+    "catalogue_localizations",
+    "card_reviews",
+    "research_topics",
+    "research_topic_memberships",
+    "research_topic_environment_links"
+  ],
+  "sqlite_export_scope": "All rows/values from the named card tables; generation logs, PDF pages and infrastructure metadata excluded.",
+  "editorial_taxonomy": "taxonomy.json",
+  "editorial_labels": "Short Russian labels adapted from the local 2026-11-23 editorial revision; original titles and full variants preserved.",
+  "family_scope": "Historical editorial relationships, not verified identical world dynamics.",
+  "domain_scope": "Proposed navigation by subject and action; not a certificate of a shared engine."
+}

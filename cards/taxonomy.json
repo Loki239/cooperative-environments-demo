@@ -1,0 +1,1960 @@
+{
+  "status": "proposal",
+  "basis": "Editorial grouping by primary subject and objects/actions, not verified common dynamics or engine equivalence.",
+  "domains": [
+    {
+      "id": "travel",
+      "title": "Поездки, перелёты и бронирования",
+      "description": "Выбор рейсов, гостиниц и транспорта, планирование поездок и связанные услуги. Физические перевозки и поиск маршрута вынесены отдельно."
+    },
+    {
+      "id": "transport",
+      "title": "Переправы, транспорт и перемещение",
+      "description": "Физическое движение людей и техники: мосты, лодки, автомобили, поезда, полёты, манёвры и стыковки."
+    },
+    {
+      "id": "exploration",
+      "title": "Исследование, навигация и спасение",
+      "description": "Разведка территории, поиск целей и ресурсов, прокладывание пути по неизвестной или меняющейся карте, спасательные выходы."
+    },
+    {
+      "id": "logistics",
+      "title": "Доставка, снабжение и грузы",
+      "description": "Передача физических предметов, обработка заказов и запасов, распределение грузов и снабжение пунктов назначения."
+    },
+    {
+      "id": "networks",
+      "title": "Сети, связь и цифровая инфраструктура",
+      "description": "Телефонные и компьютерные сети, каналы, киберсистемы и восстановление связи или сетевого сервиса."
+    },
+    {
+      "id": "services",
+      "title": "Сервисы, сделки и учёт",
+      "description": "Платежи, торговые операции, учётные записи, CRM, файлы и цифровые действия над записями."
+    },
+    {
+      "id": "workflows",
+      "title": "Совместная работа и расписания",
+      "description": "Смены, встречи, последовательность работ, назначение исполнителей и координация рабочих процессов."
+    },
+    {
+      "id": "construction",
+      "title": "Сборка, строительство и ремонт",
+      "description": "Создание и восстановление физических объектов, монтаж узлов, инструменты, ремонт и безопасная повторная проверка."
+    },
+    {
+      "id": "infrastructure",
+      "title": "Энергия, сети жизнеобеспечения и установки",
+      "description": "Электропитание, двигатели, вода, давление, атмосфера, охлаждение, коммунальные и корабельные системы."
+    },
+    {
+      "id": "production",
+      "title": "Производство, кухня и обработка материалов",
+      "description": "Изготовление предметов, работа производственных линий, приготовление еды и обработка сырья."
+    },
+    {
+      "id": "science",
+      "title": "Наука, измерения и образцы",
+      "description": "Лабораторные процедуры, измерения, выбор и учёт образцов, естественные процессы и научные карты."
+    },
+    {
+      "id": "health",
+      "title": "Медицина, общественное здоровье и безопасность",
+      "description": "Пациенты, клиническая передача, эпидемии, социальная поддержка и действия по защите людей при угрозах."
+    },
+    {
+      "id": "sports",
+      "title": "Спорт и физическая командная игра",
+      "description": "Командные виды спорта, эстафеты, броски, передачи, защита, физические соревнования и тренировочные эпизоды."
+    },
+    {
+      "id": "games",
+      "title": "Настольные, карточные и видеоигры",
+      "description": "Задачи, где основной предметный мир — партия, уровень, миссия или правила конкретной игровой системы."
+    },
+    {
+      "id": "reasoning",
+      "title": "Математические и логические задачи",
+      "description": "Расчёты, доказательства, комбинаторика, скрытые значения, вывод правил и задачи на оптимизацию."
+    },
+    {
+      "id": "texts",
+      "title": "Тексты, документы и реконструкция событий",
+      "description": "Чтение содержательных материалов, извлечение и связывание фактов, восстановление порядка событий и передача смысла текста."
+    }
+  ],
+  "assignments": {
+    "AOPS001": {
+      "domain_id": "transport",
+      "title": "Переправа через мост с фонарём"
+    },
+    "AOPS002": {
+      "domain_id": "transport",
+      "title": "Переправа двух взрослых и двух детей"
+    },
+    "AOPS003": {
+      "domain_id": "reasoning",
+      "title": "Совместная работа двух маляров"
+    },
+    "AOPS004": {
+      "domain_id": "reasoning",
+      "title": "Как помощник ускорил покраску"
+    },
+    "AOPS005": {
+      "domain_id": "workflows",
+      "title": "График пяти работников магазина"
+    },
+    "AOPS006": {
+      "domain_id": "reasoning",
+      "title": "Три знакомства: составить пары"
+    },
+    "AOPS007": {
+      "domain_id": "reasoning",
+      "title": "Кто получил карты 2026"
+    },
+    "AOPS008": {
+      "domain_id": "reasoning",
+      "title": "Восстановить ключ по четырём работам"
+    },
+    "AOPS009": {
+      "domain_id": "reasoning",
+      "title": "Посчитать разбиения слова CAVALIERS"
+    },
+    "AOPS010": {
+      "domain_id": "workflows",
+      "title": "Шесть туров между двумя школами"
+    },
+    "AOPS011": {
+      "domain_id": "reasoning",
+      "title": "Кратчайшие пути через подругу, в обход парка"
+    },
+    "AOPS012": {
+      "domain_id": "reasoning",
+      "title": "Сколько человек состоят ровно в двух клубах"
+    },
+    "AOPS013": {
+      "domain_id": "reasoning",
+      "title": "Общие даты велопрогулок John и Jane"
+    },
+    "AOPS014": {
+      "domain_id": "reasoning",
+      "title": "Восстановить время общего выхода"
+    },
+    "AOPS015": {
+      "domain_id": "reasoning",
+      "title": "Доля девушек на общем школьном вечере"
+    },
+    "AOPS016": {
+      "domain_id": "reasoning",
+      "title": "Восстановить исходный объём бутылки"
+    },
+    "AOPS017": {
+      "domain_id": "reasoning",
+      "title": "Кому изменится доля шариков"
+    },
+    "AOPS018": {
+      "domain_id": "production",
+      "title": "Сколько рулонов нужно для верёвок"
+    },
+    "AOPS019": {
+      "domain_id": "workflows",
+      "title": "Выбрать день, когда смогут больше людей"
+    },
+    "AOPS020": {
+      "domain_id": "services",
+      "title": "Общий счёт и забытый кошелёк"
+    },
+    "AOPS021": {
+      "domain_id": "workflows",
+      "title": "Расписание пяти комитетов без накладок"
+    },
+    "AOPS022": {
+      "domain_id": "reasoning",
+      "title": "Подобрать песню для каждой пары"
+    },
+    "AOPS023": {
+      "domain_id": "reasoning",
+      "title": "Обмен подарками без подарка самому себе"
+    },
+    "AOPS024": {
+      "domain_id": "reasoning",
+      "title": "Посчитать способы объединить два ряда"
+    },
+    "AOPS025": {
+      "domain_id": "production",
+      "title": "Разбавить лимонад до 25% сока"
+    },
+    "AOPS026": {
+      "domain_id": "services",
+      "title": "Оценить мотоцикл по контракту и выплате"
+    },
+    "AOPS027": {
+      "domain_id": "reasoning",
+      "title": "Удвоить счётчики и достичь заданной пары"
+    },
+    "AOPS028": {
+      "domain_id": "reasoning",
+      "title": "Встретиться на круге из 12 точек"
+    },
+    "AOPS029": {
+      "domain_id": "services",
+      "title": "Обслужить две очереди без нехватки сдачи"
+    },
+    "AOPS030": {
+      "domain_id": "reasoning",
+      "title": "Отмерить один галлон двумя сосудами"
+    },
+    "ATARI001": {
+      "domain_id": "games",
+      "title": "Seaquest: спасти трёх водолазов"
+    },
+    "ATARI002": {
+      "domain_id": "games",
+      "title": "Seaquest: спасение и передача водолаза в порту"
+    },
+    "ATARI003": {
+      "domain_id": "games",
+      "title": "Space Invaders: водитель пушки и стрелок"
+    },
+    "ATARI004": {
+      "domain_id": "games",
+      "title": "Space Invaders: защитить пушку и колонну"
+    },
+    "ATARI005": {
+      "domain_id": "games",
+      "title": "Breakout: ракетка и наблюдатель траектории"
+    },
+    "ATARI006": {
+      "domain_id": "games",
+      "title": "Breakout: провести мяч через спасательные ворота"
+    },
+    "ATARI007": {
+      "domain_id": "games",
+      "title": "Freeway: перейти дорогу с наблюдателем"
+    },
+    "ATARI008": {
+      "domain_id": "games",
+      "title": "Freeway: перевести через дорогу двух куриц"
+    },
+    "ATARI009": {
+      "domain_id": "games",
+      "title": "River Raid: пилот и стрелок одного самолёта"
+    },
+    "ATARI010": {
+      "domain_id": "games",
+      "title": "River Raid: дозаправить самолёт от танкера"
+    },
+    "ATARI011": {
+      "domain_id": "games",
+      "title": "Ms. Pac-Man: два оператора одного персонажа"
+    },
+    "ATARI012": {
+      "domain_id": "games",
+      "title": "Ms. Pac-Man: провести спутника через ворота"
+    },
+    "ATARI013": {
+      "domain_id": "games",
+      "title": "Frostbite: прыжки и боковое совмещение"
+    },
+    "ATARI014": {
+      "domain_id": "games",
+      "title": "Frostbite: иглу, обратный мост и убежище"
+    },
+    "ATARI015": {
+      "domain_id": "games",
+      "title": "Enduro: рулевой и оператор скорости"
+    },
+    "ATARI016": {
+      "domain_id": "games",
+      "title": "Enduro: гонка с обязательной заменой колеса"
+    },
+    "ATARI017": {
+      "domain_id": "games",
+      "title": "H.E.R.O.: пилот и специалист по расчистке"
+    },
+    "ATARI018": {
+      "domain_id": "games",
+      "title": "H.E.R.O.: спасти шахтёра и подать воздух"
+    },
+    "ATARI019": {
+      "domain_id": "games",
+      "title": "Q*bert: два оператора выбирают прыжок"
+    },
+    "ATARI020": {
+      "domain_id": "games",
+      "title": "Q*bert: второй прыгун и выходной мост"
+    },
+    "DAG001": {
+      "domain_id": "reasoning",
+      "title": "Блочное умножение матриц"
+    },
+    "DAG002": {
+      "domain_id": "workflows",
+      "title": "Обработка заказов по регионам"
+    },
+    "DAG003": {
+      "domain_id": "texts",
+      "title": "Совместная утилита анализа журналов"
+    },
+    "E001": {
+      "domain_id": "exploration",
+      "title": "Перехват движущегося флага"
+    },
+    "E002": {
+      "domain_id": "workflows",
+      "title": "Перегруппировка для входа в комнаты"
+    },
+    "E003": {
+      "domain_id": "transport",
+      "title": "Узкий мост и длинный паром"
+    },
+    "E004": {
+      "domain_id": "health",
+      "title": "Rush M.D.: вымышленная больничная игра"
+    },
+    "E005": {
+      "domain_id": "infrastructure",
+      "title": "Spaceteam: аварийный отсек"
+    },
+    "E006": {
+      "domain_id": "networks",
+      "title": "Цепочка телефонных станций"
+    },
+    "E007": {
+      "domain_id": "construction",
+      "title": "Командный ремонт помещений"
+    },
+    "E008": {
+      "domain_id": "transport",
+      "title": "Валетная парковка с переназначением"
+    },
+    "E009": {
+      "domain_id": "construction",
+      "title": "Прибор с зависимыми модулями"
+    },
+    "E010": {
+      "domain_id": "infrastructure",
+      "title": "Пилот, инженер и разведчик"
+    },
+    "E011": {
+      "domain_id": "workflows",
+      "title": "Передача измерения в зависимую операцию"
+    },
+    "E012": {
+      "domain_id": "workflows",
+      "title": "Два исполнителя для одной заявки"
+    },
+    "E013": {
+      "domain_id": "workflows",
+      "title": "Приватное уточнение параметра вызова"
+    },
+    "E014": {
+      "domain_id": "texts",
+      "title": "Факт из личной истории пользователя"
+    },
+    "E015": {
+      "domain_id": "workflows",
+      "title": "Координатор выбирает владельца нужной функции"
+    },
+    "E016": {
+      "domain_id": "sports",
+      "title": "Передача мяча готовому получателю"
+    },
+    "E017": {
+      "domain_id": "games",
+      "title": "Роботы, мост и лазерная ловушка"
+    },
+    "E018": {
+      "domain_id": "exploration",
+      "title": "Археологи в опускающемся лабиринте"
+    },
+    "E019": {
+      "domain_id": "games",
+      "title": "Побег из храма по результатам броска"
+    },
+    "E020": {
+      "domain_id": "transport",
+      "title": "Два водителя одного пожарного грузовика"
+    },
+    "E021": {
+      "domain_id": "exploration",
+      "title": "Сокровища и эвакуация с затапливаемого острова"
+    },
+    "E022": {
+      "domain_id": "games",
+      "title": "Совместное обезвреживание зарядов по шаблонам"
+    },
+    "E023": {
+      "domain_id": "construction",
+      "title": "Оператор и руководство по модулям"
+    },
+    "E024": {
+      "domain_id": "networks",
+      "title": "Служба кодов для меняющихся дверей"
+    },
+    "E025": {
+      "domain_id": "logistics",
+      "title": "Почтовые птицы: новые адреса и помехи"
+    },
+    "E026": {
+      "domain_id": "games",
+      "title": "Общие герои и раздельные направления"
+    },
+    "E027": {
+      "domain_id": "games",
+      "title": "Перевернуть противника и завершить атаку"
+    },
+    "E028": {
+      "domain_id": "exploration",
+      "title": "Лабиринт: эвакуация или поимка?"
+    },
+    "E029": {
+      "domain_id": "workflows",
+      "title": "Совместная программа одного робота"
+    },
+    "E030": {
+      "domain_id": "games",
+      "title": "Пилот и стрелок одной пушки"
+    },
+    "E031": {
+      "domain_id": "exploration",
+      "title": "Оставлять партнёру путь к выходу"
+    },
+    "E032": {
+      "domain_id": "games",
+      "title": "Вывести число по выбору карты"
+    },
+    "E033": {
+      "domain_id": "sports",
+      "title": "Общий рывок с учётом хвата и усталости"
+    },
+    "E034": {
+      "domain_id": "reasoning",
+      "title": "Код по платным проверкам"
+    },
+    "E035": {
+      "domain_id": "games",
+      "title": "Упреждающая торпеда по подвижной цели"
+    },
+    "E036": {
+      "domain_id": "sports",
+      "title": "Рулевой и три гребца на курсе"
+    },
+    "E037": {
+      "domain_id": "sports",
+      "title": "Передача эстафетной палочки в зоне"
+    },
+    "E038": {
+      "domain_id": "sports",
+      "title": "Парный блок и приём отскока"
+    },
+    "E039": {
+      "domain_id": "travel",
+      "title": "Выбрать рейс без раскрытия платёжного секрета"
+    },
+    "E040": {
+      "domain_id": "sports",
+      "title": "Три защитника и звуковой мяч"
+    },
+    "E041": {
+      "domain_id": "sports",
+      "title": "Городки: следующий удар по остатку"
+    },
+    "E042": {
+      "domain_id": "sports",
+      "title": "Ритм и поворот в Dragonbot"
+    },
+    "E043": {
+      "domain_id": "logistics",
+      "title": "Капсульная почта v1: четыре поста"
+    },
+    "E044": {
+      "domain_id": "logistics",
+      "title": "Проверить маршрут и доставить две капсулы"
+    },
+    "E045": {
+      "domain_id": "games",
+      "title": "Карточный рейд: помощник и одно зелье"
+    },
+    "E046": {
+      "domain_id": "transport",
+      "title": "Мост, фонарь и частные времена"
+    },
+    "E047": {
+      "domain_id": "sports",
+      "title": "Передачи мяча по разрешённым зонам"
+    },
+    "E048": {
+      "domain_id": "services",
+      "title": "Пересчитать документ по новым требованиям"
+    },
+    "E049": {
+      "domain_id": "services",
+      "title": "Приоритет обращения по текущей версии файла"
+    },
+    "E050": {
+      "domain_id": "sports",
+      "title": "Автомат «Городки»: новая цель после удара"
+    },
+    "E051": {
+      "domain_id": "networks",
+      "title": "Три канала для панели с поздним цветом"
+    },
+    "E052": {
+      "domain_id": "sports",
+      "title": "Ряды ракеток к общей цели"
+    },
+    "E053": {
+      "domain_id": "exploration",
+      "title": "Проверить плиту перед общим переходом"
+    },
+    "E054": {
+      "domain_id": "sports",
+      "title": "Переход через канат с новым ритмом"
+    },
+    "E055": {
+      "domain_id": "games",
+      "title": "Шарики с противоположными интересами"
+    },
+    "E056": {
+      "domain_id": "sports",
+      "title": "Передать соседней ракетке направление отскока"
+    },
+    "E057": {
+      "domain_id": "sports",
+      "title": "Четыре стороны и общий мяч"
+    },
+    "E058": {
+      "domain_id": "sports",
+      "title": "Свежий сигнал стоп/иди как контроль реакции"
+    },
+    "E059": {
+      "domain_id": "games",
+      "title": "Лестницы и горки: предупреждение о случайной цели"
+    },
+    "E060": {
+      "domain_id": "games",
+      "title": "Скрытые числа по возрастанию без речи"
+    },
+    "E061": {
+      "domain_id": "games",
+      "title": "Два устройства с последовательными символами"
+    },
+    "E062": {
+      "domain_id": "games",
+      "title": "Защитники общего объекта от отскока"
+    },
+    "E063": {
+      "domain_id": "sports",
+      "title": "Volleyball v1: закрыть обе зоны после блока"
+    },
+    "E064": {
+      "domain_id": "sports",
+      "title": "Плавательная эстафета с поздним замедлением"
+    },
+    "E065": {
+      "domain_id": "infrastructure",
+      "title": "Станции мостика и отдельный капитан"
+    },
+    "E066": {
+      "domain_id": "production",
+      "title": "Затопление закрывает назначенное место работы"
+    },
+    "E067": {
+      "domain_id": "workflows",
+      "title": "Booking Desk: согласование общего слота"
+    },
+    "E068": {
+      "domain_id": "exploration",
+      "title": "Burgle Bros.: командное ограбление с локальным обзором"
+    },
+    "E069": {
+      "domain_id": "games",
+      "title": "Captain Sonar: совместная миссия против сценарного противника"
+    },
+    "E070": {
+      "domain_id": "construction",
+      "title": "Catastronauts: ремонт и спасение корабля под атакой"
+    },
+    "E071": {
+      "domain_id": "exploration",
+      "title": "Chronicles of Crime: расследование с ограниченным временем"
+    },
+    "E072": {
+      "domain_id": "transport",
+      "title": "Колонна с частными ограничениями маршрута"
+    },
+    "E073": {
+      "domain_id": "exploration",
+      "title": "Дроны в заброшенном корабле"
+    },
+    "E074": {
+      "domain_id": "infrastructure",
+      "title": "EmptyEpsilon: координация постов корабля"
+    },
+    "E075": {
+      "domain_id": "services",
+      "title": "Покупка допустимого набора с приватными ограничениями"
+    },
+    "E076": {
+      "domain_id": "health",
+      "title": "Flash Point: командное спасение из горящего здания"
+    },
+    "E077": {
+      "domain_id": "logistics",
+      "title": "Доставка двух грузов с проверкой загрузки"
+    },
+    "E078": {
+      "domain_id": "logistics",
+      "title": "Переназначение перевозчика после поломки"
+    },
+    "E079": {
+      "domain_id": "exploration",
+      "title": "Поиск деталей на движущемся поле пустыни"
+    },
+    "E080": {
+      "domain_id": "workflows",
+      "title": "Foreman-2: переназначение зависимых работ и инструментов"
+    },
+    "E081": {
+      "domain_id": "exploration",
+      "title": "Gauntlet: помощь между ветками подземелья"
+    },
+    "E082": {
+      "domain_id": "infrastructure",
+      "title": "Intrepid: распределение ресурсов между системами станции"
+    },
+    "E083": {
+      "domain_id": "production",
+      "title": "Kitchen Line: заказы на последовательных станциях"
+    },
+    "E084": {
+      "domain_id": "production",
+      "title": "Kitchen Rush: занятые станции во время смены"
+    },
+    "E085": {
+      "domain_id": "infrastructure",
+      "title": "Экипаж общего корабля: смена постов при угрозах"
+    },
+    "E086": {
+      "domain_id": "transport",
+      "title": "Now Boarding: пересадки с физической передачей пассажиров"
+    },
+    "E087": {
+      "domain_id": "production",
+      "title": "Overcooked! 2: обслуживание заказов на меняющейся кухне"
+    },
+    "E088": {
+      "domain_id": "health",
+      "title": "Pandemic: сдерживание вспышек и поиск лекарств"
+    },
+    "E089": {
+      "domain_id": "logistics",
+      "title": "Pandemic: Rapid Response: производство и доставка ресурсов"
+    },
+    "E090": {
+      "domain_id": "networks",
+      "title": "Patch Race: защитники против сканера и взломщика"
+    },
+    "E091": {
+      "domain_id": "production",
+      "title": "PlateUp!: обслуживание ресторана между сменами"
+    },
+    "E092": {
+      "domain_id": "games",
+      "title": "PULSAR: Lost Colony: решение о бое или отходе"
+    },
+    "E093": {
+      "domain_id": "exploration",
+      "title": "Погоня за меняющей внешность целью и двойниками"
+    },
+    "E094": {
+      "domain_id": "construction",
+      "title": "Rampart: совместная сборка защитной стены"
+    },
+    "E095": {
+      "domain_id": "games",
+      "title": "Regicide: совместный бой картами против череды врагов"
+    },
+    "E096": {
+      "domain_id": "exploration",
+      "title": "Поиск и спасение: объединение улик и сбор группы"
+    },
+    "E097": {
+      "domain_id": "infrastructure",
+      "title": "Space Alert: программирование экипажа под новые угрозы"
+    },
+    "E098": {
+      "domain_id": "infrastructure",
+      "title": "Space Station 13: спасательная смена между отделами"
+    },
+    "E099": {
+      "domain_id": "construction",
+      "title": "Stationeers: диагностика и безопасный запуск узла"
+    },
+    "E100": {
+      "domain_id": "exploration",
+      "title": "Sub Terra: поиск выхода в меняющемся подземелье"
+    },
+    "E101": {
+      "domain_id": "transport",
+      "title": "Switch & Signal: движение грузовых поездов по общим путям"
+    },
+    "E102": {
+      "domain_id": "construction",
+      "title": "The Captain Is Dead: ремонт и восстановление связей корабля"
+    },
+    "E103": {
+      "domain_id": "exploration",
+      "title": "The Initiative: поиск ресурсов и последовательное раскрытие шифра"
+    },
+    "E104": {
+      "domain_id": "transport",
+      "title": "Unrailed!: прокладка пути перед движущимся поездом"
+    },
+    "E105": {
+      "domain_id": "construction",
+      "title": "Valve Plant: диагностика ветвей и замена узлов"
+    },
+    "E106": {
+      "domain_id": "infrastructure",
+      "title": "We Need To Go Deeper: питание двигателя и насоса"
+    },
+    "E107": {
+      "domain_id": "services",
+      "title": "τ² Retail MA: изменение заказа и платёж в четырёх базах"
+    },
+    "E108": {
+      "domain_id": "travel",
+      "title": "Авиабилеты: котировка страховки перед подтверждением тарифа"
+    },
+    "E109": {
+      "domain_id": "travel",
+      "title": "Авиапутешествия и бронирования: семейство задач"
+    },
+    "E110": {
+      "domain_id": "transport",
+      "title": "Автомобиль и поездка: семейство разнородных операций"
+    },
+    "E111": {
+      "domain_id": "transport",
+      "title": "Железная дорога: разведка и безопасный обход"
+    },
+    "E112": {
+      "domain_id": "travel",
+      "title": "Замена брони: страховка и возврат удержания"
+    },
+    "E113": {
+      "domain_id": "logistics",
+      "title": "Машины: обмен срочного груза после прокола"
+    },
+    "E114": {
+      "domain_id": "exploration",
+      "title": "Ориентирование: эстафета с разведкой маршрута"
+    },
+    "E115": {
+      "domain_id": "travel",
+      "title": "Последнее раннее место: кому уступить резерв"
+    },
+    "E116": {
+      "domain_id": "exploration",
+      "title": "Синяя команда: ключники и меняющийся маршрут преследователя"
+    },
+    "E117": {
+      "domain_id": "logistics",
+      "title": "Склад: кнопка, двери и совместное перемещение груза"
+    },
+    "E118": {
+      "domain_id": "services",
+      "title": "Торговый счёт: котировка и пополнение"
+    },
+    "E119": {
+      "domain_id": "services",
+      "title": "Файловые процессы: пример передачи результата"
+    },
+    "E120": {
+      "domain_id": "services",
+      "title": "Доступ к инструменту: найти его владельца"
+    },
+    "E121": {
+      "domain_id": "games",
+      "title": "BOKURA: совместная головоломка с разными видами мира"
+    },
+    "E122": {
+      "domain_id": "games",
+      "title": "Bomb Busters: поиск пар проводов с ограниченными подсказками"
+    },
+    "E123": {
+      "domain_id": "games",
+      "title": "Combat: Plane — согласование строя и линии огня"
+    },
+    "E124": {
+      "domain_id": "games",
+      "title": "Combat: Tank — смена прикрытия после выстрела"
+    },
+    "E125": {
+      "domain_id": "production",
+      "title": "Dalgona: совместная обработка общей заготовки"
+    },
+    "E126": {
+      "domain_id": "sports",
+      "title": "Double Dunk: символическая атака с передачей и заслоном"
+    },
+    "E127": {
+      "domain_id": "travel",
+      "title": "Flight Desk v1: билет и заранее известная страховка"
+    },
+    "E128": {
+      "domain_id": "games",
+      "title": "Hanabi: ограниченные подсказки и новые карты"
+    },
+    "E129": {
+      "domain_id": "games",
+      "title": "Joust: согласованный заход против волны"
+    },
+    "E130": {
+      "domain_id": "logistics",
+      "title": "Moving Out 2: совместный перенос мебели с поворотом"
+    },
+    "E131": {
+      "domain_id": "networks",
+      "title": "Operation: Tango: связанная физическая и цифровая цепочка"
+    },
+    "E132": {
+      "domain_id": "games",
+      "title": "Paint the Roses: вывод меняющихся условий сада"
+    },
+    "E133": {
+      "domain_id": "games",
+      "title": "PICO PARK: ключи и выход"
+    },
+    "E134": {
+      "domain_id": "games",
+      "title": "Portal 2: порталы и куб"
+    },
+    "E135": {
+      "domain_id": "games",
+      "title": "Project: ELITE: бой и ремонт"
+    },
+    "E136": {
+      "domain_id": "games",
+      "title": "Room 25: меняющийся комплекс"
+    },
+    "E137": {
+      "domain_id": "exploration",
+      "title": "Seaquest: спасение и возвращение"
+    },
+    "E138": {
+      "domain_id": "transport",
+      "title": "Sky Team: посадка и настройка"
+    },
+    "E139": {
+      "domain_id": "infrastructure",
+      "title": "Space Cadets: энергия для манёвра"
+    },
+    "E140": {
+      "domain_id": "logistics",
+      "title": "Supplying War 1415: разведка и снабжение"
+    },
+    "E141": {
+      "domain_id": "games",
+      "title": "The Crew: миссии и карты"
+    },
+    "E142": {
+      "domain_id": "transport",
+      "title": "Void Crew: возврат через шлюз"
+    },
+    "E143": {
+      "domain_id": "games",
+      "title": "Wizard of Wor: перехват у коридора"
+    },
+    "E144": {
+      "domain_id": "games",
+      "title": "Yōkai: перемещение скрытых карт"
+    },
+    "E145": {
+      "domain_id": "sports",
+      "title": "Ultimate: пас после смены опеки"
+    },
+    "E146": {
+      "domain_id": "sports",
+      "title": "Аэрохоккей: рикошет между полосами"
+    },
+    "E147": {
+      "domain_id": "sports",
+      "title": "Бочча: следующий удар"
+    },
+    "E148": {
+      "domain_id": "sports",
+      "title": "Водное поло: подстраховка ворот"
+    },
+    "E149": {
+      "domain_id": "sports",
+      "title": "Вышибалы: распределение перехватов"
+    },
+    "E150": {
+      "domain_id": "sports",
+      "title": "Гандбол на колясках: смена вратаря"
+    },
+    "E151": {
+      "domain_id": "sports",
+      "title": "Гейтбол: подготовка чужого шара"
+    },
+    "E152": {
+      "domain_id": "sports",
+      "title": "Кабадди: перекрыть путь рейдеру"
+    },
+    "E153": {
+      "domain_id": "sports",
+      "title": "Керлинг v1: одно окно коррекции"
+    },
+    "E154": {
+      "domain_id": "sports",
+      "title": "Керлинг: кому свиповать и когда остановиться"
+    },
+    "E155": {
+      "domain_id": "sports",
+      "title": "Кинбол: поддержка падающего мяча"
+    },
+    "E156": {
+      "domain_id": "sports",
+      "title": "Командная велогонка преследования"
+    },
+    "E157": {
+      "domain_id": "sports",
+      "title": "Корфбол: пас после смены опеки"
+    },
+    "E158": {
+      "domain_id": "sports",
+      "title": "Кхо-кхо: передача погони"
+    },
+    "E159": {
+      "domain_id": "sports",
+      "title": "Лакросс Sixes: переход в защиту"
+    },
+    "E160": {
+      "domain_id": "transport",
+      "title": "Мост и фонарь: проверка пары"
+    },
+    "E161": {
+      "domain_id": "transport",
+      "title": "Мост: A замедлился после перехода"
+    },
+    "E162": {
+      "domain_id": "transport",
+      "title": "Мост: закрытие окна"
+    },
+    "E163": {
+      "domain_id": "transport",
+      "title": "Мост: общий предел и личные массы"
+    },
+    "E164": {
+      "domain_id": "transport",
+      "title": "Мост: связь только внутри берега"
+    },
+    "E165": {
+      "domain_id": "games",
+      "title": "Опоры v1: условная дженга"
+    },
+    "E166": {
+      "domain_id": "infrastructure",
+      "title": "Переливание воды между владельцами"
+    },
+    "E167": {
+      "domain_id": "transport",
+      "title": "Переправа: совместимость пассажиров"
+    },
+    "E168": {
+      "domain_id": "sports",
+      "title": "Петанк: точное и грубое измерение"
+    },
+    "E169": {
+      "domain_id": "sports",
+      "title": "Подводный хоккей: смена игрока под водой"
+    },
+    "E170": {
+      "domain_id": "services",
+      "title": "Пополнение счёта при обрыве связи"
+    },
+    "E171": {
+      "domain_id": "sports",
+      "title": "Связанные этапы командного пятиборья"
+    },
+    "E172": {
+      "domain_id": "transport",
+      "title": "Магистраль: дистанция в колонне"
+    },
+    "E173": {
+      "domain_id": "sports",
+      "title": "Флорбол: приём после отскока"
+    },
+    "E174": {
+      "domain_id": "sports",
+      "title": "Футбол: комбинация после смены опеки"
+    },
+    "E175": {
+      "domain_id": "reasoning",
+      "title": "Ханойская башня: согласие владельцев"
+    },
+    "E176": {
+      "domain_id": "sports",
+      "title": "Чукбол: смена рамки и приёма"
+    },
+    "E177": {
+      "domain_id": "reasoning",
+      "title": "Шляпы: подсказки за общий жетон"
+    },
+    "E178": {
+      "domain_id": "games",
+      "title": "Sky Squid Game: выбывание и сохранность команды"
+    },
+    "E179": {
+      "domain_id": "transport",
+      "title": "Space War: сближение и стыковка"
+    },
+    "E180": {
+      "domain_id": "games",
+      "title": "The Gang: пересмотр силы руки"
+    },
+    "E181": {
+      "domain_id": "sports",
+      "title": "Парный бадминтон: смена принимающего"
+    },
+    "E182": {
+      "domain_id": "sports",
+      "title": "Парный настольный теннис: смена приёма"
+    },
+    "E183": {
+      "domain_id": "sports",
+      "title": "Раунднет: выбор принимающего"
+    },
+    "E184": {
+      "domain_id": "sports",
+      "title": "Сепактакрау: смена роли после приёма"
+    },
+    "E185": {
+      "domain_id": "infrastructure",
+      "title": "Barotrauma: авария в отсеках"
+    },
+    "E186": {
+      "domain_id": "construction",
+      "title": "Condition X-Ray: насос и питание после ремонта"
+    },
+    "E187": {
+      "domain_id": "games",
+      "title": "Spirit Island: быстрые и медленные эффекты"
+    },
+    "E188": {
+      "domain_id": "infrastructure",
+      "title": "Starwards: посты корабельных подсистем"
+    },
+    "E189": {
+      "domain_id": "games",
+      "title": "Watch the Skies: общий штаб"
+    },
+    "E190": {
+      "domain_id": "games",
+      "title": "XCOM: бюджет, исследование и вторжение"
+    },
+    "E191": {
+      "domain_id": "sports",
+      "title": "Командные парусные гонки: общий зачёт"
+    },
+    "E192": {
+      "domain_id": "games",
+      "title": "Chained Together: передача роли якоря"
+    },
+    "E193": {
+      "domain_id": "games",
+      "title": "Heave Ho: передача опоры"
+    },
+    "E194": {
+      "domain_id": "games",
+      "title": "Human Fall Flat: удержать до перехода"
+    },
+    "E195": {
+      "domain_id": "games",
+      "title": "Snipperclips: форма для контакта"
+    },
+    "E196": {
+      "domain_id": "networks",
+      "title": "We Come in Peace: различающая проба обмена"
+    },
+    "E197": {
+      "domain_id": "games",
+      "title": "Дженга v2b: взвешивание и выбор опоры"
+    },
+    "E198": {
+      "domain_id": "reasoning",
+      "title": "Шляпы: публичное «не знаю»"
+    },
+    "GL001": {
+      "domain_id": "production",
+      "title": "Зажимы и муфта для двух прядей"
+    },
+    "GL002": {
+      "domain_id": "production",
+      "title": "Сова на просвет"
+    },
+    "GL003": {
+      "domain_id": "production",
+      "title": "Двусторонний ключ"
+    },
+    "GL004": {
+      "domain_id": "production",
+      "title": "Стереопара"
+    },
+    "GL005": {
+      "domain_id": "production",
+      "title": "Открытка с водяными знаками"
+    },
+    "GL006": {
+      "domain_id": "production",
+      "title": "Духовая открытка"
+    },
+    "GL007": {
+      "domain_id": "production",
+      "title": "Складной дракон"
+    },
+    "GL008": {
+      "domain_id": "production",
+      "title": "Оборотная печать"
+    },
+    "GL009": {
+      "domain_id": "production",
+      "title": "Окошки открытки"
+    },
+    "GL010": {
+      "domain_id": "infrastructure",
+      "title": "Фонари наизнанку"
+    },
+    "GL011": {
+      "domain_id": "production",
+      "title": "Сломанная печать"
+    },
+    "GL012": {
+      "domain_id": "production",
+      "title": "Панорама гармошкой"
+    },
+    "GL013": {
+      "domain_id": "production",
+      "title": "Билет пополам"
+    },
+    "GL014": {
+      "domain_id": "production",
+      "title": "Театр двух теней"
+    },
+    "GL015": {
+      "domain_id": "production",
+      "title": "Перекрёстная камера"
+    },
+    "GL016": {
+      "domain_id": "production",
+      "title": "Золотой шов"
+    },
+    "GL017": {
+      "domain_id": "production",
+      "title": "Флюгеры в лунной рамке"
+    },
+    "GL018": {
+      "domain_id": "production",
+      "title": "Щипцы для пряника"
+    },
+    "GL019": {
+      "domain_id": "production",
+      "title": "Изнанка бордюра"
+    },
+    "GL020": {
+      "domain_id": "production",
+      "title": "Сквозная печать"
+    },
+    "GL021": {
+      "domain_id": "production",
+      "title": "Рельефные карточки"
+    },
+    "GL022": {
+      "domain_id": "reasoning",
+      "title": "Набрать сумму"
+    },
+    "GL023": {
+      "domain_id": "reasoning",
+      "title": "Накопить заряд"
+    },
+    "GL024": {
+      "domain_id": "reasoning",
+      "title": "Найти предшественника"
+    },
+    "GL025": {
+      "domain_id": "production",
+      "title": "Заказы со сроком"
+    },
+    "GL026": {
+      "domain_id": "infrastructure",
+      "title": "Общий бак"
+    },
+    "GL027": {
+      "domain_id": "construction",
+      "title": "Порядок сборки"
+    },
+    "GL028": {
+      "domain_id": "production",
+      "title": "Общая печь"
+    },
+    "GL029": {
+      "domain_id": "exploration",
+      "title": "Зоны наблюдения"
+    },
+    "GL030": {
+      "domain_id": "networks",
+      "title": "Радиопомехи"
+    },
+    "GL031": {
+      "domain_id": "construction",
+      "title": "Найти неисправность"
+    },
+    "GL032": {
+      "domain_id": "transport",
+      "title": "Тележка на рельсе"
+    },
+    "GL033": {
+      "domain_id": "logistics",
+      "title": "Четыре посылки"
+    },
+    "GL034": {
+      "domain_id": "reasoning",
+      "title": "Набрать сумму и накопить заряд"
+    },
+    "GL035": {
+      "domain_id": "reasoning",
+      "title": "Набрать сумму и найти предшественника"
+    },
+    "GL036": {
+      "domain_id": "reasoning",
+      "title": "Накопить заряд и найти предшественника"
+    },
+    "GL037": {
+      "domain_id": "reasoning",
+      "title": "Набрать сумму, накопить заряд и найти предшественника"
+    },
+    "GL038": {
+      "domain_id": "infrastructure",
+      "title": "Чужие выключатели"
+    },
+    "GL039": {
+      "domain_id": "science",
+      "title": "Разрушающая проба"
+    },
+    "GL040": {
+      "domain_id": "infrastructure",
+      "title": "Какие отсеки затопить"
+    },
+    "IN001": {
+      "domain_id": "networks",
+      "title": "Диагностика и восстановление узла по инструкции"
+    },
+    "IN002": {
+      "domain_id": "networks",
+      "title": "Восстановление сервиса с сохранением записей"
+    },
+    "IN003": {
+      "domain_id": "science",
+      "title": "Образец и его достоверная учётная запись"
+    },
+    "IN004": {
+      "domain_id": "texts",
+      "title": "Досье по версии правил и идентификатору предложения"
+    },
+    "IN005": {
+      "domain_id": "science",
+      "title": "Выбор пробы при ограниченном запасе образца"
+    },
+    "IN006": {
+      "domain_id": "science",
+      "title": "Выбор участка по картам и дополнительной съёмке"
+    },
+    "IN007": {
+      "domain_id": "logistics",
+      "title": "Распределение ресурсов по подтверждённым запросам"
+    },
+    "IN008": {
+      "domain_id": "workflows",
+      "title": "Передача работы с проверкой объекта и версии"
+    },
+    "IN009": {
+      "domain_id": "construction",
+      "title": "Сборка работающей схемы с переделками"
+    },
+    "IN010": {
+      "domain_id": "production",
+      "title": "Спектакль: актуальная готовность и запуск сцены"
+    },
+    "IN011": {
+      "domain_id": "reasoning",
+      "title": "Допустимое общее соглашение или доказанный конфликт"
+    },
+    "IN012": {
+      "domain_id": "services",
+      "title": "Восстановление архива нужного релиза"
+    },
+    "IN013": {
+      "domain_id": "construction",
+      "title": "Создание инструкции по результатам сборки"
+    },
+    "IN014": {
+      "domain_id": "reasoning",
+      "title": "Воспроизводимый контрпример и исправление плана"
+    },
+    "MPOOL001": {
+      "domain_id": "reasoning",
+      "title": "Число по последней цифре и числу делителей"
+    },
+    "MPOOL002": {
+      "domain_id": "reasoning",
+      "title": "Показ одного бита"
+    },
+    "MPOOL003": {
+      "domain_id": "reasoning",
+      "title": "Загадка о трёх шляпах"
+    },
+    "MPOOL004": {
+      "domain_id": "networks",
+      "title": "Односторонние звонки"
+    },
+    "MPOOL005": {
+      "domain_id": "reasoning",
+      "title": "Два соседних числа"
+    },
+    "MPOOL006": {
+      "domain_id": "reasoning",
+      "title": "Три числа на шляпах"
+    },
+    "MPOOL007": {
+      "domain_id": "networks",
+      "title": "Распространить код двусторонними звонками"
+    },
+    "MPOOL008": {
+      "domain_id": "transport",
+      "title": "Встретиться в тёмном поезде"
+    },
+    "MPOOL009": {
+      "domain_id": "reasoning",
+      "title": "Восстановить победителя и разрыв в счёте"
+    },
+    "MPOOL010": {
+      "domain_id": "reasoning",
+      "title": "Семь шляп: угадать или пропустить"
+    },
+    "MPOOL011": {
+      "domain_id": "reasoning",
+      "title": "Пара чисел по сумме и произведению"
+    },
+    "MPOOL012": {
+      "domain_id": "reasoning",
+      "title": "Шляпы клоунов: гарантировать верные догадки"
+    },
+    "MPOOL013": {
+      "domain_id": "reasoning",
+      "title": "Монеты: помощник открывает один бит"
+    },
+    "MPOOL014": {
+      "domain_id": "reasoning",
+      "title": "Произведение и сумма на двух шляпах"
+    },
+    "MPOOL015": {
+      "domain_id": "reasoning",
+      "title": "Фокус с тринадцатью коробками"
+    },
+    "MPOOL016": {
+      "domain_id": "reasoning",
+      "title": "Стратегии для двух, 2008 и 2009 шляп"
+    },
+    "MPOOL017": {
+      "domain_id": "reasoning",
+      "title": "Когда владельцы снимут волшебные шляпы"
+    },
+    "MPOOL018": {
+      "domain_id": "reasoning",
+      "title": "Сто человек и сто ящиков"
+    },
+    "MPOOL019": {
+      "domain_id": "reasoning",
+      "title": "Восстановить числа по сумме и ложной подсказке"
+    },
+    "MPOOL020": {
+      "domain_id": "reasoning",
+      "title": "Фокус с 4n монетами"
+    },
+    "MPOOL021": {
+      "domain_id": "reasoning",
+      "title": "Число по сумме цифр и числу делителей"
+    },
+    "MPOOL022": {
+      "domain_id": "reasoning",
+      "title": "Четверо и пять шляп: кто не узнает цвет"
+    },
+    "MPOOL023": {
+      "domain_id": "reasoning",
+      "title": "Большинство голосов о нулях и единицах"
+    },
+    "MPOOL024": {
+      "domain_id": "reasoning",
+      "title": "Три карты: середина и края"
+    },
+    "MPOOL025": {
+      "domain_id": "reasoning",
+      "title": "Заключённые у стены и четыре шляпы"
+    },
+    "MPOOL026": {
+      "domain_id": "reasoning",
+      "title": "Сто заключённых в шеренге и шляпы"
+    },
+    "MPOOL027": {
+      "domain_id": "reasoning",
+      "title": "Пара по сумме и сумме квадратов"
+    },
+    "MPOOL028": {
+      "domain_id": "reasoning",
+      "title": "Мудрецы угадывают цвет анонимной маски"
+    },
+    "MPOOL029": {
+      "domain_id": "reasoning",
+      "title": "Карточный фокус с пятью картами"
+    },
+    "MPOOL030": {
+      "domain_id": "reasoning",
+      "title": "Помощник метит следующего по кругу"
+    },
+    "MPOOL031": {
+      "domain_id": "reasoning",
+      "title": "Любимое число Кэт и подсказка Клэр"
+    },
+    "MPOOL032": {
+      "domain_id": "reasoning",
+      "title": "Мудрецы одновременно угадывают все шляпы"
+    },
+    "MPOOL033": {
+      "domain_id": "reasoning",
+      "title": "Фокус с двенадцатью коробками"
+    },
+    "MPOOL034": {
+      "domain_id": "reasoning",
+      "title": "Три мудреца и пять шляп"
+    },
+    "MPOOL035": {
+      "domain_id": "reasoning",
+      "title": "Угадывание пронумерованных шляп в шеренге"
+    },
+    "MPOOL036": {
+      "domain_id": "exploration",
+      "title": "Полиция и невидимый вор на сетке"
+    },
+    "MPOOL037": {
+      "domain_id": "exploration",
+      "title": "Четыре полицейских и вор на циклическом графе"
+    },
+    "MPOOL038": {
+      "domain_id": "exploration",
+      "title": "Минимум полицейских для поиска на графе"
+    },
+    "MPOOL039": {
+      "domain_id": "exploration",
+      "title": "Найти невидимого зайца"
+    },
+    "MPOOL040": {
+      "domain_id": "games",
+      "title": "Флаги на окружности"
+    },
+    "MPOOL041": {
+      "domain_id": "reasoning",
+      "title": "Две панели бомбы и одна инструкция"
+    },
+    "MPOOL042": {
+      "domain_id": "exploration",
+      "title": "Разделённые исследователь и библиотекарь в замке"
+    },
+    "MPOOL043": {
+      "domain_id": "networks",
+      "title": "Совместная шпионская операция агента и хакера"
+    },
+    "MPOOL044": {
+      "domain_id": "games",
+      "title": "Мост с противовесом"
+    },
+    "MPOOL045": {
+      "domain_id": "games",
+      "title": "Два участника с частями головоломки"
+    },
+    "MPOOL046": {
+      "domain_id": "reasoning",
+      "title": "Часы между прошлым и будущим"
+    },
+    "MPOOL047": {
+      "domain_id": "reasoning",
+      "title": "Мост, нагрузка и защёлка"
+    },
+    "MPOOL048": {
+      "domain_id": "games",
+      "title": "Раздельные камеры Portal 2"
+    },
+    "MPOOL049": {
+      "domain_id": "production",
+      "title": "Командная готовка на меняющихся кухнях"
+    },
+    "MPOOL050": {
+      "domain_id": "games",
+      "title": "Кооперативные головоломки Escape Academy"
+    },
+    "MPOOL051": {
+      "domain_id": "games",
+      "title": "Роботы и цветные цели"
+    },
+    "MPOOL052": {
+      "domain_id": "games",
+      "title": "Четыре поста защищают корабль"
+    },
+    "MPOOL053": {
+      "domain_id": "transport",
+      "title": "Один участок пути для поезда"
+    },
+    "MPOOL054": {
+      "domain_id": "production",
+      "title": "Один заказ в кухне PlateUp"
+    },
+    "MPOOL055": {
+      "domain_id": "games",
+      "title": "Собрать ключи и всем выйти"
+    },
+    "MPOOL056": {
+      "domain_id": "games",
+      "title": "Ворота с противовесом"
+    },
+    "MPOOL057": {
+      "domain_id": "logistics",
+      "title": "Отправка ценного ящика по свободному маршруту"
+    },
+    "MPOOL058": {
+      "domain_id": "exploration",
+      "title": "Три участника собирают улики о призраке"
+    },
+    "MPOOL059": {
+      "domain_id": "production",
+      "title": "Доставка руды и выплавка в кузнице"
+    },
+    "MPOOL060": {
+      "domain_id": "transport",
+      "title": "Один проход мимо рифа и затопления"
+    },
+    "MPOOL061": {
+      "domain_id": "production",
+      "title": "Общий котёл: продукты и нагрев"
+    },
+    "MPOOL062": {
+      "domain_id": "exploration",
+      "title": "Четыре класса готовят проход к эвакуации"
+    },
+    "MPOOL063": {
+      "domain_id": "games",
+      "title": "Подобрать урон и предмет к сопротивлению"
+    },
+    "MPOOL064": {
+      "domain_id": "games",
+      "title": "Боеприпасы на площадку эвакуации"
+    },
+    "MPOOL065": {
+      "domain_id": "production",
+      "title": "Факторио: выпуск заказанной микросхемы"
+    },
+    "MPOOL066": {
+      "domain_id": "production",
+      "title": "Сбалансировать конвейер и питание фабрики"
+    },
+    "MPOOL067": {
+      "domain_id": "exploration",
+      "title": "Спасти пленника за один ход"
+    },
+    "MPOOL068": {
+      "domain_id": "construction",
+      "title": "Снять стихийное препятствие"
+    },
+    "MPOOL069": {
+      "domain_id": "games",
+      "title": "Открыть дверь с сигнализацией"
+    },
+    "MPOOL070": {
+      "domain_id": "production",
+      "title": "Совместная мойка объектов"
+    },
+    "MPOOL071": {
+      "domain_id": "production",
+      "title": "Посадить и полить выбранную культуру"
+    },
+    "MPOOL072": {
+      "domain_id": "games",
+      "title": "Выживание среди волн существ — постановка не задана"
+    },
+    "MPOOL073": {
+      "domain_id": "workflows",
+      "title": "Назначить обзор при давнем контакте с клиентом"
+    },
+    "MPOOL074": {
+      "domain_id": "workflows",
+      "title": "Назначить лида сотруднику с наименьшей нагрузкой"
+    },
+    "MPOOL075": {
+      "domain_id": "workflows",
+      "title": "Перенести приглашение из почты в календарь"
+    },
+    "MPOOL076": {
+      "domain_id": "workflows",
+      "title": "Уведомить участников первого события за день"
+    },
+    "MPOOL077": {
+      "domain_id": "workflows",
+      "title": "Отправить напоминание или похвалу по статусу задачи"
+    },
+    "MPOOL078": {
+      "domain_id": "workflows",
+      "title": "Уведомить владельца о пересечении порога"
+    },
+    "MPOOL079": {
+      "domain_id": "workflows",
+      "title": "Назначить встречу в первом свободном слоте после нарушения порога"
+    },
+    "MPOOL080": {
+      "domain_id": "workflows",
+      "title": "После нарушения порога поставить задачу подходящему сотруднику"
+    },
+    "MPOOL081": {
+      "domain_id": "workflows",
+      "title": "При нарушении создать задачу и встречу, иначе — сообщение о стабильности"
+    },
+    "MPOOL082": {
+      "domain_id": "services",
+      "title": "Удалить новые лиды сотрудника после метрики и уведомить его"
+    },
+    "MPOOL083": {
+      "domain_id": "services",
+      "title": "Перенести экспортированную медиатеку в новый плейлист"
+    },
+    "MPOOL084": {
+      "domain_id": "logistics",
+      "title": "Объединить списки соседей и оформить общий заказ"
+    },
+    "MPOOL085": {
+      "domain_id": "services",
+      "title": "Отметить сегодняшние погашения в нужных группах"
+    },
+    "MPOOL086": {
+      "domain_id": "services",
+      "title": "Заменить вложение и отправить исправленный черновик"
+    },
+    "MPOOL087": {
+      "domain_id": "services",
+      "title": "Обработать только текущие запросы соседей по квартире"
+    },
+    "MPOOL088": {
+      "domain_id": "services",
+      "title": "Обновить телефон последнего собеседника"
+    },
+    "MPOOL089": {
+      "domain_id": "networks",
+      "title": "Восстановить связь и отправить сообщение контакту"
+    },
+    "MPOOL090": {
+      "domain_id": "exploration",
+      "title": "Сообщить расстояние до указанного ориентира"
+    },
+    "MPOOL091": {
+      "domain_id": "workflows",
+      "title": "Создать геопривязанное напоминание на завтра"
+    },
+    "MPOOL092": {
+      "domain_id": "workflows",
+      "title": "Перенести ближайшее напоминание на заданное будущее время"
+    },
+    "MPOOL093": {
+      "domain_id": "travel",
+      "title": "Выбрать гостиницу и отправить её детали"
+    },
+    "MPOOL094": {
+      "domain_id": "travel",
+      "title": "Собрать четырёхчастный отчёт о поездке на три дня"
+    },
+    "MPOOL095": {
+      "domain_id": "travel",
+      "title": "Выбрать перелёт на двоих и автомобиль на четыре дня"
+    },
+    "MPOOL096": {
+      "domain_id": "workflows",
+      "title": "Создать событие семейной встречи длительностью четыре часа"
+    },
+    "MPOOL097": {
+      "domain_id": "travel",
+      "title": "Создать пятичасовое событие для походной группы"
+    },
+    "MPOOL098": {
+      "domain_id": "services",
+      "title": "Оплатить указанный счёт из файла"
+    },
+    "MPOOL099": {
+      "domain_id": "services",
+      "title": "Изменить регулярный платёж по уведомлению арендодателя"
+    },
+    "MPOOL100": {
+      "domain_id": "networks",
+      "title": "Пригласить коллегу и добавить его в нужные каналы"
+    },
+    "MPOOL101": {
+      "domain_id": "services",
+      "title": "Обновить поддержку устройства и открыть критическое обращение"
+    },
+    "MPOOL102": {
+      "domain_id": "services",
+      "title": "Переместить устройство и уведомить контакты его аккаунта"
+    },
+    "MPOOL103": {
+      "domain_id": "services",
+      "title": "Восстановить отменённое обращение со связью к покрытию и SLA"
+    },
+    "MPOOL104": {
+      "domain_id": "services",
+      "title": "По части серийного номера создать точное обращение"
+    },
+    "MPOOL105": {
+      "domain_id": "services",
+      "title": "Продлить поддержку и запустить отсчёт срока реакции"
+    },
+    "MPOOL106": {
+      "domain_id": "services",
+      "title": "Создать обращение, связать статью и уведомить контакт"
+    },
+    "MPOOL107": {
+      "domain_id": "services",
+      "title": "Назначить обращение подходящему сотруднику"
+    },
+    "MPOOL108": {
+      "domain_id": "services",
+      "title": "Проверить лида по всем критериям допуска"
+    },
+    "MPOOL109": {
+      "domain_id": "services",
+      "title": "Согласовать предложение по правилам скидки"
+    },
+    "MPOOL110": {
+      "domain_id": "services",
+      "title": "Сравнить конверсию в двух регионах"
+    },
+    "MPOOL111": {
+      "domain_id": "science",
+      "title": "Проверить образец на электропроводность"
+    },
+    "MPOOL112": {
+      "domain_id": "science",
+      "title": "Измерить температуру плавления и определить материал"
+    },
+    "MPOOL113": {
+      "domain_id": "science",
+      "title": "Вырастить и опылить целевую партию до плодов"
+    },
+    "MPOOL114": {
+      "domain_id": "services",
+      "title": "Уточнить метрику и вернуть результат соединения"
+    },
+    "MPOOL115": {
+      "domain_id": "services",
+      "title": "Обновить статус ровно у подходящих записей"
+    },
+    "MPOOL116": {
+      "domain_id": "texts",
+      "title": "Перенести агрегаты из таблицы в документ"
+    },
+    "MPOOL117": {
+      "domain_id": "texts",
+      "title": "Скачать выгрузку и импортировать её в нужный лист"
+    },
+    "MPOOL118": {
+      "domain_id": "texts",
+      "title": "Создать issue по сообщению с форума"
+    },
+    "MPOOL119": {
+      "domain_id": "logistics",
+      "title": "Назначить доставку по адресу заказа и ограничениям маршрута"
+    },
+    "MPOOL120": {
+      "domain_id": "health",
+      "title": "Найти последнее значение анализа нужного пациента"
+    },
+    "MPOOL121": {
+      "domain_id": "health",
+      "title": "Внести запрошенный кодированный заказ в нужную встречу"
+    },
+    "MPOOL122": {
+      "domain_id": "services",
+      "title": "Выполнить соединение родительской и дочерней таблиц"
+    },
+    "MPOOL123": {
+      "domain_id": "reasoning",
+      "title": "Восстановить число по остаткам mod 3 и mod 5"
+    },
+    "MPOOL124": {
+      "domain_id": "reasoning",
+      "title": "Выбрать единственную общую метку"
+    },
+    "MPOOL125": {
+      "domain_id": "reasoning",
+      "title": "Передать значение бита по нулевому индексу"
+    },
+    "MPOOL126": {
+      "domain_id": "reasoning",
+      "title": "Перерезать провод требуемого цвета"
+    },
+    "MPOOL127": {
+      "domain_id": "reasoning",
+      "title": "Выбрать маршрут с минимальной суммарной стоимостью"
+    },
+    "MPOOL128": {
+      "domain_id": "reasoning",
+      "title": "Согласовать значения трёх переключателей"
+    },
+    "NG001": {
+      "domain_id": "health",
+      "title": "Подтверждение вспышек и распределение запаса"
+    },
+    "NG002": {
+      "domain_id": "health",
+      "title": "Центр реагирования Artemis: неполный исходный пакет"
+    },
+    "NG003": {
+      "domain_id": "health",
+      "title": "Статическая передача смены и незавершённой задачи"
+    },
+    "NG004": {
+      "domain_id": "health",
+      "title": "План бытовой поддержки по потребностям и ресурсам"
+    },
+    "NG005": {
+      "domain_id": "health",
+      "title": "Довести результаты обследований до ответственного"
+    },
+    "NG006": {
+      "domain_id": "infrastructure",
+      "title": "Условный пуск колонны с ненадёжным датчиком"
+    },
+    "NG007": {
+      "domain_id": "logistics",
+      "title": "Переключение резервного узла с добавленной диагностикой"
+    },
+    "NG008": {
+      "domain_id": "infrastructure",
+      "title": "Сохранение охлаждения и эвакуация при затоплении"
+    },
+    "NG009": {
+      "domain_id": "exploration",
+      "title": "Аварийный маршрут и подготовка салона в учебной модели"
+    },
+    "NG010": {
+      "domain_id": "infrastructure",
+      "title": "Восстановление телеметрии перед поздним учебным отказом"
+    },
+    "NG011": {
+      "domain_id": "services",
+      "title": "Сверка заказа, приёмки и счёта"
+    },
+    "NG012": {
+      "domain_id": "services",
+      "title": "Заявка на кредит и несколько предложений"
+    },
+    "NG013": {
+      "domain_id": "services",
+      "title": "Проверка заявления и сельскохозяйственная выплата"
+    },
+    "NG014": {
+      "domain_id": "travel",
+      "title": "Согласование поездки и возмещение расходов"
+    },
+    "NG015": {
+      "domain_id": "science",
+      "title": "Новая карта и выбор места погружения"
+    },
+    "NG016": {
+      "domain_id": "science",
+      "title": "Образцы, метки и связанные фотографии"
+    },
+    "NG017": {
+      "domain_id": "science",
+      "title": "Представительный отбор проб без лишнего ущерба"
+    },
+    "NG018": {
+      "domain_id": "science",
+      "title": "Выбор времени общей арктической миссии"
+    },
+    "NG019": {
+      "domain_id": "science",
+      "title": "Классификация границ плит по четырём картам"
+    },
+    "NG020": {
+      "domain_id": "science",
+      "title": "Путь воды по четырём показателям"
+    },
+    "NG021": {
+      "domain_id": "science",
+      "title": "Размещение объектов по четырём картам опасности"
+    },
+    "NG022": {
+      "domain_id": "infrastructure",
+      "title": "Совместная экспертиза энергетического проекта"
+    },
+    "NG023": {
+      "domain_id": "networks",
+      "title": "Восстановление базы и зависимых записей"
+    },
+    "NG024": {
+      "domain_id": "networks",
+      "title": "Возврат обслуживания и обязательной защиты"
+    },
+    "NG025": {
+      "domain_id": "networks",
+      "title": "Согласование реплик после разделения сети"
+    },
+    "USR001": {
+      "domain_id": "games",
+      "title": "Крестики-нолики с разделённым выбором координат"
+    },
+    "USR002": {
+      "domain_id": "games",
+      "title": "Спортивная мафия и согласование ночного выстрела"
+    },
+    "USR003": {
+      "domain_id": "sports",
+      "title": "Волейбольный розыгрыш двух команд"
+    },
+    "USR004": {
+      "domain_id": "texts",
+      "title": "Передача слова через пять участников"
+    },
+    "USR005": {
+      "domain_id": "games",
+      "title": "Условная дуэль с наблюдателем моргания"
+    },
+    "USR006": {
+      "domain_id": "games",
+      "title": "Матричная игра с отдельным владельцем таблицы"
+    },
+    "USR007": {
+      "domain_id": "games",
+      "title": "Камень–ножницы–бумага с отдельной обратной связью"
+    },
+    "USR008": {
+      "domain_id": "games",
+      "title": "Pong с отдельными камерой и ракеткой"
+    },
+    "USR009": {
+      "domain_id": "reasoning",
+      "title": "Совпадающий выбор одного из десяти рычагов"
+    },
+    "USR010": {
+      "domain_id": "services",
+      "title": "Восстановление доступа и выполнение retail-запроса"
+    }
+  }
+}

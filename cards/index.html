@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Полный каталог исследовательских карточек сред и идей для многоагентного общения.">
+  <title>Каталог карточек — Среды для общения агентов</title>
+  <link rel="stylesheet" href="catalog.css">
+  <script defer src="catalog.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#results-heading">К каталогу карточек</a>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="../" aria-label="Среды для общения агентов — на главную">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#27765c"/><path d="M10 11L26 12L18 26Z" fill="none" stroke="#c8e4d9" stroke-width="1.5"/><circle cx="10" cy="11" r="3.5" fill="white"/><circle cx="26" cy="12" r="3.5" fill="white"/><circle cx="18" cy="26" r="3.5" fill="white"/></svg>
+        <span>Среды для общения агентов</span>
+      </a>
+      <a class="back-link" href="../">На главную</a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Архив карточек</p>
+        <h1 id="page-title">Полный каталог</h1>
+        <p class="lead">Идеи, описания и сохранённые версии карточек из исходной базы и демонстраций сайта.</p>
+        <p class="scope-note">Домены — редакторская группировка по теме и действиям. Сохранённое семейство отражает прежнюю классификацию и само по себе не подтверждает общую механику. Наличие карточки не означает готовность среды для запуска.</p>
+      </section>
+
+      <section class="source-panel" aria-labelledby="source-heading">
+        <div>
+          <h2 id="source-heading">Исходные файлы</h2>
+          <p id="coverage-count" class="muted">Загружаем состав каталога…</p>
+        </div>
+        <div id="downloads" class="download-links" aria-label="Скачать каталог и исходные файлы">
+          <a href="data.json" download>Полный JSON каталога</a>
+          <a href="provenance.json" download>Происхождение данных</a>
+          <a href="taxonomy.json" download>Таксономия доменов</a>
+        </div>
+        <details class="provenance">
+          <summary>О версии и составе источников</summary>
+          <div id="provenance-details" class="provenance-body">
+            <p>Сведения о закреплённой версии исходной базы появятся после загрузки каталога.</p>
+          </div>
+        </details>
+      </section>
+
+      <details class="domain-guide">
+        <summary>Предложение по тематическим доменам</summary>
+        <p class="muted">Это редакторская навигация по предмету задачи и типу действий. Она не доказывает, что карточки в одном домене используют общий движок.</p>
+        <ul id="domain-guide-list" class="domain-guide-list"></ul>
+      </details>
+
+      <div id="catalogue-status" class="status-line" role="status" aria-live="polite">Загружаем JSON-каталог…</div>
+      <div id="load-error" class="load-error" role="alert" hidden>
+        <p id="load-error-message">Не удалось загрузить каталог.</p>
+        <button id="retry-load" class="button secondary" type="button">Повторить загрузку</button>
+      </div>
+
+      <section class="filters" aria-label="Поиск и фильтры">
+        <label class="field search-field" for="search">Поиск по текстам и версиям
+          <input id="search" type="search" placeholder="Например: пневмопочта, общий груз…" autocomplete="off" disabled>
+        </label>
+        <label class="field" for="domain-filter">Предложенный домен
+          <select id="domain-filter" disabled><option value="">Все домены</option></select>
+        </label>
+        <label class="field" for="family-filter">Прежнее семейство
+          <select id="family-filter" disabled><option value="">Все семейства</option></select>
+        </label>
+        <label class="field" for="demo-filter">Наличие демо
+          <select id="demo-filter" disabled>
+            <option value="">Любое</option>
+            <option value="yes">Есть связанная демонстрация</option>
+            <option value="no">Без демонстрации</option>
+          </select>
+        </label>
+        <button id="clear-filters" class="text-button" type="button" disabled>Очистить фильтры</button>
+      </section>
+
+      <div class="catalogue-layout">
+        <section class="listing" aria-labelledby="results-heading">
+          <div class="list-heading">
+            <div>
+              <h2 id="results-heading" tabindex="-1">Карточки</h2>
+              <p id="results-count" class="muted" role="status" aria-live="polite">Ожидаем каталог…</p>
+            </div>
+          </div>
+          <p id="empty-state" class="empty-state" hidden>По этому запросу карточек не найдено. Попробуйте изменить поиск или фильтры.</p>
+          <ol id="results-list" class="card-list" aria-label="Результаты поиска"></ol>
+          <button id="load-more" class="button secondary load-more" type="button" hidden>Показать ещё карточки</button>
+        </section>
+
+        <aside id="detail-panel" class="detail-panel" aria-label="Подробности выбранной карточки" aria-live="polite" tabindex="-1">
+          <div class="detail-placeholder">
+            <p class="eyebrow">Подробности</p>
+            <h2>Выберите карточку</h2>
+            <p class="muted">Здесь откроются описание, полные оригиналы и варианты карточки, а также ссылки на связанные демонстрации.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="page-footer">
+      <a href="../">Вернуться к демонстрациям</a>
+      <span>Поля и варианты источников сохраняются в полном JSON; статусы и происхождение не повышаются интерфейсом.</span>
+    </footer>
+  </div>
+  <noscript><p class="noscript">Для поиска и просмотра вариантов включите JavaScript. <a href="data.json">Полный каталог JSON</a> доступен для скачивания.</p></noscript>
+</body>
+</html>

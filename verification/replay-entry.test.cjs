@@ -54,6 +54,13 @@ async function open(hash, options = {}) {
 }
 const frame = page => Number(page.html.match(/class="step-count">(\d+)/)?.[1]);
 
+test('demo headings link back to the full source card including aliased IDs', async () => {
+  for (const [demo, source] of [['E082-core','E082'], ['GRAPH','GRAPH'], ['QST_27665_efa0b1696b5a544b','QST_27665_efa0b1696b5a544b']]) {
+    const page = await open(`#env=${demo}&mode=about`);
+    assert.ok(page.html.includes(`href="cards/#card=${source}"`));
+  }
+});
+
 test('a fresh recorded replay opens with real envelopes, and restart remains at zero', async () => {
   const page = await open('#env=E113&mode=about&start=2&replay=recorded');
   assert.equal(frame(page), 1);
@@ -183,7 +190,7 @@ test('a story deeplink renders the approved recording and normalizes unavailable
   assert.match(page.html, /Юные предприниматели/);
   assert.match(page.html, /Агент A/);
   assert.match(page.html, /Агент D/);
-  assert.doesNotMatch(page.html, new RegExp(id));
+  assert.doesNotMatch(page.html.replace(/<[^>]*>/g, ''), new RegExp(id));
   assert.doesNotMatch(page.html, /Граф действий|Играть|Записать действие роли/);
   assert.match(page.hash, new RegExp(`#env=${id}&mode=about$`));
   assert.match(page.element('start-select').innerHTML, /Записанный пример/);
