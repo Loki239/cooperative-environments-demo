@@ -60,10 +60,10 @@
       if(previousState){const w=new World(data.world,data.instances[instance]);w.state=previousState;w.round=Math.max(0,world.round-1);before=snapshot(w,selected,full);}
       const key=`${data.id}/${instance}/${mode}/${world.round}`;
       content=(window.E113Scene?.has(data.id)?window.E113Scene:window.CoreEnvironmentScenes).render(data.id,snap,active,before,{animate:key!==lastSceneKey,compact:data.collection==='core'});lastSceneKey=key;
-    } else if (window.CatalogueScenes?.has(data.id)) {
+    } else if (window.ObjectStoryScenes?.has(data.id) || window.CatalogueScenes?.has(data.id)) {
       let before=snap;if(previousState){const w=new World(data.world,data.instances[instance]);w.state=previousState;before=snapshot(w,selected,full);}
       const key=`${data.id}/${instance}/${mode}/${world.round}`;
-      content=window.CatalogueScenes.render(data.id,snap,active,before,{animate:key!==lastSceneKey});lastSceneKey=key;
+      content=(window.ObjectStoryScenes?.has(data.id)?window.ObjectStoryScenes:window.CatalogueScenes).render(data.id,snap,active,before,{animate:key!==lastSceneKey});lastSceneKey=key;
     } else if (scenes.has(data.id)) {
       let before=snap;if(previousState){const w=new World(data.world,data.instances[instance]);w.state=previousState;before=snapshot(w,selected,full);}
       const key=`${data.id}/${instance}/${mode}/${world.round}`;

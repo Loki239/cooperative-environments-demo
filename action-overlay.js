@@ -18,7 +18,9 @@ function draw(){
  const box=stage.getBoundingClientRect(),overlay=svgElement('svg',{class:'action-overlay',viewBox:`0 0 ${box.width} ${box.height}`,'aria-hidden':'true'});
  const occupied=new Map();
  for(const r of points){const x=r.point.x,y=r.point.y,key=`${Math.round(x/12)}/${Math.round(y/12)}`,rank=occupied.get(key)||0;occupied.set(key,rank+1);
-  overlay.append(svgElement('circle',{class:'physical-target-ring',cx:x,cy:y,r:13+rank*5,fill:'none',stroke:r.color,'stroke-width':r.actor===selected?2.7:1.7,opacity:.85,'data-actor':r.actor,'data-target':r.target.name}));
+  const large=stage.dataset.clearLayout==='true',radius=large?(box.width<600?15:23)+rank*8:13+rank*5;
+  if(large)overlay.append(svgElement('circle',{cx:x,cy:y,r:radius,fill:'none',stroke:'#fff','stroke-width':8,opacity:.95}));
+  overlay.append(svgElement('circle',{class:'physical-target-ring',cx:x,cy:y,r:radius,fill:'none',stroke:r.color,'stroke-width':large?4:r.actor===selected?2.7:1.7,opacity:large?1:.85,'data-actor':r.actor,'data-target':r.target.name}));
 
  }
  stage.append(overlay);

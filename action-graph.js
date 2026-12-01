@@ -86,7 +86,7 @@ function render(data,options={}){
 function renderMini(data,options={}){
  const graph=window.ACTION_GRAPH_DATA?.[data.id];if(!graph)return '';
  const width=640,height=210,positions=miniPositions(graph,width,height),color=actor=>options.color?.(actor)||palette[data.world.actors.indexOf(actor)%palette.length]||'#607286',marker='mini-arrow-'+data.id.replace(/[^\w-]/g,'');
- const radius=graph.nodes.length>30?4.5:graph.nodes.length>20?5.5:6.5;
+ const radius=window.ObjectStoryScenes?.has(data.id)?(graph.nodes.length>30?7:9):(graph.nodes.length>30?4.5:graph.nodes.length>20?5.5:6.5);
  const beforeCircle=(target,control)=>{const dx=target.x-control.x,dy=target.y-control.y,norm=Math.hypot(dx,dy)||1;return {x:target.x-dx/norm*(radius+1),y:target.y-dy/norm*(radius+1)};};
  const edges=graph.edges.map((edge,i)=>{
   const a=positions.get(edge.source),b=positions.get(edge.target);if(!a||!b)return '';
