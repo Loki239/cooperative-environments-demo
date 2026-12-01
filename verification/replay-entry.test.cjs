@@ -165,7 +165,18 @@ test('catalogue JSON is fetched with a versioned URL so the new entries appear a
 test('a story deeplink renders the approved recording and normalizes unavailable modes', async () => {
   const [id] = stories[0];
   const page = await open(`#env=${id}&mode=graph&start=4&replay=cpu`);
-  assert.match(page.html, /id="story-video"[^>]*controls[^>]*playsinline[^>]*preload="metadata"/);
+  assert.match(page.html, /id="story-video"[^>]*playsinline[^>]*preload="metadata"/);
+  assert.doesNotMatch(page.html, /<video[^>]*\scontrols(?:\s|>)/);
+  for (const className of ['env-kicker', 'tabs', 'work-toolbar', 'task-summary', 'role-tag', 'replay-layout', 'replay-controls', 'team-stage', 'team-context', 'replay-state']) {
+    assert.match(page.html, new RegExp('class="[^"]*\\b' + className + '\\b'), className);
+  }
+  assert.match(page.html, /data-mode="about"[^>]*>Задача и прохождение/);
+  assert.match(page.html, /4 роли/);
+  assert.match(page.html, /3 раунда чата/);
+  assert.match(page.html, /id="story-toggle"/);
+  assert.match(page.html, /id="story-seek"/);
+  assert.match(page.html, /<summary>Оригинальный вопрос/);
+  assert.doesNotMatch(page.html, /story-questions|story-footer|story-role"/);
   assert.match(page.html, /id="story-restart"/);
   assert.match(page.html, /Постановочная CPU-демонстрация/);
   assert.match(page.html, /What does Mary’s part in the kite venture show/);
@@ -198,6 +209,17 @@ test('story playback stays paused until selected and its restart button seeks to
   await page.click('story-restart');
   assert.equal(video.currentTime, 0);
   assert.equal(video.paused, true);
+});
+
+test('cancelled story playback stays quiet while a real playback rejection is reported', async () => {
+  const page = await open(`#env=${stories[0][0]}&mode=about`);
+  const video = page.element('story-video');
+  video.isConnected = true;
+  for (const [name, hidden] of [['AbortError', true], ['NotSupportedError', false]]) {
+    video.play = () => Promise.reject(Object.assign(new Error(name), { name }));
+    await page.click('story-toggle');
+    assert.equal(page.element('story-error').hidden, hidden, name);
+  }
 });
 
 test('switching from a story back to an executable environment restores its replay', async () => {

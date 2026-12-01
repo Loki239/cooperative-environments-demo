@@ -202,7 +202,7 @@
   }
   function render() {
     const story=data.kind==='story';
-    $('#workspace').innerHTML = `<div class="env-heading"><div>${story?'':`<div class="env-kicker"><span>${data.world.actors.length} ${plural(data.world.actors.length,'роль','роли','ролей')}</span><span>${data.world.horizon} ${plural(data.world.horizon,'такт','такта','тактов')}</span><span>${data.instances.length} ${plural(data.instances.length,'вариант','варианта','вариантов')}</span></div>`}<h1>${esc(title(data))}</h1></div><div class="heading-buttons"><button class="icon-button" id="share" aria-label="Скопировать ссылку на среду" title="Скопировать ссылку"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></div></div>${story?storyView():`<div class="tabs" aria-label="Режим просмотра">${[['about','Задача и прохождение'],['graph','Граф действий'],['play','Играть']].map(([id,label])=>`<button class="tab ${id===mode?'active':''}" data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join('')}</div>${mode==='graph'?`<div class="graph-page">${window.ActionGraph.render(data,{color:data.kind?undefined:roleColor,roleName:data.kind?(a=>a):roleName,actionName,fieldName})}</div>`:data.kind?window.EstablishedUI.render(mode==='about'?'replay':mode):mode==='about'?replayView():playView()}${data.collection==='core'?passport():''}`}`;
+    $('#workspace').innerHTML = `<div class="env-heading"><div>${story?`<div class="env-kicker"><span>${data.actors.length} роли</span><span>${data.rounds} раунда чата</span><span>1 запись</span></div>`:`<div class="env-kicker"><span>${data.world.actors.length} ${plural(data.world.actors.length,'роль','роли','ролей')}</span><span>${data.world.horizon} ${plural(data.world.horizon,'такт','такта','тактов')}</span><span>${data.instances.length} ${plural(data.instances.length,'вариант','варианта','вариантов')}</span></div>`}<h1>${esc(title(data))}</h1></div><div class="heading-buttons"><button class="icon-button" id="share" aria-label="Скопировать ссылку на среду" title="Скопировать ссылку"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></div></div>${story?`<div class="tabs" aria-label="Режим просмотра"><button class="tab active" data-mode="about" aria-pressed="true">Задача и прохождение</button></div>${storyView()}`:`<div class="tabs" aria-label="Режим просмотра">${[['about','Задача и прохождение'],['graph','Граф действий'],['play','Играть']].map(([id,label])=>`<button class="tab ${id===mode?'active':''}" data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join('')}</div>${mode==='graph'?`<div class="graph-page">${window.ActionGraph.render(data,{color:data.kind?undefined:roleColor,roleName:data.kind?(a=>a):roleName,actionName,fieldName})}</div>`:data.kind?window.EstablishedUI.render(mode==='about'?'replay':mode):mode==='about'?replayView():playView()}${data.collection==='core'?passport():''}`}`;
     if(!story){
       const miniHost=document.querySelector('.communication-scene .action-key');
       if(miniHost&&window.ActionGraph?.renderMini)miniHost.insertAdjacentHTML('afterend',window.ActionGraph.renderMini(data,{color:data.kind?undefined:roleColor}));
@@ -210,13 +210,37 @@
       const animatedScenes=[...document.querySelectorAll('.catalogue-scene,.legacy-object-scene')];
       requestAnimationFrame(()=>{for(const svg of animatedScenes)if(svg.isConnected&&svg.querySelector('animate,animateTransform')){svg.setCurrentTime(0);svg.querySelectorAll('animate,animateTransform').forEach(a=>a.beginElement());}});
     }
+    if(story)mountStoryPlayer();
     syncControls();
     document.title = `${title(data)} — Среды для общения агентов`;
     if (mode==='play'&&!data.kind) renderActionFields();
   }
   function storyView(){
-    const roles=data.actors.map((actor,i)=>`<span class="story-role" style="--role:${colors[i%colors.length]}">Агент ${esc(actor)}</span>`).join('');
-    return `<section class="story-card"><div class="story-questions"><div><h2>Вопрос</h2><p lang="ru">${esc(data.question_ru)}</p></div><div><h2>Question</h2><p lang="en">${esc(data.question_en)}</p></div></div><p class="story-protocol">4 роли · 3 раунда чата · финальный ответ сдаёт D</p><div class="story-roles" aria-label="Роли">${roles}</div><video id="story-video" controls playsinline preload="metadata" poster="${esc(data.poster)}" aria-label="Записанная история: ${esc(data.title_en)}"><source src="${esc(data.video)}" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video><div class="story-footer"><button class="button secondary" id="story-restart" type="button">С начала</button><p>Постановочная CPU-демонстрация · один записанный старт.</p></div></section>`;
+    const roles=data.actors.map((actor,i)=>`<span class="role-tag" style="--role:${colors[i%colors.length]}">${esc(actor)}</span>`).join('');
+    const functions=data.actors.map((actor,i)=>`<div class="recorded-action" style="--role:${colors[i%colors.length]}"><span class="role-dot"></span><div><strong>Агент ${esc(actor)}</strong>Читает свою часть истории и передаёт нужные сведения.${actor===data.submitter?' Объединяет сведения команды и сдаёт итоговый ответ.':''}</div></div>`).join('');
+    return `<div class="work-toolbar"><span class="mode-note">Сохранённое прохождение</span><div class="button-row" style="margin:0"><button class="button secondary" id="story-restart">Начать заново</button></div></div>
+      <div class="play-grid team-layout replay-layout story-replay"><div class="replay-main">
+        <div class="replay-controls"><button class="icon-button" id="story-back" aria-label="На 5 секунд назад" disabled>←</button><button class="button primary" id="story-toggle" aria-pressed="false">Смотреть</button><button class="icon-button" id="story-forward" aria-label="На 5 секунд вперёд" disabled>→</button><input type="range" id="story-seek" min="0" max="0" step="0.1" value="0" aria-label="Время прохождения" disabled><span class="step-count" id="story-time">0:00 / —</span><button class="button secondary next-message" id="story-fullscreen">На весь экран</button></div>
+        <div class="team-stage story-stage"><div class="team-context">CPU · с сообщениями · старт 1</div><video id="story-video" playsinline preload="metadata" poster="${esc(data.poster)}" aria-label="Записанная история: ${esc(data.title_en)}"><source src="${esc(data.video)}" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video></div>
+        <p class="replay-notice" id="story-error" role="alert" hidden></p>
+      </div><aside class="replay-panel"><section class="task-summary" aria-label="Общая задача"><div><h2>Одна задача на всю команду</h2><p>Четыре читателя получают разные части истории. Они обмениваются сведениями, чтобы ответить на вопрос; читатель D сдаёт общий ответ.</p></div><div class="roles" aria-label="Роли среды">${roles}</div></section>
+        <section class="panel replay-state"><h3>Вопрос к истории</h3><p>${esc(data.question_ru)}</p><details class="details"><summary>Оригинальный вопрос (English)</summary><div class="details-body"><p lang="en">${esc(data.question_en)}</p></div></details><details class="details"><summary>Роли и передача информации</summary><div class="details-body"><div class="action-list">${functions}</div><p>Три раунда общения, затем финальная сдача. Во время общения сведения из разных частных фрагментов становятся доступны другим читателям.</p></div></details></section>
+      </aside></div><details class="details core-passport"><summary>Что здесь проверено</summary><div class="details-body"><p>Постановочная CPU-демонстрация: сообщения и итоговый ответ воспроизведены по записи среды. Это иллюстрация механики, а не прогон языковой модели.</p><p>Показана одна записанная задача по английскому тексту «${esc(data.title_en)}»${data.title_en==='Scrimshaw'?' (предоставленный отрывок)':''}. Видео можно остановить и перемотать.</p></div></details>`;
+  }
+  function mountStoryPlayer(){
+    const video=$('#story-video'),toggle=$('#story-toggle'),seek=$('#story-seek'),time=$('#story-time'),back=$('#story-back'),forward=$('#story-forward'),error=$('#story-error');
+    const clock=seconds=>`${Math.floor(seconds/60)}:${String(Math.floor(seconds%60)).padStart(2,'0')}`;
+    const update=()=>{
+      const duration=Number.isFinite(video.duration)?video.duration:0,position=video.currentTime||0;
+      toggle.textContent=video.paused?'Смотреть':'Пауза';toggle.setAttribute('aria-pressed',String(!video.paused));
+      seek.disabled=!duration;seek.max=duration;seek.value=position;seek.setAttribute('aria-valuetext',clock(position));
+      time.textContent=`${clock(position)} / ${duration?clock(duration):'—'}`;
+      back.disabled=!duration||position===0;forward.disabled=!duration||position>=duration;
+    };
+    for(const event of ['loadedmetadata','durationchange','timeupdate','play','pause','ended','seeked'])video.addEventListener(event,update);
+    video.addEventListener('error',()=>{error.textContent='Не удалось загрузить запись. Обновите страницу и попробуйте ещё раз.';error.hidden=false;});
+    seek.addEventListener('input',()=>{video.pause();video.currentTime=Number(seek.value);update();});
+    update();
   }
   function toast(message) { $('#toast').textContent=message; $('#toast').hidden=false; setTimeout(()=>{$('#toast').hidden=true;},3000); }
   function setMode(next) {
@@ -266,7 +290,20 @@
     if(button.id==='about-data') {$('#data-dialog').showModal();return;}
     if(button.classList.contains('dialog-close')) {$('#data-dialog').close();return;}
     if(button.id==='share') {if(location.protocol==='file:'){toast('Это локальная копия: передайте коллегам файл offline.html.');return;}navigator.clipboard?.writeText(location.href).then(()=>toast('Ссылка скопирована.'),()=>toast('Скопируйте адрес из строки браузера.'));return;}
-    if(button.id==='story-restart') {const video=$('#story-video');if(video)video.currentTime=0;return;}
+    if(button.id==='story-restart') {const video=$('#story-video');if(video){video.pause();video.currentTime=0;}return;}
+    if(button.id==='story-toggle') {
+      const video=$('#story-video'),error=$('#story-error');error.hidden=true;
+      if(video.paused){if(video.ended)video.currentTime=0;video.play().catch(reason=>{if(reason.name!=='AbortError'&&video.isConnected){error.textContent='Не удалось начать воспроизведение. Нажмите «Смотреть» ещё раз.';error.hidden=false;}});focusStage();}else video.pause();
+      return;
+    }
+    if(button.id==='story-back'||button.id==='story-forward') {const video=$('#story-video');if(Number.isFinite(video.duration)){video.pause();video.currentTime=Math.max(0,Math.min(video.duration,video.currentTime+(button.id==='story-back'?-5:5)));}return;}
+    if(button.id==='story-fullscreen') {
+      const video=$('#story-video'),host=video.closest('.replay-main');
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+      else if(host.requestFullscreen)host.requestFullscreen().catch(()=>toast('Полноэкранный просмотр недоступен.'));
+      else if(video.webkitEnterFullscreen)video.webkitEnterFullscreen();
+      return;
+    }
     if(button.id==='restart') {stopPlayback();resetGame();buildReplay(0);render();return;}
     if(button.id==='commit') {
       const actions=structuredClone(drafts); previousPlayState=structuredClone(game.world.state); lastResult=game.stepJoint(actions);
