@@ -65,9 +65,10 @@ test('all catalogue environments have valid source-owned cards and render every 
   const root=__dirname+'/..';
   vm.runInNewContext(fs.readFileSync(root+'/action-graph-data.js','utf8'),{window});
   const catalogue=JSON.parse(fs.readFileSync(root+'/catalogue.json','utf8')).environments;
-  assert.equal(Object.keys(window.ACTION_GRAPH_DATA).length,catalogue.length);
-  assert.equal(catalogue.length,37);
-  for(const entry of catalogue){
+  const executable=catalogue.filter(entry=>entry.kind!=='story');
+  assert.equal(Object.keys(window.ACTION_GRAPH_DATA).length,executable.length);
+  assert.equal(executable.length,37);
+  for(const entry of executable){
     const env=JSON.parse(fs.readFileSync(root+'/'+entry.data,'utf8')),graph=window.ACTION_GRAPH_DATA[entry.id];
     assert.ok(graph?.nodes.length,entry.id);
     const ids=new Set(graph.nodes.map(n=>n.id));

@@ -14,7 +14,7 @@
   const cache = new Map();
   async function readJSON(path) {
     if (window.ENVIRONMENT_LAB_EMBEDDED && Object.hasOwn(window.ENVIRONMENT_LAB_EMBEDDED,path)) return structuredClone(window.ENVIRONMENT_LAB_EMBEDDED[path]);
-    const response = await fetch(path+(path.startsWith('demos/')?'?v=fullchat1':''));
+    const response = await fetch(path+(path==='catalogue.json'?'?v=stories20261202':path.startsWith('demos/')?'?v=fullchat1':''));
     if (!response.ok) throw new Error('Не удалось загрузить ' + path);
     return response.json();
   }
@@ -28,7 +28,7 @@
   const roleColor = actor => window.CatalogueScenes?.has(data?.id)?colors[data.world.actors.indexOf(actor)%colors.length]:(data?.id==='E113'?window.E113Scene.ROLE_COLOR[actor]:null) || scenes.ROLE_COLOR[actor] || colors[data.world.actors.indexOf(actor) % colors.length];
   const isPublic = key => data.world.state[key].visible_to.includes('public') || data.world.actors.every(a => data.world.state[key].visible_to.includes(a));
   const plural=(n,one,few,many)=>n%100>=11&&n%100<=14?many:n%10===1?one:n%10>=2&&n%10<=4?few:many;
-  const title = item => `${item.source_id || item.id} (${item.name})`;
+  const title = item => item.kind==='story' ? `История: ${item.name}` : `${item.source_id || item.id} (${item.name})`;
 
   function expression(expr) {
     if (!expr || typeof expr !== 'object') return valueName(expr);
@@ -73,7 +73,7 @@
     }
     return `<div class="scene-wrap"><div class="scene-ribbon"><span class="round">Такт ${world.round} / ${world.spec.horizon}</span><span>${world.success() ? 'Цель достигнута' : 'Общий мир · разные наблюдения'}</span></div>${content}<div class="scene-caption">${esc(caption)}</div></div>`;
   }
-  function stopPlayback() { window.EstablishedUI?.stop(); if (timer) clearTimeout(timer); timer = null; }
+  function stopPlayback() { $('#story-video')?.pause(); window.EstablishedUI?.stop(); if (timer) clearTimeout(timer); timer = null; }
   function resetGame() {
     game = new ChatWorld(data.world, data.contract, data.instances[instance]);
     role = data.world.actors[0]; drafts = Object.fromEntries(data.world.actors.map(a=>[a,WAIT()]));
@@ -108,7 +108,7 @@
   function replayContext(){return replaySource==='recorded'?'Qwen · архив · '+(recorded.source_mode==='none'?'без подсказок':'оконные подсказки'):replaySource==='demo'?'CPU · с сообщениями':'CPU · без переписки';}
   function renderCatalogue() {
     const query = $('#search').value.trim().toLocaleLowerCase('ru');
-    const items = catalogue.filter(x=>(x.collection||'generated')===collection && (filter !== 'scenes' || x.scene) && `${x.id} ${x.name} ${x.summary} ${x.actors.join(' ')}`.toLocaleLowerCase('ru').includes(query));
+    const items = catalogue.filter(x=>(x.collection||'generated')===collection && (filter !== 'scenes' || x.scene) && `${x.id} ${x.name} ${x.search||''} ${x.summary} ${x.actors.join(' ')}`.toLocaleLowerCase('ru').includes(query));
     $('#environment-count').textContent = items.length;
     document.querySelectorAll('[data-collection]').forEach(b=>{b.classList.toggle('active',b.dataset.collection===collection);b.setAttribute('aria-pressed',String(b.dataset.collection===collection));});
     const includesCurrent=items.some(x=>x.id===data?.id);
@@ -116,15 +116,22 @@
     $('#environment-select').disabled=!items.length;
     $('#random-environment').disabled=!items.length;
   }
-  function currentInstance(){return data.kind?window.EstablishedUI.getInstance():instance;}
+  function currentInstance(){return data.kind&&data.kind!=='story'?window.EstablishedUI.getInstance():instance;}
   function validInstance(value){const n=Number(value);return Number.isInteger(n)&&n>=0&&n<data.instances.length?n:0;}
   function syncControls(){
+    if(data.kind==='story'){
+      $('#start-select').innerHTML='<option value="0">Записанный пример</option>';
+      $('#start-select').disabled=true;$('#random-start').disabled=true;
+      history.replaceState(null,'',`#env=${data.id}&mode=about`);
+      return;
+    }
     const n=currentInstance();
     $('#start-select').innerHTML=data.instances.map((_,i)=>`<option value="${i}" ${i===n?'selected':''}>${i+1} из ${data.instances.length}</option>`).join('');
     $('#start-select').disabled=false;$('#random-start').disabled=data.instances.length<2;
     history.replaceState(null,'',`#env=${data.id}&mode=${mode}&start=${n+1}${mode==='about'?`${!data.kind?'&replay='+replaySource:''}&step=${data.kind?window.EstablishedUI.getReplayStep():replayStep}`:''}`);
   }
   function selectInstance(value){
+    if(data.kind==='story')return;
     stopPlayback();const n=validInstance(value);
     if(data.kind)window.EstablishedUI.selectInstance(n);
     else{instance=n;if(mode==='about'&&replaySource==='recorded'&&recorded?.instance_index!==instance)replaySource='cpu';resetGame();buildReplay();render();}
@@ -194,17 +201,26 @@
     return toolbar()+sourceControls()+`<div class="play-grid team-layout replay-layout"><div class="replay-main"><div class="replay-controls"><button class="icon-button" id="previous" aria-label="Предыдущий такт" ${replayStep===0?'disabled':''}>←</button><button class="button primary" id="autoplay">${timer?'Пауза':'Смотреть'}</button><button class="icon-button" id="next" aria-label="Следующий такт" ${replayStep===replayFrames.length-1?'disabled':''}>→</button><input type="range" id="seek" min="0" max="${replayFrames.length-1}" value="${replayStep}" aria-label="Такт прохождения"><span class="step-count">${replayStep} / ${replayFrames.length-1}</span><button class="button secondary next-message" id="next-message" ${nextMessageStep()<0?'disabled':''}>К сообщению →</button></div><div class="team-stage"><div class="team-context">${replayContext()} · старт ${instance+1}</div>${communication(frame.chats,world.round,null,true,replaySource==='cpu'?'CPU-план без переписки. Люди показаны без передач.':'До этого такта никто не отправлял сообщений.',frame.actions,world)}${scene(world,frame.actions,null,true,replayStep===0?'Стартовый мир до первого действия.':'Состояние после совместного действия выбранного такта.',previous)}</div>${world.success()?`<div class="turn-result success">Цель достигнута. ${replaySource==='recorded'?'Архивная игра Qwen.':replaySource==='demo'?'Постановочная CPU-демонстрация.':'Сохранённый CPU-пример.'}</div>`:replaySource==='demo'&&replayStep===replayFrames.length-1?`<div class="turn-result">Показанная часть сценария завершена; полная цель ещё не достигнута. ${esc(selectedRecord()?.ending_note||'Полное физическое прохождение доступно в варианте «CPU · без переписки».')}</div>`:''}</div><aside class="replay-panel">${taskSummary()}<section class="panel replay-state"><p class="replay-notice">${esc(replayNotice())}</p><h3>${replayStep?'Действия в этом такте':'Перед первым ходом'}</h3><div class="action-list">${data.world.actors.map(a=>`<div class="recorded-action" style="--role:${roleColor(a)}"><span class="role-dot"></span><div><strong>${esc(roleName(a))}</strong>${replayStep?esc(actionName(frame.actions[a])):'Исходные наблюдения'}${Object.keys(frame.actions[a]?.args||{}).length&&frame.actions[a]?.id!=='send_message'?`<div class="action-id">${esc(Object.entries(frame.actions[a].args).map(([k,v])=>human(k)+': '+valueName(v)).join(' · '))}</div>`:''}</div></div>`).join('')}</div><div class="section-head"><h3>Новые частные показания</h3></div>${changes.length?changes.map(([k,v])=>`<div class="recorded-action" style="--role:${roleColor(data.world.state[k].visible_to[0])}"><span class="role-dot"></span><div><strong>${esc(data.world.state[k].visible_to.map(roleName).join(', '))}</strong>${esc(fieldName(k))}: ${esc(valueName(v))}</div></div>`).join(''):'<p class="empty">В этом такте частные показания не изменились.</p>'}<details class="details"><summary>Наблюдения всех ролей</summary><div class="details-body">${data.world.actors.map(a=>`<h4 style="color:${roleColor(a)};margin:14px 0 6px">${esc(roleName(a))}</h4>${facts(Object.entries(world.observe(a).state).filter(([k])=>!isPublic(k)))}`).join('')}</div></details><details class="details"><summary>Общие параметры</summary><div class="details-body facts-scroll">${facts(Object.entries(world.state).filter(([k])=>isPublic(k)))}</div></details>${taskDetails()}${recorded?`<details class="details"><summary>Источник записи и границы</summary><div class="details-body">${esc(recorded.note)}<p>Состояния восстановлены исходным CPU-симулятором. Действия и сообщения сохранены буквально. Соседство сообщения и удачного действия не доказывает причинного влияния.</p></div></details>`:''}</section></aside></div>${downloads()}`;
   }
   function render() {
-    $('#workspace').innerHTML = `<div class="env-heading"><div><div class="env-kicker"><span>${data.world.actors.length} ${plural(data.world.actors.length,'роль','роли','ролей')}</span><span>${data.world.horizon} ${plural(data.world.horizon,'такт','такта','тактов')}</span><span>${data.instances.length} ${plural(data.instances.length,'вариант','варианта','вариантов')}</span></div><h1>${esc(title(data))}</h1></div><div class="heading-buttons"><button class="icon-button" id="share" aria-label="Скопировать ссылку на среду" title="Скопировать ссылку"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></div></div><div class="tabs" aria-label="Режим просмотра">${[['about','Задача и прохождение'],['graph','Граф действий'],['play','Играть']].map(([id,label])=>`<button class="tab ${id===mode?'active':''}" data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join('')}</div>${mode==='graph'?`<div class="graph-page">${window.ActionGraph.render(data,{color:data.kind?undefined:roleColor,roleName:data.kind?(a=>a):roleName,actionName,fieldName})}</div>`:data.kind?window.EstablishedUI.render(mode==='about'?'replay':mode):mode==='about'?replayView():playView()}${data.collection==='core'?passport():''}`;
-    const miniHost=document.querySelector('.communication-scene .action-key');
-    if(miniHost&&window.ActionGraph?.renderMini)miniHost.insertAdjacentHTML('afterend',window.ActionGraph.renderMini(data,{color:data.kind?undefined:roleColor}));
-    syncControls();window.CommunicationScene?.mountActions();
-    const animatedScenes=[...document.querySelectorAll('.catalogue-scene,.legacy-object-scene')];
-    requestAnimationFrame(()=>{for(const svg of animatedScenes)if(svg.isConnected&&svg.querySelector('animate,animateTransform')){svg.setCurrentTime(0);svg.querySelectorAll('animate,animateTransform').forEach(a=>a.beginElement());}});
+    const story=data.kind==='story';
+    $('#workspace').innerHTML = `<div class="env-heading"><div>${story?'':`<div class="env-kicker"><span>${data.world.actors.length} ${plural(data.world.actors.length,'роль','роли','ролей')}</span><span>${data.world.horizon} ${plural(data.world.horizon,'такт','такта','тактов')}</span><span>${data.instances.length} ${plural(data.instances.length,'вариант','варианта','вариантов')}</span></div>`}<h1>${esc(title(data))}</h1></div><div class="heading-buttons"><button class="icon-button" id="share" aria-label="Скопировать ссылку на среду" title="Скопировать ссылку"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></div></div>${story?storyView():`<div class="tabs" aria-label="Режим просмотра">${[['about','Задача и прохождение'],['graph','Граф действий'],['play','Играть']].map(([id,label])=>`<button class="tab ${id===mode?'active':''}" data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join('')}</div>${mode==='graph'?`<div class="graph-page">${window.ActionGraph.render(data,{color:data.kind?undefined:roleColor,roleName:data.kind?(a=>a):roleName,actionName,fieldName})}</div>`:data.kind?window.EstablishedUI.render(mode==='about'?'replay':mode):mode==='about'?replayView():playView()}${data.collection==='core'?passport():''}`}`;
+    if(!story){
+      const miniHost=document.querySelector('.communication-scene .action-key');
+      if(miniHost&&window.ActionGraph?.renderMini)miniHost.insertAdjacentHTML('afterend',window.ActionGraph.renderMini(data,{color:data.kind?undefined:roleColor}));
+      window.CommunicationScene?.mountActions();
+      const animatedScenes=[...document.querySelectorAll('.catalogue-scene,.legacy-object-scene')];
+      requestAnimationFrame(()=>{for(const svg of animatedScenes)if(svg.isConnected&&svg.querySelector('animate,animateTransform')){svg.setCurrentTime(0);svg.querySelectorAll('animate,animateTransform').forEach(a=>a.beginElement());}});
+    }
+    syncControls();
     document.title = `${title(data)} — Среды для общения агентов`;
     if (mode==='play'&&!data.kind) renderActionFields();
   }
+  function storyView(){
+    const roles=data.actors.map((actor,i)=>`<span class="story-role" style="--role:${colors[i%colors.length]}">Агент ${esc(actor)}</span>`).join('');
+    return `<section class="story-card"><div class="story-questions"><div><h2>Вопрос</h2><p lang="ru">${esc(data.question_ru)}</p></div><div><h2>Question</h2><p lang="en">${esc(data.question_en)}</p></div></div><p class="story-protocol">4 роли · 3 раунда чата · финальный ответ сдаёт D</p><div class="story-roles" aria-label="Роли">${roles}</div><video id="story-video" controls playsinline preload="metadata" poster="${esc(data.poster)}" aria-label="Записанная история: ${esc(data.title_en)}"><source src="${esc(data.video)}" type="video/mp4">Ваш браузер не поддерживает воспроизведение видео.</video><div class="story-footer"><button class="button secondary" id="story-restart" type="button">С начала</button><p>Постановочная CPU-демонстрация · один записанный старт.</p></div></section>`;
+  }
   function toast(message) { $('#toast').textContent=message; $('#toast').hidden=false; setTimeout(()=>{$('#toast').hidden=true;},3000); }
   function setMode(next) {
+    if(data.kind==='story')next='about';
     if(next==='replay')next='about';
     if (!['about','graph','play'].includes(next)) next='about';
     stopPlayback();
@@ -215,12 +231,16 @@
     const entry=catalogue.find(x=>x.id===id)||catalogue[0], ticket=++loadNumber;
     stopPlayback();
     try {
-      if(!cache.has(entry.id)) {
-        cache.set(entry.id,await readJSON(entry.data));
-      }
-      if(ticket!==loadNumber) return;
-      data=cache.get(entry.id); recorded=recordIDs.has(data.id)?await readJSON(`replays/${data.id}.json`):null;demos=entry.collection==='generated'?await readJSON(`demos/${data.id}.json`):null;if(ticket!==loadNumber)return;replaySource=source==='cpu'?'cpu':defaultSource();if(start===null&&replaySource==='recorded')start=recorded.instance_index; collection=entry.collection||'generated'; instance=validInstance(start==='random'?Math.floor(Math.random()*data.instances.length):start);if(!data.kind&&replaySource==='recorded'&&recorded?.instance_index!==instance)replaySource='cpu'; if(data.kind)window.EstablishedUI.load(data,render,instance,entryStep);else {resetGame();buildReplay(entryStep);} setMode(next); renderCatalogue();
-    } catch(error) { $('#workspace').innerHTML=`<div class="error-view"><h2>Среда не загрузилась</h2><p>${esc(error.message)}</p><button class="button secondary" onclick="location.reload()">Обновить страницу</button></div>`; }
+      let nextData=cache.get(entry.id);
+      if(!nextData){nextData=await readJSON(entry.data);cache.set(entry.id,nextData);}
+      const nextRecorded=recordIDs.has(nextData.id)?await readJSON(`replays/${nextData.id}.json`):null;
+      const nextDemos=entry.collection==='generated'?await readJSON(`demos/${nextData.id}.json`):null;
+      if(ticket!==loadNumber)return;
+      data=nextData;recorded=nextRecorded;demos=nextDemos;collection=entry.collection||'generated';
+      if(data.kind==='story'){replaySource='cpu';instance=0;next='about';}
+      else {replaySource=source==='cpu'?'cpu':defaultSource();if(start===null&&replaySource==='recorded')start=recorded.instance_index;instance=validInstance(start==='random'?Math.floor(Math.random()*data.instances.length):start);if(!data.kind&&replaySource==='recorded'&&recorded?.instance_index!==instance)replaySource='cpu';if(data.kind)window.EstablishedUI.load(data,render,instance,entryStep);else {resetGame();buildReplay(entryStep);}}
+      setMode(next);renderCatalogue();
+    } catch(error) { if(ticket!==loadNumber)return;$('#workspace').innerHTML=`<div class="error-view"><h2>Среда не загрузилась</h2><p>${esc(error.message)}</p><button class="button secondary" onclick="location.reload()">Обновить страницу</button></div>`; }
   }
   $('#search').addEventListener('input',renderCatalogue);
   document.addEventListener('click',event=>{
@@ -246,6 +266,7 @@
     if(button.id==='about-data') {$('#data-dialog').showModal();return;}
     if(button.classList.contains('dialog-close')) {$('#data-dialog').close();return;}
     if(button.id==='share') {if(location.protocol==='file:'){toast('Это локальная копия: передайте коллегам файл offline.html.');return;}navigator.clipboard?.writeText(location.href).then(()=>toast('Ссылка скопирована.'),()=>toast('Скопируйте адрес из строки браузера.'));return;}
+    if(button.id==='story-restart') {const video=$('#story-video');if(video)video.currentTime=0;return;}
     if(button.id==='restart') {stopPlayback();resetGame();buildReplay(0);render();return;}
     if(button.id==='commit') {
       const actions=structuredClone(drafts); previousPlayState=structuredClone(game.world.state); lastResult=game.stepJoint(actions);
@@ -280,7 +301,9 @@
     const start=id===data?.id&&requestedStart===null&&source==='recorded'&&recorded?recorded.instance_index:requestedStart;
     const entryStep=query.get('step');
     if(id===data?.id){
+      ++loadNumber;
       if(source!==replaySource){selectEnvironment(id,next,start,query.get('replay'),entryStep);return;}
+      if(data.kind==='story'){setMode('about');return;}
       if(validInstance(start)!==currentInstance())selectInstance(start);
       if(next==='about'||next==='replay'){
         if(data.kind)window.EstablishedUI.setReplayStep(entryStep);else setReplayStep(entryStep);

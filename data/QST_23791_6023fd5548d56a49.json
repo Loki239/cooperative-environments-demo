@@ -1,0 +1,15 @@
+{
+  "id": "QST_23791_6023fd5548d56a49",
+  "kind": "story",
+  "name": "Скримшоу",
+  "title_en": "Scrimshaw",
+  "title_ru": "Скримшоу",
+  "question_en": "How did Pop’s search outside the shack and his plan for the salvaged stair-rail fit into the making of a portrait?",
+  "question_ru": "Как поиски Попа за пределами хижины и его планы на найденные перила связаны с созданием портрета?",
+  "actors": ["A", "B", "C", "D"],
+  "rounds": 3,
+  "recorded_start": 1,
+  "submitter": "D",
+  "video": "stories/scrimshaw/episode.mp4",
+  "poster": "stories/scrimshaw/poster.png"
+}

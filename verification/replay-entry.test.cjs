@@ -6,14 +6,18 @@ const { test } = require('node:test');
 const site = path.resolve(__dirname, '..');
 
 // Run the actual page scripts and engine; only the browser shell is replaced.
-async function open(hash) {
+async function open(hash, options = {}) {
   const elements = new Map(), events = {}, windowEvents = {};
+  const element = selector => {
+    if (!elements.has(selector)) elements.set(selector, {
+      value: '', innerHTML: '', disabled: false, pauseCount: 0, paused: true, currentTime: 0,
+      listeners: {}, addEventListener(type, fn) { (this.listeners[type] ||= []).push(fn); }, setAttribute() {}, pause() { this.pauseCount++; this.paused = true; },
+      play() { this.paused = false; return Promise.resolve(); }
+    });
+    return elements.get(selector);
+  };
   const document = {
-    querySelector(selector) {
-      if (!selector.startsWith('#')) return null;
-      if (!elements.has(selector)) elements.set(selector, { value: '', innerHTML: '', addEventListener() {} });
-      return elements.get(selector);
-    },
+    querySelector(selector) { return selector.startsWith('#') ? element(selector) : null; },
     querySelectorAll: () => [],
     createElement: () => ({ getContext: () => ({ measureText: text => ({ width: text.length * 8 }) }) }),
     addEventListener(type, fn) { (events[type] ||= []).push(fn); }
@@ -27,7 +31,7 @@ async function open(hash) {
   const context = vm.createContext(Object.assign(window, { window, document, location, structuredClone, URLSearchParams,
     setTimeout, clearTimeout, requestAnimationFrame: fn => fn(),
     history: { replaceState(_state, _title, url) { location.hash = url; } },
-    fetch: async url => ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) })
+    fetch: async (url, init) => options.fetch ? options.fetch(url, init) : ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) })
   }));
   for (const [, file] of fs.readFileSync(path.join(site, 'index.html'), 'utf8').matchAll(/<script defer src="([^"?]+)(?:\?[^\"]*)?"><\/script>/g)) {
     vm.runInContext(fs.readFileSync(path.join(site, file), 'utf8'), context, { filename: file });
@@ -37,12 +41,15 @@ async function open(hash) {
   return {
     get html() { return elements.get('#workspace').innerHTML; },
     get hash() { return location.hash; },
+    element(id) { return element('#' + id); },
     click(id, dataset = {}) {
       const button = { id, dataset, classList: { contains: () => false } };
       const event = { target: { closest: selector => selector === 'button' ? button : null } };
       for (const fn of events.click || []) fn(event);
+      return settle();
     },
-    async navigate(url) { location.hash = url; for (const fn of windowEvents.hashchange || []) fn(); await settle(); }
+    async navigate(url) { location.hash = url; for (const fn of windowEvents.hashchange || []) fn(); await settle(); },
+    async search(value) { const input=element('#search'); input.value = value; for (const fn of input.listeners.input || []) fn({ target: input }); await settle(); }
   };
 }
 const frame = page => Number(page.html.match(/class="step-count">(\d+)/)?.[1]);
@@ -92,11 +99,155 @@ for (const [id, first] of [['GRAPH', 2], ['GL023', 7], ['E044', 9]]) {
   });
 }
 
-test('all catalogue entries open with their saved messages', async () => {
+test('all executable catalogue entries open with their saved messages', async () => {
   const catalogue = JSON.parse(fs.readFileSync(path.join(site, 'catalogue.json')));
-  for (const entry of catalogue.environments) {
+  for (const entry of catalogue.environments.filter(entry => entry.kind !== 'story')) {
     const page = await open(`#env=${entry.id}&mode=about`);
     assert.ok(frame(page) > 0, `${entry.id}: first delivery selected`);
     assert.match(page.html, /class="comm-envelope/, `${entry.id}: actual envelopes rendered`);
   }
+});
+
+const stories = [
+  ['QST_27665_efa0b1696b5a544b', 'Junior Achievement', 'Юные предприниматели'],
+  ['QST_55815_675c929607b2c0fd', 'Peggy Plays Off-Broadway', 'Пегги играет вне Бродвея'],
+  ['QST_23791_6023fd5548d56a49', 'Scrimshaw', 'Скримшоу']
+];
+
+test('approved stories join core without changing the 37 executable environments', () => {
+  const entries = JSON.parse(fs.readFileSync(path.join(site, 'catalogue.json'))).environments;
+  assert.equal(entries.length, 40);
+  assert.equal(entries.filter(entry => entry.collection === 'core').length, 10);
+  assert.equal(entries.filter(entry => entry.collection === 'generated').length, 30);
+  assert.equal(entries.filter(entry => entry.kind !== 'story').length, 37);
+  for (const [id, titleEn, titleRu] of stories) {
+    const entry = entries.find(item => item.id === id);
+    assert.ok(entry, `${id} is in the catalogue`);
+    assert.equal(entry.kind, 'story');
+    assert.equal(entry.name, titleRu);
+    assert.equal(entry.search, titleEn);
+    assert.equal(entry.scene, true);
+    assert.match(entry.data, /^data\/QST_.*\.json$/);
+  }
+});
+
+test('story metadata keeps only the question, roles and approved video references', () => {
+  const entries = JSON.parse(fs.readFileSync(path.join(site, 'catalogue.json'))).environments;
+  for (const [id] of stories) {
+    const entry = entries.find(item => item.id === id);
+    const data = JSON.parse(fs.readFileSync(path.join(site, entry.data)));
+    assert.equal(data.kind, 'story');
+    assert.equal(data.title_en, entry.search);
+    assert.equal(data.title_ru, entry.name);
+    assert.equal(data.actors.join(','), 'A,B,C,D');
+    assert.equal(data.rounds, 3);
+    assert.equal(data.submitter, 'D');
+    assert.ok(data.question_en && data.question_ru);
+    assert.match(data.video, /^stories\/.+\/episode\.mp4$/);
+    assert.match(data.poster, /^stories\/.+\/poster\.png$/);
+    assert.doesNotMatch(JSON.stringify(data), /private_evidence|private_packet|gold_answers|"steps"|"options"/);
+    assert.ok(fs.statSync(path.join(site, data.video)).size > 1000, data.video);
+    assert.ok(fs.statSync(path.join(site, data.poster)).size > 1000, data.poster);
+  }
+});
+
+test('catalogue JSON is fetched with a versioned URL so the new entries appear after deployment', async () => {
+  let request;
+  await open('#env=GRAPH&mode=about', {
+    fetch: async (url, init) => {
+      if (url.startsWith('catalogue.json')) request = { url, init };
+      return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) };
+    }
+  });
+  assert.match(request.url, /catalogue\.json\?v=/);
+});
+
+test('a story deeplink renders the approved recording and normalizes unavailable modes', async () => {
+  const [id] = stories[0];
+  const page = await open(`#env=${id}&mode=graph&start=4&replay=cpu`);
+  assert.match(page.html, /id="story-video"[^>]*controls[^>]*playsinline[^>]*preload="metadata"/);
+  assert.match(page.html, /id="story-restart"/);
+  assert.match(page.html, /Постановочная CPU-демонстрация/);
+  assert.match(page.html, /What does Mary’s part in the kite venture show/);
+  assert.match(page.html, /Юные предприниматели/);
+  assert.match(page.html, /Агент A/);
+  assert.match(page.html, /Агент D/);
+  assert.doesNotMatch(page.html, new RegExp(id));
+  assert.doesNotMatch(page.html, /Граф действий|Играть|Записать действие роли/);
+  assert.match(page.hash, new RegExp(`#env=${id}&mode=about$`));
+  assert.match(page.element('start-select').innerHTML, /Записанный пример/);
+  assert.equal(page.element('start-select').disabled, true);
+  assert.equal(page.element('random-start').disabled, true);
+});
+
+test('English story titles are searchable and story cards open from the selector', async () => {
+  const page = await open('#env=GRAPH&mode=about');
+  await page.search('Peggy Plays Off-Broadway');
+  assert.match(page.element('environment-select').innerHTML, /QST_55815_675c929607b2c0fd/);
+  assert.equal(String(page.element('environment-count').textContent), '1');
+  await page.click('', { env: stories[1][0] });
+  assert.match(page.html, /Пегги играет вне Бродвея/);
+  assert.match(page.html, /id="story-video"/);
+});
+
+test('story playback stays paused until selected and its restart button seeks to zero', async () => {
+  const page = await open(`#env=${stories[1][0]}&mode=about`);
+  const video = page.element('story-video');
+  assert.equal(video.paused, true);
+  video.currentTime = 31;
+  await page.click('story-restart');
+  assert.equal(video.currentTime, 0);
+  assert.equal(video.paused, true);
+});
+
+test('switching from a story back to an executable environment restores its replay', async () => {
+  const page = await open(`#env=${stories[2][0]}&mode=about`);
+  const video = page.element('story-video');
+  const pauseCount = video.pauseCount;
+  await page.click('', { env: 'E113' });
+  assert.ok(video.pauseCount > pauseCount, 'old story video is paused before leaving the card');
+  assert.match(page.html, /class="comm-envelope/);
+  assert.match(page.html, /Такт 1 \/ 24/);
+  await page.navigate(`#env=${stories[0][0]}&mode=about`);
+  assert.match(page.html, /id="story-video"/);
+  await page.navigate('#env=E113&mode=about&start=2&replay=recorded');
+  assert.match(page.html, /class="comm-envelope/);
+  assert.equal(frame(page), 1);
+});
+
+test('a stale delayed environment load cannot replace the selected story', async () => {
+  let releaseRecorded;
+  const page = await open('#env=GRAPH&mode=about', {
+    fetch: async url => {
+      if (url === 'replays/E113.json') await new Promise(resolve => { releaseRecorded = resolve; });
+      return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) };
+    }
+  });
+  await page.navigate('#env=E113&mode=about');
+  assert.equal(typeof releaseRecorded, 'function');
+  await page.navigate(`#env=${stories[0][0]}&mode=about`);
+  releaseRecorded();
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  assert.match(page.html, /id="story-video"/);
+  assert.match(page.html, /Юные предприниматели/);
+  assert.match(page.hash, new RegExp(`#env=${stories[0][0]}&mode=about$`));
+});
+
+test('returning to the current story by hash cancels a pending environment load', async () => {
+  let releaseRecorded;
+  const page = await open(`#env=${stories[0][0]}&mode=about`, {
+    fetch: async url => {
+      if (url === 'replays/E113.json') await new Promise(resolve => { releaseRecorded = resolve; });
+      return { ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) };
+    }
+  });
+  await page.navigate('#env=E113&mode=about');
+  assert.equal(typeof releaseRecorded, 'function');
+  await page.navigate(`#env=${stories[0][0]}&mode=about`);
+  releaseRecorded();
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  assert.match(page.html, /id="story-video"/);
+  assert.match(page.hash, new RegExp(`#env=${stories[0][0]}&mode=about$`));
 });

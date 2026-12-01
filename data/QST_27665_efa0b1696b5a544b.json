@@ -1,0 +1,15 @@
+{
+  "id": "QST_27665_efa0b1696b5a544b",
+  "kind": "story",
+  "name": "Юные предприниматели",
+  "title_en": "Junior Achievement",
+  "title_ru": "Юные предприниматели",
+  "question_en": "What does Mary’s part in the kite venture show about her role in deciding what Ridge Industries would make and how it would earn money from the design?",
+  "question_ru": "Что участие Мэри в проекте с воздушным змеем показывает о её роли в выборе продукции Ridge Industries и способе зарабатывать на конструкции?",
+  "actors": ["A", "B", "C", "D"],
+  "rounds": 3,
+  "recorded_start": 1,
+  "submitter": "D",
+  "video": "stories/junior-achievement/episode.mp4",
+  "poster": "stories/junior-achievement/poster.png"
+}

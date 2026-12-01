@@ -135,6 +135,54 @@
       "data": "data/IN013.json"
     },
     {
+      "id": "QST_27665_efa0b1696b5a544b",
+      "name": "Юные предприниматели",
+      "search": "Junior Achievement",
+      "summary": "Постановочная запись: четыре роли, три раунда чата и финальный ответ D.",
+      "actors": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "scene": true,
+      "collection": "core",
+      "kind": "story",
+      "data": "data/QST_27665_efa0b1696b5a544b.json"
+    },
+    {
+      "id": "QST_55815_675c929607b2c0fd",
+      "name": "Пегги играет вне Бродвея",
+      "search": "Peggy Plays Off-Broadway",
+      "summary": "Постановочная запись: четыре роли, три раунда чата и финальный ответ D.",
+      "actors": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "scene": true,
+      "collection": "core",
+      "kind": "story",
+      "data": "data/QST_55815_675c929607b2c0fd.json"
+    },
+    {
+      "id": "QST_23791_6023fd5548d56a49",
+      "name": "Скримшоу",
+      "search": "Scrimshaw",
+      "summary": "Постановочная запись: четыре роли, три раунда чата и финальный ответ D.",
+      "actors": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "scene": true,
+      "collection": "core",
+      "kind": "story",
+      "data": "data/QST_23791_6023fd5548d56a49.json"
+    },
+    {
       "id": "E121",
       "name": "три слоя мира",
       "summary": "Glass, Grove и Stone действуют в стеклянном, растительном и каменном слоях одного мира. Они проводят общую тележку через мост и арку, затем через новую опору, канал троса и конечный захват. Цель — завершить весь маршрут с целой рамой.",

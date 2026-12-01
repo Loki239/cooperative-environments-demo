@@ -1,0 +1,15 @@
+{
+  "id": "QST_55815_675c929607b2c0fd",
+  "kind": "story",
+  "name": "Пегги играет вне Бродвея",
+  "title_en": "Peggy Plays Off-Broadway",
+  "title_ru": "Пегги играет вне Бродвея",
+  "question_en": "How does the change in Amy’s work reflect what Mal needs from an assistant at the first interviews and then during a scene reading?",
+  "question_ru": "Как изменение обязанностей Эми показывает, какая помощь нужна Малу сначала на собеседованиях с актёрами, а затем во время читки сцены?",
+  "actors": ["A", "B", "C", "D"],
+  "rounds": 3,
+  "recorded_start": 1,
+  "submitter": "D",
+  "video": "stories/peggy-off-broadway/episode.mp4",
+  "poster": "stories/peggy-off-broadway/poster.png"
+}
