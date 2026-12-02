@@ -8,6 +8,8 @@ const site = path.resolve(__dirname, '..');
 // Run the actual page scripts and engine; only the browser shell is replaced.
 async function open(hash, options = {}) {
   const elements = new Map(), events = {}, windowEvents = {};
+  let nextTimer = 0;
+  const timers = new Set(), clearedTimers = new Set();
   const element = selector => {
     if (!elements.has(selector)) elements.set(selector, {
       value: '', innerHTML: '', disabled: false, pauseCount: 0, paused: true, currentTime: 0,
@@ -29,26 +31,28 @@ async function open(hash, options = {}) {
     addEventListener(type, fn) { (windowEvents[type] ||= []).push(fn); }
   };
   const context = vm.createContext(Object.assign(window, { window, document, location, structuredClone, URLSearchParams,
-    setTimeout, clearTimeout, requestAnimationFrame: fn => fn(),
-    history: { replaceState(_state, _title, url) { location.hash = url; } },
+    setTimeout: fn => { const id=++nextTimer; timers.add(id); return id; }, clearTimeout: id => { clearedTimers.add(id); timers.delete(id); }, requestAnimationFrame: fn => fn(),
+    history: { replaceState(_state, _title, url) { location.hash = url; }, pushState(_state, _title, url) { location.hash = url; } },
     fetch: async (url, init) => options.fetch ? options.fetch(url, init) : ({ ok: true, json: async () => JSON.parse(fs.readFileSync(path.join(site, url.split('?')[0]))) })
   }));
   for (const [, file] of fs.readFileSync(path.join(site, 'index.html'), 'utf8').matchAll(/<script defer src="([^"?]+)(?:\?[^\"]*)?"><\/script>/g)) {
     vm.runInContext(fs.readFileSync(path.join(site, file), 'utf8'), context, { filename: file });
   }
-  const settle = async () => { await new Promise(setImmediate); assert.doesNotMatch(elements.get('#workspace').innerHTML, /error-view/); };
+  const settle = async (allowError=false) => { await new Promise(setImmediate); if(!allowError)assert.doesNotMatch(elements.get('#workspace').innerHTML, /error-view/); };
   await settle();
   return {
     get html() { return elements.get('#workspace').innerHTML; },
     get hash() { return location.hash; },
+    get timers() { return {active:timers.size, cleared:clearedTimers.size}; },
     element(id) { return element('#' + id); },
+    async flush() { await settle(); await settle(); },
     click(id, dataset = {}) {
       const button = { id, dataset, classList: { contains: () => false } };
       const event = { target: { closest: selector => selector === 'button' ? button : null } };
       for (const fn of events.click || []) fn(event);
       return settle();
     },
-    async navigate(url) { location.hash = url; for (const fn of windowEvents.hashchange || []) fn(); await settle(); },
+    async navigate(url, {allowError=false}={}) { location.hash = url; for (const fn of windowEvents.hashchange || []) fn(); await settle(allowError); },
     async search(value) { const input=element('#search'); input.value = value; for (const fn of input.listeners.input || []) fn({ target: input }); await settle(); }
   };
 }
@@ -196,6 +200,122 @@ test('a story deeplink renders the approved recording and normalizes unavailable
   assert.match(page.element('start-select').innerHTML, /Записанный пример/);
   assert.equal(page.element('start-select').disabled, true);
   assert.equal(page.element('random-start').disabled, true);
+});
+
+test('domain section follows the 10/30 collections and shows all full descriptions and counts', async () => {
+  const index=fs.readFileSync(path.join(site,'index.html'),'utf8');
+  const nav=[...index.matchAll(/<button class="collection-button[^>]*data-collection="([^"]+)"[^>]*>(.*?)<\/button>/g)].map(([,id,label])=>[id,label.replace(/<[^>]*>/g,'').trim()]);
+  assert.deepEqual(nav.map(x=>x[0]),['core','generated','domains']);
+  assert.match(nav[2][1],/Домены\s*16/);
+  const domains=JSON.parse(fs.readFileSync(path.join(site,'cards/domains.json'))).domains;
+  const page=await open('#section=domains');
+  assert.match(page.hash,/^#section=domains$/);
+  assert.match(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+  assert.match(page.html,/тематические группы карточек/i);
+  assert.match(page.html,/468 исходным карточкам и 4 дополнениям сайта/);
+  for(const domain of domains){
+    assert.ok(page.html.includes(`href="cards/#domain=${domain.id}"`),domain.id);
+    assert.ok(page.html.includes(domain.title),domain.id+' title');
+    assert.ok(page.html.includes(domain.description),domain.id+' description');
+    assert.ok(page.html.includes(`${domain.count} карточ`),domain.id+' count');
+  }
+  assert.equal((page.html.match(/href="cards\/#domain=/g)||[]).length,16);
+});
+
+test('direct domain route returns to core/generated and browser history restores sections', async () => {
+  const page=await open('#section=domains');
+  assert.match(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+  await page.navigate('#section=generated');
+  assert.match(page.hash,/^#env=/);
+  assert.match(page.html,/E121 \(/);
+  const generatedHash=page.hash;
+  await page.navigate('#section=domains');
+  await page.navigate(generatedHash);
+  assert.doesNotMatch(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+  await page.navigate('#section=core');
+  assert.match(page.hash,/^#env=GRAPH/);
+  assert.match(page.html,/GRAPH \(/);
+});
+
+test('entering domains pauses story video and clears scheduled replay playback', async () => {
+  const story=await open(`#env=${stories[0][0]}&mode=about`);
+  await story.click('story-toggle');
+  assert.equal(story.element('story-video').paused,false);
+  await story.click('',{collection:'domains'});
+  assert.equal(story.element('story-video').paused,true);
+  assert.ok(story.element('story-video').pauseCount>0);
+
+  const replay=await open('#env=E113&mode=about');
+  await replay.click('autoplay');
+  assert.equal(replay.timers.active,1);
+  await replay.click('',{collection:'domains'});
+  assert.equal(replay.timers.active,0);
+  assert.ok(replay.timers.cleared>0);
+});
+
+test('a late environment load cannot replace the domain view', async () => {
+  let release;
+  const pending=new Promise(resolve=>{release=resolve;});
+  const page=await open('#env=GRAPH&mode=about',{fetch:async url=>{
+    if(url.startsWith('data/E113.json'))return pending;
+    return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,url.split('?')[0])))};
+  }});
+  await page.navigate('#env=E113&mode=about');
+  await page.navigate('#section=domains');
+  release({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,'data/E113.json')))});
+  await new Promise(setImmediate);
+  assert.match(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+});
+
+test('back to the current core item restores its collection while a generated fetch is pending', async () => {
+  let release;
+  const pending=new Promise(resolve=>{release=resolve;});
+  const page=await open('#env=GRAPH&mode=about&start=1&step=2',{fetch:async url=>{
+    if(url.startsWith('data/E121.json'))return pending;
+    return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,url.split('?')[0])))};
+  }});
+  await page.click('',{collection:'generated'});
+  assert.equal(page.element('environment-count').textContent,30);
+  await page.navigate('#env=GRAPH&mode=about&start=1&step=2');
+  assert.equal(page.element('environment-count').textContent,10);
+  await page.search('E121');
+  assert.equal(page.element('environment-count').textContent,0);
+  release({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,'data/E121.json')))});
+  await page.flush();
+  assert.match(page.html,/GRAPH \(/);
+  assert.equal(page.element('environment-count').textContent,0);
+});
+
+test('a late domain response cannot replace the newly selected environment', async () => {
+  let release;
+  const pending=new Promise(resolve=>{release=resolve;});
+  const page=await open('#env=GRAPH&mode=about',{fetch:async url=>{
+    if(url.startsWith('cards/domains.json'))return pending;
+    return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,url.split('?')[0])))};
+  }});
+  await page.navigate('#section=domains');
+  await page.navigate('#env=E113&mode=about');
+  release({ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,'cards/domains.json')))});
+  await new Promise(setImmediate);
+  assert.match(page.html,/E113 \(/);
+  assert.doesNotMatch(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+});
+
+test('domain fetch failure exposes retry and a retry loads the cards', async () => {
+  let failed=false,domainRequest;
+  const page=await open('#env=GRAPH&mode=about',{fetch:async url=>{
+    if(url.startsWith('cards/domains.json')){
+      domainRequest=url;
+      if(!failed){failed=true;return {ok:false};}
+    }
+    return {ok:true,json:async()=>JSON.parse(fs.readFileSync(path.join(site,url.split('?')[0])))};
+  }});
+  await page.navigate('#section=domains',{allowError:true});
+  assert.match(page.html,/Не удалось загрузить домены/);
+  assert.match(page.html,/id="domain-retry"/);
+  await page.click('domain-retry');
+  assert.match(page.html,/<h1(?: id="domain-heading")?>Тематические домены<\/h1>/);
+  assert.match(domainRequest,/cards\/domains\.json\?v=/);
 });
 
 test('English story titles are searchable and story cards open from the selector', async () => {

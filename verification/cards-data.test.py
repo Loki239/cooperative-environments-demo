@@ -9,6 +9,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class CardExportTests(unittest.TestCase):
+    def test_domain_index_matches_full_catalogue(self):
+        data = json.loads((ROOT / 'cards/data.json').read_text())
+        index_path = ROOT / 'cards/domains.json'
+        self.assertTrue(index_path.is_file(), 'Homepage needs a small domain index')
+        index = json.loads(index_path.read_text())
+        self.assertLess(index_path.stat().st_size, 20000)
+        self.assertEqual(index['schema_version'], 1)
+        self.assertEqual(index['base_count'], data['source']['base_count'])
+        self.assertEqual(index['site_only_count'], data['source']['site_only_count'])
+        self.assertEqual(len(index['domains']), 16)
+        self.assertEqual([d['id'] for d in index['domains']], [d['id'] for d in data['domains']])
+        for domain, original in zip(index['domains'], data['domains']):
+            self.assertEqual(domain['title'], original['title'])
+            self.assertEqual(domain['description'], original['description'])
+            cards = [c for c in data['cards'] if c['domain_id'] == domain['id']]
+            self.assertEqual(domain['count'], len(cards))
+            self.assertEqual(domain['base_count'], sum(c['in_database'] for c in cards))
+            self.assertEqual(domain['site_only_count'], sum(not c['in_database'] for c in cards))
+        self.assertEqual(sum(d['count'] for d in index['domains']), len(data['cards']))
+
     def test_dataset_covers_originals_and_demos_without_replacing_variants(self):
         self.assertTrue((ROOT / 'cards' / 'data.json').is_file(), 'Full card dataset is required')
         data = json.loads((ROOT / 'cards' / 'data.json').read_text())

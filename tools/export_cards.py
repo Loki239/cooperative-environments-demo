@@ -44,6 +44,18 @@ def write_json(path, value):
     path.write_text(json.dumps(value, ensure_ascii=False, indent=2) + '\n')
 
 
+def domain_index(data):
+    """Keep homepage navigation independent of the full card payload."""
+    domains = []
+    for domain in data['domains']:
+        cards = [c for c in data['cards'] if c['domain_id'] == domain['id']]
+        base_count = sum(c['in_database'] for c in cards)
+        domains.append({**domain, 'count': len(cards), 'base_count': base_count,
+                        'site_only_count': len(cards) - base_count})
+    return {'schema_version': 1, 'base_count': data['source']['base_count'],
+            'site_only_count': data['source']['site_only_count'], 'domains': domains}
+
+
 def export(source_repo, site, taxonomy_path):
     output = site / 'cards'
     sources = output / 'sources'
@@ -193,6 +205,7 @@ def export(source_repo, site, taxonomy_path):
     result = {'schema_version': 1, 'source': source, 'domains': domains,
               'families': families, 'cards': sorted(cards, key=lambda c: c['id'])}
     write_json(output / 'data.json', result)
+    write_json(output / 'domains.json', domain_index(result))
     write_json(output / 'provenance.json', source)
     print(json.dumps({'base': len(ids), 'total': len(cards), 'demonstrations': len(demos),
                       'json_bytes': (output / 'data.json').stat().st_size}, ensure_ascii=False))

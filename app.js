@@ -14,16 +14,16 @@
   const cache = new Map();
   async function readJSON(path) {
     if (window.ENVIRONMENT_LAB_EMBEDDED && Object.hasOwn(window.ENVIRONMENT_LAB_EMBEDDED,path)) return structuredClone(window.ENVIRONMENT_LAB_EMBEDDED[path]);
-    const response = await fetch(path+(path==='catalogue.json'?'?v=stories20261202':path.startsWith('demos/')?'?v=fullchat1':''));
+    const response = await fetch(path+(path==='catalogue.json'?'?v=stories20261202':path==='cards/domains.json'?'?v=domains20261202':path.startsWith('demos/')?'?v=fullchat1':''));
     if (!response.ok) throw new Error('Не удалось загрузить ' + path);
     return response.json();
   }
-  let catalogue = [], data, mode = 'about', instance = 0, role, game, drafts, playTrace = [], lastResult = null, previousPlayState = null, lastSceneKey = null;
+  let catalogue = [], domainsIndex=null, domainError='', data, mode = 'about', instance = 0, role, game, drafts, playTrace = [], lastResult = null, previousPlayState = null, lastSceneKey = null;
   let recorded=null,demos=null,replaySource='cpu';
   const defaultSource=()=>recorded?'recorded':demos?'demo':'cpu';
   const selectedRecord=()=>replaySource==='recorded'?recorded:replaySource==='demo'?demos?.examples.find(e=>e.instance_index===instance):null;
   const recordIDs=new Set(['E113','NG007','E082-core','IN013']);
-  let replayFrames = [], replayStep = 0, timer = null, observer = false, filter = 'all', collection = 'core', loadNumber = 0;
+  let replayFrames = [], replayStep = 0, timer = null, observer = false, filter = 'all', collection = 'core', section='catalogue', loadNumber = 0, domainLoadNumber=0;
   const colors = ['#3266c9','#087f8c','#a96620','#8556a8'];
   const roleColor = actor => window.CatalogueScenes?.has(data?.id)?colors[data.world.actors.indexOf(actor)%colors.length]:(data?.id==='E113'?window.E113Scene.ROLE_COLOR[actor]:null) || scenes.ROLE_COLOR[actor] || colors[data.world.actors.indexOf(actor) % colors.length];
   const isPublic = key => data.world.state[key].visible_to.includes('public') || data.world.actors.every(a => data.world.state[key].visible_to.includes(a));
@@ -115,6 +115,61 @@
     $('#environment-select').innerHTML=(includesCurrent?'':`<option value="">${items.length?'Выберите среду':'Ничего не найдено'}</option>`)+items.map(x=>`<option value="${x.id}" ${x.id===data?.id?'selected':''}>${esc(title(x))}</option>`).join('');
     $('#environment-select').disabled=!items.length;
     $('#random-environment').disabled=!items.length;
+    updateNavigation();
+  }
+  function updateNavigation(){
+    $('#catalogue').hidden=section==='domains';
+    document.querySelectorAll('[data-collection]').forEach(button=>{
+      const active=section==='domains'?button.dataset.collection==='domains':section==='catalogue'&&button.dataset.collection===collection;
+      button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+    });
+  }
+  function renderDomains(){
+    updateNavigation();
+    if(section!=='domains')return;
+    if(domainError){$('#workspace').innerHTML=`<section class="domain-error" role="alert"><h1>Тематические домены</h1><p>${esc(domainError)}</p><button class="button secondary" id="domain-retry">Повторить загрузку</button></section>`;return;}
+    if(!domainsIndex){$('#workspace').innerHTML='<div class="loading" role="status">Загружаем домены…</div>';return;}
+    $('#workspace').innerHTML=`<section class="domain-section" aria-labelledby="domain-heading"><header class="domain-intro"><h1 id="domain-heading">Тематические домены</h1><p>Это тематические группы карточек каталога. Группировка по теме сама по себе не означает, что у них есть общая готовая механика.</p><p class="domain-scope">Группы составлены по ${domainsIndex.base_count} исходным карточкам и ${domainsIndex.site_only_count} дополнениям сайта.</p></header><div class="domain-grid">${domainsIndex.domains.map(domain=>`<a class="domain-card" href="cards/#domain=${encodeURIComponent(domain.id)}"><h2>${esc(domain.title)}</h2><p>${esc(domain.description)}</p><span class="domain-count">${domain.count} ${plural(domain.count,'карточка','карточки','карточек')}</span></a>`).join('')}</div></section>`;
+  }
+  async function loadDomains(){
+    const ticket=++domainLoadNumber;domainError='';renderDomains();
+    try{
+      const index=await readJSON('cards/domains.json');
+      if(ticket!==domainLoadNumber||section!=='domains')return;
+      if(index.schema_version!==1||!Array.isArray(index.domains)||index.domains.length!==16)throw new Error('В файле доменов неожиданная структура.');
+      domainsIndex=index;renderDomains();
+    }catch(error){
+      if(ticket!==domainLoadNumber||section!=='domains')return;
+      domainError=`Не удалось загрузить домены. ${error.message}`;renderDomains();
+    }
+  }
+  function showDomains(){
+    stopPlayback();++loadNumber;section='domains';updateNavigation();
+    if(domainsIndex){domainError='';renderDomains();}else loadDomains();
+  }
+  function chooseCollection(next){
+    if(!['core','generated'].includes(next))return;
+    section='catalogue';++domainLoadNumber;collection=next;filter='all';$('#search').value='';$('#scene-filter').checked=false;renderCatalogue();
+    const first=catalogue.find(x=>(x.collection||'generated')===collection);
+    if(first){$('#workspace').innerHTML='<div class="loading" role="status">Загружаем среду…</div>';selectEnvironment(first.id);}
+  }
+  function routeFromHash(){
+    const query=new URLSearchParams(location.hash.slice(1)),targetSection=query.get('section');
+    if(targetSection==='domains'){showDomains();return;}
+    if(targetSection==='core'||targetSection==='generated'){chooseCollection(targetSection);return;}
+    const id=query.get('env');section='catalogue';++domainLoadNumber;updateNavigation();
+    const next=query.get('mode')||'about',source=query.get('replay')||defaultSource(),requestedStart=query.has('start')?Number(query.get('start'))-1:null;
+    const start=id===data?.id&&requestedStart===null&&source==='recorded'&&recorded?recorded.instance_index:requestedStart,entryStep=query.get('step');
+    if(id===data?.id){
+      ++loadNumber;
+      collection=catalogue.find(entry=>entry.id===id)?.collection||'generated';renderCatalogue();
+      if(source!==replaySource){selectEnvironment(id,next,start,query.get('replay'),entryStep);return;}
+      if(data.kind==='story'){setMode('about');return;}
+      if(validInstance(start)!==currentInstance())selectInstance(start);
+      if(next==='about'||next==='replay'){if(data.kind)window.EstablishedUI.setReplayStep(entryStep);else setReplayStep(entryStep);}
+      setMode(next);
+    }else if(id)selectEnvironment(id,next,start,query.get('replay'),entryStep);
+    else selectEnvironment('GRAPH','about');
   }
   function currentInstance(){return data.kind&&data.kind!=='story'?window.EstablishedUI.getInstance():instance;}
   function validInstance(value){const n=Number(value);return Number.isInteger(n)&&n>=0&&n<data.instances.length?n:0;}
@@ -201,6 +256,7 @@
     return toolbar()+sourceControls()+`<div class="play-grid team-layout replay-layout"><div class="replay-main"><div class="replay-controls"><button class="icon-button" id="previous" aria-label="Предыдущий такт" ${replayStep===0?'disabled':''}>←</button><button class="button primary" id="autoplay">${timer?'Пауза':'Смотреть'}</button><button class="icon-button" id="next" aria-label="Следующий такт" ${replayStep===replayFrames.length-1?'disabled':''}>→</button><input type="range" id="seek" min="0" max="${replayFrames.length-1}" value="${replayStep}" aria-label="Такт прохождения"><span class="step-count">${replayStep} / ${replayFrames.length-1}</span><button class="button secondary next-message" id="next-message" ${nextMessageStep()<0?'disabled':''}>К сообщению →</button></div><div class="team-stage"><div class="team-context">${replayContext()} · старт ${instance+1}</div>${communication(frame.chats,world.round,null,true,replaySource==='cpu'?'CPU-план без переписки. Люди показаны без передач.':'До этого такта никто не отправлял сообщений.',frame.actions,world)}${scene(world,frame.actions,null,true,replayStep===0?'Стартовый мир до первого действия.':'Состояние после совместного действия выбранного такта.',previous)}</div>${world.success()?`<div class="turn-result success">Цель достигнута. ${replaySource==='recorded'?'Архивная игра Qwen.':replaySource==='demo'?'Постановочная CPU-демонстрация.':'Сохранённый CPU-пример.'}</div>`:replaySource==='demo'&&replayStep===replayFrames.length-1?`<div class="turn-result">Показанная часть сценария завершена; полная цель ещё не достигнута. ${esc(selectedRecord()?.ending_note||'Полное физическое прохождение доступно в варианте «CPU · без переписки».')}</div>`:''}</div><aside class="replay-panel">${taskSummary()}<section class="panel replay-state"><p class="replay-notice">${esc(replayNotice())}</p><h3>${replayStep?'Действия в этом такте':'Перед первым ходом'}</h3><div class="action-list">${data.world.actors.map(a=>`<div class="recorded-action" style="--role:${roleColor(a)}"><span class="role-dot"></span><div><strong>${esc(roleName(a))}</strong>${replayStep?esc(actionName(frame.actions[a])):'Исходные наблюдения'}${Object.keys(frame.actions[a]?.args||{}).length&&frame.actions[a]?.id!=='send_message'?`<div class="action-id">${esc(Object.entries(frame.actions[a].args).map(([k,v])=>human(k)+': '+valueName(v)).join(' · '))}</div>`:''}</div></div>`).join('')}</div><div class="section-head"><h3>Новые частные показания</h3></div>${changes.length?changes.map(([k,v])=>`<div class="recorded-action" style="--role:${roleColor(data.world.state[k].visible_to[0])}"><span class="role-dot"></span><div><strong>${esc(data.world.state[k].visible_to.map(roleName).join(', '))}</strong>${esc(fieldName(k))}: ${esc(valueName(v))}</div></div>`).join(''):'<p class="empty">В этом такте частные показания не изменились.</p>'}<details class="details"><summary>Наблюдения всех ролей</summary><div class="details-body">${data.world.actors.map(a=>`<h4 style="color:${roleColor(a)};margin:14px 0 6px">${esc(roleName(a))}</h4>${facts(Object.entries(world.observe(a).state).filter(([k])=>!isPublic(k)))}`).join('')}</div></details><details class="details"><summary>Общие параметры</summary><div class="details-body facts-scroll">${facts(Object.entries(world.state).filter(([k])=>isPublic(k)))}</div></details>${taskDetails()}${recorded?`<details class="details"><summary>Источник записи и границы</summary><div class="details-body">${esc(recorded.note)}<p>Состояния восстановлены исходным CPU-симулятором. Действия и сообщения сохранены буквально. Соседство сообщения и удачного действия не доказывает причинного влияния.</p></div></details>`:''}</section></aside></div>${downloads()}`;
   }
   function render() {
+    if(section!=='catalogue'||!data)return;
     const story=data.kind==='story';
     $('#workspace').innerHTML = `<div class="env-heading"><div>${story?`<div class="env-kicker"><span>${data.actors.length} роли</span><span>${data.rounds} раунда чата</span><span>1 запись</span></div>`:`<div class="env-kicker"><span>${data.world.actors.length} ${plural(data.world.actors.length,'роль','роли','ролей')}</span><span>${data.world.horizon} ${plural(data.world.horizon,'такт','такта','тактов')}</span><span>${data.instances.length} ${plural(data.instances.length,'вариант','варианта','вариантов')}</span></div>`}<h1>${esc(title(data))}</h1><p><a class="source-link" href="cards/#card=${encodeURIComponent(data.source_id || data.id)}">Полная карточка</a></p></div><div class="heading-buttons"><button class="icon-button" id="share" aria-label="Скопировать ссылку на среду" title="Скопировать ссылку"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/></svg></button></div></div>${story?`<div class="tabs" aria-label="Режим просмотра"><button class="tab active" data-mode="about" aria-pressed="true">Задача и прохождение</button></div>${storyView()}`:`<div class="tabs" aria-label="Режим просмотра">${[['about','Задача и прохождение'],['graph','Граф действий'],['play','Играть']].map(([id,label])=>`<button class="tab ${id===mode?'active':''}" data-mode="${id}" aria-pressed="${id===mode}">${label}</button>`).join('')}</div>${mode==='graph'?`<div class="graph-page">${window.ActionGraph.render(data,{color:data.kind?undefined:roleColor,roleName:data.kind?(a=>a):roleName,actionName,fieldName})}</div>`:data.kind?window.EstablishedUI.render(mode==='about'?'replay':mode):mode==='about'?replayView():playView()}${data.collection==='core'?passport():''}`}`;
     if(!story){
@@ -253,6 +309,7 @@
   }
   async function selectEnvironment(id, next='about', start=null, source='auto', entryStep=null) {
     const entry=catalogue.find(x=>x.id===id)||catalogue[0], ticket=++loadNumber;
+    section='catalogue';++domainLoadNumber;updateNavigation();
     stopPlayback();
     try {
       let nextData=cache.get(entry.id);
@@ -278,7 +335,13 @@
     if(button.dataset.env) {selectEnvironment(button.dataset.env);return;}
     if(button.id==='recorded-replay'){replaySource='recorded';instance=recorded.instance_index;resetGame();buildReplay();setMode('about');return;}
     if(button.dataset.mode) {setMode(button.dataset.mode);if(mode==='about')focusStage();return;}
-    if(button.dataset.collection){collection=button.dataset.collection;filter='all';$('#search').value='';$('#scene-filter').checked=false;renderCatalogue();const first=catalogue.find(x=>(x.collection||'generated')===collection);if(first)selectEnvironment(first.id);return;}
+    if(button.dataset.collection){
+      const target=button.dataset.collection;
+      history.pushState(null,'',`#section=${target}`);
+      if(target==='domains')showDomains();else chooseCollection(target);
+      return;
+    }
+    if(button.id==='domain-retry'){loadDomains();return;}
     if(button.id==='random-environment'){
       const ids=[...$('#environment-select').options].map(x=>x.value).filter(Boolean),other=ids.filter(id=>id!==data.id),pool=other.length?other:ids;
       if(pool.length)selectEnvironment(pool[Math.floor(Math.random()*pool.length)],mode,'random');return;
@@ -333,25 +396,14 @@
     if(call.id==='send_message' && Array.from(call.args.content).length>data.contract.max_chars){toast(`Сообщение длиннее ${data.contract.max_chars} символов.`);return;}
     drafts[role]=call;render();toast(`Действие роли «${roleName(role)}» записано.`);
   });
-  window.addEventListener('hashchange',()=>{
-    const query=new URLSearchParams(location.hash.slice(1)), id=query.get('env'), next=query.get('mode')||'about', source=query.get('replay')||defaultSource(), requestedStart=query.has('start')?Number(query.get('start'))-1:null;
-    const start=id===data?.id&&requestedStart===null&&source==='recorded'&&recorded?recorded.instance_index:requestedStart;
-    const entryStep=query.get('step');
-    if(id===data?.id){
-      ++loadNumber;
-      if(source!==replaySource){selectEnvironment(id,next,start,query.get('replay'),entryStep);return;}
-      if(data.kind==='story'){setMode('about');return;}
-      if(validInstance(start)!==currentInstance())selectInstance(start);
-      if(next==='about'||next==='replay'){
-        if(data.kind)window.EstablishedUI.setReplayStep(entryStep);else setReplayStep(entryStep);
-      }
-      setMode(next);
-    }else selectEnvironment(id,next,start,query.get('replay'),entryStep);
-  });
+  window.addEventListener('hashchange',routeFromHash);
   async function start() {
     try {
       catalogue=(await readJSON('catalogue.json')).environments;renderCatalogue();
-      const query=new URLSearchParams(location.hash.slice(1));await selectEnvironment(query.get('env')||'GRAPH',query.get('mode')||'about',query.has('start')?Number(query.get('start'))-1:null,query.get('replay'),query.get('step'));
+      const query=new URLSearchParams(location.hash.slice(1));
+      if(query.get('section')==='domains'){showDomains();return;}
+      if(query.get('section')==='core'||query.get('section')==='generated'){chooseCollection(query.get('section'));return;}
+      await selectEnvironment(query.get('env')||'GRAPH',query.get('mode')||'about',query.has('start')?Number(query.get('start'))-1:null,query.get('replay'),query.get('step'));
     } catch(error) {$('#workspace').innerHTML=`<div class="error-view"><h2>Не удалось открыть каталог</h2><p>${esc(error.message)} Откройте страницу через HTTP-сервер или GitHub Pages.</p></div>`;}
   }
   start();
