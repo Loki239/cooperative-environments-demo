@@ -1,6 +1,13 @@
 (() => {
   'use strict';
   const descriptions = {
+    GRAPH: ['Скрытая сеть', 'Задача: собрать сведения о соседях через парные чаты, чтобы вершина A назвала кратчайшее расстояние до цели.'],
+    GL023: ['Пять рычагов с зарядом', 'Задача: согласовать нажатия и набрать командные очки. Выплата есть, только если в рабочем ходе нажал один участник.'],
+    E113: ['Перегрузка груза и ремонт машины', 'Задача: доставить два груза, перегрузить срочный после прокола и восстановить повреждённую машину.'],
+    E044: ['Пневмопочта', 'Задача: доставить две капсулы нужным получателям, проверяя маршрут после замены скрытого картриджа.'],
+    NG007: ['Снятие приёмной головки', 'Задача: безопасно отключить установку, снять приёмную головку и завершить проверку узла.'],
+    'E082-core': ['Жизнеобеспечение станции', 'Задача: восстановить кислород и воду, затем привести в рабочее состояние аккумулятор, редуктор и фланец.'],
+    IN013: ['Сборка по удалённой инструкции', 'Задача: собрать и испытать релейный модуль по перфоленте, корректируя детали по поздним замерам.'],
     E121: ['Три слоя мира', 'Задача: провести тележку через мост, лесную арку и каменный выход, укрепить стык и трос, закрепить конечный захват и сохранить раму.'],
     E057: ['Мяч и приёмник', 'Задача: доставить целый мяч в приёмный стакан, настроить стопор и тормоз, выровнять раму и закрепить стакан.'],
     E138: ['Посадка самолёта', 'Задача: безопасно посадить самолёт, выбрать съезд с полосы и охладить тормоза перед завершением руления.'],
@@ -10,7 +17,7 @@
     NG017: ['Подводные пробы', 'Задача: собрать две разные диагностические пробы и безопасно поднять их на борт, сохранив живую колонию.']
   };
   const exporting = new URLSearchParams(location.search).has('clear-export');
-  if (exporting) document.documentElement.classList.add('clear-export');
+  if (exporting) {document.documentElement.classList.add('clear-export');const css=document.createElement('link');css.rel='stylesheet';css.href='export-layout.css';document.head.append(css);}
 
   function enhance() {
     const stage = document.querySelector('.team-stage');
@@ -18,7 +25,7 @@
     const scene = stage.querySelector('svg.catalogue-scene');
     const graph = stage.querySelector('.action-mini');
     const metadata = descriptions[scene?.dataset.environment];
-    if (!scene || !graph || !metadata || !['E121','NG017','E057','E138','NG008'].includes(scene.dataset.environment) || !scene.dataset.renderer?.startsWith('object-')) return;
+    if (!scene || !graph || !metadata || !Object.hasOwn(descriptions,scene.dataset.environment) || !scene.dataset.renderer?.startsWith('object-')) return;
     stage.dataset.clearLayout = 'true';
     stage.prepend(graph);
     const legend = document.createElement('p');
@@ -35,8 +42,8 @@
     source.textContent = stage.querySelector('.team-context')?.textContent || 'Общая задача команды';
     const download = document.createElement('a');
     download.className = 'object-gif-link';
-    download.href = `object-stories/${scene.dataset.environment}/episode.gif`;
-    download.textContent = 'GIF · старт 1';
+    download.href = `${['GRAPH','GL023','E113','E044','NG007','E082-core','IN013'].includes(scene.dataset.environment)?'core-object-stories':'object-stories'}/${scene.dataset.environment}/episode.gif`;
+    download.textContent = 'Скачать GIF';
     download.setAttribute('download', '');
     description.append(title, text, source, download);
     stage.prepend(description);
