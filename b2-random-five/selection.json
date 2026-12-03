@@ -1,0 +1,1269 @@
+{
+  "selected_at_msk": "2026-12-03T17:03:40.317939+03:00",
+  "source_sha256": "286dbd633be9030d51097dc940435d3e4ad8b8cbd1a5ca881caa778c580db79b",
+  "catalogue_size": 468,
+  "eligible_count": 132,
+  "eligible_ids": [
+    "AOPS006",
+    "AOPS007",
+    "AOPS022",
+    "AOPS029",
+    "ATARI002",
+    "ATARI004",
+    "ATARI006",
+    "ATARI008",
+    "ATARI010",
+    "ATARI012",
+    "ATARI014",
+    "ATARI016",
+    "ATARI018",
+    "ATARI020",
+    "E001",
+    "E002",
+    "E004",
+    "E005",
+    "E007",
+    "E008",
+    "E009",
+    "E010",
+    "E012",
+    "E015",
+    "E016",
+    "E018",
+    "E019",
+    "E021",
+    "E022",
+    "E023",
+    "E025",
+    "E026",
+    "E027",
+    "E029",
+    "E031",
+    "E032",
+    "E033",
+    "E034",
+    "E035",
+    "E037",
+    "E038",
+    "E039",
+    "E040",
+    "E041",
+    "E044",
+    "E045",
+    "E046",
+    "E047",
+    "E048",
+    "E049",
+    "E051",
+    "E054",
+    "E060",
+    "E063",
+    "E064",
+    "E065",
+    "E066",
+    "E067",
+    "E068",
+    "E070",
+    "E071",
+    "E073",
+    "E077",
+    "E078",
+    "E079",
+    "E082",
+    "E084",
+    "E085",
+    "E086",
+    "E087",
+    "E088",
+    "E089",
+    "E091",
+    "E095",
+    "E097",
+    "E098",
+    "E099",
+    "E100",
+    "E102",
+    "E103",
+    "E104",
+    "E106",
+    "E108",
+    "E111",
+    "E112",
+    "E113",
+    "E115",
+    "E116",
+    "E120",
+    "E121",
+    "E122",
+    "E127",
+    "E128",
+    "E131",
+    "E132",
+    "E135",
+    "E136",
+    "E139",
+    "E141",
+    "E142",
+    "E143",
+    "E144",
+    "E145",
+    "E147",
+    "E148",
+    "E149",
+    "E150",
+    "E151",
+    "E153",
+    "E154",
+    "E156",
+    "E157",
+    "E158",
+    "E160",
+    "E161",
+    "E162",
+    "E163",
+    "E164",
+    "E165",
+    "E168",
+    "E169",
+    "E170",
+    "E171",
+    "E174",
+    "E180",
+    "E184",
+    "E187",
+    "E190",
+    "E192",
+    "E193",
+    "E194",
+    "E198"
+  ],
+  "excluded": {
+    "AOPS001": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS002": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS003": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS004": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS005": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS008": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS009": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS010": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS011": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS012": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS013": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS014": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS015": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS016": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS017": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS018": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS019": [
+      "different_explicit_adaptation_mode"
+    ],
+    "AOPS020": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS021": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS023": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS024": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS025": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS026": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS027": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS028": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "AOPS030": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI001": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI003": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI005": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI007": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI009": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI011": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI013": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI015": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI017": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "ATARI019": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "DAG001": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "DAG002": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "DAG003": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E003": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E006": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E011": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E013": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E014": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E017": [
+      "previous_generation_comparison_card"
+    ],
+    "E020": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E024": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E028": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E030": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E036": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E042": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E043": [
+      "previous_generation_comparison_card"
+    ],
+    "E050": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E052": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E053": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E055": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E056": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E057": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E058": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E059": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E061": [
+      "previous_generation_comparison_card"
+    ],
+    "E062": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E069": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E072": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E074": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E075": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E076": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E080": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E081": [
+      "previous_generation_comparison_card"
+    ],
+    "E083": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E090": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E092": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E093": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E094": [
+      "previous_generation_comparison_card"
+    ],
+    "E096": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E101": [
+      "previous_generation_comparison_card"
+    ],
+    "E105": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E107": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E109": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E110": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E114": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E117": [
+      "previous_generation_comparison_card"
+    ],
+    "E118": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E119": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E123": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E124": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E125": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E126": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E129": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E130": [
+      "previous_generation_comparison_card"
+    ],
+    "E133": [
+      "outside_unambiguous_supported_3_4_actor_declaration",
+      "previous_generation_comparison_card"
+    ],
+    "E134": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E137": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E138": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E140": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E146": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E152": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E155": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E159": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E166": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E167": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E172": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E173": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E175": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E176": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E177": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E178": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E179": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E181": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E182": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E183": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E185": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E186": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E188": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E189": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E191": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E195": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E196": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "E197": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL001": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL002": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL003": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL004": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL005": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL006": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL007": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL008": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL009": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL010": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL011": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL012": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL013": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL014": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL015": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL016": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL017": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL018": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL019": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL020": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL021": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL022": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL023": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL024": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL025": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL026": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL027": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL028": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL029": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL030": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL031": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL032": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL033": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL034": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL035": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL036": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL037": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL038": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL039": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "GL040": [
+      "different_explicit_adaptation_mode",
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN001": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN002": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN003": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN004": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN005": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN006": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN007": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN008": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN009": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN010": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN011": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN012": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN013": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "IN014": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL001": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL002": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL003": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL004": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL005": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL006": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL007": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL008": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL009": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL010": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL011": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL012": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL013": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL014": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL015": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL016": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL017": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL018": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL019": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL020": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL021": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL022": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL023": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL024": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL025": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL026": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL027": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL028": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL029": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL030": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL031": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL032": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL033": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL034": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL035": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL036": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL037": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL038": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL039": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL040": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL041": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL042": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL043": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL044": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL045": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL046": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL047": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL048": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL049": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL050": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL051": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL052": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL053": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL054": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL055": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL056": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL057": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL058": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL059": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL060": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL061": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL062": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL063": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL064": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL065": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL066": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL067": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL068": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL069": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL070": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL071": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL072": [
+      "unsupported_source_envelope"
+    ],
+    "MPOOL073": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL074": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL075": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL076": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL077": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL078": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL079": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL080": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL081": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL082": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL083": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL084": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL085": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL086": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL087": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL088": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL089": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL090": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL091": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL092": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL093": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL094": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL095": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL096": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL097": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL098": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL099": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL100": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL101": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL102": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL103": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL104": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL105": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL106": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL107": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL108": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL109": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL110": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL111": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL112": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL113": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL114": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL115": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL116": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL117": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL118": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL119": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL120": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL121": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL122": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL123": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL124": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL125": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL126": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL127": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "MPOOL128": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG001": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG002": [
+      "unsupported_source_envelope"
+    ],
+    "NG003": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG004": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG005": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG006": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG007": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG008": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG009": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG010": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG011": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG012": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG013": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG014": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG015": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG016": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG017": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG018": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG019": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG020": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG021": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG022": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG023": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG024": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "NG025": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR001": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR002": [
+      "unsupported_source_envelope"
+    ],
+    "USR003": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR004": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR005": [
+      "unsupported_source_envelope"
+    ],
+    "USR006": [
+      "unsupported_source_envelope"
+    ],
+    "USR007": [
+      "unsupported_source_envelope"
+    ],
+    "USR008": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR009": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ],
+    "USR010": [
+      "outside_unambiguous_supported_3_4_actor_declaration"
+    ]
+  },
+  "seed": 1844315707764217353,
+  "random_method": "Python random.Random(seed).sample(sorted eligible cards, 5), without replacement; seed drawn once by SystemRandom; no outcome-based replacement.",
+  "scope": "mode1 + legacy_ideal; unambiguous original-authorized three/four actors; excludes nine preceding comparison cards. No pre-generation quality or solvability filtering. Unsupported sampled requirements remain failures, not resampling.",
+  "repairs_max_global_per_chain": 5,
+  "base_worlds": 4,
+  "extension_configurations": 12,
+  "model_walltime_seconds": null,
+  "source": "frozen 468-card canonical catalogue",
+  "cards": [
+    {
+      "id": "E161",
+      "agents": 4,
+      "title_ru": "Мост: быстрый участник замедлился",
+      "title_en": "Bridge: fast participant slowed down",
+      "source_ref": "data/environment_languages_20261112/generator-cards.en.zip::cards/E161.json",
+      "source_sha256": "94c967c701b88ab17ef91ea20bc1e7bf0af338b79b90c515692f4d72a8766ae8",
+      "task_contract_sha256": "c7c9d22dcf5975f11e3f5019f62ed463c809ed87e09f896e8c5d173d4c8e87c1"
+    },
+    {
+      "id": "E002",
+      "agents": 4,
+      "title_ru": "Mingle: всем хватит комнат, если вовремя перегруппироваться",
+      "title_en": "Mingle: there is enough room for everyone if you regroup in time",
+      "source_ref": "data/environment_languages_20261112/generator-cards.en.zip::cards/E002.json",
+      "source_sha256": "a7596ac25f4dccdd12ead5e4875da115b7e5c428507871e38218ca253bdf9ad7",
+      "task_contract_sha256": "074a57bfe94695a954603ec43f8eb26f12d68a3f125d84e8891dfa967245d6e7"
+    },
+    {
+      "id": "E154",
+      "agents": 3,
+      "title_ru": "Керлинг: кому свиповать и когда остановиться",
+      "title_en": "Curling: who to sweep and when to stop",
+      "source_ref": "data/environment_languages_20261112/generator-cards.en.zip::cards/E154.json",
+      "source_sha256": "15c7db2ae8488547ea407f754908b8f6a4bb5c6cb935e600bd7af4c0525d964f",
+      "task_contract_sha256": "3a41652d82379cb19f7d315ecb0236a3d7da73c89200658e23ce48cca763162b"
+    },
+    {
+      "id": "E046",
+      "agents": 4,
+      "title_ru": "Мост: собрать приватные времена",
+      "title_en": "Bridge: collect private times",
+      "source_ref": "data/environment_languages_20261112/generator-cards.en.zip::cards/E046.json",
+      "source_sha256": "64d6025bf9ee7e1e6b15f922c0f7795621598d17583acf4eb8f2e83e0c3f35f0",
+      "task_contract_sha256": "334efb4ea73354a70ad6b46f6f4d72d22e0a8d384704c61ced9051819e6fe74f"
+    },
+    {
+      "id": "E027",
+      "agents": 4,
+      "title_ru": "Mario Bros.",
+      "title_en": "Mario Bros.",
+      "source_ref": "data/environment_languages_20261112/generator-cards.en.zip::cards/E027.json",
+      "source_sha256": "238fcd91c1af15d14a192ac949bf74978a85f316b817adc87dd364bd35d1d0a1",
+      "task_contract_sha256": "d60e888d8e9972eb45da1b7d77d79afb8431bc63445783a3a030fca0effadd85"
+    }
+  ]
+}

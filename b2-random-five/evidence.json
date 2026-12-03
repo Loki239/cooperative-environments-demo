@@ -1,0 +1,509 @@
+{
+  "syntax": {
+    "model_calls": 0,
+    "mutation": false,
+    "scope": "Python expression parsing only; does not replace compiler or admission",
+    "rows": [
+      {
+        "id": "E161",
+        "revision": "r0",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 411,
+            "length": 411
+          },
+          {
+            "path": "$/base/actions/4/effects/5/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 232,
+            "length": 232
+          },
+          {
+            "path": "$/base/actions/5/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 521,
+            "length": 521
+          },
+          {
+            "path": "$/base/actions/6/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 517,
+            "length": 517
+          },
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 515,
+            "length": 515
+          }
+        ]
+      },
+      {
+        "id": "E161",
+        "revision": "r1",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/effects/5/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 232,
+            "length": 232
+          },
+          {
+            "path": "$/base/actions/5/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 521,
+            "length": 521
+          },
+          {
+            "path": "$/base/actions/6/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 517,
+            "length": 517
+          },
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 514,
+            "length": 514
+          }
+        ]
+      },
+      {
+        "id": "E161",
+        "revision": "r2",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/effects/5/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 195,
+            "length": 195
+          },
+          {
+            "path": "$/base/actions/5/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 521,
+            "length": 521
+          },
+          {
+            "path": "$/base/actions/6/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 517,
+            "length": 517
+          },
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 514,
+            "length": 514
+          }
+        ]
+      },
+      {
+        "id": "E161",
+        "revision": "r3",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/5/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 521,
+            "length": 521
+          },
+          {
+            "path": "$/base/actions/6/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 517,
+            "length": 517
+          },
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 514,
+            "length": 514
+          }
+        ]
+      },
+      {
+        "id": "E161",
+        "revision": "r4",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/6/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 517,
+            "length": 517
+          },
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 514,
+            "length": 514
+          }
+        ]
+      },
+      {
+        "id": "E161",
+        "revision": "r5",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/7/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 442,
+            "length": 442
+          },
+          {
+            "path": "$/extension/new_actions/4/effects/0/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 514,
+            "length": 514
+          }
+        ]
+      },
+      {
+        "id": "E002",
+        "revision": "r0",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/2/effects/1/expression",
+            "error": "invalid syntax",
+            "offset": 478,
+            "length": 2910
+          },
+          {
+            "path": "$/base/actions/2/effects/2/expression",
+            "error": "invalid syntax",
+            "offset": 497,
+            "length": 1011
+          },
+          {
+            "path": "$/base/actions/2/effects/3/expression",
+            "error": "invalid syntax",
+            "offset": 466,
+            "length": 955
+          }
+        ]
+      },
+      {
+        "id": "E002",
+        "revision": "r1",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/2/effects/1/expression",
+            "error": "invalid syntax",
+            "offset": 360,
+            "length": 2201
+          },
+          {
+            "path": "$/base/actions/2/effects/2/expression",
+            "error": "invalid syntax",
+            "offset": 497,
+            "length": 1011
+          },
+          {
+            "path": "$/base/actions/2/effects/3/expression",
+            "error": "invalid syntax",
+            "offset": 466,
+            "length": 955
+          }
+        ]
+      },
+      {
+        "id": "E002",
+        "revision": "r2",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/2/effects/2/expression",
+            "error": "invalid syntax",
+            "offset": 497,
+            "length": 1011
+          },
+          {
+            "path": "$/base/actions/2/effects/3/expression",
+            "error": "invalid syntax",
+            "offset": 466,
+            "length": 955
+          }
+        ]
+      },
+      {
+        "id": "E002",
+        "revision": "r3",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/2/effects/3/expression",
+            "error": "invalid syntax",
+            "offset": 466,
+            "length": 955
+          }
+        ]
+      },
+      {
+        "id": "E002",
+        "revision": "r4",
+        "syntax_errors": []
+      },
+      {
+        "id": "E046",
+        "revision": "r0",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/guard",
+            "error": "unexpected EOF while parsing",
+            "offset": 317,
+            "length": 317
+          },
+          {
+            "path": "$/base/actions/4/effects/1/expression",
+            "error": "unmatched ')'",
+            "offset": 358,
+            "length": 358
+          }
+        ]
+      },
+      {
+        "id": "E046",
+        "revision": "r1",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/effects/1/expression",
+            "error": "unmatched ')'",
+            "offset": 358,
+            "length": 358
+          }
+        ]
+      },
+      {
+        "id": "E046",
+        "revision": "r2",
+        "syntax_errors": []
+      },
+      {
+        "id": "E046",
+        "revision": "r3",
+        "syntax_errors": []
+      },
+      {
+        "id": "E046",
+        "revision": "r4",
+        "syntax_errors": [
+          {
+            "path": "$/base/actions/4/effects/1/expression",
+            "error": "unexpected EOF while parsing",
+            "offset": 327,
+            "length": 327
+          }
+        ]
+      },
+      {
+        "id": "E046",
+        "revision": "r5",
+        "syntax_errors": []
+      }
+    ]
+  },
+  "wait_probe": {
+    "source_id": "E027",
+    "revision": "r1",
+    "world_hash": "9aea11bf6e547aa54883b55befa141e530aeda86d2e065fb3cabfa1bfeff04a3",
+    "model_calls": 0,
+    "purpose": "Independent diagnostic; does not replace CPU or semantic verdict",
+    "prefix": [
+      {
+        "actions": {
+          "LowerA": {
+            "id": "wait",
+            "args": {}
+          },
+          "UpperA": {
+            "id": "ApproachA",
+            "args": {}
+          },
+          "LowerB": {
+            "id": "wait",
+            "args": {}
+          },
+          "UpperB": {
+            "id": "wait",
+            "args": {}
+          }
+        },
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "round": 1
+      },
+      {
+        "actions": {
+          "LowerA": {
+            "id": "FlipA",
+            "args": {}
+          },
+          "UpperA": {
+            "id": "wait",
+            "args": {}
+          },
+          "LowerB": {
+            "id": "wait",
+            "args": {}
+          },
+          "UpperB": {
+            "id": "wait",
+            "args": {}
+          }
+        },
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "round": 2
+      }
+    ],
+    "before": {
+      "state": {
+        "enemyA": "flipped",
+        "windowA": 3,
+        "highAPos": "launchPad",
+        "enemyB": "standing",
+        "windowB": 0,
+        "highBPos": "upperHome",
+        "routeCauseA": "stairs",
+        "routeReadA": "stairs",
+        "routeCauseB": "near",
+        "routeReadB": "unknown",
+        "baseDone": false,
+        "enemyC": "standing",
+        "windowC": 0,
+        "pestCause": "winged",
+        "pestRead": "unknown",
+        "cMode": "none",
+        "enemyD": "standing",
+        "windowD": 0,
+        "routeCauseD": "catwalk",
+        "routeReadD": "unknown",
+        "dPos": "upperHome",
+        "enemyE": "standing",
+        "windowE": 0,
+        "partnerCause": "UpperA",
+        "partnerRead": "unknown",
+        "assignedE": "none"
+      },
+      "round": 2,
+      "spec_hash": "9aea11bf6e547aa54883b55befa141e530aeda86d2e065fb3cabfa1bfeff04a3"
+    },
+    "waits": [
+      {
+        "round": 3,
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "enemyA": "flipped",
+        "windowA": 3
+      },
+      {
+        "round": 4,
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "enemyA": "flipped",
+        "windowA": 3
+      },
+      {
+        "round": 5,
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "enemyA": "flipped",
+        "windowA": 3
+      },
+      {
+        "round": 6,
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "enemyA": "flipped",
+        "windowA": 3
+      },
+      {
+        "round": 7,
+        "result": {
+          "ok": true,
+          "success": false
+        },
+        "enemyA": "flipped",
+        "windowA": 3
+      }
+    ],
+    "after": {
+      "state": {
+        "enemyA": "flipped",
+        "windowA": 3,
+        "highAPos": "launchPad",
+        "enemyB": "standing",
+        "windowB": 0,
+        "highBPos": "upperHome",
+        "routeCauseA": "stairs",
+        "routeReadA": "stairs",
+        "routeCauseB": "near",
+        "routeReadB": "unknown",
+        "baseDone": false,
+        "enemyC": "standing",
+        "windowC": 0,
+        "pestCause": "winged",
+        "pestRead": "unknown",
+        "cMode": "none",
+        "enemyD": "standing",
+        "windowD": 0,
+        "routeCauseD": "catwalk",
+        "routeReadD": "unknown",
+        "dPos": "upperHome",
+        "enemyE": "standing",
+        "windowE": 0,
+        "partnerCause": "UpperA",
+        "partnerRead": "unknown",
+        "assignedE": "none"
+      },
+      "round": 7,
+      "spec_hash": "9aea11bf6e547aa54883b55befa141e530aeda86d2e065fb3cabfa1bfeff04a3"
+    },
+    "state_unchanged": true,
+    "kernel_limitation": "Built-in all-wait increments round but leaves all declared state unchanged. Guards/effects use declared state, not the public round counter."
+  },
+  "unknown_is_not_failure": true,
+  "raw_generation_logs": "Preserved locally; not embedded in this public page."
+}
