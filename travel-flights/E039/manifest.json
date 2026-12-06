@@ -1,0 +1,72 @@
+{
+  "version": "travel-render-manifest-v1",
+  "record_selector": "E039-r1-case02",
+  "input": {
+    "name": "E039-r1-case02.json",
+    "sha256": "4ea7f4dac36aa238a85984512caf6b969c0e225f0265c6742f73a6608a3df8cc"
+  },
+  "source": {
+    "series": "travel5_sol_a_20261206",
+    "card_id": "E039",
+    "revision": 1,
+    "artifact": "chains/E039/r1/check.json",
+    "check_sha256": "8096f14ce8ce266df9ab69a78df018ffbcae669a7abd97a0036c0a8b990b05cc",
+    "world_hash": "a0685f4b00083a1dabe197726a205af141c73be6a7298598eaf0c1da1f004089",
+    "certificate_hash": "bb81c1ee86fae4f30bac6bf05175bad20f22a68dc24be8ef8481b5826f7a77c7",
+    "policy_hash": "71d25da41efe55290d69a294ac1c58baba06259e07b28479f348c5c890baa7c4",
+    "raw_response_sha256": "0afc2ffe6cd1c542052c96ec8fa94f69b9a0034300d754849a58df889adbd80f",
+    "generator_response_id": "resp_07c59fa109250645016b15b8de1f7487d2892f18945cc91a0f",
+    "runtime_source_sha256": {
+      "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+      "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+      "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+      "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+      "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+      "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+      "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+    },
+    "origin": "CPU_TEAM_saved_lawful_policy_replay",
+    "model_gameplay": false,
+    "messages_recorded": false,
+    "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+    "note": "Ideal shared observations are not recorded sends/deliveries. No dialogue is synthesized."
+  },
+  "recorded_outcome": {
+    "success": true,
+    "rounds": 5,
+    "horizon": 5,
+    "final_state_hash": "b27c083c89ca18b6bf46387680aaefebe98ea638014c3e0bbe9321b605e0a57f"
+  },
+  "presentation": {
+    "width": 1280,
+    "height": 900,
+    "style": "approved-wide-object-stories",
+    "observation_scope": "ideal_TEAM_union",
+    "messages": 0
+  },
+  "runtime_sha256": {
+    "README.md": "95e1955961577546a0027a273936a9c3c58d08a79a4b539b4f24a2aeddfd0500",
+    "assets/communication-scene.js": "0a2afbe151a3fd271f97d9e791ecfae8d548fa0cde0b4b95daf423e2703c79b9",
+    "assets/scene.css": "0ca05ed3b46e68270bcd7b6c791d43e325391a04de83252668d689686286a16c",
+    "assets/scene.js": "09a4d5f4a118409982129c626a676fcb0207de15994a02e7ffa4dca9920187a0",
+    "cards/E039.md": "236b25e8b8bf9ab8dedebd0b4deff88717080f1527590eea39cd957eab4a716e",
+    "cards/E112.md": "b924eb713b4e2d60e7c55d260dea2ba2267ccc8fb701e3b13ddde4b603b61323",
+    "cards/E115.md": "dd7a7af303edc29565adbeb2b97cb89eacc562e9ae47bbaf28b5ce0ad382cef5",
+    "environment-card.md": "7decebaed7c7c0d026139418bb117078e4e3b7028d66dbc7998e56ec9915c960",
+    "export_episode.py": "b2f710ed24838d33712aef7855b20d79e9d63834527fd3f97d25cd6cb8dcc4ee",
+    "index.html": "d6f99e1a6dea673c9bde0dbde9387f4f98de7fe5a597ff1c7e3abb4ff181a7c5",
+    "render.py": "13bdc9d4a52c97bb48c13b0f8282d7933ef22e4777738699ac5fbc9775cbe091",
+    "requirements.txt": "4c7bab8d97202ccb00679503350f1cb33366ff156b46a04b4d2615c9c7499894",
+    "scene.html": "1149c7ddd24bde4112fd15086cf2394423ea8bde6854968ef85586a74070bdc3"
+  },
+  "generated_sha256": {
+    "assets/communication-scene.js": "0a2afbe151a3fd271f97d9e791ecfae8d548fa0cde0b4b95daf423e2703c79b9",
+    "assets/scene.css": "0ca05ed3b46e68270bcd7b6c791d43e325391a04de83252668d689686286a16c",
+    "assets/scene.js": "09a4d5f4a118409982129c626a676fcb0207de15994a02e7ffa4dca9920187a0",
+    "episode-data.js": "48a1a6953bfd7a33e63aae8daf85b50d0ea58884416c8d59942272fbdb9fd190",
+    "episode.json": "eb818268842f62389322c5df84831488c37308fef92b5da02d80ccbbdebffb45",
+    "index.html": "d6f99e1a6dea673c9bde0dbde9387f4f98de7fe5a597ff1c7e3abb4ff181a7c5",
+    "input-record.json": "4ea7f4dac36aa238a85984512caf6b969c0e225f0265c6742f73a6608a3df8cc",
+    "scene.html": "1149c7ddd24bde4112fd15086cf2394423ea8bde6854968ef85586a74070bdc3"
+  }
+}

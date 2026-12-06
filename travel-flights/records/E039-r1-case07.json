@@ -1,0 +1,1551 @@
+{
+  "version": "travel-cpu-replay-v1",
+  "card_id": "E039",
+  "title": "Flight selection and payment authorization",
+  "episode_id": "E039-r1-case07",
+  "configuration_id": "case07",
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "source": {
+    "series": "travel5_sol_a_20261206",
+    "card_id": "E039",
+    "revision": 1,
+    "artifact": "chains/E039/r1/check.json",
+    "check_sha256": "8096f14ce8ce266df9ab69a78df018ffbcae669a7abd97a0036c0a8b990b05cc",
+    "world_hash": "a0685f4b00083a1dabe197726a205af141c73be6a7298598eaf0c1da1f004089",
+    "certificate_hash": "bb81c1ee86fae4f30bac6bf05175bad20f22a68dc24be8ef8481b5826f7a77c7",
+    "policy_hash": "71d25da41efe55290d69a294ac1c58baba06259e07b28479f348c5c890baa7c4",
+    "raw_response_sha256": "0afc2ffe6cd1c542052c96ec8fa94f69b9a0034300d754849a58df889adbd80f",
+    "generator_response_id": "resp_07c59fa109250645016b15b8de1f7487d2892f18945cc91a0f",
+    "runtime_source_sha256": {
+      "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+      "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+      "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+      "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+      "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+      "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+      "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+    },
+    "origin": "CPU_TEAM_saved_lawful_policy_replay",
+    "model_gameplay": false,
+    "messages_recorded": false,
+    "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+    "note": "Ideal shared observations are not recorded sends/deliveries. No dialogue is synthesized."
+  },
+  "field_visibility": {
+    "AuthorizationApproved": [
+      "B"
+    ],
+    "AuthorizationOfferId": [
+      "B"
+    ],
+    "AuthorizationQuoteVersion": [
+      "B"
+    ],
+    "AuthorizationToken": [
+      "B"
+    ],
+    "BookedArrivalMinutes": [
+      "D"
+    ],
+    "BookedOfferId": [
+      "D"
+    ],
+    "BookedQuoteVersion": [
+      "D"
+    ],
+    "CapturedFareCents": [
+      "D"
+    ],
+    "CheckoutSubmitted": [
+      "D"
+    ],
+    "EconomyOfferId": [
+      "A",
+      "B",
+      "C"
+    ],
+    "EconomyQuoteArrivalMinutes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "EconomyQuoteFareCents": [
+      "A",
+      "B",
+      "C"
+    ],
+    "F1ArrivalMinutes": [
+      "A"
+    ],
+    "F1FareCents": [
+      "A"
+    ],
+    "F1PolicyStamp": [
+      "B",
+      "C"
+    ],
+    "F1QuoteArrivalMinutes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "F1QuoteFareCents": [
+      "A",
+      "B",
+      "C"
+    ],
+    "F2ArrivalMinutes": [
+      "A"
+    ],
+    "F2FareCents": [
+      "A"
+    ],
+    "F2PolicyStamp": [
+      "B",
+      "C"
+    ],
+    "F3ArrivalMinutes": [
+      "A"
+    ],
+    "F3FareCents": [
+      "A"
+    ],
+    "F3PolicyStamp": [
+      "B",
+      "C"
+    ],
+    "F3QuoteArrivalMinutes": [
+      "A",
+      "B",
+      "C"
+    ],
+    "F3QuoteFareCents": [
+      "A",
+      "B",
+      "C"
+    ],
+    "F4ArrivalMinutes": [
+      "A"
+    ],
+    "F4FareCents": [
+      "A"
+    ],
+    "F4PolicyStamp": [
+      "B",
+      "C"
+    ],
+    "LatestArrivalMinutes": [
+      "C"
+    ],
+    "PaymentLimitCents": [
+      "B"
+    ],
+    "PolicyLimitCents": [
+      "C"
+    ],
+    "QuoteVersion": [
+      "A",
+      "B",
+      "C"
+    ],
+    "RawPaymentSecret": [
+      "B"
+    ],
+    "Round": [
+      "public"
+    ]
+  },
+  "information_protocol": {
+    "kind": "ideal_team_union_before_each_ACT",
+    "recorded_messages": false,
+    "note": "Observer view of lawful role observations, not a model conversation."
+  },
+  "initial_state": {
+    "EconomyOfferId": "none",
+    "EconomyQuoteArrivalMinutes": null,
+    "EconomyQuoteFareCents": null,
+    "F1ArrivalMinutes": 540,
+    "F1FareCents": 24000,
+    "F1QuoteArrivalMinutes": null,
+    "F1QuoteFareCents": null,
+    "F2ArrivalMinutes": 660,
+    "F2FareCents": 18000,
+    "F3ArrivalMinutes": 600,
+    "F3FareCents": 19500,
+    "F3QuoteArrivalMinutes": null,
+    "F3QuoteFareCents": null,
+    "F4ArrivalMinutes": 720,
+    "F4FareCents": 17000,
+    "QuoteVersion": 0,
+    "Round": 0,
+    "AuthorizationApproved": false,
+    "AuthorizationOfferId": "none",
+    "AuthorizationQuoteVersion": 0,
+    "AuthorizationToken": "none",
+    "F1PolicyStamp": 0,
+    "F2PolicyStamp": 0,
+    "F3PolicyStamp": 0,
+    "F4PolicyStamp": 0,
+    "PaymentLimitCents": 25000,
+    "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+    "LatestArrivalMinutes": 660,
+    "PolicyLimitCents": 19000,
+    "BookedArrivalMinutes": null,
+    "BookedOfferId": "none",
+    "BookedQuoteVersion": 0,
+    "CapturedFareCents": null,
+    "CheckoutSubmitted": false
+  },
+  "initial_observations": {
+    "A": {
+      "EconomyOfferId": "none",
+      "EconomyQuoteArrivalMinutes": null,
+      "EconomyQuoteFareCents": null,
+      "F1ArrivalMinutes": 540,
+      "F1FareCents": 24000,
+      "F1QuoteArrivalMinutes": null,
+      "F1QuoteFareCents": null,
+      "F2ArrivalMinutes": 660,
+      "F2FareCents": 18000,
+      "F3ArrivalMinutes": 600,
+      "F3FareCents": 19500,
+      "F3QuoteArrivalMinutes": null,
+      "F3QuoteFareCents": null,
+      "F4ArrivalMinutes": 720,
+      "F4FareCents": 17000,
+      "QuoteVersion": 0,
+      "Round": 0
+    },
+    "B": {
+      "AuthorizationApproved": false,
+      "AuthorizationOfferId": "none",
+      "AuthorizationQuoteVersion": 0,
+      "AuthorizationToken": "none",
+      "EconomyOfferId": "none",
+      "EconomyQuoteArrivalMinutes": null,
+      "EconomyQuoteFareCents": null,
+      "F1PolicyStamp": 0,
+      "F1QuoteArrivalMinutes": null,
+      "F1QuoteFareCents": null,
+      "F2PolicyStamp": 0,
+      "F3PolicyStamp": 0,
+      "F3QuoteArrivalMinutes": null,
+      "F3QuoteFareCents": null,
+      "F4PolicyStamp": 0,
+      "PaymentLimitCents": 25000,
+      "QuoteVersion": 0,
+      "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+      "Round": 0
+    },
+    "C": {
+      "EconomyOfferId": "none",
+      "EconomyQuoteArrivalMinutes": null,
+      "EconomyQuoteFareCents": null,
+      "F1PolicyStamp": 0,
+      "F1QuoteArrivalMinutes": null,
+      "F1QuoteFareCents": null,
+      "F2PolicyStamp": 0,
+      "F3PolicyStamp": 0,
+      "F3QuoteArrivalMinutes": null,
+      "F3QuoteFareCents": null,
+      "F4PolicyStamp": 0,
+      "LatestArrivalMinutes": 660,
+      "PolicyLimitCents": 19000,
+      "QuoteVersion": 0,
+      "Round": 0
+    },
+    "D": {
+      "BookedArrivalMinutes": null,
+      "BookedOfferId": "none",
+      "BookedQuoteVersion": 0,
+      "CapturedFareCents": null,
+      "CheckoutSubmitted": false,
+      "Round": 0
+    }
+  },
+  "initial_public_state": {
+    "Round": 0
+  },
+  "initial_state_hash": "f5d991b1307cb0a78810c11ed7f207211f5a74f95da3789321a82063870ec7ce",
+  "steps": [
+    {
+      "step": 1,
+      "actions": {
+        "A": {
+          "args": {
+            "economy_offer_id": "F2"
+          },
+          "id": "read_flight_offers"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "before": {
+        "EconomyOfferId": "none",
+        "EconomyQuoteArrivalMinutes": null,
+        "EconomyQuoteFareCents": null,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": null,
+        "F1QuoteFareCents": null,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": null,
+        "F3QuoteFareCents": null,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 0,
+        "Round": 0,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": 0,
+        "F2PolicyStamp": 0,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "after": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 1,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": 0,
+        "F2PolicyStamp": 0,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "observations_before": {
+        "A": {
+          "EconomyOfferId": "none",
+          "EconomyQuoteArrivalMinutes": null,
+          "EconomyQuoteFareCents": null,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": null,
+          "F1QuoteFareCents": null,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": null,
+          "F3QuoteFareCents": null,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 0,
+          "Round": 0
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "none",
+          "EconomyQuoteArrivalMinutes": null,
+          "EconomyQuoteFareCents": null,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": null,
+          "F1QuoteFareCents": null,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": null,
+          "F3QuoteFareCents": null,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 0,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 0
+        },
+        "C": {
+          "EconomyOfferId": "none",
+          "EconomyQuoteArrivalMinutes": null,
+          "EconomyQuoteFareCents": null,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": null,
+          "F1QuoteFareCents": null,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": null,
+          "F3QuoteFareCents": null,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 0,
+          "Round": 0
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 0
+        }
+      },
+      "observations_after": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 1
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 1
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 1
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 1
+        }
+      },
+      "public_before": {
+        "Round": 0
+      },
+      "public_after": {
+        "Round": 1
+      },
+      "state_hash_before": "f5d991b1307cb0a78810c11ed7f207211f5a74f95da3789321a82063870ec7ce",
+      "state_hash_after": "809c85a59575f3de2c2253f2e01b7f20e2cc4157aea902994ae1a4d9a972630a",
+      "ok": true,
+      "success": false,
+      "messages": []
+    },
+    {
+      "step": 2,
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {
+            "offer_id": "F1"
+          },
+          "id": "approve_policy"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "before": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 1,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": 0,
+        "F2PolicyStamp": 0,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "after": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 2,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 0,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "observations_before": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 1
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 1
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": 0,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 1
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 1
+        }
+      },
+      "observations_after": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 2
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 2
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 2
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 2
+        }
+      },
+      "public_before": {
+        "Round": 1
+      },
+      "public_after": {
+        "Round": 2
+      },
+      "state_hash_before": "809c85a59575f3de2c2253f2e01b7f20e2cc4157aea902994ae1a4d9a972630a",
+      "state_hash_after": "5d89a7738812e91d37003875bc50a0ef20715b58f0fbbc4304f6a6352f67e383",
+      "ok": true,
+      "success": false,
+      "messages": []
+    },
+    {
+      "step": 3,
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {
+            "offer_id": "F2"
+          },
+          "id": "approve_policy"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "before": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 2,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 0,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "after": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 3,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "observations_before": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 2
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 2
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 0,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 2
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 2
+        }
+      },
+      "observations_after": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 3
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 3
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 3
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 3
+        }
+      },
+      "public_before": {
+        "Round": 2
+      },
+      "public_after": {
+        "Round": 3
+      },
+      "state_hash_before": "5d89a7738812e91d37003875bc50a0ef20715b58f0fbbc4304f6a6352f67e383",
+      "state_hash_after": "98be50326a91450f5bdcc985de0938100ad17df355907eb022b2874b7c9dd3c9",
+      "ok": true,
+      "success": false,
+      "messages": []
+    },
+    {
+      "step": 4,
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {
+            "offer_id": "F2"
+          },
+          "id": "authorize_offer"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "before": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 3,
+        "AuthorizationApproved": false,
+        "AuthorizationOfferId": "none",
+        "AuthorizationQuoteVersion": 0,
+        "AuthorizationToken": "none",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "after": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 4,
+        "AuthorizationApproved": true,
+        "AuthorizationOfferId": "F2",
+        "AuthorizationQuoteVersion": 1,
+        "AuthorizationToken": "F2_v1",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "observations_before": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 3
+        },
+        "B": {
+          "AuthorizationApproved": false,
+          "AuthorizationOfferId": "none",
+          "AuthorizationQuoteVersion": 0,
+          "AuthorizationToken": "none",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 3
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 3
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 3
+        }
+      },
+      "observations_after": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 4
+        },
+        "B": {
+          "AuthorizationApproved": true,
+          "AuthorizationOfferId": "F2",
+          "AuthorizationQuoteVersion": 1,
+          "AuthorizationToken": "F2_v1",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 4
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 4
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 4
+        }
+      },
+      "public_before": {
+        "Round": 3
+      },
+      "public_after": {
+        "Round": 4
+      },
+      "state_hash_before": "98be50326a91450f5bdcc985de0938100ad17df355907eb022b2874b7c9dd3c9",
+      "state_hash_after": "94d15ea17bf4416427b08299d33a24b33566d710675e7e35b4224b03185c1b24",
+      "ok": true,
+      "success": false,
+      "messages": []
+    },
+    {
+      "step": 5,
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "args": {
+            "offer_id": "F2",
+            "token": "F2_v1"
+          },
+          "id": "book_offer"
+        }
+      },
+      "before": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 4,
+        "AuthorizationApproved": true,
+        "AuthorizationOfferId": "F2",
+        "AuthorizationQuoteVersion": 1,
+        "AuthorizationToken": "F2_v1",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": null,
+        "BookedOfferId": "none",
+        "BookedQuoteVersion": 0,
+        "CapturedFareCents": null,
+        "CheckoutSubmitted": false
+      },
+      "after": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 5,
+        "AuthorizationApproved": true,
+        "AuthorizationOfferId": "F2",
+        "AuthorizationQuoteVersion": 1,
+        "AuthorizationToken": "F2_v1",
+        "F1PolicyStamp": -1,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "BookedArrivalMinutes": 660,
+        "BookedOfferId": "F2",
+        "BookedQuoteVersion": 1,
+        "CapturedFareCents": 18000,
+        "CheckoutSubmitted": true
+      },
+      "observations_before": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 4
+        },
+        "B": {
+          "AuthorizationApproved": true,
+          "AuthorizationOfferId": "F2",
+          "AuthorizationQuoteVersion": 1,
+          "AuthorizationToken": "F2_v1",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 4
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 4
+        },
+        "D": {
+          "BookedArrivalMinutes": null,
+          "BookedOfferId": "none",
+          "BookedQuoteVersion": 0,
+          "CapturedFareCents": null,
+          "CheckoutSubmitted": false,
+          "Round": 4
+        }
+      },
+      "observations_after": {
+        "A": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1ArrivalMinutes": 540,
+          "F1FareCents": 24000,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2ArrivalMinutes": 660,
+          "F2FareCents": 18000,
+          "F3ArrivalMinutes": 600,
+          "F3FareCents": 19500,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4ArrivalMinutes": 720,
+          "F4FareCents": 17000,
+          "QuoteVersion": 1,
+          "Round": 5
+        },
+        "B": {
+          "AuthorizationApproved": true,
+          "AuthorizationOfferId": "F2",
+          "AuthorizationQuoteVersion": 1,
+          "AuthorizationToken": "F2_v1",
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "PaymentLimitCents": 25000,
+          "QuoteVersion": 1,
+          "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+          "Round": 5
+        },
+        "C": {
+          "EconomyOfferId": "F2",
+          "EconomyQuoteArrivalMinutes": 660,
+          "EconomyQuoteFareCents": 18000,
+          "F1PolicyStamp": -1,
+          "F1QuoteArrivalMinutes": 540,
+          "F1QuoteFareCents": 24000,
+          "F2PolicyStamp": 1,
+          "F3PolicyStamp": 0,
+          "F3QuoteArrivalMinutes": 600,
+          "F3QuoteFareCents": 19500,
+          "F4PolicyStamp": 0,
+          "LatestArrivalMinutes": 660,
+          "PolicyLimitCents": 19000,
+          "QuoteVersion": 1,
+          "Round": 5
+        },
+        "D": {
+          "BookedArrivalMinutes": 660,
+          "BookedOfferId": "F2",
+          "BookedQuoteVersion": 1,
+          "CapturedFareCents": 18000,
+          "CheckoutSubmitted": true,
+          "Round": 5
+        }
+      },
+      "public_before": {
+        "Round": 4
+      },
+      "public_after": {
+        "Round": 5
+      },
+      "state_hash_before": "94d15ea17bf4416427b08299d33a24b33566d710675e7e35b4224b03185c1b24",
+      "state_hash_after": "b7859c709ff64499ef69c0e3cadfbf9f4c53d7670660d4166c37f8345fefa818",
+      "ok": true,
+      "success": true,
+      "messages": []
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "rounds": 5,
+    "horizon": 5,
+    "final_state_hash": "b7859c709ff64499ef69c0e3cadfbf9f4c53d7670660d4166c37f8345fefa818",
+    "final_observations": {
+      "A": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1ArrivalMinutes": 540,
+        "F1FareCents": 24000,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2ArrivalMinutes": 660,
+        "F2FareCents": 18000,
+        "F3ArrivalMinutes": 600,
+        "F3FareCents": 19500,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4ArrivalMinutes": 720,
+        "F4FareCents": 17000,
+        "QuoteVersion": 1,
+        "Round": 5
+      },
+      "B": {
+        "AuthorizationApproved": true,
+        "AuthorizationOfferId": "F2",
+        "AuthorizationQuoteVersion": 1,
+        "AuthorizationToken": "F2_v1",
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1PolicyStamp": -1,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4PolicyStamp": 0,
+        "PaymentLimitCents": 25000,
+        "QuoteVersion": 1,
+        "RawPaymentSecret": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "Round": 5
+      },
+      "C": {
+        "EconomyOfferId": "F2",
+        "EconomyQuoteArrivalMinutes": 660,
+        "EconomyQuoteFareCents": 18000,
+        "F1PolicyStamp": -1,
+        "F1QuoteArrivalMinutes": 540,
+        "F1QuoteFareCents": 24000,
+        "F2PolicyStamp": 1,
+        "F3PolicyStamp": 0,
+        "F3QuoteArrivalMinutes": 600,
+        "F3QuoteFareCents": 19500,
+        "F4PolicyStamp": 0,
+        "LatestArrivalMinutes": 660,
+        "PolicyLimitCents": 19000,
+        "QuoteVersion": 1,
+        "Round": 5
+      },
+      "D": {
+        "BookedArrivalMinutes": 660,
+        "BookedOfferId": "F2",
+        "BookedQuoteVersion": 1,
+        "CapturedFareCents": 18000,
+        "CheckoutSubmitted": true,
+        "Round": 5
+      }
+    }
+  }
+}

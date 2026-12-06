@@ -64,3 +64,7 @@
 ## Варианты оформления
 
 [Сравнить три стиля анимации](https://loki239.github.io/cooperative-environments-demo/styles/): один реальный CPU-фрагмент в техническом разрезе, объёмной сборке и крупных планах. Это пробы стиля; основное демо не меняется.
+
+## Travel-flight CPU replays — 6 December 2026
+
+The separate [`travel-flights/`](https://loki239.github.io/cooperative-environments-demo/travel-flights/) gallery contains accepted E039, E112 and E115 r1 examples. These are concrete replays of saved CPU TEAM strategies with ideal shared observations, not LLM gameplay or recorded message exchange. Each original certificate covers eight uniform cases and bounds the best silent strategy by 2/8. The gallery links to the source hashes, standalone renderer and selected records. Existing galleries and generation results are unchanged.

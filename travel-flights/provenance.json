@@ -1,0 +1,154 @@
+{
+  "version": "travel-flights-publication-v1",
+  "staged_at_msk": "2026-12-06T23:34:28.242816+03:00",
+  "original_research_repository": "multi-agent-communication-envs",
+  "original_series": "output/travel5_sol_a_20261206",
+  "renderer": "renderer/",
+  "episodes": [
+    {
+      "card": "E039",
+      "episode": "E039-r1-case02",
+      "alternate_episode": "E039-r1-case07",
+      "source": {
+        "series": "travel5_sol_a_20261206",
+        "card_id": "E039",
+        "revision": 1,
+        "artifact": "chains/E039/r1/check.json",
+        "check_sha256": "8096f14ce8ce266df9ab69a78df018ffbcae669a7abd97a0036c0a8b990b05cc",
+        "world_hash": "a0685f4b00083a1dabe197726a205af141c73be6a7298598eaf0c1da1f004089",
+        "certificate_hash": "bb81c1ee86fae4f30bac6bf05175bad20f22a68dc24be8ef8481b5826f7a77c7",
+        "policy_hash": "71d25da41efe55290d69a294ac1c58baba06259e07b28479f348c5c890baa7c4",
+        "raw_response_sha256": "0afc2ffe6cd1c542052c96ec8fa94f69b9a0034300d754849a58df889adbd80f",
+        "generator_response_id": "resp_07c59fa109250645016b15b8de1f7487d2892f18945cc91a0f",
+        "runtime_source_sha256": {
+          "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+          "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+          "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+          "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+          "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+          "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+          "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+        },
+        "origin": "CPU_TEAM_saved_lawful_policy_replay",
+        "model_gameplay": false,
+        "messages_recorded": false,
+        "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+        "note": "Ideal shared observations are not recorded sends/deliveries. No dialogue is synthesized."
+      },
+      "gif": {
+        "path": "E039/episode.gif",
+        "sha256": "3e6f55b6759c27cbcf32a74de9cb7f2154a1d40d1f7867d5cb057cb5dff2668f"
+      },
+      "input_record": {
+        "path": "E039/input-record.json",
+        "sha256": "4ea7f4dac36aa238a85984512caf6b969c0e225f0265c6742f73a6608a3df8cc"
+      },
+      "certificate_scope": {
+        "team_wins": 8,
+        "worlds": 8,
+        "no_text_success_upper_bound": 0.25,
+        "distribution": "uniform",
+        "admission": "accepted r1"
+      }
+    },
+    {
+      "card": "E112",
+      "episode": "E112-r1-case02",
+      "alternate_episode": "E112-r1-case01",
+      "source": {
+        "series": "travel5_sol_a_20261206",
+        "card_id": "E112",
+        "revision": 1,
+        "artifact": "chains/E112/r1/check.json",
+        "check_sha256": "1a2723717247f961b0d43493f2a8c0d1be750fbb0651ab2d12eafa54b7325488",
+        "world_hash": "96165612909585fc694bf813d2e51fec315f64a6ce826d1d8164ca05b2981acc",
+        "certificate_hash": "624e8d08ad3acae6acd883b5406549e447e1ad817c37bb2abcc0207685e426b1",
+        "policy_hash": "0f6b279e472309ae1d201cef6f79290b1b2cc710ac34e358984c42f9a81fe37c",
+        "raw_response_sha256": "8f713b3fdad19aa0870115a46d89fa83dd058e19e984803676ad79271755cb90",
+        "generator_response_id": "resp_00784d2dd1f99370016b15b935289487d2bb81a10561caf328",
+        "runtime_source_sha256": {
+          "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+          "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+          "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+          "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+          "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+          "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+          "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+        },
+        "origin": "CPU_TEAM_saved_lawful_policy_replay",
+        "model_gameplay": false,
+        "messages_recorded": false,
+        "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+        "note": "Ideal shared observations are not recorded sends/deliveries. No dialogue is synthesized."
+      },
+      "gif": {
+        "path": "E112/episode.gif",
+        "sha256": "7338d465a640c5c244d65b4d9d2a2a5587d235d1b6d3156e1d3b16016ad60882"
+      },
+      "input_record": {
+        "path": "E112/input-record.json",
+        "sha256": "153b68ac7bfc54e50f2a4e3d55199e0a433bf4c7f31b51da41080b9dcc1af22c"
+      },
+      "certificate_scope": {
+        "team_wins": 8,
+        "worlds": 8,
+        "no_text_success_upper_bound": 0.25,
+        "distribution": "uniform",
+        "admission": "accepted r1"
+      }
+    },
+    {
+      "card": "E115",
+      "episode": "E115-r1-case05",
+      "alternate_episode": "E115-r1-case08",
+      "source": {
+        "series": "travel5_sol_a_20261206",
+        "card_id": "E115",
+        "revision": 1,
+        "artifact": "chains/E115/r1/check.json",
+        "check_sha256": "06778757f280fb0374b76b4fb8d381f2377fc1abcf28c2a88acfd07cec7af5a4",
+        "world_hash": "78f82e8a856e4bc34adfc258d304270e22d34866bca022c7fc4dae3a691ed347",
+        "certificate_hash": "90ca36dd090bda5c095cc94bb0cea355a3c3da01ef847d9ad7566374cf61399a",
+        "policy_hash": "4da34ddbf9533ba25219665c4dd2b0819b1ab7c55ddcd35afb70cf3ef6e33720",
+        "raw_response_sha256": "7a1495c16f702a678e2d5aafb6cfcc9d1c48da6b222123c9c63134c77708a1ad",
+        "generator_response_id": "resp_03398b14b42a2aac016b15b891523887d2830a33b34f2a7752",
+        "runtime_source_sha256": {
+          "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+          "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+          "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+          "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+          "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+          "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+          "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+        },
+        "origin": "CPU_TEAM_saved_lawful_policy_replay",
+        "model_gameplay": false,
+        "messages_recorded": false,
+        "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+        "note": "Ideal shared observations are not recorded sends/deliveries. No dialogue is synthesized."
+      },
+      "gif": {
+        "path": "E115/episode.gif",
+        "sha256": "6d2c1748f40d2bc43b6aaea6acaec8740e533a18222f70daa3d323c492dadfa6"
+      },
+      "input_record": {
+        "path": "E115/input-record.json",
+        "sha256": "5fb9ac76f5f172db0058d5b5ad6acd946517a4eb79bf6d12f82366c1e70d258b"
+      },
+      "certificate_scope": {
+        "team_wins": 8,
+        "worlds": 8,
+        "no_text_success_upper_bound": 0.25,
+        "distribution": "uniform",
+        "admission": "accepted r1"
+      }
+    }
+  ],
+  "evidence_type": "Concrete execution of saved CPU TEAM strategies, not LLM gameplay.",
+  "information_protocol": "Lawful role observations are ideally shared before each ACT. No message events are recorded or fabricated.",
+  "presentation": "Object motions between recorded states are schematic illustrations. Endpoint states are replay-verified.",
+  "new_environment_generations": 0,
+  "new_policy_searches": 0,
+  "original_results_modified": false,
+  "privacy": "The source fixture contains an explicitly synthetic payment credential; the scene projection omits it. No actual payment credential or model prompt is published."
+}
