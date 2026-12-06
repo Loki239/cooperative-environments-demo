@@ -102,6 +102,20 @@ class GenerationDataIntegrityTests(unittest.TestCase):
             for artifact in node["prompt"]["artifacts"]:
                 self.assertEqual(artifact["status"], "cpu")
 
+    def test_model_colors_are_bound_to_actual_example_models(self):
+        models = {item["id"]: item for item in self.pipeline.get("models", [])}
+        self.assertEqual(models.get("sol", {}).get("providerId"), "gpt-6.2-sol")
+        self.assertEqual(models.get("astra", {}).get("providerId"), "gpt-6.2-astra")
+        self.assertNotEqual(models["sol"]["color"], models["astra"]["color"])
+        nodes = {node["id"]: node for node in self.pipeline["nodes"]}
+        for node_id in ("generator", "repair"):
+            self.assertEqual(nodes[node_id]["model"], "sol")
+        for node_id in ("critic", "timeout-review"):
+            self.assertEqual(nodes[node_id]["model"], "astra")
+        for node in nodes.values():
+            self.assertTrue(node["shortTitle"])
+            self.assertIn(node["model"], models)
+
     def test_source_conflict_has_terminal_branch_separate_from_waiting(self):
         nodes = {node["id"]: node for node in self.pipeline["nodes"]}
         self.assertIn("stopped", nodes)

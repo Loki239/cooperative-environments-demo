@@ -574,6 +574,25 @@ def export(research_root):
         {"from": "critic", "to": "stopped", "label": "Поддержано заявление о несовместимости", "kind": "waiting"},
         {"from": "repair", "to": "stopped", "label": "Исчерпаны пять ремонтов", "kind": "waiting"},
     ])
+    model_by_role = {"generator": "sol", "critic": "astra", "cpu": "cpu", "source": "system"}
+    models = [
+        {"id": "sol", "label": "Sol 6.2", "providerId": "gpt-6.2-sol", "color": "#2563eb", "fill": "#e8efff", "role": "Генерация и ремонт"},
+        {"id": "astra", "label": "Astra 6.2", "providerId": "gpt-6.2-astra", "color": "#9333ea", "fill": "#f2e7ff", "role": "Независимый критик"},
+        {"id": "cpu", "label": "CPU", "color": "#546478", "fill": "#edf1f5", "role": "Программные проверки"},
+        {"id": "system", "label": "Данные / статус", "color": "#687580", "fill": "#f8fafc", "role": "Вход и решения контроллера"},
+    ]
+    model_labels = {item["id"]: item["label"] for item in models}
+    short_titles = {
+        "source": "Исходная карточка", "generator": "Генерация среды", "team": "Стратегия команды",
+        "no-text": "Игра без сообщений", "critic": "Смысловая проверка", "source-behavior": "Показания и доступ",
+        "accepted": "Среда принята", "repair": "Исправление", "timeout-review": "Разбор таймаута",
+        "waiting": "Ожидание проверки", "stopped": "Цепочка остановлена",
+    }
+    for node in nodes:
+        node["model"] = "system" if node["id"] in {"source", "accepted", "waiting", "stopped"} else model_by_role[node["role"]]
+        node["modelLabel"] = model_labels[node["model"]]
+        node["shortTitle"] = short_titles[node["id"]]
+
     payload = {
         "title": "Как мы генерируем среды",
         "version": "B2-minimal-v2 · срез кода на 06.12.2026, 20:46 МСК",
@@ -586,6 +605,8 @@ def export(research_root):
             {"id": "critic", "title": "Независимый критик", "description": "Сверяет исходник, модель мира, план и проверяемые требования."},
             {"id": "cpu", "title": "Программа проверки", "description": "Выполняет стратегию и конечный поиск на CPU, сохраняет результаты и статус."},
         ],
+        "models": models,
+        "modelScope": "Цвета моделей относятся к реальным примерам Sol A: Sol 6.2 генерирует и исправляет, Astra 6.2 рецензирует. Выбор модели в другом запуске может отличаться.",
         "sourceSnapshots": source_snapshots,
         "nodes": nodes,
         "edges": edges,

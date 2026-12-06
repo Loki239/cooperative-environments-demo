@@ -88,6 +88,76 @@ class GenerationUiTests(unittest.TestCase):
         self.page.reload(wait_until="networkidle")
         self.assertEqual(self.page.locator('[aria-current="true"][data-stage-id]').get_attribute("data-stage-id"), first["id"])
 
+    def test_compact_graph_fits_desktop_viewport_with_details_on_right(self):
+        data = self.pipeline()
+        self.assertEqual(len(data["nodes"]), 11)
+        self.assertEqual(self.page.locator("#graph-canvas").count(), 1)
+        models = {model["id"]: model for model in data["models"]}
+        self.assertTrue({"sol", "astra", "cpu"}.issubset(models))
+        self.assertEqual(len(data["edges"]), 21)
+        for width, height in ((1280, 720), (1366, 768), (1440, 900)):
+            self.page.set_viewport_size({"width": width, "height": height})
+            self.page.goto(f"{self.base_url}/generation/", wait_until="networkidle")
+            self.page.wait_for_function("document.querySelectorAll('[data-stage-id]').length === 11")
+            metrics = self.page.evaluate("""() => {
+              const rect = (element) => {
+                const {top, right, bottom, left} = element.getBoundingClientRect();
+                return {top, right, bottom, left};
+              };
+              const map = document.querySelector('#pipeline-map');
+              const graph = document.querySelector('#graph-canvas');
+              const detail = document.querySelector('#details-panel');
+              return {
+                map: rect(map), graph: rect(graph), detail: rect(detail),
+                nodes: [...document.querySelectorAll('[data-stage-id]')].map(rect),
+                viewport: innerHeight
+              };
+            }""")
+            self.assertLessEqual(metrics["map"]["bottom"], height + 1)
+            self.assertLessEqual(metrics["graph"]["bottom"], height + 1)
+            self.assertGreaterEqual(metrics["detail"]["left"], metrics["map"]["right"] - 1)
+            self.assertEqual(self.page.locator("#graph-edge-layer path").count(), 21)
+            self.assertLessEqual(metrics["graph"]["left"], min(node["left"] for node in metrics["nodes"]) + 1)
+            self.assertGreaterEqual(metrics["graph"]["right"], max(node["right"] for node in metrics["nodes"]) - 1)
+            self.assertLessEqual(metrics["viewport"], height)
+            self.assertLessEqual(self.page.evaluate("document.documentElement.scrollHeight"), height + 1)
+            for node_rect in metrics["nodes"]:
+                self.assertGreaterEqual(node_rect["top"], metrics["graph"]["top"] - 1)
+                self.assertLessEqual(node_rect["bottom"], metrics["graph"]["bottom"] + 1)
+
+    def test_model_labels_and_colors_match_exported_metadata(self):
+        data = self.pipeline()
+        models = {model["id"]: model for model in data["models"]}
+        expected = {}
+        for model_id in ("sol", "astra", "cpu"):
+            model = models[model_id]
+            node = next(node for node in data["nodes"] if node.get("model") == model_id)
+            expected[model_id] = (node["id"], node["modelLabel"], model["color"])
+        self.assertEqual(len({entry[2].lower() for entry in expected.values()}), 3)
+        for model_id, (node_id, label, color) in expected.items():
+            button = self.page.locator(f'[data-stage-id="{node_id}"]')
+            self.assertIn(label, button.inner_text())
+            actual_color = button.evaluate("element => getComputedStyle(element).borderLeftColor")
+            values = tuple(int(color[index:index + 2], 16) for index in (1, 3, 5))
+            self.assertEqual(actual_color, f"rgb({values[0]}, {values[1]}, {values[2]})")
+
+    def test_graph_edges_redraw_after_viewport_resize(self):
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        self.page.goto(f"{self.base_url}/generation/", wait_until="networkidle")
+        self.page.wait_for_function("document.querySelectorAll('#graph-edge-layer path').length === 21")
+        before = self.page.locator("#graph-svg").get_attribute("viewBox")
+        self.page.set_viewport_size({"width": 1280, "height": 720})
+        self.page.wait_for_function(
+            """() => {
+              const svg = document.querySelector('#graph-svg');
+              const canvas = document.querySelector('#graph-canvas').getBoundingClientRect();
+              const box = svg.viewBox.baseVal;
+              return Math.abs(box.width - canvas.width) < 1 && Math.abs(box.height - canvas.height) < 1;
+            }"""
+        )
+        self.assertNotEqual(before, self.page.locator("#graph-svg").get_attribute("viewBox"))
+        self.assertEqual(self.page.locator("#graph-edge-layer path").count(), 21)
+
     def test_prompt_artifact_can_be_copied_and_downloaded_exactly(self):
         data = self.pipeline()
         node = next(node for node in data["nodes"] if node["role"] == "generator" and node.get("prompt", {}).get("artifacts"))
@@ -194,7 +264,7 @@ class GenerationUiTests(unittest.TestCase):
             else:
                 route.continue_()
 
-        self.page.route("**/generation/data/pipeline.json", interrupt_first_request)
+        self.page.route("**/generation/data/pipeline.json*", interrupt_first_request)
         self.page.reload(wait_until="networkidle")
         self.assertTrue(self.page.locator("#pipeline-error").is_visible())
         self.page.get_by_role("button", name="Загрузить снова").click()

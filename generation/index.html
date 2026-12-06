@@ -4,61 +4,72 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f9f8">
-  <meta name="description" content="Интерактивная карта текущего процесса генерации и проверки сред: этапы, ветвления, точные запросы и сохранённые примеры.">
+  <meta name="description" content="Интерактивная компактная схема текущего процесса генерации и проверки сред с сохранёнными примерами.">
   <title>Как мы генерируем среды</title>
-  <link rel="stylesheet" href="styles.css?v=20261206">
-  <script defer src="app.js?v=20261206"></script>
+  <link rel="stylesheet" href="styles.css?v=20261206compact">
+  <script defer src="app.js?v=20261206compact"></script>
 </head>
 <body>
-  <a class="skip-link" href="#pipeline-map">К карте процесса</a>
+  <a class="skip-link" href="#pipeline-map">К схеме процесса</a>
   <div class="page-shell">
-    <nav class="site-nav" aria-label="Навигация">
-      <a href="../">К базе сред</a>
-      <a href="archive/b2-v6/">Архив: B2 v6 от 4 декабря 2026 года</a>
-    </nav>
-
-    <header class="page-intro">
-      <p class="version" id="pipeline-version">Загружаем текущую версию…</p>
-      <h1 id="pipeline-title">Как мы генерируем среды</h1>
-      <p class="lead" id="pipeline-intro">Карта показывает, как кандидат проходит этапы генерации и проверки.</p>
-      <p class="scope-line" id="pipeline-scope" hidden></p>
-    </header>
-
-    <section class="roles-section" aria-labelledby="roles-title">
-      <details class="role-details">
-        <summary><span id="roles-title">Кто выполняет этапы</span><span id="role-summary" class="role-summary"></span></summary>
-        <div class="role-table-wrap">
-          <table class="role-table">
-            <thead><tr><th scope="col">Метка</th><th scope="col">Роль</th><th scope="col">Что делает</th></tr></thead>
-            <tbody id="role-table-body"></tbody>
-          </table>
+    <header class="page-toolbar">
+      <div class="title-block">
+        <h1 id="pipeline-title">Как мы генерируем среды</h1>
+        <p id="pipeline-version" class="version">Загружаем версию…</p>
+      </div>
+      <nav class="site-nav" aria-label="Навигация">
+        <a href="../">К базе сред</a>
+        <a href="archive/b2-v6/">Архив B2 v6</a>
+      </nav>
+      <div id="model-legend" class="model-legend" aria-label="Цвета исполнителей"></div>
+      <details class="scope-details">
+        <summary>О схеме и примерах</summary>
+        <div class="scope-copy">
+          <p id="pipeline-intro"></p>
+          <p id="pipeline-scope"></p>
+          <p id="pipeline-model-scope"></p>
+          <p id="pipeline-observed"></p>
+          <div class="role-table-wrap">
+            <table class="role-table">
+              <thead><tr><th scope="col">Функция</th><th scope="col">Что делает</th></tr></thead>
+              <tbody id="role-table-body"></tbody>
+            </table>
+          </div>
         </div>
       </details>
-    </section>
+    </header>
 
     <main class="workspace">
-      <section id="pipeline-map" class="map-panel" aria-labelledby="map-title" tabindex="-1">
-        <div class="panel-heading">
-          <div>
-            <p class="eyebrow">Направленная схема</p>
-            <h2 id="map-title">Путь кандидата</h2>
-          </div>
-          <p class="map-hint">Выберите этап. Стрелки показывают возможные переходы; карта описывает протокол, а не текущую очередь или успешный запуск.</p>
-        </div>
+      <section id="pipeline-map" class="map-panel" aria-labelledby="map-title">
+        <header class="map-heading">
+          <h2 id="map-title">Путь кандидата</h2>
+          <span id="map-count" class="map-count"></span>
+        </header>
         <div id="pipeline-error" class="load-error" role="alert" hidden>
           <strong>Не удалось загрузить схему.</strong>
           <span>Проверьте соединение и попробуйте ещё раз.</span>
           <button id="retry-load" class="button secondary" type="button">Загрузить снова</button>
         </div>
-        <div id="graph-lanes" class="graph-lanes" aria-label="Этапы и переходы"></div>
-        <p id="pipeline-observed" class="observed-at"></p>
+        <div id="graph-canvas" class="graph-canvas" role="group" aria-label="Этапы и направленные переходы">
+          <svg id="graph-svg" class="graph-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <marker id="arrow-normal" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#819087"/></marker>
+              <marker id="arrow-conditional" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#9a7a3a"/></marker>
+              <marker id="arrow-repair" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#8059a1"/></marker>
+              <marker id="arrow-wait" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#657487"/></marker>
+              <marker id="arrow-accept" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#27765c"/></marker>
+            </defs>
+            <g id="graph-edge-layer"></g>
+          </svg>
+          <div id="graph-lanes" class="graph-lanes"></div>
+        </div>
       </section>
 
       <aside id="details-panel" class="detail-panel" aria-labelledby="detail-title">
         <header class="detail-heading">
           <p class="detail-role" id="detail-role"></p>
           <h2 id="detail-title">Выберите этап</h2>
-          <p id="detail-summary" class="detail-summary">Подробности появятся здесь.</p>
+          <p id="detail-summary" class="detail-summary"></p>
         </header>
         <div class="tabs" role="tablist" aria-label="Подробности этапа">
           <button id="tab-description" class="tab" type="button" role="tab" aria-selected="true" aria-controls="tab-panel" tabindex="0" data-tab="description">Описание</button>
@@ -66,15 +77,10 @@
           <button id="tab-example" class="tab" type="button" role="tab" aria-selected="false" aria-controls="tab-panel" tabindex="-1" data-tab="example">Реальный пример</button>
         </div>
         <div id="tab-panel" class="tab-panel" role="tabpanel" aria-labelledby="tab-description" tabindex="0">
-          <p class="empty-detail">Выберите узел на карте.</p>
+          <p class="empty-detail">Выберите этап на схеме.</p>
         </div>
       </aside>
     </main>
-
-    <footer class="page-footer">
-      <span>Карта описывает генерацию и приёмку кандидата, а не игровые эксперименты.</span>
-      <a href="archive/b2-v6/">Открыть прежнюю схему B2 v6</a>
-    </footer>
   </div>
 </body>
 </html>

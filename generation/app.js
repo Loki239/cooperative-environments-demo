@@ -5,6 +5,7 @@
   const tabLabels = { description: "Описание", prompt: "Промпт", example: "Реальный пример" };
   const nodesById = new Map();
   const rolesById = new Map();
+  const modelsById = new Map();
   const artifactCache = new Map();
   let pipeline = null;
   let selectedId = null;
@@ -12,6 +13,8 @@
   let detailVersion = 0;
   let detailAbort = null;
   let lastHandledHash = null;
+  let graphFrame = 0;
+  let graphResizeObserver = null;
 
   const $ = (selector) => document.querySelector(selector);
   const graph = $("#graph-lanes");
@@ -20,6 +23,9 @@
   const detailRole = $("#detail-role");
   const detailSummary = $("#detail-summary");
   const tabPanel = $("#tab-panel");
+  const graphCanvas = $("#graph-canvas");
+  const graphSvg = $("#graph-svg");
+  const edgeLayer = $("#graph-edge-layer");
 
   function element(tag, className, text) {
     const node = document.createElement(tag);
@@ -42,41 +48,48 @@
     return role;
   }
 
-  function roleClass(role) {
-    const key = `${role.id || ""} ${role.title || ""}`.toLocaleLowerCase("ru");
-    if (/generator|генератор|генерир/.test(key)) return "role-generator";
-    if (/critic|критик|review|аудит/.test(key)) return "role-critic";
-    if (/\bcpu\b|\bcode\b|код|проверяющ/.test(key)) return "role-cpu";
-    const index = Math.max(0, pipeline.roles.indexOf(role));
-    return `role-fallback-${index % 4}`;
+  function modelFor(node) {
+    return modelsById.get(String(node.model || "")) || {
+      id: String(node.model || "system"),
+      label: node.modelLabel || "Система",
+      color: "#687580",
+      fill: "#f1f3f5"
+    };
   }
 
-  function setRoleText(target, role) {
-    target.textContent = role.title || role.id || "Исполнитель";
-    target.classList.add(roleClass(role));
+  function safeColor(value, fallback) {
+    return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : fallback;
+  }
+
+  function applyModelStyle(target, node) {
+    const model = modelFor(node);
+    target.dataset.modelId = model.id;
+    target.style.setProperty("--model-color", safeColor(model.color, "#687580"));
+    target.style.setProperty("--model-fill", safeColor(model.fill, "#f1f3f5"));
+    return model;
+  }
+
+  function renderModelLegend() {
+    const legend = $("#model-legend");
+    legend.replaceChildren(element("span", "legend-title", "Модели примеров Sol A"));
+    for (const model of pipeline.models || []) {
+      const item = element("span", "legend-item");
+      item.style.setProperty("--model-color", safeColor(model.color, "#687580"));
+      item.style.setProperty("--model-fill", safeColor(model.fill, "#f1f3f5"));
+      const swatch = element("span", "legend-swatch");
+      swatch.setAttribute("aria-hidden", "true");
+      item.append(swatch, element("span", "", model.label || model.id));
+      legend.append(item);
+    }
   }
 
   function renderRoles() {
     const body = $("#role-table-body");
-    const section = document.querySelector(".roles-section");
-    const summary = $("#role-summary");
     body.replaceChildren();
-    const roles = Array.isArray(pipeline.roles) ? pipeline.roles : [];
-    section.hidden = roles.length === 0;
-    summary.textContent = roles.map((role) => role.title || role.id).filter(Boolean).join(" · ");
-
-    for (const role of roles) {
+    for (const role of pipeline.roles || []) {
       const row = element("tr");
-      const marker = element("td");
-      marker.setAttribute("data-label", "Метка");
-      const swatch = element("span", `role-swatch ${roleClass(role)}`);
-      swatch.setAttribute("aria-hidden", "true");
-      marker.append(swatch);
-      const name = element("td", "role-name", role.title || role.id || "Исполнитель");
-      name.setAttribute("data-label", "Роль");
-      const description = element("td", "role-description", strings(role.description).join(" "));
-      description.setAttribute("data-label", "Что делает");
-      row.append(marker, name, description);
+      row.append(element("th", "role-name", role.title || role.id || "Роль"));
+      row.append(element("td", "role-description", strings(role.description).join(" ")));
       body.append(row);
     }
   }
@@ -90,83 +103,141 @@
     return "edge-normal";
   }
 
-  function edgeDirection(source, target) {
-    const from = pipeline.nodes.findIndex((node) => node.id === source.id);
-    const to = pipeline.nodes.findIndex((node) => node.id === target.id);
-    if (to >= 0 && from >= 0 && to < from) return "↶";
-    if (target.lane === "side" && source.lane !== "side") return "↘";
-    if (source.lane === "side" && target.lane !== "side") return "↗";
-    return "↓";
-  }
-
-  function renderStage(node, outgoing) {
-    const item = element("li", "map-step");
-    const button = element("button", `stage-button ${roleClass(roleFor(node))}`);
+  function renderStage(node) {
+    const button = element("button", "stage-button");
     button.type = "button";
     button.dataset.stageId = node.id;
+    const model = applyModelStyle(button, node);
+    button.dataset.modelLabel = node.modelLabel || model.label || model.id;
+    button.setAttribute("aria-label", `${node.shortTitle || node.title} — ${button.dataset.modelLabel}`);
     button.setAttribute("aria-current", node.id === selectedId ? "true" : "false");
-    const role = element("span", "stage-role", roleFor(node).title || roleFor(node).id);
-    const title = element("span", "stage-title", node.title);
-    button.append(role, title);
+    const top = element("span", "stage-topline");
+    const swatch = element("span", "stage-swatch");
+    swatch.setAttribute("aria-hidden", "true");
+    top.append(swatch, element("span", "stage-model", button.dataset.modelLabel));
+    button.append(top, element("span", "stage-title", node.shortTitle || node.title));
     button.addEventListener("click", () => selectStage(node.id, { history: true, scroll: true }));
-    item.append(button);
-
-    const edges = outgoing.get(node.id) || [];
-    if (edges.length) {
-      const list = element("ul", "edge-list");
-      list.setAttribute("aria-label", `Возможные переходы после этапа «${node.title}»`);
-      for (const edge of edges) {
-        const target = nodesById.get(String(edge.to));
-        if (!target) continue;
-        const edgeItem = element("li", `edge-item ${edgeClass(edge.kind)}`);
-        const link = element("button", "edge-link");
-        link.type = "button";
-        link.dataset.targetStage = target.id;
-        link.setAttribute("aria-label", `Переход: ${edge.label || "далее"} — ${target.title}`);
-        const direction = element("span", "edge-direction", edgeDirection(node, target));
-        direction.setAttribute("aria-hidden", "true");
-        link.append(direction);
-        const copy = element("span", "edge-copy");
-        copy.append(element("span", "edge-label", edge.label || "Далее"));
-        copy.append(element("span", "edge-target", target.title));
-        link.append(copy);
-        link.addEventListener("click", () => selectStage(target.id, { history: true, scroll: true }));
-        edgeItem.append(link);
-        list.append(edgeItem);
-      }
-      if (list.childElementCount) item.append(list);
-    }
-    return item;
+    return button;
   }
 
-  function renderLane(title, nodes, outgoing, isSide) {
+  function renderLane(title, nodes, isSide) {
     const lane = element("section", `map-lane${isSide ? " side-lane" : ""}`);
     lane.setAttribute("aria-label", title);
     lane.append(element("h3", "lane-title", title));
-    const list = element("ol", "map-path");
-    for (const node of nodes) list.append(renderStage(node, outgoing));
+    const list = element("div", "map-path");
+    for (const node of nodes) list.append(renderStage(node));
     lane.append(list);
     return lane;
   }
 
   function renderGraph() {
-    const outgoing = new Map();
-    for (const edge of pipeline.edges) {
-      if (!nodesById.has(String(edge.from)) || !nodesById.has(String(edge.to))) continue;
-      if (!outgoing.has(String(edge.from))) outgoing.set(String(edge.from), []);
-      outgoing.get(String(edge.from)).push(edge);
-    }
     const mainNodes = pipeline.nodes.filter((node) => node.lane !== "side");
     const sideNodes = pipeline.nodes.filter((node) => node.lane === "side");
     graph.classList.toggle("has-side", sideNodes.length > 0);
-    graph.replaceChildren(renderLane("Основной путь", mainNodes, outgoing, false));
-    if (sideNodes.length) graph.append(renderLane("Условия, ожидание и возвраты", sideNodes, outgoing, true));
+    graph.replaceChildren(renderLane("Основной путь", mainNodes, false));
+    if (sideNodes.length) graph.append(renderLane("Условия и остановки", sideNodes, true));
+    scheduleGraphEdges();
   }
 
   function markSelectedStage() {
     graph.querySelectorAll("[data-stage-id]").forEach((button) => {
       button.setAttribute("aria-current", String(button.dataset.stageId === selectedId));
     });
+    scheduleGraphEdges();
+  }
+
+  function drawGraphEdges() {
+    if (!pipeline || !graphCanvas || !graphSvg) return;
+    const bounds = graphCanvas.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    graphSvg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+    graphSvg.setAttribute("width", String(bounds.width));
+    graphSvg.setAttribute("height", String(bounds.height));
+    edgeLayer.replaceChildren();
+    const buttons = new Map([...graph.querySelectorAll("[data-stage-id]")].map((button) => [button.dataset.stageId, button]));
+    const svgNS = "http://www.w3.org/2000/svg";
+    const relativeRect = (button) => {
+      const rect = button.getBoundingClientRect();
+      return { left: rect.left - bounds.left, right: rect.right - bounds.left, top: rect.top - bounds.top, bottom: rect.bottom - bounds.top, midY: rect.top - bounds.top + rect.height / 2, midX: rect.left - bounds.left + rect.width / 2 };
+    };
+    for (const edge of pipeline.edges) {
+      const sourceNode = nodesById.get(String(edge.from));
+      const targetNode = nodesById.get(String(edge.to));
+      const sourceButton = buttons.get(String(edge.from));
+      const targetButton = buttons.get(String(edge.to));
+      if (!sourceNode || !targetNode || !sourceButton || !targetButton) continue;
+      const source = relativeRect(sourceButton);
+      const target = relativeRect(targetButton);
+      const sourceIsSide = sourceNode.lane === "side";
+      const sameLane = sourceIsSide === (targetNode.lane === "side");
+      let startX, startY, endX, endY, control1, control2;
+      if (sameLane) {
+        const laneNodes = pipeline.nodes.filter((node) => (node.lane === "side") === sourceIsSide);
+        const sourceIndex = laneNodes.findIndex((node) => node.id === edge.from);
+        const targetIndex = laneNodes.findIndex((node) => node.id === edge.to);
+        const adjacent = Math.abs(sourceIndex - targetIndex) === 1;
+        if (adjacent) {
+          const down = target.midY >= source.midY;
+          startX = source.midX;
+          startY = down ? source.bottom : source.top;
+          endX = target.midX;
+          endY = down ? target.top : target.bottom;
+          const bend = Math.max(9, Math.abs(endY - startY) * .42);
+          control1 = `${startX},${startY + (down ? bend : -bend)}`;
+          control2 = `${endX},${endY - (down ? bend : -bend)}`;
+        } else {
+          const outerX = sourceIsSide ? bounds.width - 3 : 3;
+          startX = sourceIsSide ? source.right : source.left;
+          startY = source.midY;
+          endX = sourceIsSide ? target.right : target.left;
+          endY = target.midY;
+          const sign = sourceIsSide ? -1 : 1;
+          const sourceBend = Math.min(20, Math.abs(startX - outerX));
+          const targetBend = Math.min(20, Math.abs(endX - outerX));
+          control1 = `${startX - sign * sourceBend},${startY}`;
+          control2 = `${outerX},${startY}`;
+          const path = document.createElementNS(svgNS, "path");
+          path.setAttribute("d", `M${startX},${startY} C${control1} ${control2} ${outerX},${startY} L${outerX},${endY} C${outerX},${endY} ${endX - sign * targetBend},${endY} ${endX},${endY}`);
+          appendEdgePath(path, edge, kindClassFor(edge.kind));
+          continue;
+        }
+      } else {
+        const leftToRight = source.midX < target.midX;
+        startX = leftToRight ? source.right : source.left;
+        startY = source.midY;
+        endX = leftToRight ? target.left : target.right;
+        endY = target.midY;
+        const bend = Math.max(18, Math.abs(endX - startX) * .4);
+        control1 = `${startX + (leftToRight ? bend : -bend)},${startY}`;
+        control2 = `${endX - (leftToRight ? bend : -bend)},${endY}`;
+      }
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", `M${startX},${startY} C${control1} ${control2} ${endX},${endY}`);
+      const kindClass = edgeClass(edge.kind);
+      appendEdgePath(path, edge, kindClass);
+    }
+  }
+
+  function scheduleGraphEdges() {
+    if (graphFrame) cancelAnimationFrame(graphFrame);
+    graphFrame = requestAnimationFrame(() => {
+      graphFrame = 0;
+      drawGraphEdges();
+    });
+  }
+
+  function kindClassFor(kind) {
+    return edgeClass(kind);
+  }
+
+  function appendEdgePath(path, edge, kindClass) {
+    path.classList.add("graph-edge", kindClass);
+    path.dataset.edgeFrom = String(edge.from);
+    path.dataset.edgeTo = String(edge.to);
+    path.setAttribute("marker-end", `url(#arrow-${kindClass.replace("edge-", "")})`);
+    if (edge.from === selectedId || edge.to === selectedId) path.classList.add("is-connected");
+    else if (kindClass !== "edge-normal" && kindClass !== "edge-accept") path.classList.add("is-dimmed");
+    edgeLayer.append(path);
   }
 
   function addDetailGroup(parent, title, values) {
@@ -190,6 +261,26 @@
     addDetailGroup(content, "Вход", node.inputs);
     addDetailGroup(content, "Результат", node.outputs);
     addDetailGroup(content, "Что происходит дальше", node.transitions);
+    const edges = pipeline.edges.filter((edge) => String(edge.from) === node.id);
+    if (edges.length) {
+      const group = element("section", "detail-list transition-list");
+      group.append(element("h3", "", "Переходы по результату этапа"));
+      const list = element("ul");
+      for (const edge of edges) {
+        const target = nodesById.get(String(edge.to));
+        if (!target) continue;
+        const item = element("li", `transition-item ${edgeClass(edge.kind)}`);
+        const label = element("span", "transition-label", edge.label || "Переход");
+        const destination = element("span", "transition-destination", target.title);
+        const jump = element("button", "transition-jump", "Показать этап");
+        jump.type = "button";
+        jump.addEventListener("click", () => selectStage(target.id, { history: true, scroll: true }));
+        item.append(label, destination, jump);
+        list.append(item);
+      }
+      group.append(list);
+      content.append(group);
+    }
     if (!content.childElementCount) content.append(element("p", "empty-detail", "Описание для этого этапа не приложено."));
     tabPanel.append(content);
   }
@@ -338,7 +429,7 @@
   function renderPrompt(node, version) {
     const prompt = node.prompt || {};
     const content = element("div", "prompt-content");
-    const emptyMessage = roleClass(roleFor(node)) === "role-cpu"
+    const emptyMessage = node.model === "cpu"
       ? "Этот этап выполняется кодом и не отправляет запрос языковой модели."
       : "Сохранённый точный запрос для этого этапа не приложен.";
     renderArtifacts(content, prompt.artifacts, prompt.note, version, emptyMessage);
@@ -384,9 +475,10 @@
     const node = nodesById.get(selectedId);
     if (!node) return;
     const role = roleFor(node);
+    const model = applyModelStyle(detailRole, node);
     detailTitle.textContent = node.title;
-    detailRole.textContent = role.title || role.id || "Этап";
-    detailRole.className = `detail-role ${roleClass(role)}`;
+    detailRole.textContent = `${node.modelLabel || model.label || model.id} · ${role.title || role.id || "Этап"}`;
+    detailRole.className = "detail-role model-label";
     detailSummary.textContent = node.summary || "";
     renderTabs();
     tabPanel.replaceChildren();
@@ -462,23 +554,30 @@
   async function loadPipeline() {
     $("#pipeline-error").hidden = true;
     try {
-      const response = await fetch(new URL("data/pipeline.json", document.location.href));
+      const response = await fetch(new URL("data/pipeline.json?v=20261206compact", document.location.href), { cache: "no-cache" });
       if (!response.ok) throw new Error("Не удалось получить файл схемы");
       pipeline = validateData(await response.json());
       if (!Array.isArray(pipeline.roles)) pipeline.roles = [];
+      if (!Array.isArray(pipeline.models)) pipeline.models = [];
       nodesById.clear();
       rolesById.clear();
+      modelsById.clear();
       pipeline.nodes.forEach((node) => nodesById.set(node.id, node));
       pipeline.roles.forEach((role) => rolesById.set(String(role.id), role));
+      pipeline.models.forEach((model) => modelsById.set(String(model.id), model));
       $("#pipeline-title").textContent = pipeline.title || "Как мы генерируем среды";
       $("#pipeline-intro").textContent = pipeline.intro || "Карта показывает, как кандидат проходит этапы генерации и проверки.";
       const scope = $("#pipeline-scope");
       scope.textContent = pipeline.scopeNote || "";
       scope.hidden = !pipeline.scopeNote;
+      $("#pipeline-model-scope").textContent = pipeline.modelScope || "";
+      $("#pipeline-model-scope").hidden = !pipeline.modelScope;
       $("#pipeline-version").textContent = pipeline.version ? `Текущая версия · ${pipeline.version}` : "Текущая версия процесса";
       document.title = `${pipeline.title || "Как мы генерируем среды"}${pipeline.version ? ` · ${pipeline.version}` : ""}`;
       $("#pipeline-observed").textContent = pipeline.observedAt ? `Срез исходных данных: ${pipeline.observedAt}` : "";
+      $("#map-count").textContent = `${pipeline.nodes.length} этапов · ${pipeline.edges.length} переходов`;
       renderRoles();
+      renderModelLegend();
       const params = new URLSearchParams(window.location.hash.slice(1));
       const requestedId = params.get("stage");
       selectedId = nodesById.has(requestedId) ? requestedId : pipeline.nodes[0]?.id || null;
@@ -518,5 +617,10 @@
   $("#retry-load").addEventListener("click", loadPipeline);
   window.addEventListener("popstate", restoreFromLocation);
   window.addEventListener("hashchange", restoreFromLocation);
+  window.addEventListener("resize", scheduleGraphEdges);
+  if (typeof ResizeObserver === "function") {
+    graphResizeObserver = new ResizeObserver(scheduleGraphEdges);
+    graphResizeObserver.observe(graphCanvas);
+  }
   loadPipeline();
 })();
