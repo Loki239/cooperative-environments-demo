@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9f8">
+  <meta name="description" content="Схема генерации и проверки сред B2 v6: роли моделей, проверки кода, исправления и условия принятия.">
+  <title>Как мы генерируем среды · B2 v6</title>
+  <link rel="stylesheet" href="styles.css?v=b2v6">
+</head>
+<body>
+  <a class="skip-link" href="#workflow">К схеме генерации</a>
+  <div class="page-shell">
+    <nav class="site-nav" aria-label="Навигация">
+      <a href="../../../">К базе сред</a>
+      <a href="../../../b2-random-five/">Предыдущая серия B2: пять случайных карточек</a>
+    </nav>
+
+    <main>
+      <header class="page-intro">
+        <p class="version">B2 v6 · 4 декабря 2026</p>
+        <h1>Как мы генерируем среды</h1>
+        <p class="lead">Кандидат проходит генерацию, проверки кода и две независимые проверки содержания. Кандидат принимается только после закрытия всех обязательных требований. Это схема ветки, продолжающей сохранённые цепочки B2 v4/v5.</p>
+        <p class="scope-line"><strong>Объём этой схемы:</strong> 4 базовых мира и 12 конфигураций дополнений.</p>
+      </header>
+
+      <section class="roles-section" aria-labelledby="roles-title">
+        <div class="section-heading">
+          <h2 id="roles-title">Роли в процессе</h2>
+          <p>Цвет показывает исполнителя, а не общий контекст.</p>
+        </div>
+        <table class="role-table">
+          <thead>
+            <tr><th scope="col">Метка</th><th scope="col">Роль</th><th scope="col">Что делает</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Метка"><span class="role-swatch luna" aria-hidden="true"></span></td>
+              <td data-label="Роль"><strong>GPT-6 Luna max</strong></td>
+              <td data-label="Что делает">Создаёт исходный комплект и вносит ограниченные исправления.</td>
+            </tr>
+            <tr>
+              <td data-label="Метка"><span class="role-swatch astra" aria-hidden="true"></span></td>
+              <td data-label="Роль"><strong>GPT-6 Astra max</strong></td>
+              <td data-label="Что делает">Проводит семантический аудит, помогает с трудными дефектами и отдельно проверяет источник в конце.</td>
+            </tr>
+            <tr>
+              <td data-label="Метка"><span class="role-swatch code" aria-hidden="true"></span></td>
+              <td data-label="Роль"><strong>Код и CPU</strong></td>
+              <td data-label="Что делает">Проверяют схему, статические условия, выполнение и отчёты об исправлении.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="role-note"><span class="role-swatch luna" aria-hidden="true"></span> Синий — Luna, фиолетовый — Astra, серый — код. Каждый вызов LLM получает отдельный контекст, даже если его блок окрашен так же.</p>
+      </section>
+
+      <section id="workflow" class="workflow-section" aria-labelledby="workflow-title">
+        <div class="section-heading workflow-heading">
+          <div>
+            <p class="eyebrow">Направленный поток</p>
+            <h2 id="workflow-title">От исходной карточки до принятия</h2>
+          </div>
+          <p class="diagram-hint">Подтверждённый дефект уходит в петлю исправления справа.</p>
+        </div>
+
+        <div class="workflow-layout">
+          <div class="main-flow" aria-label="Основной путь кандидата">
+            <article class="flow-stage source-stage">
+              <div class="stage-heading">
+                <span class="stage-number">00</span>
+                <div><p class="stage-role">Зафиксированный вход</p><h3>Карточка источника и контракт задачи</h3></div>
+              </div>
+              <p>Карточка, контракт и ограничения задают требования для всей цепочки. Их не переписывают под получившийся кандидат.</p>
+              <details>
+                <summary>Вход и результат этапа</summary>
+                <p><strong>Вход:</strong> одна исходная карточка, контракт задачи и лимиты генерации.</p>
+                <p><strong>Результат:</strong> зафиксированный набор требований, с которым сверяются генератор, проверки кода и рецензенты.</p>
+              </details>
+            </article>
+
+            <div class="flow-arrow" aria-hidden="true"><span>↓</span><small>одна свежая генерация</small></div>
+
+            <article class="flow-stage luna-stage">
+              <div class="stage-heading">
+                <span class="stage-number">01</span>
+                <div><p class="stage-role">GPT-6 Luna max · генератор</p><h3>Создать полный комплект</h3></div>
+              </div>
+              <p>Модель получает карточку, контракт и ограничения и выдаёт весь комплект <code>{base, extension}</code> одним ответом.</p>
+              <details>
+                <summary>Вход и результат этапа</summary>
+                <p><strong>Вход:</strong> фиксированная карточка источника, задача и форматные ограничения.</p>
+                <p><strong>Результат:</strong> полный исходный комплект, который дальше проверяется целиком.</p>
+              </details>
+            </article>
+
+            <div class="flow-arrow" aria-hidden="true"><span>↓</span><small>проверка кандидата</small></div>
+
+            <article class="flow-stage code-stage">
+              <div class="stage-heading">
+                <span class="stage-number">02</span>
+                <div><p class="stage-role">Код и CPU</p><h3>Проверить структуру и поведение</h3></div>
+              </div>
+              <p>Код проверяет схему и статические условия, затем запускает доступные CPU-проверки кандидата и исходных контролей.</p>
+              <details>
+                <summary>Вход и результат этапа</summary>
+                <p><strong>Вход:</strong> полный комплект, контракт и набор проверок.</p>
+                <p><strong>Результат:</strong> PASS либо конкретная ошибка с данными, на которые можно сослаться в отчёте. PASS означает только прохождение этих проверок.</p>
+              </details>
+            </article>
+
+            <div class="gate-routes" aria-label="Исходы проверки кода">
+              <div class="route route-continue"><strong>PASS</strong><span>↓ продолжить к семантическому аудиту</span></div>
+              <div class="route route-repair"><strong>Подтверждённый дефект</strong><span>↗ в петлю исправления</span></div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true"><span>↓</span><small>только после проверки кода</small></div>
+
+            <article class="flow-stage astra-stage">
+              <div class="stage-heading">
+                <span class="stage-number">03</span>
+                <div><p class="stage-role">GPT-6 Astra max · полный семантический аудит</p><h3>Сверить кандидат с требованиями</h3></div>
+              </div>
+              <p>Аудитор отдельно разбирает, выполняет ли кандидат смысловые требования карточки и контракта, и фиксирует обязательства и спорные места. Затем код исполняет предложенные аудитором утверждения и трассы, а также сохранённые регрессионные проверки.</p>
+              <details>
+                <summary>Вход и результат этапа</summary>
+                <p><strong>Вход:</strong> исходные требования, полный кандидат и доступные свидетельства проверок.</p>
+                <p><strong>Результат:</strong> закрытые требования, подтверждённая находка либо <code>UNKNOWN</code>, если данных не хватает или источник допускает неразрешённое толкование.</p>
+              </details>
+            </article>
+
+            <div class="gate-routes three-routes" aria-label="Исходы семантического аудита">
+              <div class="route route-continue"><strong>Требования закрыты</strong><span>↓ независимая финальная проверка</span></div>
+              <div class="route route-repair"><strong>Находка подтверждена</strong><span>↗ подтверждение / совет и возможное исправление</span></div>
+              <div class="route route-stop"><strong><code>UNKNOWN</code></strong><span>⏸ остановить для разбора</span></div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true"><span>↓</span><small>новый независимый вызов</small></div>
+
+            <article class="flow-stage astra-stage">
+              <div class="stage-heading">
+                <span class="stage-number">04</span>
+                <div><p class="stage-role">GPT-6 Astra max · независимый рецензент</p><h3>Проверить исходную карточку ещё раз</h3></div>
+              </div>
+              <p>Финальный рецензент заново сопоставляет исходный источник, контракт и кандидат. Это отдельная проверка, а не продолжение аудиторского диалога.</p>
+              <details>
+                <summary>Вход и результат этапа</summary>
+                <p><strong>Вход:</strong> исходная карточка, полный кандидат, уже закрытые обязательства и свидетельства проверок.</p>
+                <p><strong>Результат:</strong> все обязательства закрыты, заявленное нарушение для независимого подтверждения или <code>UNKNOWN</code> при неполном доказательстве и неразрешённом конфликте источника.</p>
+              </details>
+            </article>
+
+            <div class="gate-routes final-routes" aria-label="Финальное решение">
+              <div class="route route-accept"><strong>Все обязательства закрыты</strong><span>↓ кандидат принят</span></div>
+              <div class="route route-repair"><strong>Найдено нарушение</strong><span>↗ второй Astra-контекст подтверждает находку; затем возможен ремонт</span></div>
+              <div class="route route-stop"><strong>Не хватает доказательств</strong><span>⏸ остановить для анализа</span></div>
+            </div>
+
+            <div class="accepted-node">
+              <span class="accepted-check" aria-hidden="true">✓</span>
+              <div><strong>Принятие</strong><p>Только после успешных проверок кода, семантического аудита и финальной проверки источника.</p></div>
+            </div>
+          </div>
+
+          <aside class="repair-loop" aria-labelledby="repair-title">
+            <p class="eyebrow">Боковая ветка · только для подтверждённых дефектов</p>
+            <h3 id="repair-title">Петля исправления</h3>
+            <p class="repair-lead">Сюда могут направить конкретную ошибку CPU-проверки или подтверждённую семантическую/источниковую находку.</p>
+            <ul class="repair-triggers">
+              <li><span>↓</span><strong>CPU:</strong> воспроизводимая ошибка или сломанный ранее проходивший контроль.</li>
+              <li><span>↓</span><strong>Семантический аудит:</strong> подтверждённое нарушение требования.</li>
+              <li><span>↓</span><strong>Финальный рецензент:</strong> подтверждённая находка после отдельной проверки.</li>
+            </ul>
+
+            <div class="loop-step">
+              <span class="loop-number">1</span>
+              <div><h4>Разобрать находку</h4><p>Простую локальную ошибку сопровождает детерминированное указание. Для повторного, межкомпонентного дефекта, неоднозначной смысловой правки или конфликта области привлекается отдельный Astra max советник, если подходящий план ещё не получен от аудита или подтверждающего рецензента. Семантическую или финальную находку сначала независимо подтверждают.</p></div>
+            </div>
+            <div class="loop-arrow" aria-hidden="true">↓</div>
+            <div class="loop-step">
+              <span class="loop-number">2</span>
+              <div><h4>Luna вносит ограниченное исправление</h4><p>Каждый ответ генератора исправляет полный предыдущий кандидат, а не отдельный фрагмент вне контекста.</p>
+                <details>
+                  <summary>Что входит в пакет исправления</summary>
+                  <ul>
+                    <li>полный предыдущий кандидат;</li>
+                    <li>точная ошибка и свидетельства;</li>
+                    <li>накопленная память предыдущих исправлений;</li>
+                    <li>сохранённые семантические проверки;</li>
+                    <li>защищённый baseline и разрешённые пути правок.</li>
+                  </ul>
+                </details>
+              </div>
+            </div>
+            <div class="loop-arrow" aria-hidden="true">↓</div>
+            <div class="loop-step">
+              <span class="loop-number">3</span>
+              <div><h4>Код проверяет отчёт и ссылки на свидетельства</h4><p>Некорректный отчёт — сбой протокола; сам по себе он не доказывает ошибку мира.</p></div>
+            </div>
+            <div class="loop-arrow return-arrow" aria-hidden="true">↶</div>
+            <div class="loop-return"><strong>Вернуться к проверкам</strong><span>Кандидат снова проходит код/CPU, сохранённые проверки и необходимые этапы аудита и финальной проверки.</span></div>
+
+            <div class="repair-budget">
+              <strong>Общий лимит на всю цепочку</strong>
+              <p>Один исходный комплект и не больше <b>5 дополнительных ответов генератора</b> на исправления.</p>
+              <p>Аудитор и советник — отдельные модельные вызовы со своим расходом; они не увеличивают лимит исправлений.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="notes-section" aria-labelledby="notes-title">
+        <h2 id="notes-title">Как читать исходы схемы</h2>
+        <div class="notes-grid">
+          <article class="note-card note-accept">
+            <h3>Принятие</h3>
+            <p>CPU PASS сам по себе не означает принятие: нужны закрытые семантические требования и отдельная финальная проверка исходной карточки.</p>
+          </article>
+          <article class="note-card note-stop">
+            <h3>Ремонт или остановка</h3>
+            <p>Подтверждённую ошибку можно направить на исправление. <code>UNKNOWN</code>, неразрешённый конфликт источника или неполное доказательство останавливают цепочку для анализа.</p>
+          </article>
+          <article class="note-card note-memory">
+            <h3>Контекст и память</h3>
+            <p>Одинаковый цвет не означает общий контекст. Исправление получает накопленную память, базовые ограничения и сохранённые проверки; готовые ответы модели вручную не переписываются.</p>
+          </article>
+        </div>
+
+        <aside class="historical-example" aria-label="Исторический пример регрессии">
+          <span class="example-label">Исторический пример · не текущий счётчик</span>
+          <p><strong>E154 (кёрлинг):</strong> исходный сценарий исправили, но при этом сломался ранее проходивший контроль. Этот случай показывает, почему проверка только исходной ошибки не закрывает риск регрессии и почему одного CPU PASS недостаточно.</p>
+        </aside>
+      </section>
+
+      <section class="limitations" aria-labelledby="limitations-title">
+        <p class="eyebrow">Границы автоматизации</p>
+        <h2 id="limitations-title">Что ещё требует доработки</h2>
+        <p>Предварительная проверка планов советника на все ограничения схемы и гарантированное сохранение всех ранее проходивших, валидных относительно источника контролей пока автоматизированы не полностью. Поэтому такие свойства не считаются гарантией этой схемы.</p>
+      </section>
+    </main>
+
+    <footer class="page-footer">
+      <a href="../../../">Вернуться к средам</a>
+      <span>Схема B2 v6 · 4 декабря 2026</span>
+    </footer>
+  </div>
+</body>
+</html>

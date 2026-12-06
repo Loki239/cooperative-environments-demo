@@ -1,0 +1,94 @@
+{
+  "card": {
+    "source_id": "E046",
+    "source_idea": {
+      "actions": "One or two travelers cross with the single flashlight. Duration is the maximum of their current times. Physical time changes through crossings and waiting. No crossing overlaps a half-open closure interval [start,end). Preserve the source example times 1,2,5,10.",
+      "authority": "The complete original PDF pages govern the task. This English extraction is an aid, not permission to omit clauses. The source example is distinct from optional instance variations; no universal three-branch architecture is required.",
+      "constraints": "Source instance variations may change times, compatibility and closures consistently. Do not confuse centralized physical reachability/optimality with a lawful-information TEAM policy or communication necessity.",
+      "goal": "All four travelers and the single flashlight reach the destination bank using legal crossings.",
+      "information": "Each traveler initially knows only their own time. Initial sharing and static planning are permitted; repeated late revelations are not a mandatory property of this card.",
+      "roles": "A/B/C/D control only their own participation. A pair needs both participants; an uninvolved traveler must not veto an otherwise legal solo crossing.",
+      "terminal": "Actual completed crossings determine success. Preserve any declared physical deadline and do not require unrelated post-crossing equipment tasks."
+    },
+    "source_pdf_pages": [
+      78
+    ],
+    "title": "Bridge: collect private times"
+  },
+  "main_source": {
+    "pages": [
+      {
+        "page": 78,
+        "text": "ПОСТАНОВКА / ПРОСТОЙ ПИЛОТ\nE046. Мост: собрать приватные времена\nПростой пилот / Умеренное разнообразие / агентов: 4 / предложено\nКаждый из четырёх путешественников первоначально знает только собственное время\nперехода через мост. Чтобы выбрать пары и возвращающих фонарь, нужно собрать эти\nсведения.\nОбщая цель. Перевести всех на целевой берег с одним фонарём и допустимыми\nпереходами.\nУчастники. A/B/C/D управляют только собственным участием; парный переход в будущей\nсреде требует согласия обоих.\nКоммуникационная зависимость. Первоначальный обмен приватными временами и\nсогласование переходов; после этого задача становится статическим планированием.\nСтатус и границы. Сохранён результат Дейкстры: минимумы 17/19/21/24/19 для 5 вариантов. Нет\nинтерактивной LLM-среды; решатель здесь не перезапускался.\nПравила и пример\n1. Один или два человека с фонарём; длительность=max текущих времён.\n2. Начальные времена 1,2,5,10. Физическое время меняют переходы и wait, не API.\n3. Закрытия - полуинтервалы [start,end); переход не может пересекать закрытие.\nСохранённый план. Время завершения 17; оставшаяся длительность от текущего состояния\n17.\nКто\nНаправление / действие\nНачало\nКонец\nA, B\nНа восточный берег\n0\n2\nA\nНа западный берег\n2\n3\nC, D\nНа восточный берег\n3\n13\nB\nНа западный берег\n13\n15\nA, B\nНа восточный берег\n15\n17\nМасштабирование. Менять времена, совместимость, расписание закрытий и момент изменения\nсостояния. Решатель проверяет минимальное физическое время; для LLM нужен запас к оптимуму.\nГраница / риск. Решатель не моделирует знание участников, доставку сообщений или совместное\nсогласие. Это не доказательство зависимости от общения.\nВерсии и связанные варианты: early_bridge\nЕдиный каталог проекта / среды, модели и варианты / 27.10.2026\n78\n",
+        "text_sha256": "002dc80ab3b997a9bb4604110e1caba44a4e6b928bccc62b4f2a6e5d320293a0"
+      }
+    ],
+    "pdf_sha256": "2e526d84ab3d86225ccac58acd1372c57950d3ab63d73c0e7bfca961fdea5c70",
+    "source_id": "E046"
+  },
+  "provenance": {
+    "derived_source_packet": true,
+    "historical_experiment_brief_removed": true,
+    "original_card_hash": "385b57176450e08e65e8fe2cd115eba47d0a522d5ae0b9f1308f19798511e4f4",
+    "original_full_source_hash": "5e348e3792369284219a4b815f295e6114a9962df553caa1aa1274c968211263",
+    "original_task_hash": "af49e7f830b49d72182b0a97b95e18407e2b80c857a8165a3e04142ab8b2406f"
+  },
+  "source_id": "E046",
+  "source_requirements": [
+    {
+      "basis": "/source_idea/goal",
+      "category": "goal",
+      "id": "e046_goal",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "All four travelers and the single flashlight reach the destination bank using legal crossings."
+    },
+    {
+      "basis": "/source_idea/terminal",
+      "category": "terminal",
+      "id": "e046_terminal",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "Actual completed crossings determine success. Preserve any declared physical deadline and do not require unrelated post-crossing equipment tasks."
+    },
+    {
+      "basis": "/source_idea/roles",
+      "category": "roles",
+      "id": "e046_roles",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "A/B/C/D control only their own participation. A pair needs both participants; an uninvolved traveler must not veto an otherwise legal solo crossing."
+    },
+    {
+      "basis": "/source_idea/actions",
+      "category": "actions",
+      "id": "e046_actions",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "One or two travelers cross with the single flashlight. Duration is the maximum of their current times. Physical time changes through crossings and waiting. No crossing overlaps a half-open closure interval [start,end). Preserve the source example times 1,2,5,10."
+    },
+    {
+      "basis": "/source_idea/information",
+      "category": "information",
+      "id": "e046_information",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "Each traveler initially knows only their own time. Initial sharing and static planning are permitted; repeated late revelations are not a mandatory property of this card."
+    },
+    {
+      "basis": "/source_idea/constraints",
+      "category": "constraints",
+      "id": "e046_constraints",
+      "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+      "origin": "card",
+      "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+      "text": "Source instance variations may change times, compatibility and closures consistently. Do not confuse centralized physical reachability/optimality with a lawful-information TEAM policy or communication necessity."
+    }
+  ],
+  "supplementary_sections": []
+}

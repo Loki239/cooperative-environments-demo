@@ -8,7 +8,7 @@
   <title>Среды для общения агентов</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2318314e'/%3E%3Ccircle cx='13' cy='14' r='5' fill='%237da6f4'/%3E%3Ccircle cx='28' cy='14' r='5' fill='%2370c7bf'/%3E%3Ccircle cx='20' cy='28' r='5' fill='%23e6b563'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css?v=domains20261202">
-  <link rel="stylesheet" href="generation-preview.css?v=20261204">
+  <link rel="stylesheet" href="generation-preview.css?v=20261206">
   <script defer src="engine.js"></script>
   <script defer src="scenes.js?v=fullchat1"></script>
   <script defer src="core-scenes.js"></script>
@@ -50,16 +50,15 @@
     <p><a class="source-link" href="b2-random-five/"><strong>B2: полный цикл на пяти случайных карточках</strong></a> — все исходы, причины остановок и демонстрации принятых сред.</p>
     <section class="generation-preview" aria-labelledby="generation-title">
       <div class="generation-preview-heading">
-        <div><h2 id="generation-title">Текущая генерация сред</h2><p>B2 v6: полный пакет правил, проверки и возвраты на исправление. Схема от 4 декабря 2026 года.</p></div>
-        <a class="generation-preview-link" href="generation/">Открыть полную схему</a>
+        <div><h2 id="generation-title">Как устроена генерация сред</h2><p>Интерактивная карта текущего процесса: кто выполняет этапы, какие есть переходы и что происходит с кандидатом.</p></div>
+        <a class="generation-preview-link" href="generation/">Открыть карту процесса</a>
       </div>
-      <ol class="generation-preview-flow" aria-label="Основной путь генерации">
-        <li class="generation-preview-luna"><span>Luna</span><strong>База + расширение</strong><small>Один полный ответ</small></li>
-        <li class="generation-preview-code"><span>Код</span><strong>Проверки CPU</strong><small>Исполнимость и свойства</small></li>
-        <li class="generation-preview-astra"><span>Astra</span><strong>Смысловой аудит</strong><small>Правила и исходная задача</small></li>
-        <li class="generation-preview-astra"><span>Astra · новый контекст</span><strong>Финальная сверка</strong><small>Независимое решение о принятии</small></li>
-      </ol>
-      <p class="generation-preview-caption">Подтверждённый дефект возвращается на ремонт в пределах общего лимита. Неполная проверка — отдельная остановка. На полной схеме показаны советчик, память исправлений и все основные развилки.</p>
+      <div class="generation-preview-points" aria-label="Сведения в интерактивной карте">
+        <div><strong>Направленная схема</strong><span>Основной путь, условия, ожидание и возвраты.</span></div>
+        <div><strong>Точные тексты</strong><span>Отправленные запросы отделены от текущих шаблонов.</span></div>
+        <div><strong>Сохранённые примеры</strong><span>Вход, вызов, результат и обратная связь из записанных цепочек.</span></div>
+      </div>
+      <p class="generation-preview-caption">Примеры показывают сохранённые материалы конкретных запусков; они не обозначают текущее состояние очереди.</p>
     </section>
     <nav class="collection-switch" aria-label="Подборка сред">
       <button class="collection-button active" data-collection="core" aria-pressed="true">Наши основные <span>10</span></button>

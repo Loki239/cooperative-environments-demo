@@ -1,0 +1,18 @@
+{
+  "status": "REPAIR_REQUIRED",
+  "verdict": "repair",
+  "sourceRequirement": "e027_information",
+  "candidateField": "/world/round_effects/8/expression",
+  "reproduced": [
+    {
+      "status": "RESOLVED",
+      "requirement": "e027_information",
+      "field": "/world/round_effects/8/expression",
+      "expected": "s.right_result if s.right_impact == 'none' else s.right_impact",
+      "actual": "s.right_result if s.right_impact == 'none' else ('flip' if s.right_pulse and s.right_impact == 'speedup' else s.right_impact)",
+      "matched": false
+    }
+  ],
+  "finding": "В E027 (Mario Bros., приватный сигнал о противнике) действие C bump_right теряло собственное показание: обновление раунда заменяло его значением flip, хотя исходник требует раскрыть тип противника при первом ударе.",
+  "note": "Переделка вызвана воспроизведённым нарушением источника. Сам тайм-аут CPU не расходует ремонт."
+}

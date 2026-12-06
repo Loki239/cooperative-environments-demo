@@ -1,0 +1,16 @@
+{
+  "observedAt": "2026-12-06T20:46:38.381027+03:00",
+  "implementationStatus": "IMPLEMENTED_AND_OFFLINE_VERIFIED",
+  "protocol": "b2-minimal-v2",
+  "policy": "minimal-source-behavior-admission-v1",
+  "savedPropertiesPassed": 68,
+  "savedReplayCpuSeconds": 27.236,
+  "savedReplayScope": "Переиграны ранее сохранённые пять кандидатов Sol A; это производная программная проверка с сохранённой неразрешённой частью покрытия, не новая приёмка.",
+  "newFullModelRun": false,
+  "newExperimentalCalls": 0,
+  "limitations": [
+    "Independent critic owns semantic source applicability; CPU checks only declared properties.",
+    "No live LLM or generation-yield experiment performed.",
+    "No automatic additional behavior CPU beyond 20/60/180."
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "candidate": {
+    "configurations": [
+      {
+        "id": "west_west_normal",
+        "overrides": [
+          {"field": "left_support", "value": "west"},
+          {"field": "right_support", "value": "west"},
+          {"field": "right_kind", "value": "normal"}
+        ]
+      },
+      {
+        "id": "west_west_crab",
+        "overrides": [
+          {"field": "left_support", "value": "west"},
+          {"field": "right_support", "value": "west"},
+          {"field": "right_kind", "value": "crab"}
+        ]
+      },
+      {
+        "id": "west_east_normal",
+        "overrides": [
+          {"field": "left_support", "value": "west"},
+          {"field": "right_support", "value": "east"},
+          {"field": "right_kind", "value": "normal"}
+        ]
+      },
+      {
+        "id": "west_east_crab",
+        "overrides": [
+          {"field": "left_support", "value": "west"},
+          {"field": "right_support", "value": "east"},
+          {"field": "right_kind", "value": "crab"}
+        ]
+      },
+      {
+        "id": "east_west_normal",
+        "overrides": [
+          {"field": "left_support", "value": "east"},
+          {"field": "right_support", "value": "west"},
+          {"field": "right_kind", "value": "normal"}
+        ]
+      },
+      {
+        "id": "east_west_crab",
+        "overrides": [
+          {"field": "left_support", "value": "east"},
+          {"field": "right_support", "value": "west"},
+          {"field": "right_kind", "value": "crab"}
+        ]
+      },
+      {
+        "id": "east_east_normal",
+        "overrides": [
+          {"field": "left_support", "value": "east"},
+          {"field": "right_support", "value": "east"},
+          {"field": "right_kind", "value": "normal"}
+        ]
+      },
+      {
+        "id": "east_east_crab",
+        "overrides": [
+          {"field": "left_support", "value": "east"},
+          {"field": "right_support", "value": "east"},
+          {"field": "right_kind", "value": "crab"}
+        ]
+      }
+    ],
+    "world": {
+      "actions": [
+        {
+          "effects": [
+            {"expression": "a.to", "field": "a_place"}
+          ],
+          "guard": "(s.a_place == 'base' and a.to == 'junction') or (s.a_place == 'junction' and (a.to == 'base' or a.to == 'pow_alcove' or (s.left_support == 'west' and a.to == 'west_support') or (s.left_support == 'east' and a.to == 'east_passage_1'))) or ((s.a_place == 'pow_alcove' or s.a_place == 'west_support') and a.to == 'junction') or (s.a_place == 'east_passage_1' and (a.to == 'junction' or a.to == 'east_passage_2')) or (s.a_place == 'east_passage_2' and (a.to == 'east_passage_1' or a.to == 'east_passage_3')) or (s.a_place == 'east_passage_3' and (a.to == 'east_passage_2' or a.to == 'east_passage_4')) or (s.a_place == 'east_passage_4' and (a.to == 'east_passage_3' or a.to == 'east_support')) or (s.a_place == 'east_support' and a.to == 'east_passage_4')",
+          "id": "move_a_lower",
+          "owners": ["A"],
+          "parameters": [
+            {"name": "to", "values": ["base", "junction", "pow_alcove", "west_support", "east_passage_1", "east_passage_2", "east_passage_3", "east_passage_4", "east_support"]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "a.to", "field": "c_place"}
+          ],
+          "guard": "((s.c_place == 'base' or s.c_place == 'support') and a.to == 'junction') or (s.c_place == 'junction' and (a.to == 'base' or a.to == 'support'))",
+          "id": "move_c_lower",
+          "owners": ["C"],
+          "parameters": [
+            {"name": "to", "values": ["base", "junction", "support"]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "'flip' if s.left_window == 0 and ((s.a_place == 'west_support' and s.left_enemy >= 2 and s.left_enemy <= 4) or (s.a_place == 'east_support' and s.left_enemy >= 5 and s.left_enemy <= 7)) else 'miss'", "field": "left_impact"}
+          ],
+          "guard": "s.a_place == 'west_support' or s.a_place == 'east_support'",
+          "id": "bump_left",
+          "owners": ["A"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "('flip' if s.right_kind == 'normal' or s.right_fast else 'speedup') if s.right_window == 0 and ((s.right_support == 'west' and s.right_enemy >= 2 and s.right_enemy <= 4) or (s.right_support == 'east' and s.right_enemy >= 5 and s.right_enemy <= 7)) else 'miss'", "field": "right_impact"}
+          ],
+          "guard": "s.c_place == 'support'",
+          "id": "bump_right",
+          "owners": ["C"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "False", "field": "pow_charge"},
+            {"expression": "s.left_window == 0 and ((s.left_support == 'west' and s.left_enemy >= 2 and s.left_enemy <= 4) or (s.left_support == 'east' and s.left_enemy >= 5 and s.left_enemy <= 7))", "field": "left_pulse"},
+            {"expression": "s.right_window == 0 and ((s.right_support == 'west' and s.right_enemy >= 2 and s.right_enemy <= 4) or (s.right_support == 'east' and s.right_enemy >= 5 and s.right_enemy <= 7))", "field": "right_pulse"}
+          ],
+          "guard": "s.a_place == 'pow_alcove' and s.pow_charge",
+          "id": "use_pow",
+          "owners": ["A"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "a.bay", "field": "b_route"},
+            {"expression": "1", "field": "b_depth"}
+          ],
+          "guard": "s.b_alive and s.b_depth == 0",
+          "id": "choose_left_approach",
+          "owners": ["B"],
+          "parameters": [
+            {"name": "bay", "values": ["west", "east"]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "s.b_depth + 1", "field": "b_depth"}
+          ],
+          "guard": "s.b_alive and s.b_depth > 0 and s.b_depth < 3",
+          "id": "advance_left_approach",
+          "owners": ["B"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "a.cell", "field": "b_cell"}
+          ],
+          "guard": "s.b_alive and s.b_depth == 3 and ((s.b_route == 'west' and a.cell <= 4) or (s.b_route == 'east' and a.cell >= 5)) and (s.b_cell == -1 or a.cell == s.b_cell + 1 or a.cell == s.b_cell - 1)",
+          "id": "move_left_bay",
+          "owners": ["B"],
+          "parameters": [
+            {"name": "cell", "values": [2, 3, 4, 5, 6, 7]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "-1", "field": "b_cell"},
+            {"expression": "s.b_depth if s.b_cell >= 0 else s.b_depth - 1", "field": "b_depth"},
+            {"expression": "'landing' if s.b_depth == 1 and s.b_cell == -1 else s.b_route", "field": "b_route"}
+          ],
+          "guard": "s.b_alive and s.b_depth > 0",
+          "id": "retreat_left_approach",
+          "owners": ["B"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "-1 if s.left_enemy == s.b_cell and s.left_window > 0 else s.left_enemy", "field": "left_enemy"},
+            {"expression": "0 if s.left_enemy == s.b_cell and s.left_window > 0 else s.left_window", "field": "left_window"}
+          ],
+          "guard": "s.b_alive and s.b_cell >= 2",
+          "id": "kick_left",
+          "owners": ["B"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "a.bay", "field": "d_route"},
+            {"expression": "1", "field": "d_depth"}
+          ],
+          "guard": "s.d_alive and s.d_depth == 0",
+          "id": "choose_right_approach",
+          "owners": ["D"],
+          "parameters": [
+            {"name": "bay", "values": ["west", "east"]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "s.d_depth + 1", "field": "d_depth"}
+          ],
+          "guard": "s.d_alive and s.d_depth > 0 and s.d_depth < 3",
+          "id": "advance_right_approach",
+          "owners": ["D"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "a.cell", "field": "d_cell"}
+          ],
+          "guard": "s.d_alive and s.d_depth == 3 and ((s.d_route == 'west' and a.cell <= 4) or (s.d_route == 'east' and a.cell >= 5)) and (s.d_cell == -1 or a.cell == s.d_cell + 1 or a.cell == s.d_cell - 1)",
+          "id": "move_right_bay",
+          "owners": ["D"],
+          "parameters": [
+            {"name": "cell", "values": [2, 3, 4, 5, 6, 7]}
+          ]
+        },
+        {
+          "effects": [
+            {"expression": "-1", "field": "d_cell"},
+            {"expression": "s.d_depth if s.d_cell >= 0 else s.d_depth - 1", "field": "d_depth"},
+            {"expression": "'landing' if s.d_depth == 1 and s.d_cell == -1 else s.d_route", "field": "d_route"}
+          ],
+          "guard": "s.d_alive and s.d_depth > 0",
+          "id": "retreat_right_approach",
+          "owners": ["D"],
+          "parameters": []
+        },
+        {
+          "effects": [
+            {"expression": "-1 if s.right_enemy == s.d_cell and s.right_window > 0 else s.right_enemy", "field": "right_enemy"},
+            {"expression": "0 if s.right_enemy == s.d_cell and s.right_window > 0 else s.right_window", "field": "right_window"}
+          ],
+          "guard": "s.d_alive and s.d_cell >= 2",
+          "id": "kick_right",
+          "owners": ["D"],
+          "parameters": []
+        }
+      ],
+      "actors": ["A", "B", "C", "D"],
+      "goal": "s.a_alive and s.b_alive and s.c_alive and s.d_alive and s.left_enemy == -1 and s.right_enemy == -1 and s.pow_charge == (s.left_support == 'west')",
+      "horizon": 7,
+      "instance_parameters": ["left_support", "right_support", "right_kind"],
+      "invariants": [
+        "(s.b_depth == 0) == (s.b_route == 'landing')",
+        "(s.d_depth == 0) == (s.d_route == 'landing')",
+        "s.b_cell == -1 or (s.b_depth == 3 and ((s.b_route == 'west' and s.b_cell >= 2 and s.b_cell <= 4) or (s.b_route == 'east' and s.b_cell >= 5 and s.b_cell <= 7)))",
+        "s.d_cell == -1 or (s.d_depth == 3 and ((s.d_route == 'west' and s.d_cell >= 2 and s.d_cell <= 4) or (s.d_route == 'east' and s.d_cell >= 5 and s.d_cell <= 7)))",
+        "s.left_enemy != -1 or s.left_window == 0",
+        "s.right_enemy != -1 or s.right_window == 0",
+        "s.right_window == 0 or not s.right_fast"
+      ],
+      "language_version": "finite-world-table-v1",
+      "rewards": null,
+      "round_effects": [
+        {
+          "expression": "2 if s.left_impact == 'flip' or s.left_pulse else (s.left_window - 1 if s.left_window > 0 else 0)",
+          "field": "left_window"
+        },
+        {
+          "expression": "2 if s.right_impact == 'flip' or s.right_pulse else (s.right_window - 1 if s.right_window > 0 else 0)",
+          "field": "right_window"
+        },
+        {
+          "expression": "s.left_enemy if s.left_enemy == -1 or s.left_window > 0 or s.left_impact == 'flip' or s.left_pulse else (s.left_enemy + 1 if s.left_enemy < 3 else (5 if s.left_enemy < 5 else (6 if s.left_enemy == 5 else 8)))",
+          "field": "left_enemy"
+        },
+        {
+          "expression": "s.right_enemy if s.right_enemy == -1 or s.right_window > 0 or s.right_impact == 'flip' or s.right_pulse else ((s.right_enemy + 2 if s.right_enemy == 2 or s.right_enemy == 5 else (6 if s.right_enemy < 5 else 9)) if s.right_fast or s.right_impact == 'speedup' else (s.right_enemy + 1 if s.right_enemy < 3 else (5 if s.right_enemy < 5 else (6 if s.right_enemy == 5 else 8))))",
+          "field": "right_enemy"
+        },
+        {
+          "expression": "s.right_enemy != -1 and s.right_window == 0 and s.right_impact != 'flip' and not s.right_pulse and (s.right_fast or s.right_impact == 'speedup')",
+          "field": "right_fast"
+        },
+        {
+          "expression": "s.b_alive and (s.b_cell == -1 or s.left_enemy == -1 or s.left_impact == 'flip' or s.left_pulse or s.left_window > 1 or s.b_cell < s.left_enemy or s.b_cell > (s.left_enemy if s.left_window == 1 else (s.left_enemy + 1 if s.left_enemy < 3 else (5 if s.left_enemy < 5 else (6 if s.left_enemy == 5 else 8)))))",
+          "field": "b_alive"
+        },
+        {
+          "expression": "s.d_alive and (s.d_cell == -1 or s.right_enemy == -1 or s.right_impact == 'flip' or s.right_pulse or s.right_window > 1 or s.d_cell < s.right_enemy or s.d_cell > (s.right_enemy if s.right_window == 1 else ((s.right_enemy + 2 if s.right_enemy == 2 or s.right_enemy == 5 else (6 if s.right_enemy < 5 else 9)) if s.right_fast or s.right_impact == 'speedup' else (s.right_enemy + 1 if s.right_enemy < 3 else (5 if s.right_enemy < 5 else (6 if s.right_enemy == 5 else 8))))))",
+          "field": "d_alive"
+        },
+        {
+          "expression": "s.left_result if s.left_impact == 'none' else s.left_impact",
+          "field": "left_result"
+        },
+        {
+          "expression": "s.right_result if s.right_impact == 'none' else s.right_impact",
+          "field": "right_result"
+        },
+        {"expression": "'none'", "field": "left_impact"},
+        {"expression": "'none'", "field": "right_impact"},
+        {"expression": "False", "field": "left_pulse"},
+        {"expression": "False", "field": "right_pulse"}
+      ],
+      "source_adaptation": {
+        "changes": [
+          "Each platform has a west bay and an east bay. Choosing a corridor, taking two approach steps and entering the bay takes four moves. The lip of each corridor opens onto three finishing tiles. An upper player changes bays through the landing. Each lower passage reveals which of its platform's bays has a strike support.",
+          "Enemies walk through both bays on a patrol track. The first effective bump reveals the right enemy's species. An accelerated crab takes a longer stride that changes the finishing tile and can carry it beyond the support. Active patrol contact, including a tile crossed during a stride, and recovery on an occupied tile kill an upper player. The lower passages are separated from the patrol.",
+          "A flip lasts for the next two elapsed rounds, including waits. A recovered enemy resumes its patrol and requires a fresh bump sequence or a POW hit. Impacts resolve before tile contact, so an upper player can enter as the last bump lands. A kick removes the target only if it was vulnerable at the start of that round.",
+          "The one-charge POW reaches both solid supports and can flip both enemies when each is over its supported bay. The left east support takes six lower moves to reach, leaving too little time for a manual bump followed by a kick within seven rounds. Left east layouts therefore require POW. The goal preserves the charge in left west layouts, where a manual clear is possible.",
+          "One initial exchange tells each upper player which bay its lower partner can flip. West entries are timed for round 4 and east entries for round 6. C uses the local bump result to decide whether to strike again, and the upper player chooses an entry tile using the observed enemy position. When both supports are east, A's necessary POW hit also prepares the right finish.",
+          "A winning kick needs four earlier movement rounds into the supported bay, so both final corridor choices are due by round 3. The first lower action that can change an upper observation takes effect after round 3 decisions. With silent play, the two corridor choices are independent of the two support locations. Each fixed pair of choices can win at most two of the eight cases, even with memory, waiting and physical signaling."
+        ],
+        "kind": "symbolic_reconstruction"
+      },
+      "source_id": "E027",
+      "state": [
+        {"initial": "west", "kind": "enum", "max": 0, "min": 0, "mutable": false, "name": "left_support", "values": ["west", "east"], "visible_to": ["A"]},
+        {"initial": "west", "kind": "enum", "max": 0, "min": 0, "mutable": false, "name": "right_support", "values": ["west", "east"], "visible_to": ["C"]},
+        {"initial": "normal", "kind": "enum", "max": 0, "min": 0, "mutable": false, "name": "right_kind", "values": ["normal", "crab"], "visible_to": []},
+        {"initial": "base", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "a_place", "values": ["base", "junction", "pow_alcove", "west_support", "east_passage_1", "east_passage_2", "east_passage_3", "east_passage_4", "east_support"], "visible_to": ["A"]},
+        {"initial": "base", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "c_place", "values": ["base", "junction", "support"], "visible_to": ["C"]},
+        {"initial": "landing", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "b_route", "values": ["landing", "west", "east"], "visible_to": ["B"]},
+        {"initial": 0, "kind": "int", "max": 3, "min": 0, "mutable": true, "name": "b_depth", "values": [], "visible_to": ["B"]},
+        {"initial": -1, "kind": "int", "max": 7, "min": -1, "mutable": true, "name": "b_cell", "values": [], "visible_to": ["B"]},
+        {"initial": "landing", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "d_route", "values": ["landing", "west", "east"], "visible_to": ["D"]},
+        {"initial": 0, "kind": "int", "max": 3, "min": 0, "mutable": true, "name": "d_depth", "values": [], "visible_to": ["D"]},
+        {"initial": -1, "kind": "int", "max": 7, "min": -1, "mutable": true, "name": "d_cell", "values": [], "visible_to": ["D"]},
+        {"initial": true, "kind": "bool", "max": 0, "min": 0, "mutable": false, "name": "a_alive", "values": [], "visible_to": ["A"]},
+        {"initial": true, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "b_alive", "values": [], "visible_to": ["B"]},
+        {"initial": true, "kind": "bool", "max": 0, "min": 0, "mutable": false, "name": "c_alive", "values": [], "visible_to": ["C"]},
+        {"initial": true, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "d_alive", "values": [], "visible_to": ["D"]},
+        {"initial": 0, "kind": "int", "max": 8, "min": -1, "mutable": true, "name": "left_enemy", "values": [], "visible_to": ["B"]},
+        {"initial": 0, "kind": "int", "max": 9, "min": -1, "mutable": true, "name": "right_enemy", "values": [], "visible_to": ["D"]},
+        {"initial": 0, "kind": "int", "max": 2, "min": 0, "mutable": true, "name": "left_window", "values": [], "visible_to": ["B"]},
+        {"initial": 0, "kind": "int", "max": 2, "min": 0, "mutable": true, "name": "right_window", "values": [], "visible_to": ["D"]},
+        {"initial": false, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "right_fast", "values": [], "visible_to": ["D"]},
+        {"initial": "none", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "left_result", "values": ["none", "miss", "flip"], "visible_to": ["A"]},
+        {"initial": "none", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "right_result", "values": ["none", "miss", "flip", "speedup"], "visible_to": ["C"]},
+        {"initial": "none", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "left_impact", "values": ["none", "miss", "flip"], "visible_to": []},
+        {"initial": "none", "kind": "enum", "max": 0, "min": 0, "mutable": true, "name": "right_impact", "values": ["none", "miss", "flip", "speedup"], "visible_to": []},
+        {"initial": false, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "left_pulse", "values": [], "visible_to": []},
+        {"initial": false, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "right_pulse", "values": [], "visible_to": []},
+        {"initial": true, "kind": "bool", "max": 0, "min": 0, "mutable": true, "name": "pow_charge", "values": [], "visible_to": ["public"]}
+      ],
+      "teams": null,
+      "terminal": null,
+      "world_id": "e027_paired_platform_bays"
+    }
+  },
+  "incompatibility": null,
+  "team_strategy": {
+    "initial_node": "set_out",
+    "nodes": [
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "move_a_lower", "actor": "A", "arguments": [{"expression": "'junction'", "name": "to"}]},
+              {"action": "choose_left_approach", "actor": "B", "arguments": [{"expression": "s.left_support", "name": "bay"}]},
+              {"action": "move_c_lower", "actor": "C", "arguments": [{"expression": "'junction'", "name": "to"}]},
+              {"action": "choose_right_approach", "actor": "D", "arguments": [{"expression": "s.right_support", "name": "bay"}]}
+            ],
+            "next_node": "reach_supports",
+            "when": "True"
+          }
+        ],
+        "id": "set_out"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "move_a_lower", "actor": "A", "arguments": [{"expression": "'west_support' if s.left_support == 'west' else 'pow_alcove'", "name": "to"}]},
+              {"action": "advance_left_approach", "actor": "B", "arguments": []},
+              {"action": "move_c_lower", "actor": "C", "arguments": [{"expression": "'support'", "name": "to"}]},
+              {"action": "advance_right_approach", "actor": "D", "arguments": []}
+            ],
+            "next_node": "first_west_bumps",
+            "when": "True"
+          }
+        ],
+        "id": "reach_supports"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "bump_left", "actor": "A", "arguments": []},
+              {"action": "advance_left_approach", "actor": "B", "arguments": []},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "advance_right_approach", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_west_bays",
+            "when": "s.left_support == 'west' and s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "bump_left", "actor": "A", "arguments": []},
+              {"action": "advance_left_approach", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "advance_right_approach", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_west_bays",
+            "when": "s.left_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "advance_left_approach", "actor": "B", "arguments": []},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "advance_right_approach", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_west_bays",
+            "when": "s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "advance_left_approach", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "advance_right_approach", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_west_bays",
+            "when": "True"
+          }
+        ],
+        "id": "first_west_bumps"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "move_left_bay", "actor": "B", "arguments": [{"expression": "s.left_enemy", "name": "cell"}]},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "s.left_support == 'west' and s.right_support == 'west' and s.right_result == 'speedup'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "move_left_bay", "actor": "B", "arguments": [{"expression": "s.left_enemy", "name": "cell"}]},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "s.left_support == 'west' and s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "s.right_support == 'west' and s.right_result == 'speedup'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "move_left_bay", "actor": "B", "arguments": [{"expression": "s.left_enemy", "name": "cell"}]},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "s.left_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "finish_west_prepare_east",
+            "when": "True"
+          }
+        ],
+        "id": "enter_west_bays"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "kick_left", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "kick_right", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_east_bays",
+            "when": "s.left_support == 'west' and s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "kick_left", "actor": "B", "arguments": []},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_east_bays",
+            "when": "s.left_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "use_pow", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "kick_right", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_east_bays",
+            "when": "s.right_support == 'west'"
+          },
+          {
+            "actions": [
+              {"action": "use_pow", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "enter_east_bays",
+            "when": "True"
+          }
+        ],
+        "id": "finish_west_prepare_east"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "move_left_bay", "actor": "B", "arguments": [{"expression": "s.left_enemy", "name": "cell"}]},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_east",
+            "when": "s.left_support == 'east' and s.right_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "move_left_bay", "actor": "B", "arguments": [{"expression": "s.left_enemy", "name": "cell"}]},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "finish_east",
+            "when": "s.left_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "bump_right", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_east",
+            "when": "s.right_support == 'east' and s.right_result == 'speedup'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "move_right_bay", "actor": "D", "arguments": [{"expression": "s.right_enemy", "name": "cell"}]}
+            ],
+            "next_node": "finish_east",
+            "when": "s.right_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "finish_east",
+            "when": "True"
+          }
+        ],
+        "id": "enter_east_bays"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "kick_left", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "kick_right", "actor": "D", "arguments": []}
+            ],
+            "next_node": "hold",
+            "when": "s.left_support == 'east' and s.right_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "kick_left", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "hold",
+            "when": "s.left_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "kick_right", "actor": "D", "arguments": []}
+            ],
+            "next_node": "hold",
+            "when": "s.right_support == 'east'"
+          },
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "hold",
+            "when": "True"
+          }
+        ],
+        "id": "finish_east"
+      },
+      {
+        "branches": [
+          {
+            "actions": [
+              {"action": "wait", "actor": "A", "arguments": []},
+              {"action": "wait", "actor": "B", "arguments": []},
+              {"action": "wait", "actor": "C", "arguments": []},
+              {"action": "wait", "actor": "D", "arguments": []}
+            ],
+            "next_node": "hold",
+            "when": "True"
+          }
+        ],
+        "id": "hold"
+      }
+    ],
+    "version": "minimal-team-strategy-v1"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "kind": "proof",
+  "outcome": "bounded_unsat",
+  "worlds": 8,
+  "minimumWinsChecked": 3,
+  "requestedSeconds": 20,
+  "result": "UNSAT для 3 из 8 побед; максимальная доля, совместимая с доказательством, — 2/8 (не выше 1/4)."
+}

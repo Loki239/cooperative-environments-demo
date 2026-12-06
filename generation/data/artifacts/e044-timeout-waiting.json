@@ -1,0 +1,17 @@
+{
+  "status": "WAITING_VERIFICATION_BUDGET",
+  "verdict": "no_defect",
+  "noTextAttempts": [
+    20,
+    60,
+    180
+  ],
+  "cpuOutcomes": [
+    "unknown",
+    "unknown",
+    "unknown"
+  ],
+  "generatorRepairRequired": false,
+  "result": "E044 (капсульная почта с запасным картриджем) осталась WAITING_VERIFICATION_BUDGET: без отрицательного доказательства нельзя объявить прохождение и нет основания запускать ремонт.",
+  "note": "Исторический timeout-review в B2-minimal-v2 до добавления новой политики проверки поведения; не прогон нового поведения."
+}

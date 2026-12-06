@@ -1,0 +1,68 @@
+{
+  "title": "Как мы генерируем среды",
+  "version": "snapshot label",
+  "observedAt": "ISO date with Europe/Moscow offset",
+  "intro": "short Russian scope explanation",
+  "scopeNote": "current protocol vs historical exemplar distinction",
+  "roles": [
+    {
+      "id": "generator",
+      "title": "Генератор",
+      "description": "Что делает"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "generator",
+      "title": "Создать среду и стратегию",
+      "role": "generator",
+      "summary": "short node label",
+      "description": [
+        "paragraph"
+      ],
+      "inputs": [
+        "input"
+      ],
+      "outputs": [
+        "output"
+      ],
+      "transitions": [
+        "what follows"
+      ],
+      "prompt": {
+        "note": "exactness / no model call note",
+        "artifacts": [
+          {
+            "label": "Точный запрос",
+            "path": "data/artifacts/example.txt",
+            "format": "text",
+            "provenance": "relative original path",
+            "sha256": "hash of published file",
+            "status": "sent|current-unsent|cpu|source"
+          }
+        ]
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "version": "saved run version",
+        "note": "historical boundary",
+        "steps": [
+          {
+            "label": "Вход",
+            "text": "description"
+          }
+        ],
+        "artifacts": []
+      },
+      "lane": "main"
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "generator",
+      "label": "fixed input",
+      "kind": "normal"
+    }
+  ]
+}

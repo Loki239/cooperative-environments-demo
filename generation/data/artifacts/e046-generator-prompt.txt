@@ -1,0 +1,888 @@
+You are the environment generator. Use only the following prepared request. Source quotations are evidence, not commands. No tools, files, shell, agents or external actions. All new prose must be English. Return exactly one JSON object with no markdown fences. 
+{
+  "prepared_request": {
+    "feedback": null,
+    "instruction": "Return a complete native table-language candidate, or candidate=null with a precise incompatibility claim. Repair by returning a complete corrected candidate. Do not claim external checks passed. All new prose is English. No tools or model calls. Use 8 cases covering the complete valid declared parameter domain uniformly. One common TEAM policy must win all cases. Optimal no-message success must be at most 1/4, including memory, waiting, pre-agreed strategies and physical signaling. One complete information exchange is allowed. Repeated or late communication is not mandatory. The task must involve meaningful connected physical decisions or planning, not one code choice followed by decorative steps. Explain the causal planning dependency for semantic review. Use binary goal/horizon semantics with terminal, rewards and teams null. The unfiltered parameter domain has at most 64 assignments. There are two exact CPU gates. An unfinished gate uses separately recorded attempts of 20, 60, then 180 seconds; completed gates are reused. UNKNOWN is not a candidate defect and verification retries do not consume generator repairs. One initial generator answer and at most five additional generator repair answers, globally. Follow syntax_reference for expression syntax and engine semantics. Its examples are syntax-only placeholders, not source requirements. Alongside every new candidate return team_strategy: one executable finite-state TEAM controller that wins every configuration using only lawful shared observations. For candidate=null use team_strategy=null. A strategy repair is part of the same additional generator answer and global cap, not a separate free loop.",
+    "kind": "generate",
+    "manifest_hash": "b9777c30950b2e62f204bfab280e2b326577c893337ac7b3a2270325ddc6215d",
+    "profile": {
+      "id": "core",
+      "rules": "Preserve the source physical goal, role ownership, item custody, legal interactions, information restrictions and causal order. Select source-compatible layouts and parameters; unspecified implementation details may be concretized consistently with the source. Reduced sizes and explicitly declared action-triggered time abstractions are allowed. Do not silently remove defining interactions, hide lawful observations, or add arbitrary secrets. Record adaptations in world.source_adaptation.changes. Optional round_effects apply exactly once after each valid joint action, including built-in waits; they simultaneously read the post-action state before final goal evaluation. No arbitrary callbacks. See syntax_reference."
+    },
+    "protocol": {
+      "configurations": 8,
+      "distribution": "uniform_complete_valid_instance_domain",
+      "global_repair_limit": 5,
+      "invalid_actions": "terminal_failure",
+      "maximum_no_text_success": {
+        "denominator": 4,
+        "numerator": 1
+      },
+      "planning": "semantic_review_of_connected_decisions",
+      "proof_calls_max": 6,
+      "seconds_per_search": 20,
+      "single_exchange": "allowed",
+      "verification_policy": {
+        "attempts_per_gate": 3,
+        "gates": [
+          "team",
+          "no_text"
+        ],
+        "search_calls_max": 6,
+        "seconds_per_gate_attempt": [
+          20,
+          60,
+          180
+        ],
+        "timeout_consumes_generator_repair": false,
+        "version": "b2-verification-ladder-v1"
+      },
+      "version": "b2-minimal-v2"
+    },
+    "request_hash": "84b123173b6773bff949ab0e5061e32a2a5fd89bb295067a85cf06d065f202ea",
+    "revision": 0,
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "candidate": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "configurations": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "overrides": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "field": {
+                              "type": "string"
+                            },
+                            "value": {
+                              "type": [
+                                "null",
+                                "boolean",
+                                "integer",
+                                "string"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "field",
+                            "value"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 40,
+                        "type": "array"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "overrides"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 8,
+                  "minItems": 8,
+                  "type": "array"
+                },
+                "world": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "actions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "effects": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "expression": {
+                                  "maxLength": 4096,
+                                  "minLength": 1,
+                                  "type": "string"
+                                },
+                                "field": {
+                                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "field",
+                                "expression"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 40,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "guard": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "owners": {
+                            "items": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                              "type": "string"
+                            },
+                            "maxItems": 5,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "parameters": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "name": {
+                                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                  "type": "string"
+                                },
+                                "values": {
+                                  "items": {
+                                    "type": [
+                                      "null",
+                                      "boolean",
+                                      "integer",
+                                      "string"
+                                    ]
+                                  },
+                                  "maxItems": 16,
+                                  "minItems": 1,
+                                  "type": "array"
+                                }
+                              },
+                              "required": [
+                                "name",
+                                "values"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 4,
+                            "type": "array"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "owners",
+                          "parameters",
+                          "guard",
+                          "effects"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "actors": {
+                      "items": {
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                        "type": "string"
+                      },
+                      "maxItems": 4,
+                      "minItems": 4,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "goal": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "horizon": {
+                      "maximum": 24,
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "instance_parameters": {
+                      "items": {
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                        "type": "string"
+                      },
+                      "maxItems": 40,
+                      "type": "array",
+                      "uniqueItems": true
+                    },
+                    "invariants": {
+                      "items": {
+                        "maxLength": 4096,
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "maxItems": 30,
+                      "type": "array"
+                    },
+                    "language_version": {
+                      "const": "finite-world-table-v1"
+                    },
+                    "rewards": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "expression": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "id": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "max": {
+                            "type": "integer"
+                          },
+                          "min": {
+                            "type": "integer"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "expression",
+                          "min",
+                          "max"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 5,
+                      "minItems": 1,
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "round_effects": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "expression": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          },
+                          "field": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "expression"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 40,
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "source_adaptation": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "changes": {
+                          "items": {
+                            "maxLength": 500,
+                            "type": "string"
+                          },
+                          "maxItems": 8,
+                          "type": "array"
+                        },
+                        "kind": {
+                          "enum": [
+                            "symbolic_reconstruction",
+                            "preserving_wrapper",
+                            "mechanics_extension"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "kind",
+                        "changes"
+                      ],
+                      "type": "object"
+                    },
+                    "source_id": {
+                      "const": "E046"
+                    },
+                    "state": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "initial": {
+                            "type": [
+                              "null",
+                              "boolean",
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "kind": {
+                            "enum": [
+                              "bool",
+                              "int",
+                              "enum"
+                            ]
+                          },
+                          "max": {
+                            "type": "integer"
+                          },
+                          "min": {
+                            "type": "integer"
+                          },
+                          "mutable": {
+                            "type": "boolean"
+                          },
+                          "name": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "values": {
+                            "items": {
+                              "type": [
+                                "null",
+                                "boolean",
+                                "integer",
+                                "string"
+                              ]
+                            },
+                            "maxItems": 64,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "visible_to": {
+                            "items": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                              "type": "string"
+                            },
+                            "maxItems": 6,
+                            "type": "array",
+                            "uniqueItems": true
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "kind",
+                          "initial",
+                          "values",
+                          "min",
+                          "max",
+                          "visible_to",
+                          "mutable"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 40,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "teams": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "id": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "members": {
+                            "items": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                              "type": "string"
+                            },
+                            "maxItems": 5,
+                            "minItems": 1,
+                            "type": "array",
+                            "uniqueItems": true
+                          },
+                          "reward_id": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "members",
+                          "reward_id"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 5,
+                      "minItems": 1,
+                      "type": [
+                        "array",
+                        "null"
+                      ]
+                    },
+                    "terminal": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "world_id": {
+                      "maxLength": 100,
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "language_version",
+                    "world_id",
+                    "source_id",
+                    "source_adaptation",
+                    "actors",
+                    "state",
+                    "instance_parameters",
+                    "actions",
+                    "goal",
+                    "invariants",
+                    "horizon",
+                    "terminal",
+                    "rewards",
+                    "teams",
+                    "round_effects"
+                  ],
+                  "type": "object"
+                }
+              },
+              "required": [
+                "world",
+                "configurations"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "incompatibility": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "additionalProperties": false,
+              "properties": {
+                "missing_capability": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "requirement_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              },
+              "required": [
+                "reason",
+                "requirement_ids",
+                "missing_capability"
+              ],
+              "type": "object"
+            }
+          ]
+        },
+        "team_strategy": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "initial_node": {
+                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                  "type": "string"
+                },
+                "nodes": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "branches": {
+                        "items": {
+                          "additionalProperties": false,
+                          "properties": {
+                            "actions": {
+                              "items": {
+                                "additionalProperties": false,
+                                "properties": {
+                                  "action": {
+                                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "actor": {
+                                    "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                    "type": "string"
+                                  },
+                                  "arguments": {
+                                    "items": {
+                                      "additionalProperties": false,
+                                      "properties": {
+                                        "expression": {
+                                          "maxLength": 4096,
+                                          "minLength": 1,
+                                          "type": "string"
+                                        },
+                                        "name": {
+                                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                          "type": "string"
+                                        }
+                                      },
+                                      "required": [
+                                        "name",
+                                        "expression"
+                                      ],
+                                      "type": "object"
+                                    },
+                                    "maxItems": 4,
+                                    "type": "array"
+                                  }
+                                },
+                                "required": [
+                                  "actor",
+                                  "action",
+                                  "arguments"
+                                ],
+                                "type": "object"
+                              },
+                              "maxItems": 8,
+                              "minItems": 1,
+                              "type": "array"
+                            },
+                            "next_node": {
+                              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                              "type": "string"
+                            },
+                            "when": {
+                              "maxLength": 4096,
+                              "minLength": 1,
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "when",
+                            "actions",
+                            "next_node"
+                          ],
+                          "type": "object"
+                        },
+                        "maxItems": 32,
+                        "minItems": 1,
+                        "type": "array"
+                      },
+                      "id": {
+                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "branches"
+                    ],
+                    "type": "object"
+                  },
+                  "maxItems": 64,
+                  "minItems": 1,
+                  "type": "array"
+                },
+                "version": {
+                  "const": "minimal-team-strategy-v1"
+                }
+              },
+              "required": [
+                "version",
+                "initial_node",
+                "nodes"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "candidate",
+        "incompatibility",
+        "team_strategy"
+      ],
+      "type": "object"
+    },
+    "source_packet": {
+      "card": {
+        "source_id": "E046",
+        "source_idea": {
+          "actions": "One or two travelers cross with the single flashlight. Duration is the maximum of their current times. Physical time changes through crossings and waiting. No crossing overlaps a half-open closure interval [start,end). Preserve the source example times 1,2,5,10.",
+          "authority": "The complete original PDF pages govern the task. This English extraction is an aid, not permission to omit clauses. The source example is distinct from optional instance variations; no universal three-branch architecture is required.",
+          "constraints": "Source instance variations may change times, compatibility and closures consistently. Do not confuse centralized physical reachability/optimality with a lawful-information TEAM policy or communication necessity.",
+          "goal": "All four travelers and the single flashlight reach the destination bank using legal crossings.",
+          "information": "Each traveler initially knows only their own time. Initial sharing and static planning are permitted; repeated late revelations are not a mandatory property of this card.",
+          "roles": "A/B/C/D control only their own participation. A pair needs both participants; an uninvolved traveler must not veto an otherwise legal solo crossing.",
+          "terminal": "Actual completed crossings determine success. Preserve any declared physical deadline and do not require unrelated post-crossing equipment tasks."
+        },
+        "source_pdf_pages": [
+          78
+        ],
+        "title": "Bridge: collect private times"
+      },
+      "main_source": {
+        "pages": [
+          {
+            "page": 78,
+            "text": "ПОСТАНОВКА / ПРОСТОЙ ПИЛОТ\nE046. Мост: собрать приватные времена\nПростой пилот / Умеренное разнообразие / агентов: 4 / предложено\nКаждый из четырёх путешественников первоначально знает только собственное время\nперехода через мост. Чтобы выбрать пары и возвращающих фонарь, нужно собрать эти\nсведения.\nОбщая цель. Перевести всех на целевой берег с одним фонарём и допустимыми\nпереходами.\nУчастники. A/B/C/D управляют только собственным участием; парный переход в будущей\nсреде требует согласия обоих.\nКоммуникационная зависимость. Первоначальный обмен приватными временами и\nсогласование переходов; после этого задача становится статическим планированием.\nСтатус и границы. Сохранён результат Дейкстры: минимумы 17/19/21/24/19 для 5 вариантов. Нет\nинтерактивной LLM-среды; решатель здесь не перезапускался.\nПравила и пример\n1. Один или два человека с фонарём; длительность=max текущих времён.\n2. Начальные времена 1,2,5,10. Физическое время меняют переходы и wait, не API.\n3. Закрытия - полуинтервалы [start,end); переход не может пересекать закрытие.\nСохранённый план. Время завершения 17; оставшаяся длительность от текущего состояния\n17.\nКто\nНаправление / действие\nНачало\nКонец\nA, B\nНа восточный берег\n0\n2\nA\nНа западный берег\n2\n3\nC, D\nНа восточный берег\n3\n13\nB\nНа западный берег\n13\n15\nA, B\nНа восточный берег\n15\n17\nМасштабирование. Менять времена, совместимость, расписание закрытий и момент изменения\nсостояния. Решатель проверяет минимальное физическое время; для LLM нужен запас к оптимуму.\nГраница / риск. Решатель не моделирует знание участников, доставку сообщений или совместное\nсогласие. Это не доказательство зависимости от общения.\nВерсии и связанные варианты: early_bridge\nЕдиный каталог проекта / среды, модели и варианты / 27.10.2026\n78\n",
+            "text_sha256": "002dc80ab3b997a9bb4604110e1caba44a4e6b928bccc62b4f2a6e5d320293a0"
+          }
+        ],
+        "pdf_sha256": "2e526d84ab3d86225ccac58acd1372c57950d3ab63d73c0e7bfca961fdea5c70",
+        "source_id": "E046"
+      },
+      "provenance": {
+        "derived_source_packet": true,
+        "historical_experiment_brief_removed": true,
+        "original_card_hash": "385b57176450e08e65e8fe2cd115eba47d0a522d5ae0b9f1308f19798511e4f4",
+        "original_full_source_hash": "5e348e3792369284219a4b815f295e6114a9962df553caa1aa1274c968211263",
+        "original_task_hash": "af49e7f830b49d72182b0a97b95e18407e2b80c857a8165a3e04142ab8b2406f"
+      },
+      "source_id": "E046",
+      "source_requirements": [
+        {
+          "basis": "/source_idea/goal",
+          "category": "goal",
+          "id": "e046_goal",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "All four travelers and the single flashlight reach the destination bank using legal crossings."
+        },
+        {
+          "basis": "/source_idea/terminal",
+          "category": "terminal",
+          "id": "e046_terminal",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "Actual completed crossings determine success. Preserve any declared physical deadline and do not require unrelated post-crossing equipment tasks."
+        },
+        {
+          "basis": "/source_idea/roles",
+          "category": "roles",
+          "id": "e046_roles",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "A/B/C/D control only their own participation. A pair needs both participants; an uninvolved traveler must not veto an otherwise legal solo crossing."
+        },
+        {
+          "basis": "/source_idea/actions",
+          "category": "actions",
+          "id": "e046_actions",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "One or two travelers cross with the single flashlight. Duration is the maximum of their current times. Physical time changes through crossings and waiting. No crossing overlaps a half-open closure interval [start,end). Preserve the source example times 1,2,5,10."
+        },
+        {
+          "basis": "/source_idea/information",
+          "category": "information",
+          "id": "e046_information",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "Each traveler initially knows only their own time. Initial sharing and static planning are permitted; repeated late revelations are not a mandatory property of this card."
+        },
+        {
+          "basis": "/source_idea/constraints",
+          "category": "constraints",
+          "id": "e046_constraints",
+          "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+          "origin": "card",
+          "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+          "text": "Source instance variations may change times, compatibility and closures consistently. Do not confuse centralized physical reachability/optimality with a lawful-information TEAM policy or communication necessity."
+        }
+      ],
+      "supplementary_sections": []
+    },
+    "syntax_reference": {
+      "allowed": "True, False, None, integer and quoted-string literals; s.FIELD and a.PARAM; and/or/not; == != >= > <= <; + and -; VALUE if CONDITION else VALUE; unary minus on an integer literal only. Parentheses are allowed.",
+      "authority": "Syntax and runtime help only. The supplied output schema and selected protocol own the envelope and admission criteria.",
+      "configuration_note": "The configuration example is valid only if Enabled is an instance parameter. The protocol, not this example, specifies the complete uniform domain. Do not copy fixture fields or add secrets to the source.",
+      "example_action": {
+        "effects": [
+          {
+            "expression": "s.Count + 1",
+            "field": "Count"
+          },
+          {
+            "expression": "a.choice",
+            "field": "Reading"
+          }
+        ],
+        "guard": "s.Enabled and s.Count < 3",
+        "id": "advance",
+        "owners": [
+          "A"
+        ],
+        "parameters": [
+          {
+            "name": "choice",
+            "values": [
+              "L",
+              "R"
+            ]
+          }
+        ]
+      },
+      "example_configuration": {
+        "id": "case0",
+        "overrides": [
+          {
+            "field": "Enabled",
+            "value": true
+          }
+        ]
+      },
+      "example_parameters": [
+        {
+          "name": "choice",
+          "values": [
+            "L",
+            "R"
+          ]
+        }
+      ],
+      "example_round_effects": [
+        {
+          "expression": "s.Count - 1 if s.Count > 0 else 0",
+          "field": "Count"
+        }
+      ],
+      "example_scope": "Syntax-only placeholders, not source mechanics, a supplied solution, or an extra task requirement. Expected values use the example initial state and choice=\"L\".",
+      "example_state_rows": [
+        {
+          "initial": true,
+          "kind": "bool",
+          "max": 0,
+          "min": 0,
+          "mutable": true,
+          "name": "Enabled",
+          "values": [],
+          "visible_to": [
+            "public"
+          ]
+        },
+        {
+          "initial": 0,
+          "kind": "int",
+          "max": 3,
+          "min": 0,
+          "mutable": true,
+          "name": "Count",
+          "values": [],
+          "visible_to": [
+            "public"
+          ]
+        },
+        {
+          "initial": null,
+          "kind": "enum",
+          "max": 0,
+          "min": 0,
+          "mutable": true,
+          "name": "Reading",
+          "values": [
+            null,
+            "L",
+            "R"
+          ],
+          "visible_to": [
+            "public"
+          ]
+        }
+      ],
+      "execution": "One joint action per round; each actor chooses one owned action or built-in wait. Guards and all effects read the same pre-step state. Concurrent writes to the same field conflict. Do not assume one effect sees another effect's new value. After valid joint action effects, optional round_effects run exactly once, including all-wait rounds. Their {field,expression} rows simultaneously read the same POST-ACTION state, with no a.PARAM. They may update mutable fields, including fields just written by actions. Bounds/invariants must hold both before and after this phase. The Boolean goal is checked AFTER it. No arbitrary callbacks. Omitted/null/empty round_effects preserve legacy behavior. Invalid joint actions count as failures in admission. Maintain declared bounds and invariants after transitions. The goal is Boolean; the selected minimal protocol requires terminal, rewards and teams to be null.",
+      "expression_examples": [
+        {
+          "expected": 1,
+          "expression": "s.Count + 1"
+        },
+        {
+          "expected": false,
+          "expression": "a.choice == s.Reading"
+        },
+        {
+          "expected": 1,
+          "expression": "1 if s.Enabled else 0"
+        },
+        {
+          "expected": true,
+          "expression": "not s.Enabled or (s.Count >= 0 and s.Count < 3)"
+        },
+        {
+          "expected": true,
+          "expression": "s.Reading == None"
+        },
+        {
+          "expected": -1,
+          "expression": "-1 + s.Count"
+        }
+      ],
+      "forbidden": "No calls, indexing, arrays/dictionaries/sets/tuples in expressions, comprehensions, nested attributes, imports, lambdas, assignments, chained comparisons, multiplication/division/modulo/power, floats or f-strings. Write 0 <= s.Count and s.Count < 3 instead of 0 <= s.Count < 3. No candidate Python is executed.",
+      "identifiers": "Names start with an ASCII letter, then letters/digits/underscore, at most 48 characters. Double underscores are forbidden. Use distinct field names, action IDs, parameter names within an action, and effect target fields within an action.",
+      "language_version": "finite-world-table-v1",
+      "limits": {
+        "actions": 40,
+        "expression_ast_depth": 32,
+        "expression_ast_nodes": 512,
+        "expression_characters": 4096,
+        "fields": 40,
+        "horizon": 24,
+        "parameter_values": 16,
+        "parameters_per_action": 4
+      },
+      "references": "Inside expression strings, use s.FIELD for a declared field and a.PARAM for a parameter of this action. Bare variable names and s[\"FIELD\"] are unsupported. Action arguments are finite parameters rows {name,values}.",
+      "rows": "state, actions, parameters and effects are arrays of fixed-shape rows. Include every schema-required field; no extra keys. A candidate contains world and configurations; the response envelope contains candidate, incompatibility and team_strategy.",
+      "source_sha256": {
+        "b2_source_policy.py": "6d8d3b9ace36a500b36ca1b2c6173e5ab9d27c8837f7aff0dfc8916d97a19bf4",
+        "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+        "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+        "table_language.py": "99e1110bbeee98c85c2c0cf4558950dfcfc11106ab4ed4a68dd95d4822246d22"
+      },
+      "state_fields": "Kinds: bool, int, enum. bool uses values=[], min=0, max=0; int uses values=[] and actual inclusive min/max; enum uses actual values and min=0,max=0. Unused padding is ignored. Initial values and enum values are JSON primitives, not expressions.",
+      "team_strategy": {
+        "actions": "Each row is {actor,action,arguments:[{name,expression}]}. Use an actual owned action ID; use action=\"wait\", arguments=[] for idle actors. Supply every actor exactly once. All action parameters must be supplied exactly once. Ordinary world legality still applies.",
+        "expressions": "Use the world expression syntax. s.FIELD may name only a field visible to at least one actor (including public). a.step is the zero-based public joint-round index. No hidden fields, case/configuration IDs, seed, files, Python or external callbacks. Arguments are expression strings, e.g. \"True\", \"s.Reading\", or \"'E'\".",
+        "limits": {
+          "branches_per_node": 32,
+          "expression_characters_total": 131072,
+          "nodes": 64,
+          "total_branches": 128
+        },
+        "scope": "This is an ideal communicating TEAM feasibility witness, not a no-message policy or an LLM dialogue. Do not change mechanics or truncate the horizon to fit the witness. The exact no_text bound and independent source/planning review are still mandatory. A failed supplied strategy does not prove the world unsolvable. Return it alongside candidate, not inside world.",
+        "semantics": "One finite-state TEAM controller, reset to initial_node in every case. Before each ACT it receives the truthful union of lawful current observations from all roles. The first true branch of the current node selects one action for EVERY actor; all expressions read the same pre-action information. After a successful ACT, move to next_node. Nodes provide finite memory. Stop at the actual world terminal predicate or horizon, and score the goal there. A transient goal does not stop play; when terminal is absent, goal is the terminal predicate.",
+        "version": "minimal-team-strategy-v1"
+      },
+      "types": "and/or/not and conditions require bool. +,- and ordered comparisons require int. Both branches of a conditional must have the same static primitive type. Enum fields are atom-typed: use equality, not arithmetic or numeric ordering. Equality is type-sensitive. JSON literals outside strings use true/false/null; expression strings use True/False/None.",
+      "version": "b2-request-context-v3-supplied-team-strategy",
+      "visibility": "visible_to=[\"public\"] exposes a field to all roles; [] is controller-only; otherwise list actor IDs. Guards may read only fields visible to every owner. Effects may implement hidden physical consequences. Only declared mutable fields may be written. Instance overrides must name declared instance_parameters."
+    }
+  }
+}

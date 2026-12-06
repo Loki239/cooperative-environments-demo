@@ -1,0 +1,7 @@
+{
+  "environment": "E046 (мост с приватными временами)",
+  "historicalStatus": "ACCEPTED",
+  "historicalReviewContract": "minimal-review-contract-v1",
+  "historicalBehaviorPolicy": null,
+  "currentPathStatus": "E046 (мост с приватными временами) принят по историческому reviewer contract v1 до добавления этапа проверки поведения; этот статус не является приёмкой по обновлённому контракту проверки поведения."
+}

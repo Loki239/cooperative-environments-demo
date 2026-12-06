@@ -1,0 +1,15 @@
+{
+  "status": "SEMANTIC_PASS",
+  "verdict": "pass",
+  "requirementResults": {
+    "e046_actions": "pass",
+    "e046_constraints": "pass",
+    "e046_goal": "pass",
+    "e046_information": "pass",
+    "e046_roles": "pass",
+    "e046_terminal": "pass"
+  },
+  "planningAdequate": true,
+  "distinctActions": 4,
+  "note": "Опубликована структурированная проверка; свободный текст рассуждений критика не включён."
+}

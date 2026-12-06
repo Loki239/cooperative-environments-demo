@@ -1,0 +1,8 @@
+{
+  "kind": "supplied_strategy",
+  "outcome": "witness_found",
+  "successCount": 8,
+  "worlds": 8,
+  "horizon": 18,
+  "informationPolicy": "Перед каждым ACT идеальная TEAM-команда объединяет законно доступные наблюдения всех ролей и сохраняет их в памяти. Это сертификат разрешимости, а не прогон LLM-диалога."
+}

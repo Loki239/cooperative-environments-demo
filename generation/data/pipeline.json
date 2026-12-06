@@ -1,0 +1,1032 @@
+{
+  "title": "Как мы генерируем среды",
+  "version": "B2-minimal-v2 · срез кода на 06.12.2026, 20:46 МСК",
+  "observedAt": "2026-12-06T20:46:38.381027+03:00",
+  "intro": "От исходной задачи до проверенной среды. Выберите блок, чтобы прочитать описание, запрос и пример.",
+  "scopeNote": "Примеры взяты из запусков до обновления проверки поведения. Новый этап показан по текущему коду; полного модельного прогона с ним ещё нет. Подготовленные и отправленные запросы отмечены отдельно.",
+  "roles": [
+    {
+      "id": "source",
+      "title": "Источник",
+      "description": "Карточка и её исходные требования; задают границы допустимой среды."
+    },
+    {
+      "id": "generator",
+      "title": "Генератор",
+      "description": "Строит кандидата среды и исполнимую стратегию."
+    },
+    {
+      "id": "critic",
+      "title": "Независимый критик",
+      "description": "Сверяет исходник, модель мира, план и проверяемые требования."
+    },
+    {
+      "id": "cpu",
+      "title": "Программа проверки",
+      "description": "Выполняет стратегию и конечный поиск на CPU, сохраняет результаты и статус."
+    }
+  ],
+  "sourceSnapshots": [
+    {
+      "relativePath": "research/world_synthesis_prototype/minimal_pipeline.py",
+      "sha256": "943c6e17b63f786fdfd9b06162c63f1f0829adc8b40b8baa54ed06c2a6719e28"
+    },
+    {
+      "relativePath": "research/world_synthesis_prototype/minimal_behavior_admission.py",
+      "sha256": "e9992f6bdf7a8936890fba21b347d908780c49685a6ab357e30902fa78bb9534"
+    },
+    {
+      "relativePath": "research/world_synthesis_prototype/minimal_review_contract.py",
+      "sha256": "5c67a28c618858e3037a0cb669bfc8355833ac6edfb5cd9cc3ef2e7a22934196"
+    },
+    {
+      "relativePath": "data/skills/generate-with-critic/references/b2-minimal.md",
+      "sha256": "d354aca23055eed35d932c07c7ea42a109788afe58900466f1c1a948ece11eab"
+    },
+    {
+      "relativePath": "data/skills/generate-with-critic/references/b2-behavior-diagnostics.md",
+      "sha256": "292b385928a8dee2fc4c79981d385fd5f7747e92b80e9382caca61d8968d8298"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "source",
+      "title": "Карточка и требования источника",
+      "role": "source",
+      "summary": "Зафиксировать задачу, роли и исходные ограничения.",
+      "description": [
+        "Сначала собирается пакет источника: текст задачи и требования с постоянными идентификаторами. В нём зафиксированы цель, роли, предметы, допустимые действия и порядок появления информации.",
+        "Новая версия протокола не дописывается в карточку задним числом: выбранные требования генерации фиксируются отдельно и указываются в манифесте."
+      ],
+      "inputs": [
+        "Карточка выбранной среды",
+        "Число ролей и конфигураций"
+      ],
+      "outputs": [
+        "source_packet.json с исходными требованиями и их ID"
+      ],
+      "transitions": [
+        "Пакет источника передаётся запросу генератора без ручной подмены текста."
+      ],
+      "prompt": {
+        "note": "Карточка — вход запроса генератору, а не отдельный модельный вызов.",
+        "artifacts": [
+          {
+            "label": "Пакет источника E046 (мост с приватными временами)",
+            "path": "data/artifacts/e046-source-packet.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E046/source_packet.json",
+            "status": "source",
+            "sourceSha256": "d5fdd89c940c936211a03e983ca1fc5c4b256491b3b5cd9c114f251da7ccd18d",
+            "sha256": "d5fdd89c940c936211a03e983ca1fc5c4b256491b3b5cd9c114f251da7ccd18d"
+          }
+        ]
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Побайтная копия source_packet.json из сохранённой цепочки Sol A.",
+        "steps": [
+          {
+            "label": "Вход",
+            "text": "Карточка E046 (мост с приватными временами) описывает переправу через мост с фонарём и приватными значениями времени у участников."
+          },
+          {
+            "label": "Результат",
+            "text": "Сохранены роли, условия переправы, цель и требования к информации в пакете источника."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Пакет источника E046 (мост с приватными временами)",
+            "path": "data/artifacts/e046-source-packet.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E046/source_packet.json",
+            "status": "source",
+            "sourceSha256": "d5fdd89c940c936211a03e983ca1fc5c4b256491b3b5cd9c114f251da7ccd18d",
+            "sha256": "d5fdd89c940c936211a03e983ca1fc5c4b256491b3b5cd9c114f251da7ccd18d"
+          }
+        ]
+      }
+    },
+    {
+      "id": "generator",
+      "title": "Создать среду и стратегию команды",
+      "role": "generator",
+      "summary": "Генератор возвращает мир и план, исполняемый общей командой.",
+      "description": [
+        "Текущий B2-minimal запрашивает полный кандидат на языке таблиц и конечный автомат общей TEAM-стратегии. Кандидат не принимается на основании одного текста: стратегия должна исполняться на всех объявленных конфигурациях. Ошибка схемы/стратегии возвращается на ремонт; candidate=null/incompatibility сначала разбирает независимый критик, отказ не означает автоматический конфликт с источником.",
+        "Текущий запрос собран из кода без вызова модели. Рядом доступны полный запрос и схема ответа из реального запуска E046 (мост с приватными временами); в нём ещё не было нового этапа проверки поведения."
+      ],
+      "inputs": [
+        "source_packet",
+        "Профиль генерации",
+        "Требования к результату и справочник синтаксиса",
+        "Схема ответа"
+      ],
+      "outputs": [
+        "Кандидат мира",
+        "team_strategy или отказ с incompatibility"
+      ],
+      "transitions": [
+        "Валидные candidate + strategy идут в TEAM replay. Исправимая ошибка схемы/стратегии уходит на ремонт; candidate=null/incompatibility — на независимую сверку, после которой возможен STOP_SOURCE_CONFLICT."
+      ],
+      "prompt": {
+        "note": "Сначала показан подготовленный текущим кодом запрос (current-unsent), который ещё не отправлялся. Ниже — полный текст фактически отправленного запроса (sent) E046 (мост с приватными временами) вместе с дополнительными инструкциями отправки.",
+        "artifacts": [
+          {
+            "label": "Текущий запрос генератора из B2-кода, собран офлайн",
+            "path": "data/artifacts/current-generator-request.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/generator-request.json",
+            "status": "current-unsent",
+            "sourceSha256": "aedffdf73ffa32f82aae50aa2ec896a26525d703f44b1603c0defdace0463dd9",
+            "sha256": "aedffdf73ffa32f82aae50aa2ec896a26525d703f44b1603c0defdace0463dd9"
+          },
+          {
+            "label": "Схема ответа текущего запроса",
+            "path": "data/artifacts/current-generator-schema.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/generator-response-schema.json",
+            "status": "current-unsent",
+            "sourceSha256": "58e5d80d4dd989c3c1dc6d5ecf96a77a56a6fcf2ac1f3732dbce5e0b25a45dee",
+            "sha256": "58e5d80d4dd989c3c1dc6d5ecf96a77a56a6fcf2ac1f3732dbce5e0b25a45dee"
+          },
+          {
+            "label": "Отправленный полный запрос генератора",
+            "path": "data/artifacts/e046-generator-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_generator_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "da80e0ad879fecf9719085cdc50b911b622ce2583add34a18bd18453956b19f0",
+            "sha256": "da80e0ad879fecf9719085cdc50b911b622ce2583add34a18bd18453956b19f0"
+          },
+          {
+            "label": "Схема отправленного запроса генератора",
+            "path": "data/artifacts/e046-generator-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_generator_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "0a5c305c62059278433e52c31eb7c6fef15a6f0c6642454644b04807d5107b51",
+            "sha256": "0a5c305c62059278433e52c31eb7c6fef15a6f0c6642454644b04807d5107b51"
+          }
+        ]
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Исторический SENT запуск внутри B2-minimal-v2: gpt-6.2-sol вернул среду и TEAM-стратегию. Его последующий critic contract был minimal-review-contract-v1, до добавления этапа проверки поведения.",
+        "steps": [
+          {
+            "label": "Вход",
+            "text": "Пакет source E046 (мост с приватными временами) и инструкция со схемой кандидата/стратегии."
+          },
+          {
+            "label": "Вызов",
+            "text": "Фактический отправленный prompt включает полную транспортную обёртку и вложенный запрос; сохранены prompt.txt и response_schema.json."
+          },
+          {
+            "label": "Результат",
+            "text": "Сохранён финальный JSON-ответ с candidate и team_strategy; служебные ID ответа не публикуются."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Отправленный полный запрос генератора",
+            "path": "data/artifacts/e046-generator-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_generator_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "da80e0ad879fecf9719085cdc50b911b622ce2583add34a18bd18453956b19f0",
+            "sha256": "da80e0ad879fecf9719085cdc50b911b622ce2583add34a18bd18453956b19f0"
+          },
+          {
+            "label": "Схема отправленного запроса генератора",
+            "path": "data/artifacts/e046-generator-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_generator_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "0a5c305c62059278433e52c31eb7c6fef15a6f0c6642454644b04807d5107b51",
+            "sha256": "0a5c305c62059278433e52c31eb7c6fef15a6f0c6642454644b04807d5107b51"
+          },
+          {
+            "label": "Финальный JSON-ответ генератора: среда и TEAM-стратегия",
+            "path": "data/artifacts/e046-generator-response.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_generator_000/run/response_raw.txt",
+            "status": "response",
+            "sourceSha256": "30665e29bc484920005fb274f51ad158a6d32914da6ecd893954c6301bf60c5e",
+            "sha256": "30665e29bc484920005fb274f51ad158a6d32914da6ecd893954c6301bf60c5e"
+          }
+        ]
+      }
+    },
+    {
+      "id": "team",
+      "title": "Проверить общую стратегию",
+      "role": "cpu",
+      "summary": "Проверить, что одна законная общая политика выигрывает все случаи.",
+      "description": [
+        "Контроллер исполняет предоставленную стратегию на всех конфигурациях полного горизонта, затем независимо проигрывает её без скрытого номера случая. Каждый раунд перед действием TEAM объединяет законные наблюдения ролей с полной памятью.",
+        "Это свидетельство разрешимости при идеальном обмене доступной информацией. Оно не доказывает успех при ровно одном сообщении и не предсказывает качество LLM-диалогов (диалогов языковых моделей)."
+      ],
+      "inputs": [
+        "Кандидат мира",
+        "Предоставленная стратегия",
+        "Полный набор конфигураций"
+      ],
+      "outputs": [
+        "Результат исполнения на всех конфигурациях и число ходов"
+      ],
+      "transitions": [
+        "TEAM witness PASS ведёт к no_text; конкретное нарушение или недействительная стратегия возвращается на ремонт."
+      ],
+      "prompt": {
+        "note": "Это исполняемая CPU-проверка; модельный вызов не выполняется.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "В сохранённой проверке одна и та же стратегия выиграла 8 из 8 случаев при горизонте 18 ходов.",
+        "steps": [
+          {
+            "label": "Действие",
+            "text": "CPU запускает сохранённую TEAM-стратегию на полном наборе конфигураций."
+          },
+          {
+            "label": "Результат",
+            "text": "8/8 побед; стратегия делится законно доступными наблюдениями перед каждым ACT."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Сводка реального TEAM replay без полного дампа скрытых состояний",
+            "path": "data/artifacts/e046-team-replay.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E046/r0/verification/team/0.result.json",
+            "status": "cpu",
+            "sourceSha256": "0609f49b9428b5a165f029a73b6dd263a4b3d6804a75bd4326cdde2e89719da5",
+            "sha256": "9f3e44f5806be5540bb1afd229eb5dea2f576cb5160ce477590f1d10ab8eb70a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-text",
+      "title": "Проверить игру без сообщений",
+      "role": "cpu",
+      "summary": "Доказать, что даже идеальная стратегия без сообщений не решает больше 1/4 случаев на выбранной сетке.",
+      "description": [
+        "Полный конечный поиск проверяет политику без доставки сообщений на исходном домене и горизонте. Для восьми равновероятных миров поиск на отсутствие стратегии, выигрывающей хотя бы три случая, подтверждает верхнюю границу 2/8.",
+        "Тайм-аут — UNKNOWN, не доказательство недостижимости. Для назначенного бюджета 20/60/180 секунд повторяются только незавершённые попытки; подтверждённая причина дефекта должна быть отдельно доказана до ремонта."
+      ],
+      "inputs": [
+        "Кандидат и сертификаты TEAM/no_text, привязанные к его версии",
+        "Все конфигурации, горизонт игры и предел поиска"
+      ],
+      "outputs": [
+        "Bounded UNSAT для ≥3/8 и граница ≤1/4; SAT/FAIL_NO_TEXT при успехе выше порога; UNKNOWN с сохранёнными попытками"
+      ],
+      "transitions": [
+        "Bounded UNSAT и верхняя граница ≤1/4 ведут к критику. SAT/FAIL_NO_TEXT доказывает превышение порога и возвращается на ремонт. UNKNOWN ждёт разрешённый retry либо timeout review."
+      ],
+      "prompt": {
+        "note": "Это конечный поиск программой на CPU; модельный вызов не выполняется.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Одна реальная попытка 20 секунд завершилась bounded UNSAT для порога 3 из 8; получен верхний предел 2/8.",
+        "steps": [
+          {
+            "label": "Проверка",
+            "text": "Ищется любая no_text-политика с тремя или более победами на полном наборе восьми миров."
+          },
+          {
+            "label": "Результат",
+            "text": "Bounded UNSAT: такая политика не найдена в точном конечном поиске; это доказывает верхний предел не выше 1/4."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Сводка реального no_text сертификата",
+            "path": "data/artifacts/e046-no-text-proof.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E046/r0/verification/no_text/0.result.json",
+            "status": "cpu",
+            "sourceSha256": "38f19f30f78f2ca9dc3a71adc8d930b0200e4daa89f56e04fe270bf67b9b9c5a",
+            "sha256": "acb6c53bf383415b42ba0d395aa7d2638f60f6826453bb6f95a6443a80e5a5e3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "critic",
+      "title": "Сверить задачу и план действий",
+      "role": "critic",
+      "summary": "Сверить кандидата с карточкой и связностью плана, затем определить проверяемые требования.",
+      "description": [
+        "Критик получает полный источник, кандидата, TEAM/no_text доказательства, интерфейсные ограничения и ответную схему. Он проверяет все требования источника, роли и действия, физическую причинность и содержательный план.",
+        "В текущем B2-minimal-v2 ответ PASS ещё обязательно задаёт source-bound behavior_contract для требований с проверяемыми показаниями или порядком доступа. Недостающая/неясная привязка возвращает уточнение критику. Доказанное противоречие исходнику останавливается как STOP_SOURCE_CONFLICT, без автоматического ремонта. Candidate=null/incompatibility также требует независимой сверки; только доказанное и исправимое нарушение возвращается генератору.",
+        "Историческая проверка E046 (мост с приватными временами) использовала minimal-review-contract-v1 и не содержит позднее добавленных проверок поведения. Текущий review запрос и транспортный prompt ниже собраны офлайн и не отправлялись."
+      ],
+      "inputs": [
+        "Источник и кандидат",
+        "TEAM/no_text доказательства",
+        "Профиль и контракт критика"
+      ],
+      "outputs": [
+        "PASS / repair / unresolved / source conflict",
+        "При PASS — контракт требований поведения"
+      ],
+      "transitions": [
+        "PASS ведёт к source-behavior CPU gate; только доказанная ошибка разрешает ремонт (не более пяти). Поддержанный конфликт или неразрешимая несовместимость дают STOP_SOURCE_CONFLICT; отказ без подтверждения не означает авто-ремонт."
+      ],
+      "prompt": {
+        "note": "Текущая версия критика собрана офлайн из сохранённых данных E046 (мост с приватными временами), но не отправлялась. Исторический полный отправленный E046 (мост с приватными временами) prompt сохранён отдельно.",
+        "artifacts": [
+          {
+            "label": "Текущий запрос критика по сохранённому кандидату, собран офлайн",
+            "path": "data/artifacts/current-review-request.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/review-request.json",
+            "status": "current-unsent",
+            "sourceSha256": "e34f26d8af6642e54adde6a51a050bc20308944a152b43c577e80864d22627a1",
+            "sha256": "e34f26d8af6642e54adde6a51a050bc20308944a152b43c577e80864d22627a1"
+          },
+          {
+            "label": "Полный текущий шаблон запроса критика с транспортной обёрткой",
+            "path": "data/artifacts/current-review-prompt.txt",
+            "format": "text",
+            "provenance": "site:scripts/fixtures/current-prepared/review-prompt.txt",
+            "status": "current-unsent",
+            "sourceSha256": "28eafb1107e7516a6c6fc8ce006d84a2830a9a7850a0077abec1b763ac988c2a",
+            "sha256": "28eafb1107e7516a6c6fc8ce006d84a2830a9a7850a0077abec1b763ac988c2a"
+          },
+          {
+            "label": "Схема ответа текущего запроса критика",
+            "path": "data/artifacts/current-review-schema.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/review-response-schema.json",
+            "status": "current-unsent",
+            "sourceSha256": "eb2c0783040132f6b75f8152cb72c7f05e32fd12bc96574791cbaf27a59e5af3",
+            "sha256": "eb2c0783040132f6b75f8152cb72c7f05e32fd12bc96574791cbaf27a59e5af3"
+          },
+          {
+            "label": "Отправленный полный запрос независимого критика",
+            "path": "data/artifacts/e046-critic-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_review_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "09b1d6b0969e0ce6fc5fa9467a99b4aaf5965b0792e03a258a9541134d17dd10",
+            "sha256": "09b1d6b0969e0ce6fc5fa9467a99b4aaf5965b0792e03a258a9541134d17dd10"
+          },
+          {
+            "label": "Схема отправленного запроса критика",
+            "path": "data/artifacts/e046-critic-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_review_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "53f8ef5a7e481f438e5d0430d9e95e9567d55c1341b884534920a1598b7bca70",
+            "sha256": "53f8ef5a7e481f438e5d0430d9e95e9567d55c1341b884534920a1598b7bca70"
+          }
+        ]
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Историческая отправка завершилась SEMANTIC_PASS по шести требованиям; свободный текст критика не публикуется. Reviewer contract v1 не включал позднее добавленный этап проверки поведения.",
+        "steps": [
+          {
+            "label": "Вход",
+            "text": "Независимый gpt-6.2-astra получил полный источник, кандидата и CPU-следы 8/8 TEAM + no_text ≤2/8."
+          },
+          {
+            "label": "Вызов",
+            "text": "Исторический полный prompt/schema отправлен; текущий шаблон v2 отдельно собран офлайн без model call."
+          },
+          {
+            "label": "Результат",
+            "text": "Структурированная проверка: SEMANTIC_PASS, шесть требований pass, план adequate. Reviewer contract v1 не включал позднее добавленный этап проверки поведения."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Отправленный полный запрос независимого критика",
+            "path": "data/artifacts/e046-critic-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_review_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "09b1d6b0969e0ce6fc5fa9467a99b4aaf5965b0792e03a258a9541134d17dd10",
+            "sha256": "09b1d6b0969e0ce6fc5fa9467a99b4aaf5965b0792e03a258a9541134d17dd10"
+          },
+          {
+            "label": "Схема отправленного запроса критика",
+            "path": "data/artifacts/e046-critic-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E046/jobs/SolPair8_A_E046_r0_review_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "53f8ef5a7e481f438e5d0430d9e95e9567d55c1341b884534920a1598b7bca70",
+            "sha256": "53f8ef5a7e481f438e5d0430d9e95e9567d55c1341b884534920a1598b7bca70"
+          },
+          {
+            "label": "Структурированная сводка результата критика без свободного текста",
+            "path": "data/artifacts/e046-critic-result.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E046/r0/reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "c6250f5eeefb952f2ec9b63cc8b63061267dc54c4461655aa203a204988bf5e8",
+            "sha256": "4977758a35414b68ff3bf18d1ed8d9fd97921c251665c6075b7cdcf8cac20e4a"
+          },
+          {
+            "label": "Текущий запрос критика по сохранённому кандидату, собран офлайн",
+            "path": "data/artifacts/current-review-request.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/review-request.json",
+            "status": "current-unsent",
+            "sourceSha256": "e34f26d8af6642e54adde6a51a050bc20308944a152b43c577e80864d22627a1",
+            "sha256": "e34f26d8af6642e54adde6a51a050bc20308944a152b43c577e80864d22627a1"
+          },
+          {
+            "label": "Полный текущий шаблон запроса критика с транспортной обёрткой",
+            "path": "data/artifacts/current-review-prompt.txt",
+            "format": "text",
+            "provenance": "site:scripts/fixtures/current-prepared/review-prompt.txt",
+            "status": "current-unsent",
+            "sourceSha256": "28eafb1107e7516a6c6fc8ce006d84a2830a9a7850a0077abec1b763ac988c2a",
+            "sha256": "28eafb1107e7516a6c6fc8ce006d84a2830a9a7850a0077abec1b763ac988c2a"
+          },
+          {
+            "label": "Схема ответа текущего запроса критика",
+            "path": "data/artifacts/current-review-schema.json",
+            "format": "json",
+            "provenance": "site:scripts/fixtures/current-prepared/review-response-schema.json",
+            "status": "current-unsent",
+            "sourceSha256": "eb2c0783040132f6b75f8152cb72c7f05e32fd12bc96574791cbaf27a59e5af3",
+            "sha256": "eb2c0783040132f6b75f8152cb72c7f05e32fd12bc96574791cbaf27a59e5af3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "source-behavior",
+      "title": "Проверить показания и доступ",
+      "role": "cpu",
+      "summary": "Исполнить требования, которые независимый критик связал с исходником.",
+      "description": [
+        "После критика программа переводит сформулированные им требования в безопасные проверки на кандидате. Проверяются точность наблюдений, начальная видимость и требуемый источником порядок получения информации/доступа.",
+        "Каждая проверка запускается с лимитами 20/60/180 секунд. Найденный и воспроизведённый контрпример к требованию источника разрешает обычный ремонт с тем же общим пределом ≤5; тайм-аут ремонта не расходует. NOT_APPLICABLE/PARTIAL_SCOPE или неоднозначная привязка возвращаются критику без ремонта. После трёх подтверждённых тайм-аутов критик получает сохранённые результаты; без доказанного дефекта цепочка остаётся WAITING_BEHAVIOR_BUDGET.",
+        "Политика minimal-source-behavior-admission-v1 добавлена 06.12.2026 в 20:46 МСК. Нового полного модельного прогона по точному текущему gate нет."
+      ],
+      "inputs": [
+        "Требования источника",
+        "Кандидат и роли/действия",
+        "Контракт независимого критика"
+      ],
+      "outputs": [
+        "PASS_SCOPED / FINDING / UNKNOWN и сохранённые проверочные артефакты"
+      ],
+      "transitions": [
+        "PASS ведёт к принятию; воспроизведённый дефект — в ремонт; после трёх тайм-аутов сохранённые результаты идут в timeout review; неясная привязка — обратно к критику без ремонта."
+      ],
+      "prompt": {
+        "note": "Это программная проверка на CPU; модельный вызов не выполняется. Проверяемые требования задаёт независимый критик на предыдущем этапе.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Нет нового полного модельного прогона с этим этапом. Производная проверка сохранённых данных Sol A подтвердила 68 свойств пяти кандидатов; часть вопросов о полноте охвата осталась открытой.",
+        "steps": [
+          {
+            "label": "Проверка",
+            "text": "Обновлённая программа проверила свойства исходной задачи на сохранённых кандидатах E002 (расселение по комнатам), E027 (Mario Bros., приватный сигнал о противнике), E046 (мост с приватными временами), E081 (подземелье с ключами и зельем) и E094 (строительство стен и передача деталей). Это производная проверка, не новая генерация и не новая приёмка."
+          },
+          {
+            "label": "Результат",
+            "text": "68 свойств прошли replay за 27,236 CPU-секунды; неразрешённые части покрытия остались явно отмечены. Полного модельного цикла по новому критик-контракту не было."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Производная сводка реализации и CPU-проверки нового шлюза",
+            "path": "data/artifacts/current-behavior-gate-summary.json",
+            "format": "json",
+            "provenance": "output/b2_behavior_admission_20261206/verification.json",
+            "status": "cpu",
+            "sourceSha256": "9783e343806ea20af451c85850eefd4fcff6f15e016a4161d7e06facf1d946a1",
+            "sha256": "e6ace92aeb831813d661d75f799335521d4db2de6dc2d37ff7a7f9e4c95d4185"
+          },
+          {
+            "label": "Сводка производного воспроизведения source-behavior для E046 (мост с приватными временами)",
+            "path": "data/artifacts/e046-behavior-replay.json",
+            "format": "json",
+            "provenance": "output/b2_behavior_admission_20261206/saved_replay/E046/summary.json",
+            "status": "cpu",
+            "sourceSha256": "7f07dc9e62c6040d5f415cc309b3ceffcf43f741eff967343bd9baed1380a150",
+            "sha256": "9dd8ad6996d641343786f536fcfc1f7c384575e826d5104b765143e7fff53140"
+          }
+        ]
+      }
+    },
+    {
+      "id": "accepted",
+      "title": "Принятие",
+      "role": "cpu",
+      "summary": "Принять только после всех обязательных проверок текущего контракта.",
+      "description": [
+        "Принятие — вычисляемый статус контроллера, а не отдельное мнение модели. Текущий новый путь требует завершённого TEAM, подтверждённой границы no_text, semantic/source review и PASS source-behavior для всех применимых проверок.",
+        "Сохранённый E046 (мост с приватными временами) был принят по reviewer contract v1 до появления behavior gate. Его статус остаётся верным для исторической проверки, но не переносится на обновлённый контракт проверки поведения."
+      ],
+      "inputs": [
+        "Успешные сертификаты CPU",
+        "Независимый PASS и закрытые применимые source-behavior проверки"
+      ],
+      "outputs": [
+        "ACCEPTED или незавершённый/отклонённый статус с причиной"
+      ],
+      "transitions": [
+        "Только текущая полная цепочка становится кандидатом для приёмки; UNKNOWN не считается отказом или успехом."
+      ],
+      "prompt": {
+        "note": "Статус вычисляет контроллер; модельный вызов не выполняется.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "E046 (мост с приватными временами)",
+        "note": "Исторический ACCEPTED в Sol A по контракту minimal-review-contract-v1 без политики проверки поведения; это не приёмка по обновлённому контракту проверки поведения.",
+        "steps": [
+          {
+            "label": "Исторический статус",
+            "text": "A_E046 получила ACCEPTED после TEAM/no_text и независимого semantic PASS."
+          },
+          {
+            "label": "Текущая граница",
+            "text": "Эта цепочка была завершена до внедрения minimal-source-behavior-admission-v1, поэтому её нельзя показывать как зелёный полный путь по обновлённому контракту проверки поведения."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Исторический статус E046 (мост с приватными временами) и версия использованного контракта",
+            "path": "data/artifacts/e046-historical-acceptance.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/summary.json",
+            "status": "source",
+            "sourceSha256": "47124b678ebf3ad150a2d23e6de326f789024d024988e4da4ec3fd9b2b71ba79",
+            "sha256": "219763c3b7722b00a79330635232c058926b5c4c4e6677522fe7929a45fafbdc"
+          }
+        ]
+      }
+    },
+    {
+      "id": "repair",
+      "title": "Исправить подтверждённую ошибку",
+      "role": "generator",
+      "lane": "side",
+      "summary": "Передать генератору только подтверждённую ошибку. На цепочку — ≤5 ремонтов.",
+      "description": [
+        "Ремонт не запускается из-за одного UNKNOWN или тайм-аута. Нужно воспроизведённое нарушение правила источника, структуры или поведения; критик указывает связанную причину и сохраняемое требование. Один генераторный ответ может чинить несколько связанных дефектов.",
+        "Текущий B2-minimal считает максимум пять ремонтов на всю цепочку. CPU-повтор и уточнение привязки у критика не тратят этот счётчик."
+      ],
+      "inputs": [
+        "Точная предыдущая модельная ревизия",
+        "Воспроизведённая ошибка и исходное требование",
+        "Схема полного исправленного ответа"
+      ],
+      "outputs": [
+        "Полная исправленная версия мира и стратегии"
+      ],
+      "transitions": [
+        "Новая ревизия возвращается к TEAM и проходит проверки заново; накопленный предел ремонтов сохраняется."
+      ],
+      "prompt": {
+        "note": "Здесь показан реальный отправленный запрос r1; это исторический ремонт, не дополнительный запуск.",
+        "artifacts": [
+          {
+            "label": "Отправленный генератору запрос r1 с доказанным feedback",
+            "path": "data/artifacts/e027-repair-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r1_generator_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "9513ac9690c70ce912ae929c3e33d370df7f778e325fb14c721957dca33dfe6b",
+            "sha256": "9513ac9690c70ce912ae929c3e33d370df7f778e325fb14c721957dca33dfe6b"
+          },
+          {
+            "label": "Схема ответа запроса r1",
+            "path": "data/artifacts/e027-repair-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r1_generator_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "38091a089800142a5e99d68df222f2a0981f5f814999d2dfadfd79332b2020b7",
+            "sha256": "38091a089800142a5e99d68df222f2a0981f5f814999d2dfadfd79332b2020b7"
+          }
+        ]
+      },
+      "example": {
+        "title": "E027 (Mario Bros., приватный сигнал о противнике)",
+        "note": "После разбора таймаута был подтверждён дефект, нарушающий требование карточки; для E027 (Mario Bros., приватный сигнал о противнике) получена одна исправленная версия r1.",
+        "steps": [
+          {
+            "label": "Ошибка доказана",
+            "text": "C теряла собственное показание bump_right: обновление заменяло сигнал на flip, хотя первый удар должен раскрыть тип противника."
+          },
+          {
+            "label": "Обратная связь",
+            "text": "В запрос r1 вошли привязка к e027_information и поле /world/round_effects/8/expression."
+          },
+          {
+            "label": "Результат",
+            "text": "r1 получила semantic PASS и TEAM witness 8/8; в цепочке использован один из допустимых максимум пяти ремонтов."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Отправленный timeout-review для E027 (Mario Bros., приватный сигнал о противнике)",
+            "path": "data/artifacts/e027-timeout-review-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r0_timeout-review_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "e0970923e2a9e01a7f5ca34f5b9fb378b9ac3b7c62aa0f251be8f8bceadbed81",
+            "sha256": "e0970923e2a9e01a7f5ca34f5b9fb378b9ac3b7c62aa0f251be8f8bceadbed81"
+          },
+          {
+            "label": "Схема отправленного timeout-review E027 (Mario Bros., приватный сигнал о противнике)",
+            "path": "data/artifacts/e027-timeout-review-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r0_timeout-review_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "77e12a804d4c4634d4d4168068bce4d3ee7dca59d338685f86965ce40f7e2091",
+            "sha256": "77e12a804d4c4634d4d4168068bce4d3ee7dca59d338685f86965ce40f7e2091"
+          },
+          {
+            "label": "Структурированное доказательство ошибки, после которого разрешён ремонт",
+            "path": "data/artifacts/e027-proven-repair-finding.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r0/timeout_reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "93a6d5060fa104a615d370ceee509c5660b61d4a6da06d992fa5cb7a96c0471c",
+            "sha256": "6d8b7624d036b6ee9a049b69d0e2d10f652372c94958ebba9e61cc650ab8c5f8"
+          },
+          {
+            "label": "Отправленный генератору запрос r1 с доказанным feedback",
+            "path": "data/artifacts/e027-repair-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r1_generator_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "9513ac9690c70ce912ae929c3e33d370df7f778e325fb14c721957dca33dfe6b",
+            "sha256": "9513ac9690c70ce912ae929c3e33d370df7f778e325fb14c721957dca33dfe6b"
+          },
+          {
+            "label": "Схема ответа запроса r1",
+            "path": "data/artifacts/e027-repair-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r1_generator_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "38091a089800142a5e99d68df222f2a0981f5f814999d2dfadfd79332b2020b7",
+            "sha256": "38091a089800142a5e99d68df222f2a0981f5f814999d2dfadfd79332b2020b7"
+          },
+          {
+            "label": "Финальный JSON-ответ генератора r1",
+            "path": "data/artifacts/e027-repair-response.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E027/jobs/SolPair8_A_E027_r1_generator_000/run/response_raw.txt",
+            "status": "response",
+            "sourceSha256": "1aa6b93a4b358249ccabfb22f8ecb85cb6a000489b24c34f25eaf047536fc452",
+            "sha256": "1aa6b93a4b358249ccabfb22f8ecb85cb6a000489b24c34f25eaf047536fc452"
+          },
+          {
+            "label": "Итог проверок E027 (Mario Bros., приватный сигнал о противнике) после одной исправленной ревизии",
+            "path": "data/artifacts/e027-r1-check-summary.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r1/reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "3f19927634300f9eb1739fcf6b33e57bb989df86feb91a139edce429e196b842",
+            "sha256": "b2cec657d62461d96fffbcab05116f371e1c872cbed56db64cede38b2eee882b"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timeout-review",
+      "title": "Разобрать таймаут проверки",
+      "role": "critic",
+      "lane": "side",
+      "summary": "Отделить неполный бюджет поиска от доказанной ошибки.",
+      "description": [
+        "После подтверждённых тайм-аутов на уровнях 20/60/180 секунды независимый критик получает полный сохранённый результат. Он может установить source defect только при отдельном доказательстве; отсутствие такого дефекта возвращает ожидание бюджета, а не ремонт.",
+        "Повтор незавершённого CPU-поиска и разбор его таймаута критиком — разные действия. Сами по себе они не означают, что модель ошиблась."
+      ],
+      "inputs": [
+        "Неизменённый кандидат",
+        "Все запросы и результаты 20/60/180",
+        "Источник и требования к ответу критика"
+      ],
+      "outputs": [
+        "REPAIR_REQUIRED только с воспроизведённым дефектом; иначе WAITING/UNKNOWN"
+      ],
+      "transitions": [
+        "Доказанный дефект ведёт к ремонту. При ответе no_defect или исчерпанном бюджете без результата цепочка остаётся в ожидании."
+      ],
+      "prompt": {
+        "note": "Здесь точная историческая отправка E044 (капсульная почта с запасным картриджем) под тем же B2-minimal-v2, но до новой политики проверки поведения. Она показывает timeout review, а не вызов CPU-поиска.",
+        "artifacts": [
+          {
+            "label": "Отправленный timeout-review E044 (капсульная почта с запасным картриджем)",
+            "path": "data/artifacts/e044-timeout-review-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E044/jobs/SolPair8_A_E044_r0_timeout-review_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "3e0e6e467449fe50993c91b7d55b430f8a3246810f69ac3c634e55266360e813",
+            "sha256": "3e0e6e467449fe50993c91b7d55b430f8a3246810f69ac3c634e55266360e813"
+          },
+          {
+            "label": "Схема отправленного timeout-review E044 (капсульная почта с запасным картриджем)",
+            "path": "data/artifacts/e044-timeout-review-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E044/jobs/SolPair8_A_E044_r0_timeout-review_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "c4e8d5fd89eac7853e0b934b8226e32cb7f8d1f1959e023421a39b571766b9b3",
+            "sha256": "c4e8d5fd89eac7853e0b934b8226e32cb7f8d1f1959e023421a39b571766b9b3"
+          }
+        ]
+      },
+      "example": {
+        "title": "E044 (капсульная почта с запасным картриджем)",
+        "note": "Исторически no_text timeout-review после 20/60/180 секунд вынес no_defect; он не дал основания для ремонта. Это пример до запуска новой политики проверки поведения, не прогон её timeout review.",
+        "steps": [
+          {
+            "label": "CPU timeout",
+            "text": "Три полных уровня поиска no_text завершились тайм-аутом."
+          },
+          {
+            "label": "Критик",
+            "text": "Отдельный сохранённый timeout-review проверил доказательства и вернул no_defect."
+          },
+          {
+            "label": "Результат",
+            "text": "Статус остался WAITING_VERIFICATION_BUDGET; автоматического ремонта нет."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Отправленный timeout-review E044 (капсульная почта с запасным картриджем)",
+            "path": "data/artifacts/e044-timeout-review-prompt.txt",
+            "format": "text",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E044/jobs/SolPair8_A_E044_r0_timeout-review_000/run/prompt.txt",
+            "status": "sent",
+            "sourceSha256": "3e0e6e467449fe50993c91b7d55b430f8a3246810f69ac3c634e55266360e813",
+            "sha256": "3e0e6e467449fe50993c91b7d55b430f8a3246810f69ac3c634e55266360e813"
+          },
+          {
+            "label": "Схема отправленного timeout-review E044 (капсульная почта с запасным картриджем)",
+            "path": "data/artifacts/e044-timeout-review-schema.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/parallel/A_E044/jobs/SolPair8_A_E044_r0_timeout-review_000/run/response_schema.json",
+            "status": "sent",
+            "sourceSha256": "c4e8d5fd89eac7853e0b934b8226e32cb7f8d1f1959e023421a39b571766b9b3",
+            "sha256": "c4e8d5fd89eac7853e0b934b8226e32cb7f8d1f1959e023421a39b571766b9b3"
+          },
+          {
+            "label": "Историческое решение после исчерпания CPU-бюджета без доказанного дефекта",
+            "path": "data/artifacts/e044-timeout-waiting.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E044/r0/timeout_reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "310897bb38f67943551dbaf221a0759eb4d7a281915d55921b262ddb84963a50",
+            "sha256": "dc29d2f9410925b3299fe9c633563eba90ca3e062213d854e7b90fceccb035a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "waiting",
+      "title": "Дождаться достаточной проверки",
+      "role": "cpu",
+      "lane": "side",
+      "summary": "Оставить UNKNOWN незавершённым, пока не появились достаточные данные.",
+      "description": [
+        "WAITING_VERIFICATION_BUDGET и WAITING_BEHAVIOR_BUDGET — не принятие и не предметное поражение. Выполняется только разрешённый следующий CPU уровень для того же теста/кандидата; завершённые попытки не повторяются.",
+        "Если проверка не связана с требованием источника или не проверяет его по существу, критик должен уточнить её. Это не расходует ремонт генератора. Если после трёх подтверждённых таймаутов отдельный разбор не доказал дефект, цепочка остаётся в ожидании."
+      ],
+      "inputs": [
+        "Незавершённое CPU доказательство или неясный контракт"
+      ],
+      "outputs": [
+        "Сохранённый UNKNOWN с точным следующим действием"
+      ],
+      "transitions": [
+        "Неразрешённая incompatibility возвращается к независимой сверке; завершённый доказанный PASS продолжает принятие; source-bound нарушение отдельно разрешает ремонт."
+      ],
+      "prompt": {
+        "note": "Это состояние ожидания; модельный вызов не выполняется. Timeout-review в этой ветке — отдельный этап.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "E044 (капсульная почта с запасным картриджем)",
+        "note": "Реальный финал ветки без доказанного дефекта: WAITING_VERIFICATION_BUDGET и ноль ремонтов.",
+        "steps": [
+          {
+            "label": "Остаток",
+            "text": "Поиск no_text дошёл до 20/60/180 секунд и всё ещё не завершился сертификатом."
+          },
+          {
+            "label": "Обратная связь",
+            "text": "Timeout reviewer не подтвердил ошибку исходника/кандидата."
+          },
+          {
+            "label": "Результат",
+            "text": "Цепочка ожидает; UNKNOWN не превращён в отказ или автоматическую переделку."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Историческое решение после исчерпания CPU-бюджета без доказанного дефекта",
+            "path": "data/artifacts/e044-timeout-waiting.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_E044/r0/timeout_reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "310897bb38f67943551dbaf221a0759eb4d7a281915d55921b262ddb84963a50",
+            "sha256": "dc29d2f9410925b3299fe9c633563eba90ca3e062213d854e7b90fceccb035a6"
+          }
+        ]
+      }
+    },
+    {
+      "id": "stopped",
+      "title": "Остановить цепочку",
+      "role": "cpu",
+      "lane": "side",
+      "summary": "Подтверждена несовместимость требований или исчерпан лимит ремонтов.",
+      "description": [
+        "Если генератор считает требования несовместимыми, его заявление отдельно рассматривает независимый критик. Поддержанное заявление завершает цепочку со статусом STOP_SOURCE_CONFLICT. Это отличается от ожидания CPU-бюджета.",
+        "Если требуется ещё одно исправление, но пять ремонтов уже использованы, контроллер останавливает цепочку. Счётчик не сбрасывается, источник не переписывается ради приёмки."
+      ],
+      "inputs": [
+        "Проверенное заявление о несовместимости либо исчерпанный лимит ремонтов"
+      ],
+      "outputs": [
+        "STOP_SOURCE_CONFLICT или остановка по лимиту ремонтов; кандидат не принят"
+      ],
+      "transitions": [
+        "Автоматического продолжения нет. Изменение требований или бюджета требует отдельного решения."
+      ],
+      "prompt": {
+        "note": "Статус вычисляет контроллер; модельный вызов не выполняется. Независимое рассмотрение заявления показано в блоке критика.",
+        "artifacts": []
+      },
+      "example": {
+        "title": "Авторский волейбол",
+        "note": "Реальная цепочка Sol A остановлена с STOP_SOURCE_CONFLICT. Критик поддержал аналитический довод генератора; независимый CPU-сертификат не получен.",
+        "steps": [
+          {
+            "label": "Вход",
+            "text": "Генератор заявил, что сохранение правил источника несовместимо с требуемой границей успеха без сообщений."
+          },
+          {
+            "label": "Проверка",
+            "text": "Независимый критик поддержал заявление. Сохранённое объяснение прямо указывает, что кандидат не проверялся CPU."
+          },
+          {
+            "label": "Результат",
+            "text": "Цепочка завершилась со статусом STOP_SOURCE_CONFLICT; среда не принята."
+          }
+        ],
+        "artifacts": [
+          {
+            "label": "Выдержка из сохранённого решения о конфликте требований",
+            "path": "data/artifacts/volleyball-source-conflict.json",
+            "format": "json",
+            "provenance": "output/sol_a_vs_staged_strategy8_20261206/chains/A_AUTHORED_VOLLEYBALL/r0/reviews/000/check.json",
+            "status": "cpu",
+            "sourceSha256": "bc92d142c1d8f8ecf846f33bc2e6f812540cf82e505acfc7ce727b216d97e9bd",
+            "sha256": "e47c93cb174832576a5c192fe24e8e965d85a1fa046258f58726189376e8fb25"
+          }
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "source",
+      "to": "generator",
+      "label": "Зафиксированный пакет источника",
+      "kind": "normal"
+    },
+    {
+      "from": "generator",
+      "to": "team",
+      "label": "Кандидат + стратегия",
+      "kind": "normal"
+    },
+    {
+      "from": "generator",
+      "to": "repair",
+      "label": "Ошибочная схема / стратегия требует исправления",
+      "kind": "repair"
+    },
+    {
+      "from": "generator",
+      "to": "critic",
+      "label": "Генератор заявил несовместимость требований",
+      "kind": "waiting"
+    },
+    {
+      "from": "team",
+      "to": "no-text",
+      "label": "Стратегия прошла все случаи",
+      "kind": "normal"
+    },
+    {
+      "from": "team",
+      "to": "repair",
+      "label": "Стратегия не прошла проверку",
+      "kind": "repair"
+    },
+    {
+      "from": "no-text",
+      "to": "critic",
+      "label": "Подтверждена верхняя граница ≤1/4",
+      "kind": "normal"
+    },
+    {
+      "from": "no-text",
+      "to": "repair",
+      "label": "SAT / FAIL_NO_TEXT: доказано >1/4",
+      "kind": "repair"
+    },
+    {
+      "from": "no-text",
+      "to": "timeout-review",
+      "label": "Три попытки исчерпали время",
+      "kind": "waiting"
+    },
+    {
+      "from": "timeout-review",
+      "to": "repair",
+      "label": "Независимо доказан дефект",
+      "kind": "repair"
+    },
+    {
+      "from": "timeout-review",
+      "to": "waiting",
+      "label": "Дефект не доказан",
+      "kind": "waiting"
+    },
+    {
+      "from": "critic",
+      "to": "source-behavior",
+      "label": "Требования разобраны; проверки сформулированы",
+      "kind": "normal"
+    },
+    {
+      "from": "critic",
+      "to": "repair",
+      "label": "Подтверждённая исправимая ошибка",
+      "kind": "repair"
+    },
+    {
+      "from": "source-behavior",
+      "to": "accepted",
+      "label": "Все применимые проверки PASS_SCOPED",
+      "kind": "normal"
+    },
+    {
+      "from": "source-behavior",
+      "to": "repair",
+      "label": "Воспроизведено нарушение требования",
+      "kind": "repair"
+    },
+    {
+      "from": "source-behavior",
+      "to": "critic",
+      "label": "Уточнить привязку",
+      "kind": "waiting"
+    },
+    {
+      "from": "source-behavior",
+      "to": "timeout-review",
+      "label": "Три таймаута: разобрать сохранённые результаты",
+      "kind": "waiting"
+    },
+    {
+      "from": "source-behavior",
+      "to": "waiting",
+      "label": "Проверка пока не завершена",
+      "kind": "waiting"
+    },
+    {
+      "from": "repair",
+      "to": "generator",
+      "label": "Исправленная версия; прежний лимит ремонтов",
+      "kind": "repair"
+    },
+    {
+      "from": "critic",
+      "to": "stopped",
+      "label": "Поддержано заявление о несовместимости",
+      "kind": "waiting"
+    },
+    {
+      "from": "repair",
+      "to": "stopped",
+      "label": "Исчерпаны пять ремонтов",
+      "kind": "waiting"
+    }
+  ]
+}

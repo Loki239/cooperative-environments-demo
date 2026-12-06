@@ -1,0 +1,7 @@
+{
+  "semanticStatus": "SEMANTIC_PASS",
+  "teamOutcome": "witness_found",
+  "teamSuccesses": 8,
+  "teamWorlds": 8,
+  "note": "Это история одной исправленной ревизии; сохраняется глобальный предел до пяти ремонтов."
+}

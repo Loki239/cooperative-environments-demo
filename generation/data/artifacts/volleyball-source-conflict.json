@@ -1,0 +1,6 @@
+{
+  "status": "STOP_SOURCE_CONFLICT",
+  "reviewVerdict": "support_claim",
+  "reviewExplanation": "The source guarantees at least 6/16 wins without messages, exceeding the 4/16 cap. A and B each choose the pair consistent with their own private cue from (left, early) and (right, late). Both commit correctly on two of the four attack pairs. A correct block opens coverage and reveals C’s reachable zone to C alone. C covers that zone and D always covers left. For each successful attack, D receives the left ball in both reachability cases, even when both defenders cover left. C receives the right ball when C can reach right. This gives three wins per successful attack, at native seeds 0, 2, 3, 12, 14 and 15. All players commit at their first legal opportunity without observing the ball or their partner’s pending choice. No timing signal is needed. Changing the layout or scheduling cannot remove these wins while preserving the specified observations, legal choices, phase order, single-ball scoring and uniform 16-case domain. This is an analytical lower bound. No candidate was CPU-evaluated.",
+  "evidenceScope": "Решение по заявлению о несовместимости. Независимый CPU-сертификат не получен; кандидат не проверялся CPU."
+}
