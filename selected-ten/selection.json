@@ -149,16 +149,16 @@
       ]
     },
     {
-      "id": "LBG002",
-      "source_id": "LBG002",
-      "title": "LBG002 (котировка и подготовка автомобиля)",
-      "description": "Учебная композиция API: создать ордер, проверить топливо, включить фары и собрать результаты в одном журнале.",
+      "id": "BTS003",
+      "source_id": "BTS003",
+      "title": "BTS003 (публикация давления передней левой шины)",
+      "description": "Измерить давление, создать заявку на публикацию, опубликовать показание с ID заявки и закрыть её по ID публикации. Та же структура действий, что у BTS001 (публикация отметки техосмотра).",
       "group": "bfcl",
-      "gif": "../gifs/runs/LBG002/episode.gif",
-      "source": "../gifs/#LBG002",
+      "gif": "../gifs/runs/BTS003/episode.gif",
+      "source": "../gifs/#BTS003",
       "evidence": "saved CPU replay; actual structured messages",
       "selector": "saved published world0",
-      "sha256": "1a33e9df63b4ecd01b27379296d04d4a7a8f3bd28386e32e7665b120b47f4214",
+      "sha256": "d9060afbcc60a9b97c050db4003f3c794dcd8ac0a2539d116f56bd60bdf0282e",
       "dimensions": [
         720,
         720
