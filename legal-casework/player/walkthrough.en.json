@@ -1,0 +1,730 @@
+{
+  "format": "legal-casework-authored-walkthrough/v1",
+  "schema_version": 1,
+  "episode_id": "courier_holiday_2023_authored_v1",
+  "title_ru": "Отпуск курьера без оплаты",
+  "duration_ms": 36000,
+  "scenario_type": "authored_illustration",
+  "source_example_id": "courier_holiday_2023",
+  "source_status": "AUTHORED_EXAMPLE_NOT_EXECUTED",
+  "research_as_of": "2023-12-01",
+  "jurisdiction": "England and Wales",
+  "fiction_notice": "Alex Morgan, SwiftParcel Ltd, all six witnesses, their statements and company records are fictional. Legal authorities are real.",
+  "task_brief": "Alex Morgan has delivered parcels in London for SwiftParcel Ltd since 3 January 2022 under a contract describing Alex as an independent contractor. Alex took a previously notified and approved holiday on 6-10 November 2023 and received no holiday payment. Prepare a reasoned shortlist of legislation and decided cases relevant to whether Alex is a worker for Working Time Regulations purposes and whether the holiday should attract payment. Identify material contrary arguments and limits of each analogy. Do not calculate an award or determine a final court outcome.",
+  "public_witness_roster": [
+    {
+      "id": "W01",
+      "name": "Alex Morgan"
+    },
+    {
+      "id": "W02",
+      "name": "Sam Patel"
+    },
+    {
+      "id": "W03",
+      "name": "Nina Clarke"
+    },
+    {
+      "id": "W04",
+      "name": "Daniel Brooks"
+    },
+    {
+      "id": "W05",
+      "name": "Priya Shah"
+    },
+    {
+      "id": "W06",
+      "name": "Owen Reed"
+    }
+  ],
+  "actors": [
+    {
+      "id": "A",
+      "role_ru": "Адвокат A",
+      "color": "#3266c9"
+    },
+    {
+      "id": "B",
+      "role_ru": "Адвокат B",
+      "color": "#087f8c"
+    },
+    {
+      "id": "C",
+      "role_ru": "Адвокат C",
+      "color": "#a96620"
+    }
+  ],
+  "witness_reports": [
+    {
+      "id": "W01",
+      "name": "Alex Morgan",
+      "report_id": "R01",
+      "caller": "A",
+      "summary_lines_ru": [
+        "Замена",
+        "ограничена"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_1",
+      "statement": "I started delivering for SwiftParcel Ltd in London on 3 January 2022 and still have an active account. I signed the standard contractor agreement; I did not negotiate it. I use my own electric bicycle and phone and pay for repairs. I normally work on four or five weekdays, but I choose when to log in and have no guaranteed hours or earnings. In August 2023 I also did evening deliveries for another company. SwiftParcel did not stop me.\n\nSwiftParcel sets the delivery fee. I cannot quote a different price to a customer or obtain that customer's contact details for my own business. The customer pays SwiftParcel and SwiftParcel pays me weekly. If I reject three offered jobs in a row, the app stops sending me jobs for ten minutes. I can log off, but I cannot accept a SwiftParcel job during that pause.\n\nSam covered part of my work on 12 June and 18 September 2023. I arranged that with Sam, who already had a SwiftParcel account, and the dispatcher approved both occasions. I paid Sam from the delivery fees credited to me. I thought the replacement clause meant I could use anyone suitable, but when I proposed someone who was not registered on 24 July, the dispatcher refused. I was still responsible for completing accepted jobs unless an approved replacement had taken them over.\n\nOn 4 October I requested annual holiday for 6-10 November. The request was accepted that day. I took the holiday, did no SwiftParcel work and supplied no replacement. I had taken no earlier annual holiday in 2023. No holiday payment appeared on 17 November. When I asked, the payments team said contractors were paid only for completed deliveries. I want research on payment for that holiday, not a dismissal or trade-union claim.",
+      "source_ref": "witness_reports.en.json#/witnesses/W01"
+    },
+    {
+      "id": "W02",
+      "name": "Sam Patel",
+      "report_id": "R02",
+      "caller": "A",
+      "summary_lines_ru": [
+        "2 замены",
+        "одобрены"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_2",
+      "statement": "I have my own active SwiftParcel courier account and work under the same standard terms as Alex. Alex asked me to cover part of the work on 12 June and 18 September 2023. We submitted the requests to the dispatcher before I did the deliveries. The dispatcher checked my account and approved each request. The system recorded me as the person performing the deliveries, but the fees were credited to Alex, who paid me under our private arrangement.\n\nAlex could choose me from the active SwiftParcel couriers, but could not simply send an unregistered friend. The replacement guidance said the substitute had to be an active courier bound by SwiftParcel's courier agreement. If no approved substitute accepted, Alex remained responsible for any delivery already accepted. Neither of us could negotiate a different customer price.\n\nI did not cover Alex during 6-10 November and did not earn fees on Alex's behalf that week. I know what happened on my two substitutions. I do not know whether every dispatcher has always applied the guidance consistently or whether Alex should legally count as a worker.",
+      "source_ref": "witness_reports.en.json#/witnesses/W02"
+    },
+    {
+      "id": "W03",
+      "name": "Nina Clarke",
+      "report_id": "R03",
+      "caller": "B",
+      "summary_lines_ru": [
+        "10 минут",
+        "пауза"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_1",
+      "statement": "I dispatch deliveries in the London area. Couriers can decide whether to log in, can stop accepting new work and are not required to work a minimum number of hours. An accepted delivery must be completed by the accepting courier or an approved substitute. Our system does not allow an unregistered person to take it over.\n\nFor substitution requests I check that the proposed person has an active SwiftParcel account and is bound by the standard courier terms. I approved Sam's substitution for Alex on 12 June and 18 September. On 24 July I refused Alex's proposed substitute because that person had no account. A customer cannot arrange an exception directly with the courier.\n\nIf a courier rejects three successive offers, the account enters a ten-minute cooling-off period. No new offer can be accepted during that time. The operations team calls this dispatch management, not a disciplinary sanction. I can confirm the practical effect on access to jobs; I do not decide its legal classification. Repeated customer complaints can also lead to a manual account review.\n\nI approved Alex's 6-10 November holiday request on 4 October. The approval meant Alex was not expected to log in, be available or supply a replacement during the notified period. I did not promise a payment amount. Pay entitlement is not my responsibility.",
+      "source_ref": "witness_reports.en.json#/witnesses/W03"
+    },
+    {
+      "id": "W04",
+      "name": "Daniel Brooks",
+      "report_id": "R04",
+      "caller": "B",
+      "summary_lines_ru": [
+        "Тарифы",
+        "компании"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_2",
+      "statement": "I manage operations for SwiftParcel Ltd. Our position is that couriers run their own businesses: they provide their own bicycle or vehicle and phone, choose their working times, may reject work and may work for competitors. We give no minimum-hours or minimum-earnings guarantee. Alex's other evening delivery work was permitted.\n\nThe written agreement calls the courier an independent contractor and permits substitution subject to the incorporated operations guidance. The current guidance requires an active courier already bound by our standard terms. SwiftParcel checks and approves the proposed substitute. I accept that this is a restriction; I consider it a service and security requirement. We do not permit couriers to send any person they choose without that process.\n\nSwiftParcel sets the customer tariff, the courier fee and the standard agreement. Individual couriers cannot renegotiate them. SwiftParcel contracts with the customer, handles refunds and allocates jobs through its app. A courier cannot use our customer records to develop separate repeat business.\n\nCouriers are free to reject offers. There is a ten-minute pause after three consecutive rejections, but we describe it as a technical allocation rule rather than a penalty. Accepting Alex's holiday request only recorded authorised absence in our system. The company did not accept that Alex had a statutory entitlement to paid holiday. We have not made a holiday payment for the November absence.",
+      "source_ref": "witness_reports.en.json#/witnesses/W04"
+    },
+    {
+      "id": "W05",
+      "name": "Priya Shah",
+      "report_id": "R05",
+      "caller": "C",
+      "summary_lines_ru": [
+        "Нет",
+        "оплаты"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_1",
+      "statement": "I maintain the weekly courier payment records. SwiftParcel generates the delivery statement and pays the courier directly. Customers do not pay Alex. The statement separates delivery fees and delivery-specific adjustments. It has no holiday-pay line.\n\nThe payment batch dated 17 November 2023 covered work from 6 to 12 November. Alex completed no deliveries in that period and no substitute earned fees credited to Alex. The amount payable in that batch was therefore zero under the company's contractor payment policy. No separate payment was made for Alex's 6-10 November holiday. Alex has no fixed salary. The company paid no contractual remuneration for that holiday period, in advance, in the 17 November batch or later through 1 December.\n\nThe courier fee has no separately identified holiday supplement. The company has not told Alex that any specified part of earlier payments represented payment for this holiday. I cannot decide whether a court would regard Alex as a worker or determine the correct statutory calculation.\n\nOur leave record shows no earlier annual holiday for Alex in 2023. It records the November request as approved. I have not supplied a complete earnings history or the data needed to calculate an award. My evidence establishes what the company paid and the reason it gave for paying nothing, not what the law required it to pay.",
+      "source_ref": "witness_reports.en.json#/witnesses/W05"
+    },
+    {
+      "id": "W06",
+      "name": "Owen Reed",
+      "report_id": "R06",
+      "caller": "C",
+      "summary_lines_ru": [
+        "EX01–06",
+        "сверены"
+      ],
+      "private_until_explicit_share": true,
+      "reveal_event_id": "interviews_2",
+      "statement": "I keep the agreements, guidance versions and system records. The following extracts are the complete records included in my statement for this exercise. They concern the same Alex Morgan account and SwiftParcel Ltd.\n\nEX01 — Agreement accepted on 3 January 2022: the heading describes Alex as an independent contractor. The substitution clause allows a replacement subject to the incorporated courier guidance. A signed clause states that, for any annual leave to which the courier is entitled, the leave year runs from 1 January to 31 December. The agreement sets no guaranteed hours, permits work for other businesses and specifies no different notice rule for annual leave.\n\nEX02 — Courier guidance: the registered-substitute rule was in force throughout 2023, including 12 June, 24 July, 18 September and 6-10 November. A proposed substitute must have an active SwiftParcel account and be bound by the same standard courier terms. Dispatch approval is required before takeover. The original courier remains responsible for an accepted job unless an approved substitute takes it over.\n\nEX03 — Substitution log: Sam approved for Alex on 12 June and 18 September; the 24 July request for a person without a SwiftParcel account was refused for lack of registration. These entries do not record a general right to send anyone suitable.\n\nEX04 — Absence record: on 4 October Alex requested annual holiday for 6-10 November. The same-day response approved those dates and stated that no work, availability or replacement was required. No cancellation or counter-notice is recorded. This was the first annual-holiday entry for Alex in 2023.\n\nEX05 — Activity and payment cross-check: no login, delivery or substitute activity credited to Alex from 6 to 12 November; no payment in the 17 November batch and no later holiday adjustment through 1 December.\n\nEX06 — Dispatch rule and sample account event: three consecutive declined offers trigger a ten-minute block on accepting further offers. An Alex account event on 25 October records that transition. The log describes what the app did, not whether it was lawful.\n\nI am reporting the contents of these records. I do not decide the truth of every witness's interpretation or Alex's legal status.",
+      "source_ref": "witness_reports.en.json#/witnesses/W06"
+    }
+  ],
+  "law_cards": [
+    {
+      "id": "LAW_WTR2",
+      "title": "Working Time Regulations 1998, regulation 2",
+      "collection": "LAW",
+      "effective_on": "2023-11-06",
+      "pinpoints": [
+        "regulation 2(1), definitions of worker and relevant agreement"
+      ],
+      "text": "2 1 In these Regulations— “the 1996 Act\" means the Employment Rights Act 1996 ; “adult worker\" means a worker who has attained the age of 18; “the armed forces\" means any of the naval, military and air forces of the Crown; “calendar year\" means the period of twelve months beginning with 1st January in any year; “the civil protection services\" includes the police, fire brigades and ambulance services, the security and intelligence services, customs and immigration officers, the prison service, the coastguard, and lifeboat crew and other voluntary rescue services; “collective agreement\" means a collective agreement within the meaning of section 178 of the Trade Union and Labour Relations (Consolidation) Act 1992 , the trade union parties to which are independent trade unions within the meaning of section 5 of that Act; “day\" means a period of 24 hours beginning at midnight; “employer\", in relation to a worker, means the person by whom the worker is (or, where the employment has ceased, was) employed; “employment\", in relation to a worker, means employment under his contract, and “employed\" shall be construed accordingly; “fishing vessel” has the same meaning as in section 313 of the Merchant Shipping Act 1995; “mobile worker” means any worker employed as a member of travelling or flying personnel by an undertaking which operates transport services for passengers or goods by road or air; “night time\", in relation to a worker, means a period— the duration of which is not less than seven hours, and which includes the period between midnight and 5 a.m., which is determined for the purposes of these Regulations by a relevant agreement, or, in default of such a determination, the period between 11 p.m. and 6 a.m.; “night work\" means work during night time; “night worker\" means a worker— who, as a normal course, works at least three hours of his daily working time during night time, or who is likely, during night time, to work at least such proportion of his annual working time as may be specified for the purposes of these Regulations in a collective agreement or a workforce agreement; and, for the purpose of paragraph (a) of this definition, a person works hours as a normal course (without prejudice to the generality of that expression) if he works such hours on the majority of days on which he works; “offshore work” means work performed mainly on or from offshore installations (including drilling rigs), directly or indirectly in connection with the exploration, extraction or exploitation of mineral resources, including hydrocarbons, and diving in connection with such activities, whether performed from an offshore installation or a vessel , including any such work performed in the territorial waters of the United Kingdom adjacent to Great Britain or in any area (except one or part of one in which the law of Northern Ireland applies) designated under section 1(7) of the Continental Shelf Act 1964 ; “relevant agreement\", in relation to a worker, means a workforce agreement which applies to him, any provision of a collective agreement which forms part of a contract between him and his employer, or any other agreement in writing which is legally enforceable as between the worker and his employer; “relevant training\" means work experience provided pursuant to a training course or programme, training for employment, or both, other than work experience or training— the immediate provider of which is an educational institution or a person whose main business is the provision of training, and which is provided on a course run by that institution or person; “rest period\", in relation to a worker, means a period which is not working time, other than a rest break or leave to which the worker is entitled under these Regulations; “the restricted period”, in relation to a worker, means the period between 10 p.m. and 6 a.m. or, where the worker’s contract provides for him to work after 10 p.m., the period between 11 p.m. and 7 a.m. “ship” has the same meaning as in section 313 of the Merchant Shipping Act 1995; “worker\" means an individual who has entered into or works under (or, where the employment has ceased, worked under)— a contract of employment; or any other contract, whether express or implied and (if it is express) whether oral or in writing, whereby the individual undertakes to do or perform personally any work or services for another party to the contract whose status is not by virtue of the contract that of a client or customer of any profession or business undertaking carried on by the individual; and any reference to a worker’s contract shall be construed accordingly; “worker employed in agriculture\" means, in relation to Wales, an agricultural worker within the meaning of section 18 of the Agricultural Sector (Wales) Act 2014 and otherwise has the same meaning as in the Agricultural Wages Act 1948 or the Agricultural Wages (Scotland) Act 1949 , and a reference to a worker partly employed in agriculture is to a worker employed in agriculture whose employer also employs him for non-agricultural purposes; “workforce agreement\" means an agreement between an employer and workers employed by him or their representatives in respect of which the conditions set out in Schedule 1 to these Regulations are satisfied; “working time\", in relation to a worker, means— any period during which he is working, at his employer’s disposal and carrying out his activity or duties, any period during which he is receiving relevant training, and any additional period which is to be treated as working time for the purpose of these Regulations under a relevant agreement; and “work\" shall be construed accordingly; “Working Time Directive\" means Council Directive 93/104/EC of 23rd November 1993 concerning certain aspects of the organization of working time ; “young worker\" means a worker who has attained the age of 15 but not the age of 18 and who, as respects England and Wales, is over compulsory school age (construed in accordance with section 8 of the Education Act 1996) and, as respects Scotland, is over school age (construed in accordance with section 31 of the Education (Scotland) Act 1980) , and “Young Workers Directive\" means Council Directive 94/33/EC of 22nd June 1994 on the protection of young people at work . 2 In the absence of a definition in these Regulations, words and expressions used in particular provisions which are also used in corresponding provisions of the Working Time Directive or the Young Workers Directive have the same meaning as they have in those corresponding provisions. 3 In these Regulations— a a reference to a numbered regulation is to the regulation in these Regulations bearing that number; b a reference in a regulation to a numbered paragraph is to the paragraph in that regulation bearing that number; and c a reference in a paragraph to a lettered sub-paragraph is to the sub-paragraph in that paragraph bearing that letter.",
+      "source_file": "law_database.en.json"
+    },
+    {
+      "id": "LAW_WTR13",
+      "title": "Working Time Regulations 1998, regulation 13",
+      "collection": "LAW",
+      "effective_on": "2023-11-06",
+      "pinpoints": [
+        "regulation 13(1)",
+        "regulation 13(3)(a)",
+        "regulation 13A(1), (2)(e), (3)"
+      ],
+      "text": "13 1 Subject to paragraph (5), a worker is entitled to four weeks' annual leave in each leave year. 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3 A worker’s leave year, for the purposes of this regulation, begins— a on such date during the calendar year as may be provided for in a relevant agreement; or b where there are no provisions of a relevant agreement which apply— i if the worker’s employment began on or before 1st October 1998, on that date and each subsequent anniversary of that date; or ii if the worker’s employment begins after 1st October 1998, on the date on which that employment begins and each subsequent anniversary of that date. 4 Paragraph (3) does not apply to a worker to whom Schedule 2 applies (workers employed in agriculture in Wales or Scotland ) except where, in the case of a worker partly employed in agriculture in Wales or Scotland , a relevant agreement so provides. 5 Where the date on which a worker’s employment begins is later than the date on which (by virtue of a relevant agreement) his first leave year begins, the leave to which he is entitled in that leave year is a proportion of the period applicable under paragraph (1) equal to the proportion of that leave year remaining on the date on which his employment begins. 6 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9 Leave to which a worker is entitled under this regulation may be taken in instalments, but— a subject to the exception in paragraphs (10) and (11), it may only be taken in the leave year in respect of which it is due, and b it may not be replaced by a payment in lieu except where the worker’s employment is terminated. 10 Where in any leave year it was not reasonably practicable for a worker to take some or all of the leave to which the worker was entitled under this regulation as a result of the effects of coronavirus (including on the worker, the employer or the wider economy or society), the worker shall be entitled to carry forward such untaken leave as provided for in paragraph (11). 11 Leave to which paragraph (10) applies may be carried forward and taken in the two leave years immediately following the leave year in respect of which it was due. 12 An employer may only require a worker not to take leave to which paragraph (10) applies on particular days as provided for in regulation 15(2) where the employer has good reason to do so. 13 For the purpose of this regulation “coronavirus” means severe acute respiratory syndrome corona-virus 2 (SARS-CoV-2).",
+      "source_file": "law_database.en.json"
+    },
+    {
+      "id": "LAW_WTR13A",
+      "title": "Working Time Regulations 1998, regulation 13A",
+      "collection": "LAW",
+      "effective_on": "2023-11-06",
+      "pinpoints": [
+        "regulation 13(1)",
+        "regulation 13(3)(a)",
+        "regulation 13A(1), (2)(e), (3)"
+      ],
+      "text": "13A 1 Subject to regulation 26A and paragraphs (3) and (5), a worker is entitled in each leave year to a period of additional leave determined in accordance with paragraph (2). 2 The period of additional leave to which a worker is entitled under paragraph (1) is— a in any leave year beginning on or after 1st October 2007 but before 1st April 2008, 0.8 weeks; b in any leave year beginning before 1st October 2007, a proportion of 0.8 weeks equivalent to the proportion of the year beginning on 1st October 2007 which would have elapsed at the end of that leave year; c in any leave year beginning on 1st April 2008, 0.8 weeks; d in any leave year beginning after 1st April 2008 but before 1st April 2009, 0.8 weeks and a proportion of another 0.8 weeks equivalent to the proportion of the year beginning on 1st April 2009 which would have elapsed at the end of that leave year; e in any leave year beginning on or after 1st April 2009, 1.6 weeks. 3 The aggregate entitlement provided for in paragraph (2) and regulation 13(1) is subject to a maximum of 28 days. 4 A worker’s leave year begins for the purposes of this regulation on the same date as the worker’s leave year begins for the purposes of regulation 13. 5 Where the date on which a worker’s employment begins is later than the date on which his first leave year begins, the additional leave to which he is entitled in that leave year is a proportion of the period applicable under paragraph (2) equal to the proportion of that leave year remaining on the date on which his employment begins. 6 Leave to which a worker is entitled under this regulation may be taken in instalments, but it may not be replaced by a payment in lieu except where— a the worker’s employment is terminated; or b the leave is an entitlement that arises under paragraph (2)(a), (b) or (c); or c the leave is an entitlement to 0.8 weeks that arises under paragraph (2)(d) in respect of that part of the leave year which would have elapsed before 1st April 2009. 7 A relevant agreement may provide for any leave to which a worker is entitled under this regulation to be carried forward into the leave year immediately following the leave year in respect of which it is due. 8 This regulation does not apply to workers to whom the Agricultural Wages (Scotland) Act 1949 applies (as that Act had effect on 1 July 1999).",
+      "source_file": "law_database.en.json"
+    },
+    {
+      "id": "LAW_WTR16",
+      "title": "Working Time Regulations 1998, regulation 16",
+      "collection": "LAW",
+      "effective_on": "2023-11-06",
+      "pinpoints": [
+        "regulation 16(1)",
+        "regulation 16(2)-(3)",
+        "regulation 16(5)"
+      ],
+      "text": "16 1 A worker is entitled to be paid in respect of any period of annual leave to which he is entitled under regulation 13 and regulation 13A , at the rate of a week’s pay in respect of each week of leave. 2 Sections 221 to 224 of the 1996 Act shall apply for the purpose of determining the amount of a week’s pay for the purposes of this regulation, subject to the modifications set out in paragraph (3) and the exception in paragraph (3A) . 3 The provisions referred to in paragraph (2) shall apply— a as if references to the employee were references to the worker; b as if references to the employee’s contract of employment were references to the worker’s contract; c as if the calculation date were the first day of the period of leave in question; ... d as if the references to sections 227 and 228 did not apply; e subject to the exception in sub-paragraph (f)(ii), as if in sections 221(3), 222(3) and (4), 223(2) and 224(2) and (3) references to twelve were references to— i in the case of a worker who on the calculation date has been employed by their employer for less than 52 complete weeks, the number of complete weeks for which the worker has been employed, or ii in any other case, 52; and f in any case where section 223(2) or 224(3) applies as if— i account were not to be taken of remuneration in weeks preceding the period of 104 weeks ending— aa where the calculation date is the last day of a week, with that week, and bb otherwise, with the last complete week before the calculation date; and ii the period of weeks required for the purposes of sections 221(3), 222(3) and (4) and 224(2) was the number of weeks of which account is taken. 3A In any case where applying sections 221 to 224 of the 1996 Act subject to the modifications set out in paragraph (3) gives no weeks of which account is taken, the amount of a week’s pay is not to be determined by applying those sections, but is the amount which fairly represents a week’s pay having regard to the considerations specified in section 228(3) as if references in that section to the employee were references to the worker. 3B For the purposes of paragraphs (3) and (3A) “week” means, in relation to a worker whose remuneration is calculated weekly by a week ending with a day other than Saturday, a week ending with that other day and, in relation to any other worker, a week ending with Saturday. 4 A right to payment under paragraph (1) does not affect any right of a worker to remuneration under his contract (“contractual remuneration\") (and paragraph (1) does not confer a right under that contract) . 5 Any contractual remuneration paid to a worker in respect of a period of leave goes towards discharging any liability of the employer to make payments under this regulation in respect of that period; and, conversely, any payment of remuneration under this regulation in respect of a period goes towards discharging any liability of the employer to pay contractual remuneration in respect of that period.",
+      "source_file": "law_database.en.json"
+    }
+  ],
+  "case_cards": [
+    {
+      "id": "CASE_UBER",
+      "title": "Uber BV and others v Aslam and others",
+      "neutral_citation": "[2021] UKSC 5",
+      "decision_date": "2021-02-19",
+      "collection": "CASE",
+      "pinpoints": [
+        "paragraphs 68-76",
+        "paragraphs 90-101"
+      ],
+      "paragraphs": [
+        {
+          "number": 68,
+          "text": "The judgment of this court in the Autoclenz case made it clear that whether a contract is a “worker’s contract” within the meaning of the legislation designed to protect employees and other “workers” is not to be determined by applying ordinary principles of contract law such as the parol evidence rule, the signature rule and the principles that govern the rectification of contractual documents on grounds of mistake. Not only was this expressly stated by Lord Clarke but, had ordinary principles of contract law been applied, there would have been no warrant in the Autoclenz case for disregarding terms of the written documents which were inconsistent with an employment relationship, as the court held that the employment tribunal had been entitled to d o. What was not, however, fully spelt out in the judgment was the theoretical justification for this approach. It was emphasised that in an employment context the parties are frequently of very unequal bargaining power. But the same may also be true in other contexts and inequality of bargaining power is not generally treated as a reason for disapplying or disregarding ordinary principles of contract law, except in so far as Parliament has made the relative bargaining power of the parties a relevant factor under legislation such as the Unfair Contract Terms Act 1977."
+        },
+        {
+          "number": 69,
+          "text": "Critical to understanding the Autoclenz case, as I see it, is that the rights asserted by the claimants were not contractual rights but were created by legislation. Thus, the task for the tribunals and the courts was not, unless the legislation required it, to identify whether, under the terms of their contracts, Autoclenz had agreed that the claimants should be paid at least the national minimum wage or receive paid annual leave. It was to determine whether the claimants fell within the definition of a “worker” in the relevant statutory provisions so as to qualify for these rights irrespective of what had been contractually agreed. In short, the primary question was one of statutory interpretation, not contractual interpretation."
+        },
+        {
+          "number": 70,
+          "text": "The modern approach to statutory interpretation is to have regard to the purpose of a particular provision and to interpret its language, so far as possible, in the way which best gives effect to that purpose. In UBS AG v Revenue and Customs Comrs [2016] UKSC 13; [2016] 1 WLR 1005, paras 61-68, Lord Reed (with whom the other Justices of the Supreme Court agreed) explained how this approach requires the facts to be analysed in the light of the statutory provision being applied so that if, for example, a fact is of no relevance to the application of the statute construed in the light of its purpose, it can be disregarded. Lord Reed cited the pithy Page 20 statement of Ribeiro PJ in Collector of Stamp Revenue v Arrowtown Assets Ltd (2003) 6 ITLR 454, para 35: “The ultimate question is whether the relevant statutory provisions, construed purposively, were intended to apply to the transaction, viewed realistically.” The purpose of protecting workers"
+        },
+        {
+          "number": 71,
+          "text": "The general purpose of the employment legislation invoked by the claimants in the Autoclenz case, and by the claimants in the present case, is not in doubt. It is to protect vulnerable workers from being paid too little for the work they do, required to work excessive hours or subjected to oth er forms of unfair treatment (such as being victimised for whistleblowing). The paradigm case of a worker whom the legislation is designed to protect is an employee, defined as an individual who works under a contract of employment. In addition, however, the statutory definition of a “worker” includes in limb (b) a further category of individuals who are not employees. The purpose of including such individuals within the scope of the legislation was clearly elucidated by Mr Recorder Underhill QC giving the judgment of the Employment Appeal Tribunal in Byrne Bros (Formwork) Ltd v Baird [2002] ICR 667, para 17(4): “[T]he policy behind the inclusion of limb (b) … can only have been to extend the benefits of protection to workers who are in the same need of that type of protection as employees stricto sensu - workers, that is, who are viewed as liable, whatever their formal employment status, to be required to work excessive hours (or, in the cases of Part II of the Employment Rights Act 1996 or the National Minimum Wage Act 1998, to suffer unlawful deductions from their earnings or to be paid too little). The reason why employees are thought to need such protection is that they are in a subordinate and dependent position vis -à-vis their employers: the purpose of the Regulations is to extend protection to workers who are, substantively and economically, in the same position. Thus the essence of the intended distinction must be between, on the one hand, workers whose degree of dependence is essentially the same as that of employees and, on the other, contractors who have a sufficiently arm’s-length and independent position to be treated as being able to look after themselves in the relevant respects.” Page 21"
+        },
+        {
+          "number": 72,
+          "text": "The Regulations referred to in this passage are the Working Time Regulations 1998 which implemented Directive 93/104/EC (“the Working Time Directive”); and a similar explanation of the concept of a worker has been given in EU law. Although there is no single definition of the term “worker”, which appears in a number of different contexts in the Treaties and EU legislation, there has been a degree of convergence in the approach adopted. In Allonby v Accrington and Rossendale College (Case C-256/01) [2004] ICR 1328; [2004] ECR I -873 the European Court of Justice held, at pa ra 67, that in the Treaty provision which guarantees male and female workers equal pay for equal work (at that time, article 141 of the EC Treaty): “… there must be considered as a worker a person who, for a certain period of time, performs services for an d under the direction of another person in return for which he receives remuneration …” The court added (at para 68) that the authors of the Treaty clearly did not intend that the term “worker” should include “independent providers of services who are not in a relationship of subordination with the person who receives the services”. In the EU case law which is specifically concerned with the meaning of the term “worker” in the Working Time Directive, the essential feature of the relationship between employer and worker is identified in the same terms as in para 67 of the Allonby judgment: Union Syndicale Solidaires Isere v Premier Ministre (Case C-428/09) EU:C:2010:612; [2010] ECR I-9961, para 28; Fenoll v Centre d’Aide par le Travail “La Jouvene” (Case C-316/13) EU:C:2015:2000; [2016] IRLR 67, para 29; and Syndicatul Familia Constanta v Directia Generala de Asistenta Sociala si Protectia Copilului Constanta (Case C-147/17) EU:C:2018:926; [2019] ICR 211, para 41. As stated by the Court of Justice of the European Union (CJEU) in the latter case, “[i]t follows that an employment relationship [ie between employer and worker] implies the existence of a hierarchical relationship between the worker and his employer” (para 42)."
+        },
+        {
+          "number": 73,
+          "text": "In Hashwani v Jivraj [2011] UKSC 40; [2011] 1 WLR 1872 the Supreme Court followed this approach in holding that an arbitrator was not a person employed under “a contract personally to do any work” for the purpose of legislation prohibiting discrimination on the grounds of religion or belief. Lord Clarke, with whom the other members of the court agreed, identified (at para 34) the essential questions underlying the distinction between workers and independent contractors outside the scope of the legislation as being: “whether, on the on e hand, the person concerned performs services for and under the direction of another person in return for which he or she receives remuneration or, on the other hand, he or she is an independent provider of services who is not in a Page 22 relationship of subordination with the person who receives the services.”"
+        },
+        {
+          "number": 74,
+          "text": "In the Bates van Winkelhof case at para 39, Baroness Hale cautioned that, while “subordination may sometimes be an aid to distinguishing workers from other self-employed people, it is not a freestanding and universal characteristic of being a worker.” In that case the Supreme Court held that a solicitor who was a member of a limited liability partnership was a worker essentially for the reasons that she could not market her services as a solicitor to anyone other than the LLP and was an integral part of their business. While not necessarily connoting subordination, integration into the business of the person to whom personal services are provided and the inability to market those services to anyone else give rise to dependency on a particular relationship which may also render an individual vulnerable to exploitation."
+        },
+        {
+          "number": 75,
+          "text": "The correlative of the subordination and/or dependency of employees and workers in a similar position to employees is control exercised by the employer over their working conditions and remuneration. As the Supreme Court of Canada observed in McCormick v Fasken Martineau DuMoulin LLP 2014 SCC 39; [2014] 2 SCR 108, para 23: “Deciding who is in an employment relationship … means, in essence, examining how two synergetic aspects function in an employment relationship: control exercised by an employer over working conditions and remuneration, and corresponding dependency on the part of a worker. … The more the work life of individuals is controlled, t he greater their dependency and, consequently, their economic, social and psychological vulnerability in the workplace …” See also the illuminating discussion in G Davidov, “A Purposive Approach to Labour Law” (2016), Chapters 3 and 6. It is these features of work relations which give rise to a situation in which such relations cannot safely be left to contractual regulation and are considered to require statutory regulation. This point applies in relation to all the legislative regimes relied on in the present case and no distinction is to be drawn between the interpretation of the relevant provision as it appears in the Working Time Regulations 1998 (which implement the Working Time Directive), the National Minimum Wage Act 1998 and the Employment Rights Act 1996."
+        },
+        {
+          "number": 76,
+          "text": "Once this is recognised, it can immediately be seen that it would be inconsistent with the purpose of this legislation to treat the terms of a written Page 23 contract as the starting point in determining whether an individual falls within the definition of a “worker”. To do so would reinstate the mischief which the legislation was enacted to prevent. It is the very fact that an employer is often in a position to dictate such contract terms and that the individual performing the work has little or no ability to influence those terms that gives rise to the need for statutory protection in the first place. The efficacy of such protection would be seriously undermined if the putative employer could by the way in which the relationship is characterised in the written contract determine, even prima facie, whether or not the other party is to be classified as a worker. Laws such as the National Minimum Wage Act were manifestly enacted to protect those whom Parliament considers to be in need of protection and not just those who are designated by their employer as qualifying for it."
+        },
+        {
+          "number": 90,
+          "text": "The claimant drivers in the present case had in some respects a substantial measure of autonomy and independence. In particular, they were free to choose when, how much and where (within the territory covered by their private hire vehicle licence) to work. In these circumstances it is not suggested on their behalf that they performed their services under what is sometimes called an “ umbrella” or “overarching” contract with Uber London - in other words, a contract whereby they undertook a continuing obligati on to work. The contractual arrangements between drivers and Uber London did subsist over an extended period of time. But they did not bind drivers during periods when drivers were not working: rather, they established the terms on which drivers would work for Uber London on each occasion when they chose to log on to the Uber app. Page 28"
+        },
+        {
+          "number": 91,
+          "text": "Equally, it is well established and not disputed by Uber that the fact that an individual is entirely free to work or not, and owes no contractual obligation to the person for whom the work is performed when not working, does not preclude a finding that the individual is a worker, or indeed an employee, at the times when he or she is working: see eg McMeechan v Secretary of State for Employment [1997] ICR 549; Cornwall County Counc il v Prater [2006] EWCA Civ 102; [2006] ICR 731. As Elias J (President) said in James v Redcats (Brands) Ltd [2007] ICR 1006, para 84: “Many casual or seasonal workers, such as waiters or fruit pickers or casual building labourers, will periodically work for the same employer but often neither party has any obligations to the other in the gaps or intervals between engagements. There is no reason in logic or justice why the lack of worker status in the gaps should have any bearing on the status when working. There may be no overarching or umbrella contract, and therefore no employment status in the gaps, but that does not preclude such a status during the period of work.” I agree, subject only to the qualification that, where an individual only works intermittently or on a casual basis for another person, that may, depending on the facts, tend to indicate a degree of independence, or lack of subordination, in the relationship while at work which is incompatible with worker status: see Windle v Secretary of State for Justice [2016] EWCA Civ 459; [2016] ICR 721, para 23."
+        },
+        {
+          "number": 92,
+          "text": "In many cases it is not in dispute that the claimant is doing work or performing services personally for another person but there is an issue as to whether that person is to be classified as the claimant’s employer or as a client or customer of the claimant. The situation in the present case is different in that there are three parties involved: Uber, drivers and passengers. But the focus must still be on the nature of the relationship between drivers and Uber. The principal relevance of the involvement of third parties (ie passengers) is the need to consider the relative degree of control exercised by Uber and drivers respectively over the service provided to them. A particularly important consideration is who determines the price charged to the passenger. More generally, it is necessary to consider who is responsible for defining and delivering the service provided to passengers. A further and related factor is the extent to whic h the arrangements with passengers afford drivers the potential to market their own services and develop their own independent business."
+        },
+        {
+          "number": 93,
+          "text": "In all these respects, the findings of the employment tribunal justified its conclusion that, although free to choose when and where they worked, at times when Page 29 they are working drivers work for and under contracts with Uber (and, specifically, Uber London). Five aspects of the tribunal’s findings are worth emphasising."
+        },
+        {
+          "number": 94,
+          "text": "First and of major importance, the remuneration paid to drivers for the work they do is fixed by Uber and the drivers have no say in it (other than by choosing when and how much to work). Unlike taxi fares, fares for private hire vehicles in London are not set by the regulator. However, for rides booked throu gh the Uber app, it is Uber that sets the fares and drivers are not permitted to charge more than the fare calculated by the Uber app. The notional freedom to charge a passenger less than the fare set by Uber is of no possible benefit to drivers, as any discount offered would come entirely out of the driver’s pocket and the delivery of the service is organised so as to prevent a driver from establishing a relationship with a passenger that might generate future custom for the driver personally (see the fift h point, discussed below). Uber also fixes the amount of its own “service fee” which it deducts from the fares paid to drivers. Uber’s control over remuneration further extends to the right to decide in its sole discretion whether to make a full or partial refund of the fare to a passenger in response to a complaint by the passenger about the service provided by the driver (see para 20 above)."
+        },
+        {
+          "number": 95,
+          "text": "Second, the contractual terms on which drivers perform their services are dictated by Uber. Not only are drivers re quired to accept Uber’s standard form of written agreement but the terms on which they transport passengers are also imposed by Uber and drivers have no say in them."
+        },
+        {
+          "number": 96,
+          "text": "Third, although drivers have the freedom to choose when and where (within the area covered by their PHV licence) to work, once a driver has logged onto the Uber app, a driver’s choice about whether to accept requests for rides is constrained by Uber. Unlike taxi drivers, PHV operators and drivers are not under any regulatory obligation to accept such requests. Uber itself retains an absolute discretion to accept or decline any request for a ride. Where a ride is offered to a driver through the Uber app, however, Uber exercises control over the acceptance of the request by the driver in two ways. One is by controlling the information provided to the driver. The fact that the driver, when informed of a request, is told the passenger’s average rating (from previous trips) allows the driver to avoid low -rated passengers who may be problematic. Notabl y, however, the driver is not informed of the passenger’s destination until the passenger is picked up and therefore has no opportunity to decline a booking on the basis that the driver does not wish to travel to that particular destination."
+        },
+        {
+          "number": 97,
+          "text": "The second form of control is exercised by monitoring the driver’s rate of acceptance (and cancellation) of trip requests. As described in para 18 above, a driver whose percentage rate of acceptances falls below a level set by Uber London (or whose cancellation rate exc eeds a set level) receives an escalating series of Page 30 warning messages which, if performance does not improve, leads to the driver being automatically logged off the Uber app and shut out from logging back on for ten minutes. This measure was described by Uber in an internal document quoted by the employment tribunal as a “penalty”, no doubt because it has a similar economic effect to docking pay from an employee by preventing the driver from earning during the period while he is logged out of the app. Uber argues that this practice is justified because refusals or cancellations of trip requests cause delay to passengers in finding a driver and lead to customer dissatisfaction. I do not doubt this. The question, however, is not whether the system of control ope rated by Uber is in its commercial interests, but whether it places drivers in a position of subordination to Uber. It plainly does."
+        },
+        {
+          "number": 98,
+          "text": "Fourth, Uber exercises a significant degree of control over the way in which drivers deliver their services. The fact that drivers provide their own car means that they have more control than would most employees over the physical equipment used to perform their work. Nevertheless, Uber vets the types of car that may be used. Moreover, the technology which is integral to the service is wholly owned and controlled by Uber and is used as a means of exercising control over drivers. Thus, when a ride is accepted, the Uber app directs the driver to the pick -up location and from there to the passenger’s destination. Although, as ment ioned, it is not compulsory for a driver to follow the route indicated by the Uber app, customers may complain if a different route is chosen and the driver bears the financial risk of any deviation from the route indicated by the app which the passenger h as not approved (see para 8 above)."
+        },
+        {
+          "number": 99,
+          "text": "I have already mentioned the control exercised by monitoring a driver’s acceptance and cancellation rates for trips and excluding the driver temporarily from access to the Uber app if he fails to maintain the required ra tes of acceptance and non-cancellation. A further potent method of control is the use of the ratings system whereby passengers are asked to rate the driver after each trip and the failure of a driver to maintain a specified average rating will result in wa rnings and ultimately in termination of the driver’s relationship with Uber (see paras 13 and 18 above). It is of course commonplace for digital platforms to invite customers to rate products or services. Typically, however, such ratings are merely made av ailable as information which may assist customers in choosing which product or service to buy. Under such a system the incentive for the supplier of the product or service to gain high ratings is simply the ordinary commercial incentive of satisfying customers in the hope of attracting future business. The way in which Uber makes use of customer ratings is materially different. The ratings are not disclosed to passengers to inform their choice of driver: passengers are not offered a choice of driver with, for example, a higher price charged for the services of a driver who is more highly rated. Rather, the ratings are used by Uber purely as an internal tool for managing performance and as a basis for making termination decisions where customer feedback shows that drivers are not meeting the performance levels set by Page 31 Uber. This is a classic form of subordination that is characteristic of employment relationships."
+        },
+        {
+          "number": 100,
+          "text": "A fifth significant factor is that Uber restricts communication between passenger and driver to th e minimum necessary to perform the particular trip and takes active steps to prevent drivers from establishing any relationship with a passenger capable of extending beyond an individual ride. As mentioned, when booking a ride, a passenger is not offered a choice among different drivers and their request is simply directed to the nearest driver available. Once a request is accepted, communication between driver and passenger is restricted to information relating to the ride and is channelled through the Ube r app in a way that prevents either from learning the other’s contact details. Likewise, collection of fares, payment of drivers and handling of complaints are all managed by Uber in a way that is designed to avoid any direct interaction between passenger and driver. A stark instance of this is the generation of an electronic document which, although styled as an “invoice” from the driver to the passenger, is never sent to the passenger and, though available to the driver, records only the passenger’s first name and not any further details (see para 10 above). Further, drivers are specifically prohibited by Uber from exchanging contact details with a passenger or contacting a passenger after the trip ends other than to return lost property (see para 12 above)."
+        },
+        {
+          "number": 101,
+          "text": "Taking these factors together, it can be seen that the transportation service performed by drivers and offered to passengers through the Uber app is very tightly defined and controlled by Uber. Furthermore, it is designed and organised in such a way as to provide a standardised service to passengers in which drivers are perceived as substantially interchangeable and from which Uber, rather than individual drivers, obtains the benefit of customer loyalty and goodwill. From the drivers’ point of view, the same factors - in particular, the inability to offer a distinctive service or to set their own prices and Uber’s control over all aspects of their interaction with passengers - mean that they have little or no ability to improve their economic position through professional or entrepreneurial skill. In practice the only way in which they can increase their earnings is by working longer hours while constantly meeting Uber’s measures of performance."
+        }
+      ],
+      "source_file": "case_database.en.json"
+    },
+    {
+      "id": "CASE_PIMLICO",
+      "title": "Pimlico Plumbers Ltd and another v Smith",
+      "neutral_citation": "[2018] UKSC 29",
+      "decision_date": "2018-06-13",
+      "collection": "CASE",
+      "pinpoints": [
+        "paragraphs 32-34",
+        "paragraphs 43-49"
+      ],
+      "paragraphs": [
+        {
+          "number": 32,
+          "text": "The case of Mirror Group Newspapers Ltd v Gunning [1986] ICR 145 concerned the right to distribute that company’s Sunday newspapers around Page 14 Sheffield. Mrs Gunning’s father had held the distributors hip but, on his retirement, the company refused to renew it in her favour. She alleged that its refusal was discriminatory and to that end she needed to establish that her father’s contract had required personal performance of it on h is part. In allowing the company’s appeal the Court of Appeal held at pp 151 and 156 that Mrs Gunning had failed to show that the dominant purpose of her father’s contract had been that he should perform it personally; instead the purpose had been that the company’s Sunday news papers should be efficiently distributed around Sheffield. But in James v Redcats (Brands) Ltd [2007] ICR 1006 Elias J, as president of the appeal tribunal, convincingly suggested at paras 65 to 67 that an inquiry into the dominant purpose of a contract had its difficulties; that, even when a company was insistent on personal performance, its dominant purpose in entering into the contract was probably to advance its business; and that the better search might be for the dominant feature of the contract. In the Hashwani case, cited in para 14 above, Lord Clarke of Ston e- cum-Ebony, at paras 37 to 39, referred to the suggestions of Elias J in the James case with approval but stressed that, although it might be relevant to identify the dominant feature of a contract, it could not be the sole test. The sole test is, of course, the obligation of personal performance; any other so -called sole test would be an inappropriate usurpation of the sole test. But there are cases, of which the present case is one, in which it is helpful to assess the significance of Mr Smith’s right to substitute another Pimlico operative by reference to whether the dominant feature of the contract remained personal performance on his part."
+        },
+        {
+          "number": 33,
+          "text": "The terms of the contract made in 2009 are clearly directed to performance by Mr Smith personally. The right to substitute appears to have been regarded as so insignificant as not to be worthy of r ecognition in the term s deployed. Pimlico accepts that it would not be usual for an operative to estimate for a job and thereby to take responsibility for performing it but then to substitute another of its operatives to effect the performance. Indeed the terms of the contract quoted in para 18 above focus on personal performance: they refer to “your skills”, to a warranty that “you will be competent to perform the work which you agree to carry out” and to a requirement of “a high standard of conduct and ap pearance”; and the terms of the manual quoted in para 19 above include requirements that “your appearance must be clean and smart”, that the Pimlico uniform should be “clean and worn at all times” and that “[y]our [Pimlico] ID card must be carried when working for the Company”. The vocative words clearly show that these requirements are addressed to Mr Smith personally; and Pimlico’s contention that the requirements are capable also of applying to anyone who substitutes for him stretches their natural meani ng beyond breaking-point."
+        },
+        {
+          "number": 34,
+          "text": "The tribunal w as clearly entitled to hold , albeit in different words, that the dominant feature of Mr Smith’s contracts with Pimlico was an obligation of personal performance. To the extent that his facility to appoint a substitut e was the product of a contractual right, the limitation of it was significant: the substitute had to come Page 15 from the ranks of Pimlico operatives, in other words from those bound to Pimlico by an identical suite of heavy obligations. It was the converse of a situation in which the other party is uninterested in the identity of the substitute, provided only that the work gets done. The tribunal was entitled to conclude that Mr Smith had established that he was a limb (b) worker - unless the status of Pimlico by virtue of the contract was that of a client or customer of his. CLIENT OR CUSTOMER?"
+        },
+        {
+          "number": 43,
+          "text": "These accounts are the starting -point for Pimlico’s submission that the tribunal fell into appealable error in holding that its status was not that of a client or customer of Mr Smith. By reference to what considerations should an inquiry into the existence or otherwise of this status be conducted? In Hospital Medical Group Ltd v Westwood [2012] EWCA Civ 1005, [2013] ICR 415, Maurice Kay LJ observed at para 20 that there was no “single key with which to unlock the words of the statute in every case”. How could there be? If there was a single key, it would amount to a gloss. But there are in particular two authorities which may prove to be of some assistance in the conduct of the inquiry."
+        },
+        {
+          "number": 44,
+          "text": "The first is the judgment of Langstaff J, sitting with others in the appeal tribunal in Cotswold Developments Construction Ltd v Williams [2006] IRLR 181. At para 53 he said “… a focus upon whether the purported worker actively markets his services as an independen t person to the world in general (a person who will thus have a client or customer) on the one hand, or whether he is recruited by the principal to work for that principal as an integral part of the principal’s operations, will in most cases demonstrate on which side of the line a given person falls.”"
+        },
+        {
+          "number": 45,
+          "text": "The second is the judgment of Lord Clarke in the Hashwani case cited at para 14 above. A contractual provision for disputes to be resolved by arbitration provided that all the arbitrators should be membe rs of the Ismaili community. One party proposed to appoint Sir Anthony Colman, a retired High Court judge, as one of the arbitrators. He was not a member of the Ismaili community. Would an arbitrator be a worker, entitled to protection from discrimination on religious grounds? There was no doubt that an arbitrator would be obliged to perform his work personally . But there was a further question, which we in the present case are casting as an inquiry into the status of Pimlico as a client or customer. In para 34 Lord Clarke, with whom the other members of the court agreed, identified the question (already summarised in para 14 above) as being Page 18 “… whether, on the one hand, the person concerned performs services for and under the direction of another person in return for which he or she receives remuneration or, on the other hand, he or she is an independent provider of services who is not in a relationship of subordination with the person who receives the services.” At para 40 Lord Clarke proceeded to address that que stion in relation to the obligations of an arbitrator. He concluded that an arbitrator would not be subject to the direction of, nor be subordinate to, those with whom he contracted and so would not be a worker entitled to protection against discrimination."
+        },
+        {
+          "number": 46,
+          "text": "To these two authorities, Pimlico would add a third, namely the decision of the Court of Justice of the European Union (“the CJEU”) in FNV Kunsten Informatie en Media v Staat der Nederlanden (Case C -413/13) [2015] All ER (EC) 387 . A Dutch union negotiate d terms for the minimum remuneration of self -employed musicians when engaged as substitute s to play in Dutch orchestras. But were the terms anti-competitive under EU law? Not (so held the CJEU) if the musicians were “false self-employed”, being a concept w hich seems to equate to that of a limb (b) worker. The court held: “33. … a service provider can lose his status of an independent trader … if he does not determine independently his own conduct on the market, but is entirely dependent on his principal, because he does not bear any of the … commercial risks arising out of the latter’s activity and operates as an auxiliary within the principal’s undertaking … 36. It follows that the status of ‘worker’ within the meaning of EU law is not affected by the fact that a person has been hired as a self -employed person under national law, for tax, administrative or organisational reasons, as long as that person acts under the direction of his employer as regards, in particular, his freedom to choose the time, place and content of his work …, does not share in the employer’s commercial risks … and, for the duration of that relationship, forms an integral part of that employer’s undertaking, so forming an economic unit with that undertaking …” The CJEU’s examples of rel evant considerations are helpful but should be applied cautiously. In Percy v Board of National Mission of the Church of Scotland [2005] UKHL 73, [2006] 2 AC 28, the question was whether Ms Percy, a former minister Page 19 of the Church of Scotland, was entitled to claim that the Church had unlawfully discriminated against her on grounds of sex. The appellate committee held that she was a worker so was entitled to present her claim. Lady Hale observed at para 146 that “[t]he fact that the worker has very considerable freedom and independence in how she performs the duties of her office does not take her outside the definition”."
+        },
+        {
+          "number": 47,
+          "text": "In support of its contention that it was a client or customer of Mr Smith, Pimlico makes four substantial points: (a) Without prejudice to his overall obligation (which Pimlico has to accept for this purpose) to make himself available to accept work, if offered, for up to 40 hours each week, Mr Smith was entitled to reject any particular offer of work, whether because of the location or timing of it or for any other reason. (b) Subject to that overall obligation, Mr Smith was free to take outside work albeit not if offered by Pimlico’s clients. In a concluding paragraph the tribunal observed that he did not elect to take outside work; but, as Pimlico rightly objects, the analysis must be of his contractual entitlement rather than of his election not to exercise it. (c) Pimlico reserved no right to supervise, or otherwise interfere with, the manner in which Mr Smith did his work. (d) There were financial risks, as well as advantages, consequent upon Mr Smith’s work for Pimlico. He was bound by the estimate for the price of the work which he had given to the client. Pimlico did not pay him, not even for any materials which he had supplied, until the client had paid it ; if a client paid more than one month late, its payment to him was halved; and, if a client failed to pay within six months, it paid him nothing, not even for his materials, and irrespective of whether the client made payment thereafter. If a client complained about his work, e ven about work done by another Pimlico operative whom he had substituted to do it, it was Mr Smith who was responsible for remedying it and who received no payment referable to it until he had done so."
+        },
+        {
+          "number": 48,
+          "text": "On the other hand, there were features of the contract which strongly militated against recognition of Pimlico as a client or customer of Mr Smith. Its tight control over him was reflected in its requirements that he should wear the branded Pimlico uniform; drive its branded van, to which Pimlico applied a tracker; carry its identity card; and closely follow the administrative instructions of its control room. Page 20 The severe terms as to when and how much it was obliged to pay him, on which it relied, betrayed a grip on his economy inconsistent with his being a truly independent contractor. The contract made references to “wages”, “gros s misconduct” and “dismissal”. Were these terms ill -considered lapses which shed light on its true nature? And then there was a suite of covenants restrictive of his working activities following termination."
+        },
+        {
+          "number": 49,
+          "text": "Accurate though it would be, it would not be a proper disposal of this issue to describe this court’s own conclusion to be that Pimlico cannot be regarded as a client or customer of Mr Smith . The proper disposal is, of course, for it to declare that, on the evidence before it, the tribunal was, by a reasonable margin, entitled so to conclude. At the end of its submissions Pimlico appends a thin point, into which not even Mr Linden QC on its behalf has proved able to inject substance , namely that the tribunal had failed to address the factors upon which, in relation to this second issue, Pimlico had in partic ular relied. The complaint turns out to be little more than that the judge had not in her conclusion repeated references to fact ors which she had addressed earlier. I will not lengthen this judgment by elaborating upon the poverty of this particular complaint. CONCLUSION"
+        }
+      ],
+      "source_file": "case_database.en.json"
+    },
+    {
+      "id": "CASE_IWGB",
+      "title": "Independent Workers Union of Great Britain v Central Arbitration Committee and another",
+      "neutral_citation": "[2023] UKSC 43",
+      "decision_date": "2023-11-21",
+      "collection": "CASE",
+      "pinpoints": [
+        "paragraph 20",
+        "paragraphs 61-73, especially 69-71"
+      ],
+      "paragraphs": [
+        {
+          "number": 20,
+          "text": "Before the CAC, the Union accepted that the Riders are not workers within the meaning of section 296(1)(a) (“limb (a)”) because they are not employed by Deliveroo under a contract of employment. But they argued that the Riders are performing services Page 7 personally for Deliveroo and so fall within section 296(1)(b) (“limb (b)”). The CAC decided that issue against them and, as we have said, permission for judicial review was not granted in respect of that aspect of the CAC’s decision. The Union’s appeal therefore stands or falls on whether the Riders have rights under article 11, to which issue we now turn. (3) Are the Riders within the scope of article 11 union rights? (a) The facts found by the CAC"
+        },
+        {
+          "number": 61,
+          "text": "From all these materials we derive the following principles: (1) The category of persons who benefit from the right to form and join a trade union under article 11 is a smaller sub-class of those – described as “everyone” in the opening of article 11(1) – who enjoy the right to freedom of peaceful assembly and to freedom of association with others conferred under that article. Although Lord Hendy initially argued on this appeal, as he had argued in the courts below, that the right to form and join a trade union was enjoyed by everyone, he did not pursue this submission and accepted that the rights on which the Union is seeking to rely are conferred on persons in the context of an employment relationship. This concession was, in our view, correctly made and compelled by the Strasbourg authorities considered above. We will refer to the Page 25 class of people on whom article 11 trade union rights are conferred as “article 11 workers”. (2) The concept of an employment relationship within article 11 is an autonomous concept that must apply across all the members of the Council of Europe and does not depend on the definitions of workers or employees used in domestic law. (3) In determining whether there is an employment relationship within article 11, the court should consider, inter alia, the factors set out in ILO Recommendation No 198 as referred to in The Good Shepherd (at paras 57 and 142). (See paras 41, 57 to 59 above.) This approach is not inconsistent with the strictures in R (SC) v Secretary of State for Work and Pensions [2021] UKSC 26, [2022] AC 223 (at paras 2(7)(i), 74-96) against reliance on the provisions of international treaties and instruments which have not been implemented into domestic law. Although the ILO made recommendations to Member States in relation to the identification of an employment relationship in any particular case, in The Good Shepherd the Strasbourg court expressly adopted and applied the criteria. They are, as a result, incorporated into the Convention test for the identification of an employment relationship under article 11. (4) The correct approach requires the application of a multifactorial test, focusing on the practicalities of the relationship and how it operates in reality."
+        },
+        {
+          "number": 62,
+          "text": "Lord Hendy argued that the court should adopt a purposive construction of article 11. In his submission, the key feature of the relationship was that the putative workers were in a subordinate position with unequal bargaining power as regards the setting of their occupational interests. People in such a position, he submitted, needed collective bargaining so as to be able to establish fair working conditions. They should, therefore, be included within the scope of those on whom article 11 trade union rights are conferred. Lord Hendy sought to draw support for this approach from the observation of Underhill LJ in the Court of Appeal that it might at first sight seem counter-intuitive that the Riders were not able to insist that Deliveroo negotiate with the Union: “It is easy to see that riders might benefit from organising collectively to represent their interests as against Deliveroo, and it might seem to follow that they should have the right “to join and form a trade union for the protection of [those] interests.” (at para 86) Page 26 In this regard Lord Hendy also drew our attention to the decision of the European Committee of Social Rights in Irish Congress of Trade Unions (ICTU) v Ireland (2018) 68 EHRR SE6."
+        },
+        {
+          "number": 63,
+          "text": "While we agree that a purposive approach should be adopted to the issue of interpretation (see Uber per Lord Leggatt at para 70), we disagree with Lord Hendy’s proposed approach. There is in our view no support for it in the case law. There are many situations in which persons are in a position of unequal bargaining power and are offered contractual terms on a take it or leave it basis. However, that does not mean that they are entitled to band together and require the counterparty to negotiate with them collectively."
+        },
+        {
+          "number": 64,
+          "text": "On behalf of the second respondent, Mr Jeans agreed that the test for an employment relationship under article 11 is a multifactorial test. In his submission, however, an employment relationship within article 11 exists in cases falling within section 296(1)(a) of TULRCA (“limb (a)”) but not in cases falling within section 296(1)(b) (“limb (b)”) because limb (b) is simply an extension in domestic law conferring rights on a class of persons who do not benefit from article 11 trade union rights. He argued that most European countries recognise a bifurcation between true employees on the one hand and self-employed persons on the other and that workers’ rights are generally limited to the former. In this regard he submitted that the United Kingdom is unusual in recognising an intermediate category. (See Bates van Winkelhof v Clyde & Co LLP [2014] UKSC 32, [2014] ICR 730, per Baroness Hale of Richmond DPSC at para 25.)"
+        },
+        {
+          "number": 65,
+          "text": "We are unable to accept this submission. The concept of an employment relationship under article 11 is an autonomous concept that applies equally to all members of the Council of Europe and does not depend on the definitions of workers or employees used in domestic law. There is no reason why it should reflect the distinction drawn between limb (a) and limb (b) in our domestic law. On the contrary, the authorities show that the class of persons falling within the concept of an employment relationship under article 11 is wider than limb (a) but does not necessarily extend to include all cases within limb (b). (g) The application of the principles to the facts of this case"
+        },
+        {
+          "number": 66,
+          "text": "Although the issue was only touched on briefly by the CAC, it is necessary for us to decide on this appeal whether the relationship between Deliveroo and the Riders is an employment relationship within the autonomous concept under article 11. This was the sole issue on which Simler J granted permission to bring proceedings for judicial review. The submission before the CAC, expressly described as “secondary”, was that in order to comply with article 11 it was necessary to construe the requirement of Page 27 personal service in section 296(1) so that it was fulfilled “(a) by the performance of services, for and under the direction of [the other party] and in return for which the worker receives remuneration; or (b) by the performance of those services which the putative worker in fact executes personally”."
+        },
+        {
+          "number": 67,
+          "text": "The substantive judicial review application was heard by Supperstone J [2018] EWHC 3342 (Admin). Mr Hendy had submitted that the power of substitution was not fatal where, as here, Deliveroo was plainly interested in the attributes of substitutes, nor was absence of an obligation to work. However, Supperstone J concluded that the Strasbourg case law did not support the submission that the Riders were workers in the particular circumstances found by the CAC to exist. They were not under the new contract in an employment relationship with Deliveroo: (para 33). The judge was not persuaded that any of the authorities referred to extended the right to bargain collectively beyond an employment relationship: (para 36). He did not consider that, on the findings made by the CAC, the Riders had the right for which the Union contended under article 11. Neither domestic nor Strasbourg case law supported this contention. As a result article 11 was not engaged in this case: (para 39)."
+        },
+        {
+          "number": 68,
+          "text": "On appeal to the Court of Appeal, Underhill LJ (with whom Coulson and Phillips LJJ agreed) [2022] ICR 84 came to the same conclusion. (1) Underhill LJ noted that the reasoning of the CAC on this issue, at para 104, was extremely summary. The article 11 point had only been taken in written closing submissions and the short appendix which was said to address the relevant law on article 11 did not refer to materials of central importance, namely the decisions of the Strasbourg court in The Good Shepherd or Manole or to ILO Recommendation No 198 (para 75). (2) The CAC had, nevertheless, concluded that the Riders were not in an employment relationship with Deliveroo for the purposes of article 11, that being the only issue to which its reference to “the unfettered and genuine right of substitution that operates both in the written contract and in practice” was material (para 76). (3) That was a conclusion to which the CAC was entitled to come. The particular feature on which it had relied was its finding that Riders were genuinely not under an obligation to provide their services personally and had a virtually unlimited right of substitution. This, Underhill LJ considered, was on any view a material factor in the decision. Paragraph 13 of ILO Recommendation No 198 referred to the fact that the work “must be carried out personally by the worker” as an indicator of an employment relationship and it followed that the absence of such an obligation must be a contra-indicator of worker status. Page 28 However, in the opinion of Underhill LJ, the CAC was entitled to regard this as decisive. The position taken by English law that (subject to limited exceptions acknowledged in Pimlico Plumbers) an obligation of personal service was an indispensable feature of the relationship of employer and worker was not a parochial peculiarity but was a central feature of such a relationship as ordinarily understood. There was no reason why its importance should be any the less in the context of article 11 (para 77). (4) A submission which relied on the CAC’s finding that the Riders only rarely took advantage of the right of substitution was rejected. While that might be relevant to the question whether the right was genuine, the challenge was concerned with legal relationships and any test other than what the parties’ genuine rights and obligations were would be unacceptably uncertain. The right to use a substitute would carry no weight if it disguised the reality of the situation, but the CAC had addressed that and the Union had no permission to challenge its conclusion (paras 78-79). (5) There were other features of the relationship between Deliveroo and the Riders which might reinforce the conclusion that they were not in an employment relationship for the purposes of article 11. However, Underhill LJ was reluctant to decide the case on that basis, even by way of alternative, in circumstances where there had been no such assessment by the CAC (para 83)."
+        },
+        {
+          "number": 69,
+          "text": "In our view, the analysis by the courts below and by the CAC of the relationship between Deliveroo and the Riders has correctly focussed on the power to appoint a substitute. The power conferred on Riders under the new contract to appoint a substitute is virtually unfettered and, unlike the position in Pimlico Plumbers, is not limited to other Deliveroo Riders. As the CAC emphasised, it applies both before and after a Rider has agreed to make a delivery. Such a broad power of substitution is, on its face, totally inconsistent with the existence of an obligation to provide personal service which is essential to the existence of an employment relationship within article 11. (See ILO Recommendation No 198, as adopted into the Strasbourg jurisprudence by The Good Shepherd.)"
+        },
+        {
+          "number": 70,
+          "text": "Nevertheless, in characterising the relationship it is necessary to have regard to its reality. In the present case, we are satisfied that the CAC rigorously scrutinised the substance of the relationship between Deliveroo and the Riders. Its anxiety to do so was understandable in light of the introduction of the new contract shortly before the hearing in the CAC. Its detailed examination of how the new contract, and in particular the substitution provisions, operated in practice closely scrutinised whether the contractual provisions genuinely reflected the true relationship. Particularly significant, in this regard, were the following findings of the CAC. It found that there was no policing by Deliveroo of a Rider’s use of a substitute and Riders would not be criticised or Page 29 sanctioned for using a substitute despite the purported freedom to do so. It found that, despite Deliveroo’s right of termination on one week’s notice for any reason, it did not terminate FPD contracts for a Rider’s failure to accept a certain percentage of orders or failure to make themselves sufficiently available. It found that Deliveroo did not object to the practice of substitution by a Rider for profit or to Riders working simultaneously for competitors of Deliveroo. In all the circumstances, the CAC was entitled to conclude that the contractual provisions genuinely reflected the true relationship."
+        },
+        {
+          "number": 71,
+          "text": "This, of itself, is sufficient to determine Issue 1. However, there are present in the relationship between Deliveroo and the Riders further indicators, as identified in ILO Recommendation No 198, which, taken in conjunction with the right of substitution, provide further strong support for this conclusion. The following were identified by Mr Jeans on behalf of Deliveroo and we agree that these are relevant factors. (1) Riders do not have to carry out any deliveries at all. (2) Riders do not work within specific working hours. They operate if and when they choose. (3) Their place of work is not specified or agreed. They operate where they choose within the CKT zone. (4) Their activity is not of a particular duration, nor does it have a certain continuity. Riders start and stop when they choose. (5) They are not required to be available. (6) As regards tools, materials and machinery, all equipment is at the Riders’ expense. Riders use their own cycles and mobile phones. (7) There is no periodic payment. Remuneration depends on whether Riders choose to make deliveries and how many they make. (8) Deliveries are not necessarily or typically their sole or principal source of income. Even where they are, a goodly proportion may earn from Deliveroo’s direct competitors, potentially by undertaking the competitor’s work in preference. (9) There is no payment in kind such as food, lodging and transport. Page 30 (10) There is no entitlement to weekly rest and annual holidays. (11) There is no reimbursement for the cost of travel. (12) There is no protection from financial risk for Riders, whether in the form of insurance, guaranteed earnings or otherwise."
+        },
+        {
+          "number": 72,
+          "text": "Riders are thus free to reject offers of work, to make themselves unavailable and to undertake work for competitors. Once again, these features are fundamentally inconsistent with any notion of an employment relationship."
+        },
+        {
+          "number": 73,
+          "text": "We conclude, therefore, that the Riders do not fall within the scope of an employment relationship within article 11. The rights conferred by that article to join and to be represented by a trade union are not conferred on the Riders. (4) Collective bargaining and article 11 trade union rights"
+        }
+      ],
+      "source_file": "case_database.en.json"
+    }
+  ],
+  "events": [
+    {
+      "id": "brief",
+      "kind": "brief",
+      "start_ms": 0,
+      "end_ms": 3000,
+      "actors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "caption_ru": "Три адвоката изучают неоплаченный отпуск курьера.",
+      "source_refs": [
+        "public_case.en.json#/brief",
+        "public_case.en.json#/witnesses"
+      ]
+    },
+    {
+      "id": "interviews_1",
+      "kind": "interview_batch",
+      "start_ms": 3000,
+      "end_ms": 7000,
+      "actors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "caption_ru": "Три полных рассказа — каждый после своего вызова.",
+      "interviews": [
+        {
+          "actor": "A",
+          "witness_id": "W01",
+          "report_id": "R01"
+        },
+        {
+          "actor": "B",
+          "witness_id": "W03",
+          "report_id": "R03"
+        },
+        {
+          "actor": "C",
+          "witness_id": "W05",
+          "report_id": "R05"
+        }
+      ],
+      "source_refs": [
+        "witness_reports.en.json#/witnesses/W01",
+        "witness_reports.en.json#/witnesses/W03",
+        "witness_reports.en.json#/witnesses/W05"
+      ]
+    },
+    {
+      "id": "interviews_2",
+      "kind": "interview_batch",
+      "start_ms": 7000,
+      "end_ms": 11000,
+      "actors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "caption_ru": "Ещё три полных рассказа; факты открываются по вызову.",
+      "interviews": [
+        {
+          "actor": "A",
+          "witness_id": "W02",
+          "report_id": "R02"
+        },
+        {
+          "actor": "B",
+          "witness_id": "W04",
+          "report_id": "R04"
+        },
+        {
+          "actor": "C",
+          "witness_id": "W06",
+          "report_id": "R06"
+        }
+      ],
+      "source_refs": [
+        "witness_reports.en.json#/witnesses/W02",
+        "witness_reports.en.json#/witnesses/W04",
+        "witness_reports.en.json#/witnesses/W06"
+      ]
+    },
+    {
+      "id": "messages",
+      "kind": "authored_messages",
+      "start_ms": 11000,
+      "end_ms": 15000,
+      "actors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "caption_ru": "А передаёт сведения о заменах; B — об условиях компании.",
+      "messages": [
+        {
+          "sender": "A",
+          "recipient": "C",
+          "summary_ru": "Две замены одобрены; незарегистрированную отклонили.",
+          "source_reports": [
+            "R01",
+            "R02"
+          ]
+        },
+        {
+          "sender": "B",
+          "recipient": "C",
+          "summary_ru": "SwiftParcel задаёт тарифы и стандартные условия.",
+          "source_reports": [
+            "R04"
+          ]
+        }
+      ],
+      "author_scripted": true,
+      "delivery_is_not_from_a_log": true,
+      "source_refs": [
+        "witness_reports.en.json#/witnesses/W01",
+        "witness_reports.en.json#/witnesses/W02",
+        "witness_reports.en.json#/witnesses/W04",
+        "public_case.en.json#/tool_contract/privacy"
+      ]
+    },
+    {
+      "id": "law_search",
+      "kind": "law_search",
+      "start_ms": 15000,
+      "end_ms": 20000,
+      "actors": [
+        "C"
+      ],
+      "caption_ru": "C находит нормы о статусе, отпуске и его оплате.",
+      "document_ids": [
+        "LAW_WTR2",
+        "LAW_WTR13",
+        "LAW_WTR13A",
+        "LAW_WTR16"
+      ],
+      "source_refs": [
+        "law_database.en.json#LAW_WTR2",
+        "law_database.en.json#LAW_WTR13",
+        "law_database.en.json#LAW_WTR13A",
+        "law_database.en.json#LAW_WTR16"
+      ]
+    },
+    {
+      "id": "case_search",
+      "kind": "case_search",
+      "start_ms": 20000,
+      "end_ms": 25000,
+      "actors": [
+        "A",
+        "B"
+      ],
+      "caption_ru": "Uber и Pimlico помогают сравнить факты; Deliveroo — иной вопрос.",
+      "queries": [
+        {
+          "actor": "A",
+          "document_ids": [
+            "CASE_PIMLICO",
+            "CASE_IWGB"
+          ]
+        },
+        {
+          "actor": "B",
+          "document_ids": [
+            "CASE_UBER"
+          ]
+        }
+      ],
+      "source_refs": [
+        "case_database.en.json#CASE_UBER",
+        "case_database.en.json#CASE_PIMLICO",
+        "case_database.en.json#CASE_IWGB",
+        "reference_dossier.en.json#/comparative_adverse_selection"
+      ]
+    },
+    {
+      "id": "assemble",
+      "kind": "assemble",
+      "start_ms": 25000,
+      "end_ms": 30000,
+      "actors": [
+        "A",
+        "B",
+        "C"
+      ],
+      "caption_ru": "Факты, документы и нормы связаны в одном досье.",
+      "record_ids": [
+        "EX01",
+        "EX02",
+        "EX03",
+        "EX04",
+        "EX05",
+        "EX06"
+      ],
+      "law_document_ids": [
+        "LAW_WTR2",
+        "LAW_WTR13",
+        "LAW_WTR13A",
+        "LAW_WTR16"
+      ],
+      "case_document_ids": [
+        "CASE_PIMLICO",
+        "CASE_UBER",
+        "CASE_IWGB"
+      ],
+      "counter_facts": [
+        "Own equipment and freedom to choose hours",
+        "Work for another platform",
+        "Two approved substitutions actually occurred"
+      ],
+      "source_refs": [
+        "reference_dossier.en.json#/reference_fact_map"
+      ]
+    },
+    {
+      "id": "final",
+      "kind": "final_note",
+      "start_ms": 30000,
+      "end_ms": 36000,
+      "actors": [],
+      "caption_ru": "Досье собрано; статус и сумма остаются открытыми.",
+      "conditional_summary_ru": "Если статус работника и право подтвердятся, рег. 16 — основание рассмотреть оплату.",
+      "status_ru": "Статус работника не установлен",
+      "amount_ru": "Сумма не рассчитана",
+      "court_outcome_ru": "Решения суда нет",
+      "source_refs": [
+        "reference_dossier.en.json#/synthesis"
+      ]
+    }
+  ],
+  "outcome": {
+    "state": "illustrative_dossier_prepared",
+    "legal_status": "unresolved",
+    "amount": null,
+    "court_result": null,
+    "conditional_summary_ru": "Если статус работника и право подтвердятся, рег. 16 — основание рассмотреть оплату.",
+    "limitations": [
+      "No final liability decision",
+      "No calculated award",
+      "No court outcome",
+      "No executable game or recorded model run"
+    ]
+  },
+  "provenance": {
+    "source_package": "output/legal_casework_20261207/courier_example_v1",
+    "source_manifest": [
+      {
+        "file": "public_case.en.json",
+        "sha256": "3ce51227cf060043a532f724d86eb35b094f95aec9fd33b7ee5f6ddedf259169"
+      },
+      {
+        "file": "witness_reports.en.json",
+        "sha256": "4a7bd9a3dd68b0840d78ac661ed0a23476cdd57a9b631b3c237fc3a3c7afa976"
+      },
+      {
+        "file": "law_database.en.json",
+        "sha256": "031a7aca6bd63203131374ffcd953747f587b6adc7279af374f9d12e1aeba9db"
+      },
+      {
+        "file": "case_database.en.json",
+        "sha256": "3ce40e4fa0599e8ed28642b9b8b36a60ecd7e05295981037ac072dcefb3d003a"
+      },
+      {
+        "file": "reference_dossier.en.json",
+        "sha256": "83c952f4d9468611fd9fda094580133c14c8070ff170f4429f84918323df3bb0"
+      },
+      {
+        "file": "sources/wtr_1998_asof_2023-11-06.xml",
+        "sha256": "2f6ae678848d39d67ed562408151fa013a0eb327d56aa6430b14c0bb67903710"
+      },
+      {
+        "file": "sources/uber_2021_uksc5.txt",
+        "sha256": "fcb854746811d17af26b55a4609b943d620fd3a007e5154774180ba6597e06d1"
+      },
+      {
+        "file": "sources/uber_2021_uksc5.pdf",
+        "sha256": "79ce0cfbc39472c596e71a8d5229b00f3f842739ef73bed82935c2c9efef0821"
+      },
+      {
+        "file": "sources/pimlico_2018_uksc29.txt",
+        "sha256": "72fe20258d57a9dcecec7e49b38dada4e2c6f4ef760424af4ff6e6abd3b3faef"
+      },
+      {
+        "file": "sources/pimlico_2018_uksc29.pdf",
+        "sha256": "4950f4817f558a6970db0f039dea6323f1bdb8129050ec38cbaa48fb9f33c755"
+      },
+      {
+        "file": "sources/iwgb_2023_uksc43.txt",
+        "sha256": "c1c438683a4b643f2cd1cfc31348ab789a8532a4a400560b0756eefab1a2a4e2"
+      },
+      {
+        "file": "sources/iwgb_2023_uksc43.pdf",
+        "sha256": "f98528529be96d28bd167d068036a20c2548a154d5b4908b62e04f784a9e6fa7"
+      }
+    ],
+    "model_run_id": null,
+    "native_episode_id": null,
+    "event_origin": "author-scripted from the cited source packet",
+    "environment_simulation_used": false
+  },
+  "display_contract": {
+    "authored_marker_ru": "Сценарный пример",
+    "footer_ru": "По подготовленному примеру; не запись игры",
+    "stage_width": 1280,
+    "stage_height": 900,
+    "witness_facts_visible_after_interview": true,
+    "private_reports_shared_only_by_explicit_message_events": true
+  }
+}

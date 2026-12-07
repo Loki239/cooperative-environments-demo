@@ -1,0 +1,80 @@
+[
+  {
+    "file": "uber_2021_uksc5.pdf",
+    "requested_url": "https://supremecourt.uk/uploads/uksc_2019_0029_judgment_19c9de2253.pdf",
+    "download_status": "SAVED",
+    "bytes": 230614,
+    "sha256": "79ce0cfbc39472c596e71a8d5229b00f3f842739ef73bed82935c2c9efef0821",
+    "file_saved_at_moscow": "2026-12-07T19:26:11+03:00"
+  },
+  {
+    "file": "pimlico_2018_uksc29.pdf",
+    "requested_url": "https://supremecourt.uk/uploads/uksc_2017_0053_judgment_dc272b0648.pdf",
+    "download_status": "SAVED",
+    "bytes": 335669,
+    "sha256": "4950f4817f558a6970db0f039dea6323f1bdb8129050ec38cbaa48fb9f33c755",
+    "file_saved_at_moscow": "2026-12-07T19:28:07+03:00"
+  },
+  {
+    "file": "iwgb_2023_uksc43.pdf",
+    "requested_url": "https://supremecourt.uk/uploads/uksc_2021_0155_judgment_500e9600af.pdf",
+    "download_status": "SAVED",
+    "bytes": 393643,
+    "sha256": "f98528529be96d28bd167d068036a20c2548a154d5b4908b62e04f784a9e6fa7",
+    "file_saved_at_moscow": "2026-12-07T19:28:08+03:00"
+  },
+  {
+    "file": "wtr_1998_asof_2023-11-06.xml",
+    "requested_url": "https://www.legislation.gov.uk/uksi/1998/1833/2023-11-06/data.xml",
+    "download_status": "SAVED",
+    "bytes": 1010577,
+    "sha256": "2f6ae678848d39d67ed562408151fa013a0eb327d56aa6430b14c0bb67903710",
+    "file_saved_at_moscow": "2026-12-07T19:27:00+03:00",
+    "document_metadata": {
+      "DocumentURI": "http://www.legislation.gov.uk/uksi/1998/1833/2023-11-06",
+      "IdURI": "http://www.legislation.gov.uk/id/uksi/1998/1833",
+      "NumberOfProvisions": "76",
+      "RestrictEndDate": "2024-01-01",
+      "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation": "http://www.legislation.gov.uk/namespaces/legislation http://www.legislation.gov.uk/schema/legislation.xsd",
+      "SchemaVersion": "1.0",
+      "RestrictStartDate": "2022-06-15",
+      "RestrictExtent": "E+W+S"
+    }
+  },
+  {
+    "file": "era_1996_s230_asof_2023-11-06.xml",
+    "requested_url": "https://www.legislation.gov.uk/ukpga/1996/18/section/230/2023-11-06/data.xml",
+    "download_status": "SAVED",
+    "bytes": 134065,
+    "sha256": "765da5930bd7b5178ddf85c9b227bae1e2ee6738f537b4ff42d383d2b46e7cba",
+    "file_saved_at_moscow": "2026-12-07T19:27:02+03:00",
+    "document_metadata": {
+      "DocumentURI": "http://www.legislation.gov.uk/ukpga/1996/18/2023-11-06",
+      "IdURI": "http://www.legislation.gov.uk/id/ukpga/1996/18",
+      "NumberOfProvisions": "485",
+      "RestrictEndDate": "2023-12-01",
+      "{http://www.w3.org/2001/XMLSchema-instance}schemaLocation": "http://www.legislation.gov.uk/namespaces/legislation http://www.legislation.gov.uk/schema/legislation.xsd",
+      "SchemaVersion": "1.0",
+      "RestrictStartDate": "2023-10-01",
+      "RestrictExtent": "E+W+S+N.I."
+    }
+  },
+  {
+    "file": "autoclenz_2011_uksc41.pdf",
+    "requested_url": "https://supremecourt.uk/uploads/uksc_2009_0198_judgment_519ca9b78e.pdf",
+    "resolved_url": "https://supremecourt.uk/uploads/uksc_2009_0198_judgment_519ca9b78e.pdf",
+    "download_status": "SAVED",
+    "bytes": 73669,
+    "sha256": "d031311d603c28f9ef2c570103e069362c264ffa42cccef47bd40b502af44e49",
+    "file_saved_at_moscow": "2026-12-07T19:39:51+03:00"
+  },
+  {
+    "file": "stuart_2021_ewca1514.pdf",
+    "requested_url": "https://www.leighday.co.uk/media/xdhpc3vr/stuart-delivery-ltd-v-warren-augustine.pdf",
+    "resolved_url": "https://www.leighday.co.uk/media/xdhpc3vr/stuart-delivery-ltd-v-warren-augustine.pdf",
+    "download_status": "SAVED",
+    "bytes": 176150,
+    "sha256": "3eff738b21d212211f1c992eb40dd7f990e186ddf7dc9eef232494024aa81e19",
+    "file_saved_at_moscow": "2026-12-07T19:39:54+03:00"
+  }
+]

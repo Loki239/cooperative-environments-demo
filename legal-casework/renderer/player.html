@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Legal casework · authored walkthrough</title>
+  <link rel="stylesheet" href="./player.css">
+  <script defer src="./player.js"></script>
+</head>
+<body>
+  <main>
+    <div id="player" aria-live="polite">
+      <div id="stage-root" class="stage-frame"></div>
+    </div>
+    <section class="interactive-only controls" aria-label="Playback controls">
+      <button id="play-toggle" type="button">Воспроизвести</button>
+      <input id="seek-slider" type="range" min="0" max="36000" value="0" step="50" aria-label="Seek through authored walkthrough">
+      <output id="time-label">0.0 s</output>
+    </section>
+    <section id="details" class="interactive-only details" aria-label="Source details">
+      <h2>Исходные материалы</h2>
+      <p class="details-note">Это подготовленный пример, не запись игры. Текст рассказа появляется после его опроса.</p>
+      <div id="details-content"></div>
+    </section>
+  </main>
+</body>
+</html>

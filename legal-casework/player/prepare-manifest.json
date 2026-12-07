@@ -1,0 +1,12 @@
+{
+  "format": "legal-casework-authored-walkthrough/v1",
+  "episode_id": "courier_holiday_2023_authored_v1",
+  "input_file": "authored_walkthrough.input.json",
+  "input_sha256": "a55f53620fdb9028c52b5be90ddb85a8da01376fca30163266a0f9199b10df3f",
+  "player_files": [
+    "index.html",
+    "player.css",
+    "player.js",
+    "walkthrough.en.json"
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "status": "PASS_STATIC_PACKAGE_CHECKS",
+  "checked_at_moscow": "2026-12-07T19:46:08+03:00",
+  "witness_reports": 6,
+  "statutory_provisions": 7,
+  "judgments": 5,
+  "primary_source_files_hash_verified": 7,
+  "case_paragraph_reference_checks": 79,
+  "checks": [
+    "JSON parsing",
+    "six unique witness payloads match public roster",
+    "all reference-answer source and witness IDs resolve",
+    "case dates respect research cutoff",
+    "statutory extracts respect event-date version",
+    "cited judgment paragraphs present",
+    "nested quotation retained in Autoclenz paragraph31",
+    "Stuart paragraph57 qualification present",
+    "all seven saved primary sources match SHA256",
+    "Russian witness roster and review correction present",
+    "English machine packets contain no Cyrillic"
+  ],
+  "independent_review": "No substantive findings; one omitted witness belief added to Russian W01. Reviewer did not audit the extraction algorithm. Root checked selected paragraph extraction and qualified the Stuart explanation.",
+  "limits": [
+    "No practising-lawyer adjudication",
+    "No game engine or search service execution",
+    "No model gameplay",
+    "No proven communication benefit",
+    "Machine text may include page headers and spacing artifacts; saved primary documents are authoritative"
+  ],
+  "files": [
+    {
+      "path": "EXAMPLE.ru.md",
+      "sha256": "cdd476ca0c02f68c5b93a7eb5a30357c5eeddb432b59e33a16a1573934b7ecef",
+      "bytes": 37524
+    },
+    {
+      "path": "case_database.en.json",
+      "sha256": "3ce40e4fa0599e8ed28642b9b8b36a60ecd7e05295981037ac072dcefb3d003a",
+      "bytes": 407144
+    },
+    {
+      "path": "law_database.en.json",
+      "sha256": "031a7aca6bd63203131374ffcd953747f587b6adc7279af374f9d12e1aeba9db",
+      "bytes": 24551
+    },
+    {
+      "path": "public_case.en.json",
+      "sha256": "3ce51227cf060043a532f724d86eb35b094f95aec9fd33b7ee5f6ddedf259169",
+      "bytes": 3370
+    },
+    {
+      "path": "reference_dossier.en.json",
+      "sha256": "83c952f4d9468611fd9fda094580133c14c8070ff170f4429f84918323df3bb0",
+      "bytes": 12003
+    },
+    {
+      "path": "sources/autoclenz_2011_uksc41.pdf",
+      "sha256": "d031311d603c28f9ef2c570103e069362c264ffa42cccef47bd40b502af44e49",
+      "bytes": 73669
+    },
+    {
+      "path": "sources/autoclenz_2011_uksc41.txt",
+      "sha256": "caff48942cca9c8f028177d7d3f6a1b65826129827169d08a9d6c542a4bb28be",
+      "bytes": 42766
+    },
+    {
+      "path": "sources/download_manifest.json",
+      "sha256": "678f1f15cd9316c6f3cf2d4d2b6d22cee74e7a751e7ee33e14523d4bc660909a",
+      "bytes": 3637
+    },
+    {
+      "path": "sources/era_1996_s230_asof_2023-11-06.xml",
+      "sha256": "765da5930bd7b5178ddf85c9b227bae1e2ee6738f537b4ff42d383d2b46e7cba",
+      "bytes": 134065
+    },
+    {
+      "path": "sources/iwgb_2023_uksc43.pdf",
+      "sha256": "f98528529be96d28bd167d068036a20c2548a154d5b4908b62e04f784a9e6fa7",
+      "bytes": 393643
+    },
+    {
+      "path": "sources/iwgb_2023_uksc43.txt",
+      "sha256": "c1c438683a4b643f2cd1cfc31348ab789a8532a4a400560b0756eefab1a2a4e2",
+      "bytes": 141451
+    },
+    {
+      "path": "sources/pimlico_2018_uksc29.pdf",
+      "sha256": "4950f4817f558a6970db0f039dea6323f1bdb8129050ec38cbaa48fb9f33c755",
+      "bytes": 335669
+    },
+    {
+      "path": "sources/pimlico_2018_uksc29.txt",
+      "sha256": "72fe20258d57a9dcecec7e49b38dada4e2c6f4ef760424af4ff6e6abd3b3faef",
+      "bytes": 48684
+    },
+    {
+      "path": "sources/stuart_2021_ewca1514.pdf",
+      "sha256": "3eff738b21d212211f1c992eb40dd7f990e186ddf7dc9eef232494024aa81e19",
+      "bytes": 176150
+    },
+    {
+      "path": "sources/stuart_2021_ewca1514.txt",
+      "sha256": "423003c368593a42a39baf1c4b4ef1bfd1cb856ea14eb4c10dff307eebb1b8c9",
+      "bytes": 61374
+    },
+    {
+      "path": "sources/uber_2021_uksc5.pdf",
+      "sha256": "79ce0cfbc39472c596e71a8d5229b00f3f842739ef73bed82935c2c9efef0821",
+      "bytes": 230614
+    },
+    {
+      "path": "sources/uber_2021_uksc5.txt",
+      "sha256": "fcb854746811d17af26b55a4609b943d620fd3a007e5154774180ba6597e06d1",
+      "bytes": 113572
+    },
+    {
+      "path": "sources/wtr_1998_asof_2023-11-06.xml",
+      "sha256": "2f6ae678848d39d67ed562408151fa013a0eb327d56aa6430b14c0bb67903710",
+      "bytes": 1010577
+    },
+    {
+      "path": "witness_reports.en.json",
+      "sha256": "4a7bd9a3dd68b0840d78ac661ed0a23476cdd57a9b631b3c237fc3a3c7afa976",
+      "bytes": 10251
+    }
+  ]
+}

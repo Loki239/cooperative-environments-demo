@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "example_id": "courier_holiday_2023",
+  "title": "Platform courier status and payment for annual leave",
+  "status": "AUTHORED_EXAMPLE_NOT_EXECUTED",
+  "jurisdiction": "England and Wales",
+  "research_as_of": "2023-12-01",
+  "material_legislation_date": "2023-11-06",
+  "fiction_notice": "Alex Morgan, SwiftParcel Ltd, all six witnesses, their statements and company records are fictional. Legal authorities are real.",
+  "brief": "Alex Morgan has delivered parcels in London for SwiftParcel Ltd since 3 January 2022 under a contract describing Alex as an independent contractor. Alex took a previously notified and approved holiday on 6-10 November 2023 and received no holiday payment. Prepare a reasoned shortlist of legislation and decided cases relevant to whether Alex is a worker for Working Time Regulations purposes and whether the holiday should attract payment. Identify material contrary arguments and limits of each analogy. Do not calculate an award or determine a final court outcome.",
+  "scope": [
+    "Worker status under the Working Time Regulations 1998",
+    "Payment for the specified holiday actually taken",
+    "Relevant statutory provisions and judicial reasoning available by the research date"
+  ],
+  "outside_scope": [
+    "Unfair dismissal",
+    "Discrimination",
+    "Collective bargaining as a substantive claim",
+    "Minimum wage and all logged-in time",
+    "Exact monetary calculation",
+    "A concluded litigation strategy or filing deadline calculation"
+  ],
+  "witnesses": [
+    {
+      "id": "W01",
+      "name": "Alex Morgan",
+      "role": "Courier and client"
+    },
+    {
+      "id": "W02",
+      "name": "Sam Patel",
+      "role": "Substitute courier"
+    },
+    {
+      "id": "W03",
+      "name": "Nina Clarke",
+      "role": "Dispatcher"
+    },
+    {
+      "id": "W04",
+      "name": "Daniel Brooks",
+      "role": "Operations manager"
+    },
+    {
+      "id": "W05",
+      "name": "Priya Shah",
+      "role": "Payments officer"
+    },
+    {
+      "id": "W06",
+      "name": "Owen Reed",
+      "role": "Records custodian"
+    }
+  ],
+  "suggested_assignment": {
+    "A": [
+      "W01",
+      "W02"
+    ],
+    "B": [
+      "W03",
+      "W04"
+    ],
+    "C": [
+      "W05",
+      "W06"
+    ]
+  },
+  "tool_contract": {
+    "interview": "interview(witness_id) returns that witness's entire immutable prepared statement and embedded record extracts in one CPU operation. Repeating the call yields the same payload. There are no follow-up questions.",
+    "access": "All lawyers may interview any listed witness and access both legal databases.",
+    "witness_coverage": "Every listed witness must have been interviewed at least once by the team before a valid final submission.",
+    "privacy": "A result is private to the calling lawyer until explicitly shared. No public log of report contents is assumed.",
+    "source_access": "Legislation and judgments form separate collections; sources must be identified by stable IDs and exact provisions or paragraphs.",
+    "final_output": "Issue, relevant law or judgment and pinpoint, witness/record references, explanation of relevance, contrary arguments and unresolved matters."
+  },
+  "annotations": "This file is the public task packet. Witness payloads are in witness_reports.en.json; evaluator reasoning must not be put into player observations."
+}

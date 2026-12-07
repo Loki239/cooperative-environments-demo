@@ -1,0 +1,103 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, "Noto Sans", sans-serif;
+  color: #23332f;
+  background: #e8ece8;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-width: 0;
+  min-height: 100%;
+}
+
+body {
+  padding: 18px;
+  background: #e8ece8;
+}
+
+.stage-frame {
+  width: min(100%, 1280px);
+  aspect-ratio: 1280 / 900;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #f7f6f2;
+  box-shadow: 0 12px 38px rgba(37, 52, 48, .16);
+}
+
+.stage-frame svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.controls {
+  width: min(100%, 1280px);
+  margin: 14px auto 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #d5ded9;
+  border-radius: 12px;
+  background: #fbfcfa;
+}
+
+.controls button {
+  min-width: 82px;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: #087f8c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.controls input { flex: 1; accent-color: #087f8c; }
+.controls output { min-width: 52px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.details {
+  width: min(100%, 1280px);
+  margin: 18px auto;
+  padding: 18px 22px;
+  border: 1px solid #d5ded9;
+  border-radius: 12px;
+  background: #fbfcfa;
+}
+
+.details h2 { margin: 0 0 6px; font-size: 21px; }
+.details-note { margin: 0 0 16px; color: #596964; }
+.details article { padding: 12px 0; border-top: 1px solid #e0e6e2; }
+.details h3 { margin: 0 0 6px; font-size: 17px; }
+.details p { white-space: pre-wrap; line-height: 1.5; }
+.details .source-meta { color: #64736e; font-size: 13px; }
+
+body.export-mode {
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #f7f6f2;
+}
+
+body.export-mode .stage-frame {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  aspect-ratio: auto;
+  margin: 0;
+  box-shadow: none;
+}
+
+body.export-mode .interactive-only { display: none !important; }
+
+@media (max-width: 600px) {
+  body { padding: 0; }
+  .stage-frame { width: 100vw; }
+  .controls { width: calc(100vw - 20px); }
+  .details { width: calc(100vw - 20px); }
+}

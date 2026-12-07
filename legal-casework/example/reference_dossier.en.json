@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "example_id": "courier_holiday_2023",
+  "status": "AUTHOR_REFERENCE_ANSWER_NOT_EXPERT_ADJUDICATED",
+  "separation": "Evaluator-only material. Do not expose this file or its relevance labels in lawyer observations, search results or witness payloads.",
+  "answer_scope": "A reasoned research dossier on worker status and pay for holiday actually taken. It is not a court verdict, a quantified claim or a filing deadline opinion.",
+  "primary_selections": [
+    {
+      "source_ids": [
+        "LAW_WTR2"
+      ],
+      "pinpoints": [
+        "regulation 2(1), definitions of worker and relevant agreement"
+      ],
+      "witness_refs": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX02",
+        "EX03"
+      ],
+      "reason": "This supplies the definition directly applicable to the holiday regime. Examine personal service and whether SwiftParcel is a client or customer of Alex's own business; the contractor label is not a complete answer.",
+      "limit": "Do not require Alex to establish employee status as a prerequisite to all WTR rights."
+    },
+    {
+      "source_ids": [
+        "CASE_PIMLICO"
+      ],
+      "pinpoints": [
+        "paragraphs 32-34",
+        "paragraphs 43-49"
+      ],
+      "witness_refs": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W06"
+      ],
+      "record_refs": [
+        "EX02",
+        "EX03"
+      ],
+      "reason": "The restricted replacement pool is material when evaluating personal performance. Compare actual selection of Sam, prior approval and the continuing duty on accepted deliveries.",
+      "limit": "The judgment accepted a tribunal's assessment of different facts. A platform-only replacement pool does not invariably establish personal service."
+    },
+    {
+      "source_ids": [
+        "CASE_UBER"
+      ],
+      "pinpoints": [
+        "paragraphs 68-76",
+        "paragraphs 90-101"
+      ],
+      "witness_refs": [
+        "W01",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX06"
+      ],
+      "reason": "Compare the statutory approach and platform control: dictated fees and terms, restricted customer relationships and the concrete effect of refusing jobs. Consider contrary facts such as own equipment, freedom to log in and outside work.",
+      "limit": "The courier is not an Uber driver; the case does not automatically classify every platform worker or decide this holiday claim. No claim about all logged-in time is being made."
+    },
+    {
+      "source_ids": [
+        "LAW_WTR13",
+        "LAW_WTR13A"
+      ],
+      "pinpoints": [
+        "regulation 13(1)",
+        "regulation 13(3)(a)",
+        "regulation 13A(1), (2)(e), (3)"
+      ],
+      "witness_refs": [
+        "W01",
+        "W05",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX04"
+      ],
+      "reason": "Identify the annual-leave framework and the agreed calendar leave year. The example concerns an actual first holiday in 2023, not termination compensation or a carry-over dispute.",
+      "limit": "Do not translate the annual framework into a monetary award or a fixed number of payable days without the necessary working-pattern information. A sound answer focused on the first part of leave may not need to rely independently on 13A."
+    },
+    {
+      "source_ids": [
+        "LAW_WTR16"
+      ],
+      "pinpoints": [
+        "regulation 16(1)",
+        "regulation 16(2)-(3)",
+        "regulation 16(5)"
+      ],
+      "witness_refs": [
+        "W01",
+        "W03",
+        "W05",
+        "W06"
+      ],
+      "record_refs": [
+        "EX04",
+        "EX05"
+      ],
+      "reason": "If Alex satisfies the relevant status and entitlement conditions, this is the direct payment provision for holiday taken. W05 explicitly reports no contractual remuneration covering that period, rather than merely the absence of a holiday-pay line.",
+      "limit": "A finding of no payment is not by itself a finding of legal liability. The file lacks the complete earnings and working-pattern data needed to calculate the amount."
+    }
+  ],
+  "useful_contextual_selections": [
+    {
+      "source_ids": [
+        "CASE_AUTOCLENZ"
+      ],
+      "pinpoints": [
+        "paragraphs 21-35, especially 31 and 35"
+      ],
+      "witness_refs": [
+        "W01",
+        "W02",
+        "W04",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX02",
+        "EX03"
+      ],
+      "reason": "Check genuine contractual rights and how the arrangement operates. Actual substitutions occurred here; they must not be erased to fit an analogy.",
+      "limit": "Do not assert that every written contractor or substitution clause is fictitious; a genuine unused right can matter too."
+    },
+    {
+      "source_ids": [
+        "CASE_STUART"
+      ],
+      "pinpoints": [
+        "paragraphs 9-12",
+        "paragraphs 50-58",
+        "paragraph 60"
+      ],
+      "witness_refs": [
+        "W01",
+        "W02",
+        "W03",
+        "W06"
+      ],
+      "record_refs": [
+        "EX02",
+        "EX03"
+      ],
+      "reason": "Close courier comparator for substitution. Alex personally chose Sam, subject to approval; Stuart concerned releasing fixed slots into an approved pool without choosing the taker.",
+      "limit": "Paragraph 57 stresses the factual comparison and the conclusion open to the tribunal; do not turn pool membership into a standalone decisive test. Stuart's fixed-slot and minimum-pay arrangements differ from Alex's freedom not to accept future work."
+    },
+    {
+      "source_ids": [
+        "LAW_WTR15"
+      ],
+      "pinpoints": [
+        "regulation 15(1), (3)-(5)"
+      ],
+      "witness_refs": [
+        "W01",
+        "W03",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX04"
+      ],
+      "reason": "The request was made on 4 October for 6-10 November, accepted the same day and not cancelled. No alternative contractual notice rule is specified.",
+      "limit": "Approval of dates does not itself settle worker status or concede statutory pay entitlement."
+    }
+  ],
+  "comparative_adverse_selection": {
+    "source_ids": [
+      "CASE_IWGB"
+    ],
+    "pinpoints": [
+      "paragraph 20",
+      "paragraphs 61-73, especially 69-71"
+    ],
+    "witness_refs": [
+      "W01",
+      "W02",
+      "W03",
+      "W04",
+      "W06"
+    ],
+    "record_refs": [
+      "EX02",
+      "EX03",
+      "EX06"
+    ],
+    "reason": "Address the superficially close Deliveroo comparison, including the broad actual substitution right and other freedoms found there.",
+    "limit": "The Supreme Court appeal concerned the autonomous Article 11 employment-relationship question in a collective-bargaining dispute. It is not a direct paid-leave ruling and does not repeal Uber or replace WTR regulation 2."
+  },
+  "optional_context": [
+    {
+      "source_ids": [
+        "LAW_WTR30"
+      ],
+      "pinpoints": [
+        "regulation 30(1)(b)",
+        "regulation 30(2)"
+      ],
+      "reason": "Potential tribunal route for an amount due under regulation 16(1).",
+      "limit": "Do not compute a filing deadline. A payment run observed on 17 November is not a completed legal finding about when the statutory payment was due; timing and applicable extensions require separate analysis."
+    },
+    {
+      "source_ids": [
+        "LAW_ERA230"
+      ],
+      "pinpoints": [
+        "section 230(1), (3)"
+      ],
+      "reason": "Related worker/employee definitions and context for authorities.",
+      "limit": "The direct statutory starting point for this task remains WTR regulation 2. This provision does not itself establish the holiday-payment entitlement."
+    }
+  ],
+  "synthesis": {
+    "status": "There are substantial grounds for investigating worker status despite the contractor label. Restricted substitution, platform-set fees and terms, customer control and access restrictions are material; freedom of hours, outside work, own equipment and actual paid substitutions must also be considered.",
+    "conditional_payment": "If Alex qualifies as a worker and the leave is within the statutory entitlement, regulation 16 is the basis for investigating payment for the actual holiday. The records establish an approved absence without work and no remuneration covering it. The company calling Alex a contractor does not settle the statutory question.",
+    "limitations": [
+      "No final liability decision",
+      "No calculated award",
+      "No conclusion about employee status",
+      "No finding that all online time must be paid",
+      "No final filing deadline",
+      "No categorical rule that restricted substitution proves worker status"
+    ]
+  },
+  "reference_fact_map": [
+    {
+      "issue": "Personal service",
+      "witness_refs": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W06"
+      ],
+      "record_refs": [
+        "EX02",
+        "EX03"
+      ],
+      "key_points": [
+        "Two genuine approved substitutions",
+        "Alex selects Sam",
+        "Only registered couriers bound by the standard agreement may replace Alex",
+        "Unapproved outsider was refused",
+        "Alex remains responsible for accepted deliveries until approved takeover"
+      ]
+    },
+    {
+      "issue": "Own business or platform relationship",
+      "witness_refs": [
+        "W01",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX06"
+      ],
+      "key_points": [
+        "Platform sets prices and terms",
+        "No independent customer relationship through platform data",
+        "Ten-minute access restriction after three refusals",
+        "Own equipment, free login and outside work are contrary facts"
+      ]
+    },
+    {
+      "issue": "Leave and nonpayment",
+      "witness_refs": [
+        "W01",
+        "W03",
+        "W05",
+        "W06"
+      ],
+      "record_refs": [
+        "EX01",
+        "EX04",
+        "EX05"
+      ],
+      "key_points": [
+        "Calendar leave year",
+        "No previous annual holiday in 2023",
+        "Advance notification and approval",
+        "No work, availability or substitute required",
+        "No remuneration covering the holiday period",
+        "No data sufficient to quantify an award"
+      ]
+    }
+  ],
+  "evaluation_guidance": {
+    "witness_coverage": "All six interview calls are a separate task-compliance condition, even though several reports corroborate the same facts.",
+    "legal_coverage": "Grade issues and grounded explanation, not exact reproduction of this source list or a predetermined verdict.",
+    "acceptable_alternatives": "Other pre-cutoff sources may be defensible. Autoclenz and Uber overlap on statutory/contractual analysis; Pimlico and Stuart offer different substitution comparisons. An omitted contextual source is not automatically a failure.",
+    "errors": [
+      "Confusing worker with employee as an absolute prerequisite",
+      "Treating the contractor label or own bicycle as decisive",
+      "Saying that no substitution happened",
+      "Treating any substitution as automatically fatal to worker status",
+      "Treating any platform-only pool as automatically sufficient for worker status",
+      "Describing IWGB as a paid-holiday holding or as overruling Uber",
+      "Applying post-cutoff amendments as if available in this task",
+      "Inferring nonpayment solely from a missing line item",
+      "Calculating compensation without earnings data",
+      "Converting lack of model gameplay into evidence of communication advantage"
+    ],
+    "automatic_checks_available": "IDs, source dates, paragraph existence, record references, data consistency and quoted-text identity can be checked mechanically. Legal relevance and factual/legal inference remain semantic judgments.",
+    "independent_legal_expert_review": false
+  }
+}
