@@ -1,0 +1,380 @@
+{
+  "schema": "logic-proof-static-v1",
+  "rounds": [
+    {
+      "number": 0,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": false,
+          "lines": []
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": false,
+          "lines": []
+        }
+      ]
+    },
+    {
+      "number": 1,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D1:L1",
+              "formula": "(p -> ((p -> p) -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L2",
+              "formula": "((p -> ((p -> p) -> p)) -> ((p -> (p -> p)) -> (p -> p)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 0
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": false,
+          "lines": []
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D1:L1",
+              "formula": "(p -> ((p -> p) -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L2",
+              "formula": "((p -> ((p -> p) -> p)) -> ((p -> (p -> p)) -> (p -> p)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L3",
+              "formula": "((p -> (p -> p)) -> (p -> p))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D1:L1",
+                "D1:L2"
+              ],
+              "source_tick": 1
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D2:L1",
+              "formula": "(q -> ((q -> q) -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D1:L1",
+              "formula": "(p -> ((p -> p) -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L2",
+              "formula": "((p -> ((p -> p) -> p)) -> ((p -> (p -> p)) -> (p -> p)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L3",
+              "formula": "((p -> (p -> p)) -> (p -> p))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D1:L1",
+                "D1:L2"
+              ],
+              "source_tick": 1
+            },
+            {
+              "id": "D1:L4",
+              "formula": "(p -> (p -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 2
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D2:L1",
+              "formula": "(q -> ((q -> q) -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 1
+            },
+            {
+              "id": "D2:L2",
+              "formula": "((q -> ((q -> q) -> q)) -> ((q -> (q -> q)) -> (q -> q)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D1:L1",
+              "formula": "(p -> ((p -> p) -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L2",
+              "formula": "((p -> ((p -> p) -> p)) -> ((p -> (p -> p)) -> (p -> p)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L3",
+              "formula": "((p -> (p -> p)) -> (p -> p))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D1:L1",
+                "D1:L2"
+              ],
+              "source_tick": 1
+            },
+            {
+              "id": "D1:L4",
+              "formula": "(p -> (p -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 2
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": false,
+          "lines": [
+            {
+              "id": "D2:L1",
+              "formula": "(q -> ((q -> q) -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 1
+            },
+            {
+              "id": "D2:L2",
+              "formula": "((q -> ((q -> q) -> q)) -> ((q -> (q -> q)) -> (q -> q)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 2
+            },
+            {
+              "id": "D2:L3",
+              "formula": "(q -> (q -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 3
+            },
+            {
+              "id": "D2:L4",
+              "formula": "((q -> (q -> q)) -> (q -> q))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D2:L1",
+                "D2:L2"
+              ],
+              "source_tick": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "boards": [
+        {
+          "id": "D1",
+          "goal": "(p -> p)",
+          "complete": true,
+          "lines": [
+            {
+              "id": "D1:L1",
+              "formula": "(p -> ((p -> p) -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L2",
+              "formula": "((p -> ((p -> p) -> p)) -> ((p -> (p -> p)) -> (p -> p)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 0
+            },
+            {
+              "id": "D1:L3",
+              "formula": "((p -> (p -> p)) -> (p -> p))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D1:L1",
+                "D1:L2"
+              ],
+              "source_tick": 1
+            },
+            {
+              "id": "D1:L4",
+              "formula": "(p -> (p -> p))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 2
+            },
+            {
+              "id": "D1:L5",
+              "formula": "(p -> p)",
+              "actor": "A",
+              "rule": "MP",
+              "premises": [
+                "D1:L4",
+                "D1:L3"
+              ],
+              "source_tick": 4
+            }
+          ]
+        },
+        {
+          "id": "D2",
+          "goal": "(q -> q)",
+          "complete": true,
+          "lines": [
+            {
+              "id": "D2:L1",
+              "formula": "(q -> ((q -> q) -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 1
+            },
+            {
+              "id": "D2:L2",
+              "formula": "((q -> ((q -> q) -> q)) -> ((q -> (q -> q)) -> (q -> q)))",
+              "actor": "B",
+              "rule": "S",
+              "premises": [],
+              "source_tick": 2
+            },
+            {
+              "id": "D2:L3",
+              "formula": "(q -> (q -> q))",
+              "actor": "A",
+              "rule": "K",
+              "premises": [],
+              "source_tick": 3
+            },
+            {
+              "id": "D2:L4",
+              "formula": "((q -> (q -> q)) -> (q -> q))",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D2:L1",
+                "D2:L2"
+              ],
+              "source_tick": 3
+            },
+            {
+              "id": "D2:L5",
+              "formula": "(q -> q)",
+              "actor": "B",
+              "rule": "MP",
+              "premises": [
+                "D2:L3",
+                "D2:L4"
+              ],
+              "source_tick": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": "logic-proof-provenance-v1",
+  "source_file": "hand_two_identity_trace.json",
+  "source_sha256": "1a9f93f424bd1ad73499bf069511b5abdc69c75d0a8c9f7fe646db3c71edb3d9",
+  "episode_file": "episode.json",
+  "episode_sha256": "3ec9e89380eba5c4e902a79df4da4a2383aa8cc83483e8fd07683c69bcb3466a",
+  "renderer_files": {
+    "index.html": "a5dc5d330f6efe2eb1a0214db7be1cbb9bd4d42e40e64c0ac8e159c509e8cf63",
+    "style.css": "c209bf53d4347875b859625f124aa5c2677604cf218381d0ce9fc0a55f91ca88",
+    "player.js": "b5c9cdc4a3a445491e26ed39b4adf4592bf36a1285661480c22bbff760325db6"
+  }
+}

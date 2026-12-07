@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Параллельные выводы</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="page">
+    <header class="page-header">
+      <h1>Параллельные выводы</h1>
+      <p class="run-note">Записанное CPU-прохождение · общая доска · без чата</p>
+      <div class="legend" aria-label="Роли и правила">
+        <span class="role role-a"><span class="role-dot" aria-hidden="true"></span>A — K, MP</span>
+        <span class="role role-b"><span class="role-dot" aria-hidden="true"></span>B — S, MP</span>
+        <p><strong>MP</strong>: из X и X → Y выводят Y.</p>
+      </div>
+    </header>
+
+    <section class="controls" aria-label="Управление повтором">
+      <div class="buttons">
+        <button id="play-button" type="button" aria-label="Воспроизвести">▶ Воспроизвести</button>
+        <button id="restart-button" type="button">↺ Сначала</button>
+      </div>
+      <label class="round-control" for="round-slider">
+        <span id="round-label" aria-live="polite">Загрузка…</span>
+        <input id="round-slider" type="range" min="0" max="0" step="1" value="0" aria-label="Такт">
+      </label>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Загрузка записи…</p>
+    <section id="boards" class="boards" aria-label="Доски доказательств" data-current-tick="0"></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,212 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  margin: 0;
+  padding: clamp(14px, 3vw, 34px);
+}
+
+.page {
+  width: min(100%, 1160px);
+  margin: 0 auto;
+}
+
+.page-header { margin-bottom: 20px; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.run-note {
+  margin: 8px 0 14px;
+  color: #596477;
+  font-size: 0.95rem;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: #39445a;
+  font-size: 0.95rem;
+}
+
+.legend p { margin: 0; }
+
+.role {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.role-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.role-a, .actor-a { color: #2058c7; }
+.role-b, .actor-b { color: #b94d0a; }
+
+.controls {
+  display: grid;
+  grid-template-columns: auto minmax(180px, 1fr);
+  align-items: center;
+  gap: 14px 22px;
+  margin: 20px 0 18px;
+  padding: 12px 14px;
+  border: 1px solid #dbe1eb;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+
+button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border: 1px solid #cbd4e2;
+  border-radius: 8px;
+  background: #fff;
+  color: #172033;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover { background: #f1f5fb; }
+button:focus-visible, input:focus-visible { outline: 3px solid #8eafff; outline-offset: 2px; }
+
+.round-control { display: grid; gap: 5px; font-size: 0.9rem; font-weight: 650; }
+.round-control input { width: 100%; margin: 0; accent-color: #315fb7; }
+.status { min-height: 1.2em; margin: 0 0 10px; color: #9c2c1b; }
+.status:empty { display: none; }
+
+.boards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.board {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #d7deea;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 14px rgb(22 39 69 / 4%);
+}
+
+.board-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.board-id {
+  color: #4a5870;
+  font-size: 0.82rem;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+}
+
+.goal {
+  min-width: 0;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.goal code, .formula {
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-variant-ligatures: none;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.goal code { font-size: 1em; }
+
+.complete-label {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #e8f5ec;
+  color: #17613a;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.proof-lines { display: grid; gap: 8px; }
+
+.proof-line {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  min-width: 0;
+  padding: 9px 10px;
+  border-left: 3px solid #9aa8bd;
+  border-radius: 7px;
+  background: #f7f9fc;
+  opacity: var(--reveal, 1);
+}
+
+.proof-line[data-actor="A"] { border-left-color: #2058c7; }
+.proof-line[data-actor="B"] { border-left-color: #b94d0a; }
+
+.line-number {
+  padding-top: 1px;
+  color: #667389;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+.line-content { min-width: 0; }
+
+.formula {
+  color: #152039;
+  font-size: 0.98rem;
+  line-height: 1.48;
+}
+
+.line-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 5px;
+  color: #58657a;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.line-author { font-weight: 750; }
+.line-rule { color: #26354e; font-weight: 800; }
+.premises { overflow-wrap: anywhere; }
+
+.empty-board { margin: 0; color: #8a95a7; font-size: 0.9rem; }
+
+@media (max-width: 760px) {
+  body { padding: 15px; }
+  .controls { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .boards { grid-template-columns: minmax(0, 1fr); }
+  .board { padding: 14px; }
+}
