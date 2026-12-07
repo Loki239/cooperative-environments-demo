@@ -1,0 +1,168 @@
+{
+  "selection": "User-selected 2 GRAPH cases, 2 travel tasks, 6 BFCL tasks",
+  "new_model_calls": 0,
+  "new_policy_searches": 0,
+  "scope": "Saved CPU replays; two GRAPH cases are one environment, not independent mechanics.",
+  "items": [
+    {
+      "id": "GRAPH-start01",
+      "source_id": "GRAPH",
+      "title": "GRAPH (скрытая сеть), старт 1",
+      "description": "A знает только соседа E и ищет путь до D. Обмен сведениями позволяет найти расстояние: 5 рёбер.",
+      "group": "graph",
+      "gif": "gifs/GRAPH-start01.gif",
+      "source": "../#env=GRAPH&mode=about&start=1&replay=cpu&step=0",
+      "evidence": "CPU local policy; actual messages",
+      "selector": 1,
+      "sha256": "02dae4dbafe01abe8abee79a26d039e8b94a778a822e6db98b5b26f5999d943f",
+      "dimensions": [
+        1280,
+        900
+      ]
+    },
+    {
+      "id": "GRAPH-start06",
+      "source_id": "GRAPH",
+      "title": "GRAPH (скрытая сеть), старт 6",
+      "description": "Начальные сведения A такие же, но сеть другая. После обмена ответ: 4 ребра до D.",
+      "group": "graph",
+      "gif": "gifs/GRAPH-start06.gif",
+      "source": "../#env=GRAPH&mode=about&start=6&replay=cpu&step=0",
+      "evidence": "CPU local policy; actual messages",
+      "selector": 6,
+      "sha256": "03f4058d643300c9acf033e213fdc392eec5e916d3fad04b41f730bcab2184bc",
+      "dimensions": [
+        1280,
+        900
+      ]
+    },
+    {
+      "id": "E039",
+      "source_id": "E039",
+      "title": "E039 (бронирование подходящего рейса)",
+      "description": "Согласовать рейс с правилами поездки и платёжным лимитом. Итог: F3, прибытие в 10:00, стоимость €195.",
+      "group": "travel",
+      "gif": "../travel-flights/E039/episode.gif",
+      "source": "../travel-flights/E039/",
+      "evidence": "CPU TEAM replay; pooled observations, no messages",
+      "selector": "case02",
+      "sha256": "3e6f55b6759c27cbcf32a74de9cb7f2154a1d40d1f7867d5cb057cb5dff2668f",
+      "dimensions": [
+        1280,
+        900
+      ]
+    },
+    {
+      "id": "E112",
+      "source_id": "E112",
+      "title": "E112 (замена билета или возврат резерва)",
+      "description": "Страховка для новой брони недоступна. После отмены €240 возвращаются автоматически; старый билет сохранён.",
+      "group": "travel",
+      "gif": "../travel-flights/E112/episode.gif",
+      "source": "../travel-flights/E112/",
+      "evidence": "CPU TEAM replay; pooled observations, no messages",
+      "selector": "case02",
+      "sha256": "7338d465a640c5c244d65b4d9d2a2a5587d235d1b6d3156e1d3b16016ad60882",
+      "dimensions": [
+        1280,
+        900
+      ]
+    },
+    {
+      "id": "BTS001",
+      "source_id": "BTS001",
+      "title": "BTS001 (публикация отметки техосмотра)",
+      "description": "Прочитать файл, создать заявку и публикацию, вернуть ID публикации оператору и закрыть заявку.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/BTS001/episode.gif",
+      "source": "../gifs/#BTS001",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "2a4440934588b99586b0d27725b95513105e082a63bc33ff3fc58f91301650b1",
+      "dimensions": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "LBG003",
+      "source_id": "LBG003",
+      "title": "LBG003 (ордер по сигналу и котировке)",
+      "description": "Соединить независимые сигнал и цену, создать ордер, затем опубликовать и отправить точные параметры.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/LBG003/episode.gif",
+      "source": "../gifs/#LBG003",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "8c2ce30df0a00fa57886d18dfb78ad95e86988724b55a5006eb292db60e6fd5d",
+      "dimensions": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "LBG106",
+      "source_id": "LBG106",
+      "title": "LBG106 (ордер DEMO, уведомление и журнал)",
+      "description": "Взять объём из файла и цену из котировки, создать ордер, уведомить адресата и сохранить результат.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/LBG106/episode.gif",
+      "source": "../gifs/#LBG106",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "794565ab3908f1f7a04dcc7587817169da23a3c013ff654389396a1f47f76696",
+      "dimensions": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "LBG107",
+      "source_id": "LBG107",
+      "title": "LBG107 (ночная проверка машины)",
+      "description": "Объединить сектор и показание давления, включить фары, оформить заявку и записать итог. Закрытие осмотра не означает исправность машины.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/LBG107/episode.gif",
+      "source": "../gifs/#LBG107",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "1394c75621e9dd9093f050cdc3adf7c6609df105072c5935986152d974081f8d",
+      "dimensions": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "LBG104",
+      "source_id": "LBG104",
+      "title": "LBG104 (сообщение по маршруту осмотра)",
+      "description": "Адресат и измерение приходят от разных участников. Диспетчер отправляет точное показание нужному человеку.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/LBG104/episode.gif",
+      "source": "../gifs/#LBG104",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "6117972809ef18c7da0e6d4125460f6f93526eaaae2fe132d390d3910568e185",
+      "dimensions": [
+        720,
+        720
+      ]
+    },
+    {
+      "id": "LBG002",
+      "source_id": "LBG002",
+      "title": "LBG002 (котировка и подготовка автомобиля)",
+      "description": "Учебная композиция API: создать ордер, проверить топливо, включить фары и собрать результаты в одном журнале.",
+      "group": "bfcl",
+      "gif": "../gifs/runs/LBG002/episode.gif",
+      "source": "../gifs/#LBG002",
+      "evidence": "saved CPU replay; actual structured messages",
+      "selector": "saved published world0",
+      "sha256": "1a33e9df63b4ecd01b27379296d04d4a7a8f3bd28386e32e7665b120b47f4214",
+      "dimensions": [
+        720,
+        720
+      ]
+    }
+  ]
+}
