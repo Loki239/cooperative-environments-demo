@@ -1,0 +1,435 @@
+{
+  "language_version": "finite-world-expressions-v0",
+  "world_id": "E119_file_sum_workflow_access_574d866d8293",
+  "source_id": "E119",
+  "source_adaptation": {
+    "kind": "preserving_wrapper",
+    "changes": [
+      "Role/access allocation: File workspace and preparation versus external-service publication authorization.",
+      "World-independent authorized removals: []; semantic review required."
+    ]
+  },
+  "actors": [
+    "preparer",
+    "publisher"
+  ],
+  "state": {
+    "initial_directory": {
+      "kind": "enum",
+      "initial": "inbox",
+      "visible_to": [],
+      "mutable": false,
+      "values": [
+        "inbox",
+        "drafts"
+      ]
+    },
+    "first_amount": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [],
+      "mutable": false,
+      "min": 1,
+      "max": 5
+    },
+    "second_amount": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [],
+      "mutable": false,
+      "min": 1,
+      "max": 5
+    },
+    "found_path": {
+      "kind": "enum",
+      "initial": "unknown",
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true,
+      "values": [
+        "unknown",
+        "inbox",
+        "drafts",
+        "archive"
+      ]
+    },
+    "read_first": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 5
+    },
+    "read_second": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 5
+    },
+    "file_read": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true
+    },
+    "prepared_sum": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 10
+    },
+    "sum_prepared": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "preparer",
+        "publisher"
+      ],
+      "mutable": true
+    },
+    "archived": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "preparer"
+      ],
+      "mutable": true
+    },
+    "posted": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "preparer",
+        "publisher"
+      ],
+      "mutable": true
+    },
+    "posted_sum": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "publisher"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 12
+    }
+  },
+  "instance_parameters": [
+    "initial_directory",
+    "first_amount",
+    "second_amount"
+  ],
+  "actions": [
+    {
+      "id": "search_files",
+      "owners": [
+        "preparer"
+      ],
+      "parameters": {},
+      "guard": {
+        "not": [
+          {
+            "var": "posted"
+          }
+        ]
+      },
+      "effects": {
+        "found_path": {
+          "if": [
+            {
+              "var": "archived"
+            },
+            "archive",
+            {
+              "var": "initial_directory"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "read_file",
+      "owners": [
+        "preparer"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "ne": [
+              {
+                "var": "found_path"
+              },
+              "unknown"
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "posted"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "read_first": {
+          "var": "first_amount"
+        },
+        "read_second": {
+          "var": "second_amount"
+        },
+        "file_read": true
+      }
+    },
+    {
+      "id": "calculate_sum",
+      "owners": [
+        "preparer"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "var": "file_read"
+          },
+          {
+            "not": [
+              {
+                "var": "posted"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "prepared_sum": {
+          "add": [
+            {
+              "var": "read_first"
+            },
+            {
+              "var": "read_second"
+            }
+          ]
+        },
+        "sum_prepared": true
+      }
+    },
+    {
+      "id": "move_file",
+      "owners": [
+        "preparer"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "ne": [
+              {
+                "var": "found_path"
+              },
+              "unknown"
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "archived"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "posted"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "archived": true,
+        "found_path": "archive"
+      }
+    },
+    {
+      "id": "post_tweet",
+      "owners": [
+        "publisher"
+      ],
+      "parameters": {
+        "value": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      },
+      "guard": {
+        "and": [
+          {
+            "var": "sum_prepared"
+          },
+          {
+            "not": [
+              {
+                "var": "posted"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "posted_sum": {
+          "arg": "value"
+        },
+        "posted": true
+      }
+    }
+  ],
+  "goal": {
+    "and": [
+      {
+        "var": "posted"
+      },
+      {
+        "var": "archived"
+      },
+      {
+        "eq": [
+          {
+            "var": "posted_sum"
+          },
+          {
+            "add": [
+              {
+                "var": "first_amount"
+              },
+              {
+                "var": "second_amount"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "invariants": [
+    {
+      "or": [
+        {
+          "not": [
+            {
+              "var": "file_read"
+            }
+          ]
+        },
+        {
+          "and": [
+            {
+              "eq": [
+                {
+                  "var": "read_first"
+                },
+                {
+                  "var": "first_amount"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "read_second"
+                },
+                {
+                  "var": "second_amount"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "not": [
+            {
+              "var": "sum_prepared"
+            }
+          ]
+        },
+        {
+          "and": [
+            {
+              "var": "file_read"
+            },
+            {
+              "eq": [
+                {
+                  "var": "prepared_sum"
+                },
+                {
+                  "add": [
+                    {
+                      "var": "read_first"
+                    },
+                    {
+                      "var": "read_second"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "not": [
+            {
+              "var": "archived"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "found_path"
+            },
+            "archive"
+          ]
+        }
+      ]
+    }
+  ],
+  "horizon": 8,
+  "terminal": {
+    "var": "posted"
+  }
+}

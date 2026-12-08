@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Предметные повторы E049, E107, E119</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="communication-scene.js"></script>
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div id="card" class="card">
+      <article id="presentation" class="presentation" aria-label="Предметный повтор CPU-эпизода">
+        <header class="top">
+          <div class="title-line"><span id="env-id" class="env-id"></span><h1 id="title"></h1><span id="variant" class="variant"></span></div>
+          <p id="objective" class="objective"></p>
+          <div class="source-line"><span class="cpu-badge">CPU-повтор · локальные наблюдения</span><span id="case-meta"></span></div>
+        </header>
+        <p id="caption" class="caption" aria-live="polite"></p>
+        <div class="body-grid">
+          <section class="left-column" aria-label="Команда и вызовы">
+            <section id="team" class="team-panel"></section>
+            <section class="timeline-panel">
+              <h2>Вызовы в записи</h2>
+              <p>Один столбец — один такт; действия внутри столбца совместны.</p>
+              <div id="action-timeline"></div>
+            </section>
+            <section class="observations-panel">
+              <h2>Наблюдения по ролям</h2>
+              <div id="observations"></div>
+            </section>
+          </section>
+          <section class="objects-panel" aria-label="Предметная сцена">
+            <div id="objects"></div>
+          </section>
+        </div>
+        <footer class="bottom-line">
+          <span id="joint-tick"></span>
+          <span id="actual-outcome"></span>
+        </footer>
+      </article>
+    </div>
+    <section class="controls" aria-label="Управление повтором">
+      <button id="play" type="button">Смотреть</button>
+      <button id="step-back" type="button" aria-label="На такт назад">←</button>
+      <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Позиция повтора">
+      <button id="step-forward" type="button" aria-label="На такт вперёд">→</button>
+      <output id="time"></output>
+    </section>
+    <details class="record-details">
+      <summary>Полная запись и исходные сообщения</summary>
+      <pre id="record-json"></pre>
+    </details>
+    <p class="limitation" id="limitation"></p>
+  </main>
+</body>
+</html>

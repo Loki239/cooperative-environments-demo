@@ -1,0 +1,21 @@
+{
+  "task": "Fulfil the authorized customer exchange. Select the requested replacement, charge its price minus the original payment of 1, use the matching payment receipt exactly once and finish the response. Wrong irreversible payment or early final_response can lose the task.",
+  "roles": {
+    "users": "Customer request and final response.",
+    "orders": "Order records and exchange.",
+    "products": "Catalog and current prices.",
+    "wallet": "Payment account and receipts."
+  },
+  "price_a_range": [
+    3,
+    4
+  ],
+  "price_b_range": [
+    5,
+    6
+  ],
+  "balance": 10,
+  "original_payment": 1,
+  "horizon": 12,
+  "scope": "Finite symbolic exchange, not the native tau-bench service."
+}

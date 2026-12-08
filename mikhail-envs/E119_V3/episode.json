@@ -1,0 +1,2526 @@
+{
+  "actors": [
+    {
+      "id": "preparer",
+      "role": "Owns file search, read, calculation and archival tools."
+    },
+    {
+      "id": "publisher",
+      "role": "Owns publication, cannot access file contents directly."
+    }
+  ],
+  "case_id": "E119_V3",
+  "config": {
+    "ensemble_index": 49,
+    "overrides": {
+      "first_amount": 5,
+      "initial_directory": "drafts",
+      "second_amount": 5
+    }
+  },
+  "contract": {
+    "actors": [
+      "preparer",
+      "publisher"
+    ],
+    "channels": [
+      {
+        "anonymous": false,
+        "id": "chat_0",
+        "members": [
+          "preparer",
+          "publisher"
+        ]
+      }
+    ],
+    "delay": 1,
+    "edges": [
+      {
+        "confidential": false,
+        "members": [
+          "preparer",
+          "publisher"
+        ]
+      }
+    ],
+    "horizon": 7,
+    "max_chars": 1600,
+    "max_messages": 8,
+    "max_recipient_copies": 8,
+    "payloads": null,
+    "scheduler": "joint_tool_tick",
+    "version": "tool-chat-v1"
+  },
+  "episode_id": "E119_V3-ep-0050",
+  "family": "E119",
+  "format": "mikhail-replay-v1",
+  "initial": {
+    "chats": {
+      "chat_0": []
+    },
+    "observations": {
+      "preparer": {
+        "actor": "preparer",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "preparer",
+              "publisher"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 8,
+          "recipient_copies_left": 8
+        },
+        "round": 0,
+        "state": {
+          "archived": false,
+          "file_read": false,
+          "found_path": "unknown",
+          "posted": false,
+          "prepared_sum": 0,
+          "read_first": 0,
+          "read_second": 0,
+          "sum_prepared": false
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "search_files",
+            "parameters": {}
+          },
+          {
+            "id": "read_file",
+            "parameters": {}
+          },
+          {
+            "id": "calculate_sum",
+            "parameters": {}
+          },
+          {
+            "id": "move_file",
+            "parameters": {}
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      },
+      "publisher": {
+        "actor": "publisher",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "preparer",
+              "publisher"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 8,
+          "recipient_copies_left": 8
+        },
+        "round": 0,
+        "state": {
+          "posted": false,
+          "posted_sum": 0,
+          "sum_prepared": false
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "post_tweet",
+            "parameters": {
+              "value": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ]
+            }
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      }
+    },
+    "state": {
+      "archived": false,
+      "file_read": false,
+      "first_amount": 5,
+      "found_path": "unknown",
+      "initial_directory": "drafts",
+      "posted": false,
+      "posted_sum": 0,
+      "prepared_sum": 0,
+      "read_first": 0,
+      "read_second": 0,
+      "second_amount": 5,
+      "sum_prepared": false
+    }
+  },
+  "outcome": {
+    "rewards": {
+      "team": 1
+    },
+    "success": true,
+    "terminal": true,
+    "ticks": 6
+  },
+  "source": {
+    "commit": "1a0210b8e31c3779024adf3330e1cabae745a7a1",
+    "evidence_kind": "saved common_policy replay through frozen ChatWorld/history_key",
+    "hashes": {
+      "data/mikhail_ten_20261208/import-manifest.json": "4f03668633781c9b6ceb3c36457386055c7f642df194b5845953fc7060c1f92d",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/admission.json": "8f7d8364ba2a975e732876fb36003f690766b0a962774e3e23bc4ef25e604861",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/certificate.json.gz": "8d188efa59288be8a9535bf3c4a74b60452814315fb8abe332fe845ef13d1cf8",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/communication.json": "6d4f853a01f5b90f91f62120672a8c55d06d1fb0cd820755dd52c0746fb81abd",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/consistency.json": "f1add9e71933788ec649145e1643321b0f153d97fd40bf39039fe991ff7e7db8",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/ensemble.json": "74fe58610e771aa7a5b5bf55f5ef4694215344efbc3fbdc6f21357921bc93f90",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/graph.json": "ce690aa596226e38697e171794f7e41d97eef63b26ecf66608aae82adc42d2a1",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/instructions.json": "b042e4a0b0504ed6ed505ad822121870f92ba148ed35874fa2ef235714d155d0",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/inventory.json": "13bef2e33776f28cb1f5e684b929eb5674358e93de8f7aca423f743e8969a233",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/recipe.json": "5c233787707f7a2faf5a613688341e7e0984189bfe881e98c9781f8a449d9db0",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E119_V3/world.json": "b9695ff9c15dbd59e7dfb850d1ccbe1d2bf400563d6fe1856ee110b082625275",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/manifest.json": "b7cfaec3f3d2678f376988e69732edd3560ca2e06b4d0e956e338f6d5404fdbc",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db"
+    },
+    "import_manifest_sha256": "4f03668633781c9b6ceb3c36457386055c7f642df194b5845953fc7060c1f92d",
+    "snapshot": "frozen-manifest-sha256:b7cfaec3f3d2678f376988e69732edd3560ca2e06b4d0e956e338f6d5404fdbc"
+  },
+  "steps": [
+    {
+      "after": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 1,
+            "state": {
+              "archived": false,
+              "file_read": false,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 0,
+              "read_first": 0,
+              "read_second": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 1,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": false,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 0,
+          "read_first": 0,
+          "read_second": 0,
+          "second_amount": 5,
+          "sum_prepared": false
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 0,
+            "state": {
+              "archived": false,
+              "file_read": false,
+              "found_path": "unknown",
+              "posted": false,
+              "prepared_sum": 0,
+              "read_first": 0,
+              "read_second": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 0,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": false,
+          "first_amount": 5,
+          "found_path": "unknown",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 0,
+          "read_first": 0,
+          "read_second": 0,
+          "second_amount": 5,
+          "sum_prepared": false
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "search_files"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 0
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 2,
+            "state": {
+              "archived": false,
+              "file_read": true,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 0,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 2,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 0,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": false
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 1,
+            "state": {
+              "archived": false,
+              "file_read": false,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 0,
+              "read_first": 0,
+              "read_second": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 1,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": false,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 0,
+          "read_first": 0,
+          "read_second": 0,
+          "second_amount": 5,
+          "sum_prepared": false
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "read_file"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 1
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 3,
+            "state": {
+              "archived": false,
+              "file_read": true,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 3,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 2,
+            "state": {
+              "archived": false,
+              "file_read": true,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 0,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 2,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": false
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 0,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": false
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "calculate_sum"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 2
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 4,
+            "state": {
+              "archived": true,
+              "file_read": true,
+              "found_path": "archive",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 4,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": true,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "archive",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 3,
+            "state": {
+              "archived": false,
+              "file_read": true,
+              "found_path": "drafts",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 3,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": false,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "drafts",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "move_file"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 3
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "10",
+                  "sender": "preparer"
+                }
+              ],
+              "tick": 5
+            }
+          ]
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 7,
+              "recipient_copies_left": 7
+            },
+            "round": 5,
+            "state": {
+              "archived": true,
+              "file_read": true,
+              "found_path": "archive",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 5,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": true,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "archive",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 4,
+            "state": {
+              "archived": true,
+              "file_read": true,
+              "found_path": "archive",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 4,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": true,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "archive",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {
+              "chat_id": "chat_0",
+              "content": "10"
+            },
+            "id": "send_message"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [
+        {
+          "channel": "chat_0",
+          "members": [
+            "preparer",
+            "publisher"
+          ],
+          "messages": [
+            {
+              "content": "10",
+              "sender": "preparer"
+            }
+          ],
+          "tick": 5
+        }
+      ],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 4
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "10",
+                  "sender": "preparer"
+                }
+              ],
+              "tick": 5
+            }
+          ]
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 7,
+              "recipient_copies_left": 7
+            },
+            "round": 6,
+            "state": {
+              "archived": true,
+              "file_read": true,
+              "found_path": "archive",
+              "posted": true,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 6,
+            "state": {
+              "posted": true,
+              "posted_sum": 10,
+              "sum_prepared": true
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": true,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "archive",
+          "initial_directory": "drafts",
+          "posted": true,
+          "posted_sum": 10,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "10",
+                  "sender": "preparer"
+                }
+              ],
+              "tick": 5
+            }
+          ]
+        },
+        "observations": {
+          "preparer": {
+            "actor": "preparer",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 7,
+              "recipient_copies_left": 7
+            },
+            "round": 5,
+            "state": {
+              "archived": true,
+              "file_read": true,
+              "found_path": "archive",
+              "posted": false,
+              "prepared_sum": 10,
+              "read_first": 5,
+              "read_second": 5,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "search_files",
+                "parameters": {}
+              },
+              {
+                "id": "read_file",
+                "parameters": {}
+              },
+              {
+                "id": "calculate_sum",
+                "parameters": {}
+              },
+              {
+                "id": "move_file",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "publisher": {
+            "actor": "publisher",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "10",
+                        "sender": "preparer"
+                      }
+                    ],
+                    "tick": 5
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "preparer",
+                  "publisher"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 8,
+              "recipient_copies_left": 8
+            },
+            "round": 5,
+            "state": {
+              "posted": false,
+              "posted_sum": 0,
+              "sum_prepared": true
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "post_tweet",
+                "parameters": {
+                  "value": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "archived": true,
+          "file_read": true,
+          "first_amount": 5,
+          "found_path": "archive",
+          "initial_directory": "drafts",
+          "posted": false,
+          "posted_sum": 0,
+          "prepared_sum": 10,
+          "read_first": 5,
+          "read_second": 5,
+          "second_amount": 5,
+          "sum_prepared": true
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "preparer"
+        },
+        {
+          "action": {
+            "args": {
+              "value": 10
+            },
+            "id": "post_tweet"
+          },
+          "actor": "publisher"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": true
+      },
+      "tick": 5
+    }
+  ],
+  "title": "Сложение сумм и публикация",
+  "variant": "V3",
+  "world": {
+    "actions": [
+      {
+        "effects": {
+          "found_path": {
+            "if": [
+              {
+                "var": "archived"
+              },
+              "archive",
+              {
+                "var": "initial_directory"
+              }
+            ]
+          }
+        },
+        "guard": {
+          "not": [
+            {
+              "var": "posted"
+            }
+          ]
+        },
+        "id": "search_files",
+        "owners": [
+          "preparer"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "file_read": true,
+          "read_first": {
+            "var": "first_amount"
+          },
+          "read_second": {
+            "var": "second_amount"
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "ne": [
+                {
+                  "var": "found_path"
+                },
+                "unknown"
+              ]
+            },
+            {
+              "not": [
+                {
+                  "var": "posted"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "read_file",
+        "owners": [
+          "preparer"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "prepared_sum": {
+            "add": [
+              {
+                "var": "read_first"
+              },
+              {
+                "var": "read_second"
+              }
+            ]
+          },
+          "sum_prepared": true
+        },
+        "guard": {
+          "and": [
+            {
+              "var": "file_read"
+            },
+            {
+              "not": [
+                {
+                  "var": "posted"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "calculate_sum",
+        "owners": [
+          "preparer"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "archived": true,
+          "found_path": "archive"
+        },
+        "guard": {
+          "and": [
+            {
+              "ne": [
+                {
+                  "var": "found_path"
+                },
+                "unknown"
+              ]
+            },
+            {
+              "not": [
+                {
+                  "var": "archived"
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "var": "posted"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "move_file",
+        "owners": [
+          "preparer"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "posted": true,
+          "posted_sum": {
+            "arg": "value"
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "var": "sum_prepared"
+            },
+            {
+              "not": [
+                {
+                  "var": "posted"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "post_tweet",
+        "owners": [
+          "publisher"
+        ],
+        "parameters": {
+          "value": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      }
+    ],
+    "actors": [
+      "preparer",
+      "publisher"
+    ],
+    "goal": {
+      "and": [
+        {
+          "var": "posted"
+        },
+        {
+          "var": "archived"
+        },
+        {
+          "eq": [
+            {
+              "var": "posted_sum"
+            },
+            {
+              "add": [
+                {
+                  "var": "first_amount"
+                },
+                {
+                  "var": "second_amount"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizon": 7,
+    "instance_parameters": [
+      "initial_directory",
+      "first_amount",
+      "second_amount"
+    ],
+    "invariants": [
+      {
+        "or": [
+          {
+            "not": [
+              {
+                "var": "file_read"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "read_first"
+                  },
+                  {
+                    "var": "first_amount"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "read_second"
+                  },
+                  {
+                    "var": "second_amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "not": [
+              {
+                "var": "sum_prepared"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "file_read"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "prepared_sum"
+                  },
+                  {
+                    "add": [
+                      {
+                        "var": "read_first"
+                      },
+                      {
+                        "var": "read_second"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "not": [
+              {
+                "var": "archived"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "found_path"
+              },
+              "archive"
+            ]
+          }
+        ]
+      }
+    ],
+    "language_version": "finite-world-expressions-v0",
+    "source_adaptation": {
+      "changes": [
+        "Role/access allocation: File workspace and preparation versus external-service publication authorization.",
+        "World-independent authorized removals: []; semantic review required."
+      ],
+      "kind": "preserving_wrapper"
+    },
+    "source_id": "E119",
+    "state": {
+      "archived": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "file_read": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "first_amount": {
+        "initial": 1,
+        "kind": "int",
+        "max": 5,
+        "min": 1,
+        "mutable": false,
+        "visible_to": []
+      },
+      "found_path": {
+        "initial": "unknown",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "unknown",
+          "inbox",
+          "drafts",
+          "archive"
+        ],
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "initial_directory": {
+        "initial": "inbox",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "inbox",
+          "drafts"
+        ],
+        "visible_to": []
+      },
+      "posted": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "preparer",
+          "publisher"
+        ]
+      },
+      "posted_sum": {
+        "initial": 0,
+        "kind": "int",
+        "max": 14,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "publisher"
+        ]
+      },
+      "prepared_sum": {
+        "initial": 0,
+        "kind": "int",
+        "max": 10,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "read_first": {
+        "initial": 0,
+        "kind": "int",
+        "max": 5,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "read_second": {
+        "initial": 0,
+        "kind": "int",
+        "max": 5,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "preparer"
+        ]
+      },
+      "second_amount": {
+        "initial": 1,
+        "kind": "int",
+        "max": 5,
+        "min": 1,
+        "mutable": false,
+        "visible_to": []
+      },
+      "sum_prepared": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "preparer",
+          "publisher"
+        ]
+      }
+    },
+    "terminal": {
+      "var": "posted"
+    },
+    "world_id": "E119_file_sum_workflow_access_574d866d8293"
+  }
+}

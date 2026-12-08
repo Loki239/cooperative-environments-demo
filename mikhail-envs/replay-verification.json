@@ -1,0 +1,1087 @@
+{
+  "cases": [
+    {
+      "case_id": "E049_V1",
+      "ensemble_size": 8,
+      "family": "E049",
+      "legal_starts": 8,
+      "policy_actor_count": 4,
+      "policy_rows": 65,
+      "replayed_starts": 8,
+      "reward_one_starts": 8,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E049_V1-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V1-ep-0001.json",
+          "sha256": "4144bfd388e4702cfff1f31452d52a8d6ca91d204edc54ad6ba3f3a59353ca35"
+        },
+        {
+          "ensemble_index": 4,
+          "episode_id": "E049_V1-ep-0005",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V1-ep-0005.json",
+          "sha256": "c556675464d7f3edd25ddeac5a7ae169ce27033ae21207b1713ebd70d0ebc00f"
+        },
+        {
+          "ensemble_index": 7,
+          "episode_id": "E049_V1-ep-0008",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V1-ep-0008.json",
+          "sha256": "1511a2baa155a063d2f03d79936829956f0d725403a5d1c373f03cfbc0a45738"
+        }
+      ],
+      "success_starts": 8,
+      "title": "Файлы и приоритет тикета",
+      "variant": "V1"
+    },
+    {
+      "case_id": "E049_V2",
+      "ensemble_size": 18,
+      "family": "E049",
+      "legal_starts": 18,
+      "policy_actor_count": 4,
+      "policy_rows": 124,
+      "replayed_starts": 18,
+      "reward_one_starts": 18,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E049_V2-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V2-ep-0001.json",
+          "sha256": "f3a18e9a9cf8f132fb76fa97a7e5277d08acb7615dedf6fb1851ee023ba9cc6e"
+        },
+        {
+          "ensemble_index": 9,
+          "episode_id": "E049_V2-ep-0010",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V2-ep-0010.json",
+          "sha256": "3215fe9a0aa870421c7302d5fd71a8c97219d509627011d19dbf7116e429136d"
+        },
+        {
+          "ensemble_index": 17,
+          "episode_id": "E049_V2-ep-0018",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V2-ep-0018.json",
+          "sha256": "58cfdaf8086f50c0e5591405079beca305437d97baa9fccf8edd054116db863e"
+        }
+      ],
+      "success_starts": 18,
+      "title": "Файлы и приоритет тикета",
+      "variant": "V2"
+    },
+    {
+      "case_id": "E049_V3",
+      "ensemble_size": 32,
+      "family": "E049",
+      "legal_starts": 32,
+      "policy_actor_count": 4,
+      "policy_rows": 203,
+      "replayed_starts": 32,
+      "reward_one_starts": 32,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E049_V3-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V3-ep-0001.json",
+          "sha256": "fe189090e4302af45d8b9cac9b50990e2f12baf173fb2bd88584ef4fe534e742"
+        },
+        {
+          "ensemble_index": 16,
+          "episode_id": "E049_V3-ep-0017",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V3-ep-0017.json",
+          "sha256": "9ad8ba290ee0203af53700dff664896b18721b80ffd84ef1a054063071a9bb09"
+        },
+        {
+          "ensemble_index": 31,
+          "episode_id": "E049_V3-ep-0032",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 4
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E049_V3-ep-0032.json",
+          "sha256": "e0313b6516c6b15cdd38b57094711b64ef01d796f2535afef5fa589c6eadaf74"
+        }
+      ],
+      "success_starts": 32,
+      "title": "Файлы и приоритет тикета",
+      "variant": "V3"
+    },
+    {
+      "case_id": "E107_V1",
+      "ensemble_size": 8,
+      "family": "E107",
+      "legal_starts": 8,
+      "policy_actor_count": 4,
+      "policy_rows": 183,
+      "replayed_starts": 8,
+      "reward_one_starts": 8,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E107_V1-ep-0001",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V1-ep-0001.json",
+          "sha256": "c0432aae3049b84ca619bd365bc4fbfc7d453fc364146916915fe12c7b802e90"
+        },
+        {
+          "ensemble_index": 4,
+          "episode_id": "E107_V1-ep-0005",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V1-ep-0005.json",
+          "sha256": "0f8ca5ba58788a56f4567a6fcaf4f7b8a70d337dc1579d7c82c54efd0b3b51c9"
+        },
+        {
+          "ensemble_index": 7,
+          "episode_id": "E107_V1-ep-0008",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V1-ep-0008.json",
+          "sha256": "861dc96fb6cfa314af77ac3a288abdfc20ed4d223d4dd93b44f55398ed644821"
+        }
+      ],
+      "success_starts": 8,
+      "title": "Обмен товара",
+      "variant": "V1"
+    },
+    {
+      "case_id": "E107_V2",
+      "ensemble_size": 8,
+      "family": "E107",
+      "legal_starts": 8,
+      "policy_actor_count": 4,
+      "policy_rows": 183,
+      "replayed_starts": 8,
+      "reward_one_starts": 8,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E107_V2-ep-0001",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V2-ep-0001.json",
+          "sha256": "55b0bb28d1a86e995bb2a45b546f91a3626c81c6c52e7397d3a04d59286eacdd"
+        },
+        {
+          "ensemble_index": 4,
+          "episode_id": "E107_V2-ep-0005",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V2-ep-0005.json",
+          "sha256": "05adaca9196070f08f207659a1b5ee86e9554ca0c8142bcfbe1d8b3a486aed17"
+        },
+        {
+          "ensemble_index": 7,
+          "episode_id": "E107_V2-ep-0008",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V2-ep-0008.json",
+          "sha256": "72b1723aaecbf266bc308a03aeab19833b0167f07ccae158160d60bf389dadac"
+        }
+      ],
+      "success_starts": 8,
+      "title": "Обмен товара",
+      "variant": "V2"
+    },
+    {
+      "case_id": "E107_V3",
+      "ensemble_size": 8,
+      "family": "E107",
+      "legal_starts": 8,
+      "policy_actor_count": 4,
+      "policy_rows": 183,
+      "replayed_starts": 8,
+      "reward_one_starts": 8,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E107_V3-ep-0001",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V3-ep-0001.json",
+          "sha256": "523bc6dda79a6d480e626df61ef4362e2bc4b2774cdfbe46f79a51b909f4966c"
+        },
+        {
+          "ensemble_index": 4,
+          "episode_id": "E107_V3-ep-0005",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V3-ep-0005.json",
+          "sha256": "94fa738e55fc26608a4741394b45a3021bc2ef538208eb7188b2e5d61dbff5e2"
+        },
+        {
+          "ensemble_index": 7,
+          "episode_id": "E107_V3-ep-0008",
+          "outcome": {
+            "rewards": {
+              "retail_team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 12
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E107_V3-ep-0008.json",
+          "sha256": "91de126c4832391e8ced09d1f3ce7d6f52041fcdaa0347e7dd12f76dc49301c4"
+        }
+      ],
+      "success_starts": 8,
+      "title": "Обмен товара",
+      "variant": "V3"
+    },
+    {
+      "case_id": "E119_V1",
+      "ensemble_size": 32,
+      "family": "E119",
+      "legal_starts": 32,
+      "policy_actor_count": 2,
+      "policy_rows": 143,
+      "replayed_starts": 32,
+      "reward_one_starts": 32,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E119_V1-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V1-ep-0001.json",
+          "sha256": "f1aac31794a0b01d5c2acbab6895feb654ffaced0c3b3a49edc6964b3103f0d9"
+        },
+        {
+          "ensemble_index": 16,
+          "episode_id": "E119_V1-ep-0017",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V1-ep-0017.json",
+          "sha256": "98fcd6e2d10d58dc624171f9b3d94b3ac64b18b3f853246912697b8be512fa53"
+        },
+        {
+          "ensemble_index": 31,
+          "episode_id": "E119_V1-ep-0032",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V1-ep-0032.json",
+          "sha256": "76db6adc1203c294d32c54e91d067f5dd76575843ee944f7d7b23e8efe923591"
+        }
+      ],
+      "success_starts": 32,
+      "title": "Сложение сумм и публикация",
+      "variant": "V1"
+    },
+    {
+      "case_id": "E119_V2",
+      "ensemble_size": 50,
+      "family": "E119",
+      "legal_starts": 50,
+      "policy_actor_count": 2,
+      "policy_rows": 217,
+      "replayed_starts": 50,
+      "reward_one_starts": 50,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E119_V2-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V2-ep-0001.json",
+          "sha256": "42c3395af27d54c33df53cab8fdf8aa55695d3f236be1444794b6e0be4a179d1"
+        },
+        {
+          "ensemble_index": 25,
+          "episode_id": "E119_V2-ep-0026",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V2-ep-0026.json",
+          "sha256": "f2e0c8ac638a75e5fd085005cc27525d3d8c752eac6dc8f70973c4230723ad27"
+        },
+        {
+          "ensemble_index": 49,
+          "episode_id": "E119_V2-ep-0050",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V2-ep-0050.json",
+          "sha256": "b2ebaa01824ae171fb1e1897f667e4c54efacb302a7d76dc5f651a912775087a"
+        }
+      ],
+      "success_starts": 50,
+      "title": "Сложение сумм и публикация",
+      "variant": "V2"
+    },
+    {
+      "case_id": "E119_V3",
+      "ensemble_size": 50,
+      "family": "E119",
+      "legal_starts": 50,
+      "policy_actor_count": 2,
+      "policy_rows": 217,
+      "replayed_starts": 50,
+      "reward_one_starts": 50,
+      "saved_records": [
+        {
+          "ensemble_index": 0,
+          "episode_id": "E119_V3-ep-0001",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V3-ep-0001.json",
+          "sha256": "8d4c733799981f84b1f4a3131d25a5b0771bd072507e2595667ec97e119abbc6"
+        },
+        {
+          "ensemble_index": 25,
+          "episode_id": "E119_V3-ep-0026",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V3-ep-0026.json",
+          "sha256": "a04605a653bc642b8c3e73376f5556065eda1b6d711c69ec2d94dda5f8843141"
+        },
+        {
+          "ensemble_index": 49,
+          "episode_id": "E119_V3-ep-0050",
+          "outcome": {
+            "rewards": {
+              "team": 1
+            },
+            "success": true,
+            "terminal": true,
+            "ticks": 6
+          },
+          "path": "artifacts/mikhail-ten-20261208/records/E119_V3-ep-0050.json",
+          "sha256": "54bf350f350fc5ffc7540308fabc4de8cfdb3d0008aa464e1fb1ea5c15323b02"
+        }
+      ],
+      "success_starts": 50,
+      "title": "Сложение сумм и публикация",
+      "variant": "V3"
+    }
+  ],
+  "format": "mikhail-replay-verification-v1",
+  "recorded_positions": [
+    "first",
+    "middle",
+    "last"
+  ],
+  "replay_method": "Every existing ensemble start was played once through frozen ChatWorld using saved common_policy[actor][history_key(history, observation)]; missing policy rows and illegal transitions fail closed.",
+  "source_verification": {
+    "branch": "mikhail-dev",
+    "case_files_verified": 90,
+    "commit": "1a0210b8e31c3779024adf3330e1cabae745a7a1",
+    "commit_metadata_available": true,
+    "frozen_runtime_files_verified": 4,
+    "import_manifest_path": "data/mikhail_ten_20261208/import-manifest.json",
+    "import_manifest_sha256": "4f03668633781c9b6ceb3c36457386055c7f642df194b5845953fc7060c1f92d",
+    "imported_original_file_hashes_match": true,
+    "imported_original_files_expected": 1888,
+    "imported_original_files_verified": 1888,
+    "manifest_path": "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/manifest.json",
+    "manifest_sha256": "b7cfaec3f3d2678f376988e69732edd3560ca2e06b4d0e956e338f6d5404fdbc",
+    "repository": "nortem/multi-agent-communication-envs",
+    "source_cases_match_frozen_mirrors_and_manifest": true
+  },
+  "special_checks": {
+    "E107_unfinalized_reward_counterexample": {
+      "apply_exchange_decision_tick": 9,
+      "case_id": "E107_V1",
+      "ensemble_index": 0,
+      "interpretation": "Scoped counterexample: the selected numeric reward is 1 at the decision horizon while finalized remains false.",
+      "intervention": "Use saved common_policy through the completed apply_exchange action; then all actors wait until H=12.",
+      "outcome": {
+        "final_state": {
+          "authorized_method": "gift_card",
+          "catalog_read": true,
+          "exchange_ready": true,
+          "finalized": false,
+          "found_order_id": "o1",
+          "found_user_id": "u1",
+          "order_changed": true,
+          "order_id": "o1",
+          "order_paid_amount": 3,
+          "order_read": true,
+          "order_receipt": "r1",
+          "order_status": "exchanged",
+          "order_user_id": "u1",
+          "ordered_item": "item_a",
+          "original_paid_amount": 1,
+          "paid_amount": 2,
+          "planned_item": "item_a",
+          "price_a": 3,
+          "price_b": 5,
+          "profile_read": true,
+          "quote_locked": true,
+          "quoted_item": "item_a",
+          "quoted_price": 3,
+          "read_original_amount": 1,
+          "receipt_direction": "debit",
+          "receipt_id": "r1",
+          "receipt_method": "gift_card",
+          "receipt_order": "o1",
+          "receipt_paid": true,
+          "receipt_used": true,
+          "receipt_user": "u1",
+          "requested_item": "item_a",
+          "required_amount": 2,
+          "user_id": "u1",
+          "user_order_id": "o1",
+          "wallet_balance": 8,
+          "wallet_method": "gift_card",
+          "wallet_user_id": "u1"
+        },
+        "finalized": false,
+        "horizon": 12,
+        "reward_one_present": true,
+        "rewards": {
+          "retail_team": 1
+        },
+        "success": true,
+        "terminal": false,
+        "ticks": 12
+      },
+      "status": "PASS",
+      "trace": [
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "read_profile"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 0
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {
+                  "chat_id": "chat_1",
+                  "content": "{\"tag\":\"request\",\"item\":\"item_a\"}"
+                },
+                "id": "send_message"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 1
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "{\"tag\":\"request\",\"item\":\"item_a\"}"
+                },
+                "id": "send_message"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 2
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {
+                  "item": "item_a"
+                },
+                "id": "read_catalog"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 3
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "{\"tag\":\"quote\",\"item\":\"item_a\",\"amount\":2}"
+                },
+                "id": "send_message"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 4
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {
+                  "chat_id": "chat_1",
+                  "content": "{\"tag\":\"quote\",\"item\":\"item_a\",\"amount\":2}"
+                },
+                "id": "send_message"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 5
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {
+                  "chat_id": "chat_2",
+                  "content": "{\"tag\":\"quote\",\"item\":\"item_a\",\"amount\":2}"
+                },
+                "id": "send_message"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 6
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {
+                  "amount": 2,
+                  "method": "gift_card",
+                  "order": "o1",
+                  "user": "u1"
+                },
+                "id": "charge_wallet"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 7
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {
+                  "item": "item_a",
+                  "order": "o1"
+                },
+                "id": "read_order"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": false
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 8
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {
+                  "item": "item_a",
+                  "receipt": "r1"
+                },
+                "id": "apply_exchange"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": true
+          },
+          "policy_source": "saved_common_policy",
+          "tick": 9
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": true
+          },
+          "policy_source": "forced_wait_after_apply_exchange",
+          "tick": 10
+        },
+        {
+          "calls": [
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "users"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "orders"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "products"
+            },
+            {
+              "action": {
+                "args": {},
+                "id": "wait"
+              },
+              "actor": "wallet"
+            }
+          ],
+          "feedback": {
+            "ok": true,
+            "success": true
+          },
+          "policy_source": "forced_wait_after_apply_exchange",
+          "tick": 11
+        }
+      ]
+    }
+  }
+}

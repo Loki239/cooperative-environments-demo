@@ -1,0 +1,162 @@
+[
+  {
+    "alpha_count": 18,
+    "beta_after_count": 1,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 1,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 2,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 2,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 3,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 3,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 4,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 4,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 1,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 1,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 2,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 2,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 3,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 3,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 4,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 4,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 1,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 1,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 2,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 2,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 3,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 3,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 4,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 20,
+    "beta_after_count": 4,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 1,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 1,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 2,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 2,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 3,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 3,
+    "threshold": 23
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 4,
+    "threshold": 22
+  },
+  {
+    "alpha_count": 21,
+    "beta_after_count": 4,
+    "threshold": 23
+  }
+]

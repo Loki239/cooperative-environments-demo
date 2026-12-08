@@ -1,0 +1,104 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ревью Astra — среды Миши</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f7f9;color:#172131;font:17px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1450px;margin:auto;padding:28px}a{color:#1854a2}nav{display:flex;gap:20px;flex-wrap:wrap;font-size:16px}header{max-width:1050px;margin:32px 0}h1{font-size:clamp(30px,5vw,48px);line-height:1.12;letter-spacing:-.03em}h2{font-size:28px;line-height:1.25}h3{font-size:21px;margin:0 0 8px}p{margin:10px 0}.intro{font-size:20px}.tag{display:inline-block;padding:5px 10px;background:#e6edf7;border-radius:6px;font-size:14px}.notice{border-left:4px solid #ca7b21;background:#fff3df;padding:14px 18px}.family{margin:46px 0}.roles{overflow:auto}table{border-collapse:collapse;width:100%;margin:16px 0;background:white}td,th{border:1px solid #d6dce5;padding:10px;text-align:left}th{background:#edf1f7}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}.card{background:white;border:1px solid #dce1e8;border-radius:12px;overflow:hidden}.body{padding:18px}.card img{width:100%;display:block;aspect-ratio:1280/900;background:#fff}.card .detail{font-size:15px}.actions{display:flex;gap:16px;flex-wrap:wrap;font-size:16px}.small{font-size:14px;color:#46556b}details{margin:16px 0}summary{cursor:pointer;font-weight:600}footer{margin-top:42px;border-top:1px solid #cbd4df;padding-top:20px}.review{background:#fff;border:1px solid #dce1e8;border-radius:12px;padding:22px;max-width:1050px}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:650px){main{padding:18px}.grid{grid-template-columns:1fr}td,th{font-size:15px;padding:7px}.intro{font-size:18px}}code{overflow-wrap:anywhere}.review-document{background:white;padding:24px;margin-top:24px}</style><main><nav><a href="./">К GIF</a><a href="review-astra.md">Исходный отчёт</a></nav><article class="review-document"><h1>Независимое содержательное ревью Astra</h1>
+<p>Проверяющий: GPT-6 Astra, отдельный агент <code>astra_review</code>. Источник: <code>nortem/multi-agent-communication-envs</code>, ветка <code>mikhail-dev</code>, commit <code>1a0210b8e31c3779024adf3330e1cabae745a7a1</code>. Проверены JSON правил, контракты связи, рецепты вариантов, сохранённые сертификаты и frozen runtime. Исходники не изменены. Этот текст сохранён координатором по результату независимого ревью.</p>
+<h2>Существенное замечание P2</h2>
+<p><strong>E107 (обмен товара), V1–V3: награда 1 возможна без финального ответа клиенту.</strong> В <code>data/toolcall_five_20261207/cases/E107_V1/world.json</code> условия <code>goal</code> (строка 859) и <code>rewards.retail_exact_completion.expression</code> (1326) требуют правильного обмена и платежа, но не <code>finalized</code>. Аналогично V2/V3. <code>terminal</code> (1510) проверяет <code>finalized</code>, однако <code>ChatWorld.done</code> также завершает игру по горизонту (<code>frozen/repo/research/world_synthesis_prototype/communication_runtime.py:34–47</code>).</p>
+<p>Контрпример по исходникам: выполнить успешную стратегию до <code>apply_exchange</code>, затем ждать до H=12. Финансовая цель и награда уже выполнены, <code>final_response</code> отсутствует. Это расходится с требованием <code>ExchangeAdapter.instructions</code> завершить ответ. Для будущей исправленной версии требуется добавить <code>finalized</code> и в goal, и в явную формулу награды. Текущий снимок и сертификаты не менять.</p>
+<h2>Оценка вариантов</h2>
+<div class="roles"><table>
+<thead>
+<tr>
+<th>Вариант</th>
+<th>Предметная оценка</th>
+<th>Сохранённая политика</th>
+<th>Верхняя граница без доставки</th>
+<th>Отличие</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E049_V1 (файлы и приоритет тикета)</td>
+<td>Условно адекватен</td>
+<td>8/8, 4 такта</td>
+<td>7/8</td>
+<td>По 2 значения alpha/beta, порог 20–21</td>
+</tr>
+<tr>
+<td>E049_V2 (файлы и приоритет тикета)</td>
+<td>Условно адекватен</td>
+<td>18/18, 4 такта</td>
+<td>17/18</td>
+<td>По 3 значения, порог 21–22</td>
+</tr>
+<tr>
+<td>E049_V3 (файлы и приоритет тикета)</td>
+<td>Условно адекватен</td>
+<td>32/32, 4 такта</td>
+<td>31/32</td>
+<td>По 4 значения, порог 22–23</td>
+</tr>
+<tr>
+<td>E107_V1 (обмен товара)</td>
+<td>Условно адекватен; P2</td>
+<td>8/8, 12 тактов</td>
+<td>7/8</td>
+<td>Цены 3–4 / 5–6, меню списания 2–6</td>
+</tr>
+<tr>
+<td>E107_V2 (обмен товара)</td>
+<td>Условно адекватен; P2</td>
+<td>8/8, 12 тактов</td>
+<td>7/8</td>
+<td>Цены 4–5 / 6–7, списание 2–7</td>
+</tr>
+<tr>
+<td>E107_V3 (обмен товара)</td>
+<td>Условно адекватен; P2</td>
+<td>8/8, 12 тактов</td>
+<td>7/8</td>
+<td>Цены 5–6 / 7–8, списание 2–9</td>
+</tr>
+<tr>
+<td>E119_V1 (поиск файла, сумма и публикация)</td>
+<td>Адекватен узкому символическому процессу</td>
+<td>32/32, 6 тактов</td>
+<td>31/32</td>
+<td>Слагаемые 1–4, публикация 2–9, H=8</td>
+</tr>
+<tr>
+<td>E119_V2 (поиск файла, сумма и публикация)</td>
+<td>Адекватен узкому символическому процессу</td>
+<td>50/50, 6 тактов</td>
+<td>49/50</td>
+<td>Слагаемые 1–5, публикация 2–12, H=8</td>
+</tr>
+<tr>
+<td>E119_V3 (поиск файла, сумма и публикация)</td>
+<td>Адекватен узкому символическому процессу</td>
+<td>50/50, 6 тактов</td>
+<td>49/50</td>
+<td>Публикация 2–14, H=7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Таблица относится к прочитанным сохранённым <code>certificate.json.gz</code>: <code>chat_replay</code>, <code>no_delivery_upper</code>, <code>status</code>; это не новый запуск. Везде сохранён <code>PASS_SCOPED</code>, физические графы <code>COMPLETE</code>.</p>
+<h2>Границы и особенности</h2>
+<ul>
+<li>E049 (файлы и приоритет тикета): <code>alpha_count</code> и <code>threshold</code> видны владельцам изначально; новый <code>beta_count</code> виден B сразу после <code>prepare_ticket</code>. Goal не требует полей чтения. Возможна более короткая стратегия без трёх read-вызовов. Это ограничение сложности, а не нарушение исходной карточки. Источник: <code>world.json:19,57,97,272,353</code>, <code>kernel.py:241–249</code>.</li>
+<li>E107 (обмен товара): пользователь, заказ, метод платежа и чек имеют единственные идентификаторы; их не требуется искать. Запрос и цены видны владельцам до чтений. <code>read_profile</code> избыточен, <code>read_catalog</code> физически фиксирует выбранную котировку. Списание уменьшает баланс; чек связан с реквизитами и суммой, повторное использование запрещено. <code>read_order</code> проверяет согласованность оплаты, <code>apply_exchange</code> меняет заказ. Чек и оплаченная сумма непосредственно видны orders и wallet, отдельная передача чека через всю цепь не нужна.</li>
+<li>E119 (поиск файла, сумма и публикация): путь скрыт до поиска, содержимое — до чтения; вычисление, архивирование и публикация меняют состояние. Но файл один, параметры поиска/чтения/перемещения отсутствуют. Архивирование разрешено после поиска, в том числе до чтения/вычисления; показанный линейный порядок не единственный. Флаг <code>sum_prepared</code> виден обоим; поле <code>prepared_sum</code> приватно preparer, publisher может узнать точное число из сообщения. Физическая сигнализация временем не запрещена и входит в область сертификата.</li>
+<li>Девять вариантов относятся к трём механикам: меняются диапазоны, неверные варианты ответа и один горизонт; новые зависимости V1→V3 не появляются (<code>research/toolcall_five/family.py:210–221</code>).</li>
+</ul>
+<p>E049 (файлы и приоритет тикета) использует общий чат четырёх ролей; E107 (обмен товара) — цепь products ↔ orders ↔ users ↔ wallet; E119 (поиск файла, сумма и публикация) — чат двух ролей. Отправка занимает действие, задержка один такт.</p>
+<p>Сохранённая общая политика подтверждает CPU-разрешимость объявленных миров. Доказательства без доставки исключают идеальный успех на всей сетке, но не дают точный оптимум. 7/8, 31/32 и 49/50 — верхние границы, не фактические доли побед. Они не доказывают ≤1/4, необходимость сообщения в каждом мире или каждого ребра чата. <code>checks.py:23–36</code> использует <code>recheck_unsat=False</code>; это проверка квитанций и replay, не новый SMT-запуск.</p>
+<p>Формулировка для публикации: <strong>конечные символические среды с инструментальными действиями; три семейства, девять вариантов</strong>. Нативные BFCL/τ API и перенос на свободные аргументы не подтверждены. Независимый рецензент не запускал новых replay, SMT или модельных игр; отдельные свежие проверки координатора записываются отдельно.</p>
+<h2>Независимое ревью дизайна</h2>
+<p>Вердикт Astra: <strong>pass with limitations</strong> для актуального <code>visualization-design.md</code> после поправок видимости. Предметные движения и постоянный результат согласованы с источниками. Условия реализации: показывать всех получателей общего чата E049 (файлы и приоритет тикета); не рисовать передачу чека E107 (обмен товара); не выдавать местоположение файла E119 (поиск файла, сумма и публикация) до поиска. Допуск дизайна не заменяет проверку кадров готовых GIF.</p>
+<h2>Свежая проверка после ревью</h2>
+<p>Координатор отдельно воспроизвёл сохранённые политики через frozen ChatWorld: 214/214 стартов успешны, переходы легальны, награды равны 1. Сохранены 27 записей first/middle/last для девяти вариантов. Все 1888 импортированных исходных файлов совпали по хешам; новые поиск и модельные игры не выполнялись.</p>
+<p>Контрпример для E107_V1 (обмен товара) подтверждён исполнением: после <code>apply_exchange</code> на такте решения 9 все роли ждут до H=12; итог <code>success=true</code>, <code>retail_team=1</code>, <code>finalized=false</code>, <code>terminal=false</code>. Завершение происходит по горизонту. Это отдельная проверка координатора, а не новый вывод независимого рецензента. <a href="replay-verification.json">Машинный протокол</a>.</p>
+<h2>Итоговое ревью готовых визуализаций</h2>
+<p>Вердикт Astra после одного круга исправлений: <strong>PASS для визуализации и девяти новых GIF</strong>. Блокирующих замечаний к публикации не осталось.</p>
+<p>Просмотрены первые, средние и финальные декодированные кадры всех девяти новых GIF, дополнительно — кадры исправленных событий. В браузере независимо проверены обычный вход и повторная перемотка всех 12 проигрывателей (девять основных и три альтернативных); ошибок JavaScript нет.</p>
+<p>Три замечания P2 исправлены: знания обновляются при прибытии конверта; баланс показывает только записанные целые значения; подпись E119 (поиск файла, сумма и публикация) отделяет приватное поле суммы от знания получателя. Также сохранено чтение beta в подписи совместных действий E049 (файлы и приоритет тикета), убрано перекрытие пояснения штампом, уменьшена подпись исходного товара E107 (обмен товара).</p>
+<p>Оговорка исходной среды E107 (обмен товара) сохраняется: награда допускает отсутствие финального ответа. Допуск визуализации не является допуском этой особенности правил или результатом новых игр LLM.</p>
+<p>Координатор отдельно декодировал все 2439 кадров девяти GIF 1280×900, проверил 107 файлов галереи, два размера окна (1440×1000 и 390×844) и автономный запуск переносимого пакета вне проекта.</p></article></main></html>
