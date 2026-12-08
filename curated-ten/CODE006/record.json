@@ -1,0 +1,2689 @@
+{
+  "schema": "curated-ten-native-v1",
+  "id": "CODE006-alternate",
+  "environment": "CODE006",
+  "variant": "base",
+  "kind": "finite",
+  "actors": [
+    "convolution_owner",
+    "format_owner"
+  ],
+  "instance": {
+    "test_modulus": "mod7",
+    "required_order": "descending"
+  },
+  "world_index": 3,
+  "provenance": {
+    "type": "cpu_local_history_witness",
+    "model_calls": 0,
+    "source_repository": "nortem/multi-agent-communication-envs",
+    "source_path": "data/curated_twenty_20261208/frozen/repo/data/curated_twenty_20261208/cases/CODE006_base",
+    "source_hashes": {
+      "world.json": "370cb547a86a478e89da706848e3f9018c5056aaa1682207c9df2ec324b72752",
+      "communication.json": "402cae999d6ca8d9aad324ccc851fa38001e2bd55d1603f86088fc525bf1256b",
+      "ensemble.json": "6592efa73bd638f4d9809a0f52d186acb5644c778ece5fd53473cd2830caa186",
+      "reference_policy.json.gz": "2445f354505b61d0cc02871e4f586dcd309e29ecbc97d09fb89e0e4afd9e004b"
+    },
+    "note": "Replayed saved local-history policy against the exact frozen experiment case."
+  },
+  "contract": {
+    "version": "tool-chat-v1",
+    "scheduler": "joint_tool_tick",
+    "actors": [
+      "convolution_owner",
+      "format_owner"
+    ],
+    "edges": [
+      {
+        "members": [
+          "convolution_owner",
+          "format_owner"
+        ],
+        "confidential": false
+      }
+    ],
+    "channels": [
+      {
+        "id": "chat_0",
+        "members": [
+          "convolution_owner",
+          "format_owner"
+        ],
+        "anonymous": false
+      }
+    ],
+    "payloads": null,
+    "horizon": 6,
+    "delay": 1,
+    "max_chars": 1600,
+    "max_messages": 6,
+    "max_recipient_copies": 6
+  },
+  "steps": [
+    {
+      "index": 0,
+      "source_tick": 0,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "unread",
+            "order_spec": "unread",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 0,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": []
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "unread",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 1,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": []
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "wait",
+          "args": {}
+        },
+        "format_owner": {
+          "id": "read_modulus_spec",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [],
+      "delivered": []
+    },
+    {
+      "index": 1,
+      "source_tick": 1,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "unread",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 1,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": []
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 0
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "unread",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 2,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "wait",
+          "args": {}
+        },
+        "format_owner": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "\"mod7\""
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "format_owner",
+          "recipients": [
+            "convolution_owner"
+          ],
+          "channel": "chat_0",
+          "text": "\"mod7\""
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "format_owner",
+          "recipients": [
+            "convolution_owner"
+          ],
+          "channel": "chat_0",
+          "text": "\"mod7\"",
+          "delivered_tick": 2
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "source_tick": 2,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "unread",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 2,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 3,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "unread",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "read_order_spec",
+          "args": {}
+        },
+        "format_owner": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [],
+      "delivered": []
+    },
+    {
+      "index": 3,
+      "source_tick": 3,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "uncommitted",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 3,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 1
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "mod7",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 4,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 4,
+              "messages": [
+                {
+                  "content": "\"descending\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 2
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 2
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": false,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 4,
+            "recipient_copies_left": 4
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "commit_convolution",
+          "args": {
+            "modulus": "mod7"
+          }
+        },
+        "format_owner": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "\"descending\""
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "format_owner",
+          "recipients": [
+            "convolution_owner"
+          ],
+          "channel": "chat_0",
+          "text": "\"descending\""
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "format_owner",
+          "recipients": [
+            "convolution_owner"
+          ],
+          "channel": "chat_0",
+          "text": "\"descending\"",
+          "delivered_tick": 4
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "source_tick": 4,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "mod7",
+            "serializer_profile": "uncommitted",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 4,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 4,
+              "messages": [
+                {
+                  "content": "\"descending\"",
+                  "sender": "format_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 0,
+          "format_owner": 2
+        },
+        "copies": {
+          "convolution_owner": 0,
+          "format_owner": 2
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "mod7",
+            "serializer_profile": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 5,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 4,
+              "messages": [
+                {
+                  "content": "\"descending\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 5,
+              "messages": [
+                {
+                  "content": "true",
+                  "sender": "convolution_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "copies": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 6,
+            "recipient_copies_left": 6
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": true,
+            "serializer_ready": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 4,
+            "recipient_copies_left": 4
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 5,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 5,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 4,
+            "recipient_copies_left": 4
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "true"
+          }
+        },
+        "format_owner": {
+          "id": "commit_serializer",
+          "args": {
+            "order": "descending"
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "convolution_owner",
+          "recipients": [
+            "format_owner"
+          ],
+          "channel": "chat_0",
+          "text": "true"
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "convolution_owner",
+          "recipients": [
+            "format_owner"
+          ],
+          "channel": "chat_0",
+          "text": "true",
+          "delivered_tick": 5
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "source_tick": 5,
+      "before": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "mod7",
+            "serializer_profile": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "round": 5,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 4,
+              "messages": [
+                {
+                  "content": "\"descending\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 5,
+              "messages": [
+                {
+                  "content": "true",
+                  "sender": "convolution_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "copies": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "test_modulus": "mod7",
+            "required_order": "descending",
+            "modulus_spec": "mod7",
+            "order_spec": "descending",
+            "freeze_checksum": "mod7",
+            "serializer_profile": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serializer_smoke_passed": false,
+            "serialized_product": "[4,1,3]",
+            "serialized_mod5_probe": "[3,5]",
+            "serialized_mod7_probe": "[0]",
+            "release_checked": true,
+            "release_passed": true
+          },
+          "round": 6,
+          "spec_hash": "4ce8bf77c3f6259dc5adb62a52351046fb42865f2384d0de0cd64a533bdba2ca"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "\"mod7\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 4,
+              "messages": [
+                {
+                  "content": "\"descending\"",
+                  "sender": "format_owner"
+                }
+              ]
+            },
+            {
+              "tick": 5,
+              "messages": [
+                {
+                  "content": "true",
+                  "sender": "convolution_owner"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "copies": {
+          "convolution_owner": 1,
+          "format_owner": 2
+        },
+        "failed": false,
+        "contract_hash": "59386ac993d32d7a6ea4009bdd37129cc87774e6a49b242765f126615c2e541e",
+        "delivery": true
+      },
+      "observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 5,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": false
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "serializer_smoke_passed": false,
+            "serialized_product": "unchecked",
+            "serialized_mod5_probe": "unchecked",
+            "serialized_mod7_probe": "unchecked",
+            "release_checked": false,
+            "release_passed": false
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 5,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 4,
+            "recipient_copies_left": 4
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "convolution_owner": {
+          "actor": "convolution_owner",
+          "state": {
+            "order_spec": "descending",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "convolution_smoke_passed": false,
+            "serialized_product": "[4,1,3]",
+            "serialized_mod5_probe": "[3,5]",
+            "serialized_mod7_probe": "[0]",
+            "release_checked": true,
+            "release_passed": true
+          },
+          "tools": [
+            {
+              "id": "read_order_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_convolution",
+              "parameters": {
+                "modulus": [
+                  "mod5",
+                  "mod7"
+                ]
+              }
+            },
+            {
+              "id": "smoke_convolution",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 6,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 5,
+            "recipient_copies_left": 5
+          },
+          "terminated": true
+        },
+        "format_owner": {
+          "actor": "format_owner",
+          "state": {
+            "modulus_spec": "mod7",
+            "convolution_ready": true,
+            "serializer_ready": true,
+            "serializer_smoke_passed": false,
+            "serialized_product": "[4,1,3]",
+            "serialized_mod5_probe": "[3,5]",
+            "serialized_mod7_probe": "[0]",
+            "release_checked": true,
+            "release_passed": true
+          },
+          "tools": [
+            {
+              "id": "read_modulus_spec",
+              "parameters": {}
+            },
+            {
+              "id": "commit_serializer",
+              "parameters": {
+                "order": [
+                  "ascending",
+                  "descending"
+                ]
+              }
+            },
+            {
+              "id": "smoke_serializer",
+              "parameters": {}
+            },
+            {
+              "id": "check_release",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 6,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "convolution_owner",
+                "format_owner"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "\"mod7\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 4,
+                  "messages": [
+                    {
+                      "content": "\"descending\"",
+                      "sender": "format_owner"
+                    }
+                  ]
+                },
+                {
+                  "tick": 5,
+                  "messages": [
+                    {
+                      "content": "true",
+                      "sender": "convolution_owner"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 4,
+            "recipient_copies_left": 4
+          },
+          "terminated": true
+        }
+      },
+      "calls": {
+        "convolution_owner": {
+          "id": "wait",
+          "args": {}
+        },
+        "format_owner": {
+          "id": "check_release",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": true
+      },
+      "sent": [],
+      "delivered": []
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "reward": 1,
+    "ticks": 6
+  }
+}

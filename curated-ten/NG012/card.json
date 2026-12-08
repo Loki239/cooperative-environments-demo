@@ -1,0 +1,344 @@
+{
+  "source_id": "NG012",
+  "title": "Оформление обслуживания выданного кредита",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Сокращённый checkpoint: выполнить выдачу, заверить оригинал, оформить поручение в нужном порядке и активировать погашение.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Documents узнаёт тип оригинала для Evaluator; OfferManager узнаёт порядок штампа и временной отметки для Documents; Evaluator узнаёт банковский канал для OfferManager.",
+    "limitations": "Это checkpoint H=24 с восемью мирами, а не полный процесс BPI Challenge. Неправильный выбор может продвинуть стадию без выполнения цели. Исходная широкая карточка сохранена отдельно."
+  },
+  "executable_variants": [
+    {
+      "id": "checkpoint",
+      "path": "variants/checkpoint",
+      "actors": [
+        "Documents",
+        "Evaluator",
+        "OfferManager"
+      ],
+      "worlds": 8,
+      "horizon": 24,
+      "goal": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "loan_disbursed"
+              },
+              {
+                "var": "packet_sealed"
+              },
+              {
+                "var": "collateral_lock_ok"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "phase"
+                  },
+                  "closed"
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "servicing_step"
+                  },
+                  "activation_consumed"
+                ]
+              },
+              {
+                "var": "attestation_valid"
+              },
+              {
+                "var": "mandate_valid"
+              },
+              {
+                "var": "repayment_instruction_active"
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "applicant_assembly_requirement"
+                          },
+                          "stamp_then_timestamp"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "assembly_first_mark"
+                          },
+                          "consent_stamp"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "assembly_second_mark"
+                          },
+                          "registry_timestamp"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "applicant_assembly_requirement"
+                          },
+                          "timestamp_then_stamp"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "assembly_first_mark"
+                          },
+                          "registry_timestamp"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "assembly_second_mark"
+                          },
+                          "consent_stamp"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "servicing_original_medium"
+                          },
+                          "paper_original"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "attestation_link"
+                          },
+                          "ink_register"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "servicing_original_medium"
+                          },
+                          "digital_original"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "attestation_link"
+                          },
+                          "signed_digest"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "activation_rail"
+                  },
+                  {
+                    "var": "account_supported_rail"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": null,
+      "tools": [
+        {
+          "id": "execute_loan_transfer",
+          "owners": [
+            "OfferManager"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "open_provenance_receipt",
+          "owners": [
+            "Documents"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "commit_servicing_attestation",
+          "owners": [
+            "Evaluator"
+          ],
+          "parameters": {
+            "link": [
+              "ink_register",
+              "signed_digest"
+            ]
+          }
+        },
+        {
+          "id": "open_applicant_assembly_response",
+          "owners": [
+            "OfferManager"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "apply_consent_stamp",
+          "owners": [
+            "Documents"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "apply_registry_timestamp",
+          "owners": [
+            "Documents"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "retrieve_bank_capability_reply",
+          "owners": [
+            "Evaluator"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "activate_repayment_instruction",
+          "owners": [
+            "OfferManager"
+          ],
+          "parameters": {
+            "rail": [
+              "direct_debit",
+              "standing_order"
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "verified_income": [
+          "Documents"
+        ],
+        "applicant_reply": [
+          "OfferManager"
+        ],
+        "provenance_readout": [
+          "Documents"
+        ],
+        "assembly_requirement_readout": [
+          "OfferManager"
+        ],
+        "account_capability_readout": [
+          "Evaluator"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "Documents",
+          "Evaluator",
+          "OfferManager"
+        ],
+        "edges": [
+          {
+            "members": [
+              "Documents",
+              "Evaluator"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "Documents",
+              "OfferManager"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "Evaluator",
+              "OfferManager"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "Documents",
+              "Evaluator"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_1",
+            "members": [
+              "Documents",
+              "OfferManager"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_2",
+            "members": [
+              "Evaluator",
+              "OfferManager"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 24,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 24,
+        "max_recipient_copies": 48
+      },
+      "instructions": {
+        "task": "Сокращённый checkpoint: выполнить выдачу, заверить оригинал, оформить поручение в нужном порядке и активировать погашение.",
+        "communication": "Documents узнаёт тип оригинала для Evaluator; OfferManager узнаёт порядок штампа и временной отметки для Documents; Evaluator узнаёт банковский канал для OfferManager.",
+        "notes": "Это checkpoint H=24 с восемью мирами, а не полный процесс BPI Challenge. Неправильный выбор может продвинуть стадию без выполнения цели. Исходная широкая карточка сохранена отдельно.",
+        "roles": [
+          "Documents",
+          "Evaluator",
+          "OfferManager"
+        ]
+      }
+    }
+  ]
+}

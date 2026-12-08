@@ -1,0 +1,19 @@
+{
+  "schema": "curated-ten-player-build-v1",
+  "input": "MAIL003-primary.json",
+  "input_sha256": "cccccca2bbd5966b1e4aa60b558ce35f73eefd7bce5ae9752e905a00cfeec1f1",
+  "record_id": "MAIL003-primary",
+  "environment": "MAIL003",
+  "kind": "event_mail",
+  "assets": {
+    "assets/DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "assets/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "assets/FONT-LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "environment-card.md": "51287d440184248a061b1094ade4a2d26b59e4a4c477ceb789221f6d331a41fd",
+    "episode-data.js": "8b7eacd04beac07261ffdc7456c0971401497398a555c7cfad234d8d2e156ae9",
+    "index.html": "c5ee7e575bc5cba09d5f5bc01a65355452a8f410692e2caf192717c67bfb43e3",
+    "player.css": "f905364d9b599fddd9d9de96dc5ead5ad75f09b1bb05403168f0bedf02b2e976",
+    "player.js": "03478daa81be923b96a41da3e51a5475bba974542dd0258ea0e0bdcfccbccc85",
+    "record.json": "cccccca2bbd5966b1e4aa60b558ce35f73eefd7bce5ae9752e905a00cfeec1f1"
+  }
+}

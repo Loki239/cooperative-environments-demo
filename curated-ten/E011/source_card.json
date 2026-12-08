@@ -1,0 +1,21 @@
+{
+  "source_id": "E011",
+  "source_idea": {
+    "communication": "A passes the result to B; reading and writing are separated.",
+    "generation": "Apply the template to new chains with separable dependencies; vary the distribution of rights and counterfactuals. Additional profiles do not increase the number of original stories.",
+    "limitations": "This is an export of roles, not a ready-made communication environment. Single-turn has a call check, but not an executable domain world; the need for communication and the quality of LLM have not been proven by this.",
+    "objective": "Perform action B with actual result A.",
+    "original_agent_count_description": "2",
+    "premise": "A receives the reading/measurement result, B owns the dependent action.",
+    "roles": "A: observation and preparation; B: result consumer.",
+    "rules": [
+      "The original user queries and function diagrams are preserved verbatim.",
+      "Agents have separate stories; activations go in a circle, one JSON action per activation; messages are delivered to the recipient's private queue.",
+      "The original boundaries of user moves and scoring need to be preserved in the future runner."
+    ]
+  },
+  "source_pdf_pages": [
+    41
+  ],
+  "title": "BFCL: Surveillance Transfer"
+}

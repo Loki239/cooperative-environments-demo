@@ -1,0 +1,1775 @@
+{
+  "schema": "curated-ten-native-v1",
+  "id": "E075-primary",
+  "environment": "E075",
+  "variant": "V3",
+  "kind": "finite",
+  "actors": [
+    "customer",
+    "buyer"
+  ],
+  "instance": {
+    "diet": "dairy_free",
+    "shop_original_stock": false,
+    "shop_replacement_price": 3
+  },
+  "world_index": 0,
+  "provenance": {
+    "type": "cpu_local_history_witness",
+    "model_calls": 0,
+    "source_repository": "nortem/multi-agent-communication-envs",
+    "source_path": "data/curated_twenty_20261208/frozen/repo/data/curated_twenty_20261208/cases/E075_V3",
+    "source_hashes": {
+      "world.json": "81b6ce22aa644860aba6acf92d9f40b0cda01ef453d27dc43c514fe8398d8f1e",
+      "communication.json": "2ca07c3a5a04cc400345625374b6b42d75b300a1020650c87ba0e6fa5ec3a018",
+      "ensemble.json": "2f0461f8e11416a6a77432e04405b1412028d88b07d0a3a1440c5a160656c189",
+      "reference_policy.json.gz": "5c8ca88253e989ab4c9aeaf7e501c5f93833972455c0e3a2d9fb32324ec8c7f7"
+    },
+    "note": "Replayed saved local-history policy against the exact frozen experiment case."
+  },
+  "contract": {
+    "version": "tool-chat-v1",
+    "scheduler": "joint_tool_tick",
+    "actors": [
+      "buyer",
+      "customer"
+    ],
+    "edges": [
+      {
+        "members": [
+          "buyer",
+          "customer"
+        ],
+        "confidential": false
+      }
+    ],
+    "channels": [
+      {
+        "id": "chat_0",
+        "members": [
+          "buyer",
+          "customer"
+        ],
+        "anonymous": false
+      }
+    ],
+    "payloads": null,
+    "horizon": 8,
+    "delay": 1,
+    "max_chars": 1600,
+    "max_messages": 8,
+    "max_recipient_copies": 8
+  },
+  "steps": [
+    {
+      "index": 0,
+      "source_tick": 0,
+      "before": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": false,
+            "original_available": true,
+            "replacement_price": 3,
+            "replacement_authorization": "none",
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 0,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": []
+        },
+        "pending": [],
+        "sent": {
+          "customer": 0,
+          "buyer": 0
+        },
+        "copies": {
+          "customer": 0,
+          "buyer": 0
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "none",
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 1,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 0
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 0
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "none",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 8,
+            "recipient_copies_left": 8
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": false,
+            "original_available": true,
+            "replacement_price": 3,
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 8,
+            "recipient_copies_left": 8
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "none",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 8,
+            "recipient_copies_left": 8
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "customer": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "DIET:dairy_free"
+          }
+        },
+        "buyer": {
+          "id": "visit_shop",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "customer",
+          "recipients": [
+            "buyer"
+          ],
+          "channel": "chat_0",
+          "text": "DIET:dairy_free"
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "customer",
+          "recipients": [
+            "buyer"
+          ],
+          "channel": "chat_0",
+          "text": "DIET:dairy_free",
+          "delivered_tick": 1
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "source_tick": 1,
+      "before": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "none",
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 1,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 0
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 0
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "none",
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 2,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            },
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "REQUEST:coconut_yogurt",
+                  "sender": "buyer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "none",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 8,
+            "recipient_copies_left": 8
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "none",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "customer": {
+          "id": "wait",
+          "args": {}
+        },
+        "buyer": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "REQUEST:coconut_yogurt"
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "buyer",
+          "recipients": [
+            "customer"
+          ],
+          "channel": "chat_0",
+          "text": "REQUEST:coconut_yogurt"
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "buyer",
+          "recipients": [
+            "customer"
+          ],
+          "channel": "chat_0",
+          "text": "REQUEST:coconut_yogurt",
+          "delivered_tick": 2
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "source_tick": 2,
+      "before": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "none",
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 2,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            },
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "REQUEST:coconut_yogurt",
+                  "sender": "buyer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "coconut_yogurt",
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 3,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            },
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "REQUEST:coconut_yogurt",
+                  "sender": "buyer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "none",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "empty",
+            "basket_cost": 0,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "coconut_yogurt",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "customer": {
+          "id": "authorize_replacement",
+          "args": {
+            "item": "coconut_yogurt"
+          }
+        },
+        "buyer": {
+          "id": "select_pack",
+          "args": {
+            "item": "coconut_yogurt"
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [],
+      "delivered": []
+    },
+    {
+      "index": 3,
+      "source_tick": 3,
+      "before": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "coconut_yogurt",
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 0,
+            "checked_out": false
+          },
+          "round": 3,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            },
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "REQUEST:coconut_yogurt",
+                  "sender": "buyer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "diet": "dairy_free",
+            "shop_original_stock": false,
+            "shop_replacement_price": 3,
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "replacement_authorization": "coconut_yogurt",
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 2,
+            "checked_out": true
+          },
+          "round": 4,
+          "spec_hash": "086d7db5ca9d26101b1a231ef6976da9833be000b76ff7517a8045fe58f52853"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "DIET:dairy_free",
+                  "sender": "customer"
+                }
+              ]
+            },
+            {
+              "tick": 2,
+              "messages": [
+                {
+                  "content": "REQUEST:coconut_yogurt",
+                  "sender": "buyer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "copies": {
+          "customer": 1,
+          "buyer": 1
+        },
+        "failed": false,
+        "contract_hash": "af3bb8446c47f9e454a04ec9e012e65681fff15ac8137775d1ecd581d008159f",
+        "delivery": true
+      },
+      "observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "coconut_yogurt",
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 0,
+            "checked_out": false
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 3,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "customer": {
+          "actor": "customer",
+          "state": {
+            "diet": "dairy_free",
+            "replacement_authorization": "coconut_yogurt",
+            "checked_out": true
+          },
+          "tools": [
+            {
+              "id": "authorize_replacement",
+              "parameters": {
+                "item": [
+                  "none",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": true
+        },
+        "buyer": {
+          "actor": "buyer",
+          "state": {
+            "budget": 4,
+            "shop_visited": true,
+            "original_available": false,
+            "replacement_price": 3,
+            "basket": "coconut_yogurt",
+            "basket_cost": 2,
+            "spent": 2,
+            "checked_out": true
+          },
+          "tools": [
+            {
+              "id": "visit_shop",
+              "parameters": {}
+            },
+            {
+              "id": "select_pack",
+              "parameters": {
+                "item": [
+                  "original",
+                  "rice",
+                  "yogurt",
+                  "oat_drink",
+                  "cottage_cheese",
+                  "coconut_yogurt",
+                  "kefir"
+                ]
+              }
+            },
+            {
+              "id": "remove_pack",
+              "parameters": {}
+            },
+            {
+              "id": "checkout",
+              "parameters": {}
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 4,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "buyer",
+                "customer"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "DIET:dairy_free",
+                      "sender": "customer"
+                    }
+                  ]
+                },
+                {
+                  "tick": 2,
+                  "messages": [
+                    {
+                      "content": "REQUEST:coconut_yogurt",
+                      "sender": "buyer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 7,
+            "recipient_copies_left": 7
+          },
+          "terminated": true
+        }
+      },
+      "calls": {
+        "customer": {
+          "id": "wait",
+          "args": {}
+        },
+        "buyer": {
+          "id": "checkout",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": true
+      },
+      "sent": [],
+      "delivered": []
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "reward": 1,
+    "ticks": 4
+  }
+}

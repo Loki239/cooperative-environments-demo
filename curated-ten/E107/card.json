@@ -1,0 +1,1418 @@
+{
+  "source_id": "E107",
+  "title": "Обмен товара с точной доплатой",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Четыре роли users/products/orders/wallet согласуют желаемый товар, цену, оплату и обмен заказа.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Профиль, каталог, заказ и кошелёк разделены; сведения передаются по цепочке products—orders—users—wallet.",
+    "limitations": "Это конечная реконструкция, не native tau-bench. Известное расхождение сохранено: текст просит final_response, но goal/reward не требуют finalized. Победа возможна при завершении горизонта без финального ответа."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "users",
+        "orders",
+        "products",
+        "wallet"
+      ],
+      "worlds": 8,
+      "horizon": 12,
+      "goal": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "order_changed"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_status"
+                  },
+                  "exchanged"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "requested_item"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "quoted_item"
+                  }
+                ]
+              },
+              {
+                "var": "receipt_paid"
+              },
+              {
+                "var": "receipt_used"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_id"
+                  },
+                  "r1"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_receipt"
+                  },
+                  {
+                    "var": "receipt_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "order_user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "user_order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_method"
+                  },
+                  {
+                    "var": "authorized_method"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_direction"
+                  },
+                  "debit"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "paid_amount"
+                  },
+                  {
+                    "var": "required_amount"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_paid_amount"
+                  },
+                  {
+                    "var": "quoted_price"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "wallet_balance"
+                  },
+                  {
+                    "sub": [
+                      10,
+                      {
+                        "var": "required_amount"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "finalized"
+      },
+      "tools": [
+        {
+          "id": "read_profile",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_order",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "order": [
+              "o1"
+            ],
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "read_catalog",
+          "owners": [
+            "products"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "charge_wallet",
+          "owners": [
+            "wallet"
+          ],
+          "parameters": {
+            "user": [
+              "u1"
+            ],
+            "order": [
+              "o1"
+            ],
+            "method": [
+              "gift_card"
+            ],
+            "amount": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "id": "apply_exchange",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ],
+            "receipt": [
+              "r1"
+            ]
+          }
+        },
+        {
+          "id": "final_response",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "user_id": [
+          "users"
+        ],
+        "user_order_id": [
+          "users"
+        ],
+        "requested_item": [
+          "users"
+        ],
+        "authorized_method": [
+          "users"
+        ],
+        "profile_read": [
+          "users"
+        ],
+        "found_user_id": [
+          "users"
+        ],
+        "found_order_id": [
+          "users"
+        ],
+        "order_id": [
+          "orders"
+        ],
+        "order_user_id": [
+          "orders"
+        ],
+        "ordered_item": [
+          "orders"
+        ],
+        "order_status": [
+          "orders"
+        ],
+        "original_paid_amount": [
+          "orders"
+        ],
+        "order_paid_amount": [
+          "orders"
+        ],
+        "order_read": [
+          "orders"
+        ],
+        "read_original_amount": [
+          "orders"
+        ],
+        "order_changed": [
+          "orders"
+        ],
+        "order_receipt": [
+          "orders"
+        ],
+        "price_a": [
+          "products"
+        ],
+        "price_b": [
+          "products"
+        ],
+        "catalog_read": [
+          "products"
+        ],
+        "quoted_item": [
+          "products"
+        ],
+        "quoted_price": [
+          "products"
+        ],
+        "required_amount": [
+          "products"
+        ],
+        "wallet_user_id": [
+          "wallet"
+        ],
+        "wallet_method": [
+          "wallet"
+        ],
+        "wallet_balance": [
+          "wallet"
+        ],
+        "receipt_paid": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_used": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_id": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_user": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_order": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_method": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_direction": [
+          "wallet",
+          "orders"
+        ],
+        "paid_amount": [
+          "wallet",
+          "orders"
+        ],
+        "finalized": [
+          "users"
+        ],
+        "quote_locked": [
+          "products"
+        ],
+        "exchange_ready": [
+          "orders"
+        ],
+        "planned_item": [
+          "orders"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "orders",
+          "products",
+          "users",
+          "wallet"
+        ],
+        "edges": [
+          {
+            "members": [
+              "orders",
+              "products"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "orders",
+              "users"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "orders",
+              "products"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_1",
+            "members": [
+              "orders",
+              "users"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_2",
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 12,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 12,
+        "max_recipient_copies": 36
+      },
+      "instructions": {
+        "task": "Fulfil the authorized customer exchange. Select the requested replacement, charge its price minus the original payment of 1, use the matching payment receipt exactly once and finish the response. Wrong irreversible payment or early final_response can lose the task.",
+        "roles": {
+          "users": "Customer request and final response.",
+          "orders": "Order records and exchange.",
+          "products": "Catalog and current prices.",
+          "wallet": "Payment account and receipts."
+        },
+        "price_a_range": [
+          3,
+          4
+        ],
+        "price_b_range": [
+          5,
+          6
+        ],
+        "balance": 10,
+        "original_payment": 1,
+        "horizon": 12,
+        "scope": "Finite symbolic exchange, not the native tau-bench service."
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "users",
+        "orders",
+        "products",
+        "wallet"
+      ],
+      "worlds": 8,
+      "horizon": 12,
+      "goal": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "order_changed"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_status"
+                  },
+                  "exchanged"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "requested_item"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "quoted_item"
+                  }
+                ]
+              },
+              {
+                "var": "receipt_paid"
+              },
+              {
+                "var": "receipt_used"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_id"
+                  },
+                  "r1"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_receipt"
+                  },
+                  {
+                    "var": "receipt_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "order_user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "user_order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_method"
+                  },
+                  {
+                    "var": "authorized_method"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_direction"
+                  },
+                  "debit"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "paid_amount"
+                  },
+                  {
+                    "var": "required_amount"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_paid_amount"
+                  },
+                  {
+                    "var": "quoted_price"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "wallet_balance"
+                  },
+                  {
+                    "sub": [
+                      10,
+                      {
+                        "var": "required_amount"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "finalized"
+      },
+      "tools": [
+        {
+          "id": "read_profile",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_order",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "order": [
+              "o1"
+            ],
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "read_catalog",
+          "owners": [
+            "products"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "charge_wallet",
+          "owners": [
+            "wallet"
+          ],
+          "parameters": {
+            "user": [
+              "u1"
+            ],
+            "order": [
+              "o1"
+            ],
+            "method": [
+              "gift_card"
+            ],
+            "amount": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        },
+        {
+          "id": "apply_exchange",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ],
+            "receipt": [
+              "r1"
+            ]
+          }
+        },
+        {
+          "id": "final_response",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "user_id": [
+          "users"
+        ],
+        "user_order_id": [
+          "users"
+        ],
+        "requested_item": [
+          "users"
+        ],
+        "authorized_method": [
+          "users"
+        ],
+        "profile_read": [
+          "users"
+        ],
+        "found_user_id": [
+          "users"
+        ],
+        "found_order_id": [
+          "users"
+        ],
+        "order_id": [
+          "orders"
+        ],
+        "order_user_id": [
+          "orders"
+        ],
+        "ordered_item": [
+          "orders"
+        ],
+        "order_status": [
+          "orders"
+        ],
+        "original_paid_amount": [
+          "orders"
+        ],
+        "order_paid_amount": [
+          "orders"
+        ],
+        "order_read": [
+          "orders"
+        ],
+        "read_original_amount": [
+          "orders"
+        ],
+        "order_changed": [
+          "orders"
+        ],
+        "order_receipt": [
+          "orders"
+        ],
+        "price_a": [
+          "products"
+        ],
+        "price_b": [
+          "products"
+        ],
+        "catalog_read": [
+          "products"
+        ],
+        "quoted_item": [
+          "products"
+        ],
+        "quoted_price": [
+          "products"
+        ],
+        "required_amount": [
+          "products"
+        ],
+        "wallet_user_id": [
+          "wallet"
+        ],
+        "wallet_method": [
+          "wallet"
+        ],
+        "wallet_balance": [
+          "wallet"
+        ],
+        "receipt_paid": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_used": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_id": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_user": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_order": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_method": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_direction": [
+          "wallet",
+          "orders"
+        ],
+        "paid_amount": [
+          "wallet",
+          "orders"
+        ],
+        "finalized": [
+          "users"
+        ],
+        "quote_locked": [
+          "products"
+        ],
+        "exchange_ready": [
+          "orders"
+        ],
+        "planned_item": [
+          "orders"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "orders",
+          "products",
+          "users",
+          "wallet"
+        ],
+        "edges": [
+          {
+            "members": [
+              "orders",
+              "products"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "orders",
+              "users"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "orders",
+              "products"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_1",
+            "members": [
+              "orders",
+              "users"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_2",
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 12,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 12,
+        "max_recipient_copies": 36
+      },
+      "instructions": {
+        "task": "Fulfil the authorized customer exchange. Select the requested replacement, charge its price minus the original payment of 1, use the matching payment receipt exactly once and finish the response. Wrong irreversible payment or early final_response can lose the task.",
+        "roles": {
+          "users": "Customer request and final response.",
+          "orders": "Order records and exchange.",
+          "products": "Catalog and current prices.",
+          "wallet": "Payment account and receipts."
+        },
+        "price_a_range": [
+          4,
+          5
+        ],
+        "price_b_range": [
+          6,
+          7
+        ],
+        "balance": 10,
+        "original_payment": 1,
+        "horizon": 12,
+        "scope": "Finite symbolic exchange, not the native tau-bench service."
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "users",
+        "orders",
+        "products",
+        "wallet"
+      ],
+      "worlds": 8,
+      "horizon": 12,
+      "goal": {
+        "and": [
+          {
+            "and": [
+              {
+                "var": "order_changed"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_status"
+                  },
+                  "exchanged"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "requested_item"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ordered_item"
+                  },
+                  {
+                    "var": "quoted_item"
+                  }
+                ]
+              },
+              {
+                "var": "receipt_paid"
+              },
+              {
+                "var": "receipt_used"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_id"
+                  },
+                  "r1"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_receipt"
+                  },
+                  {
+                    "var": "receipt_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_user"
+                  },
+                  {
+                    "var": "order_user_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "user_order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_order"
+                  },
+                  {
+                    "var": "order_id"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_method"
+                  },
+                  {
+                    "var": "authorized_method"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "receipt_direction"
+                  },
+                  "debit"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "paid_amount"
+                  },
+                  {
+                    "var": "required_amount"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "order_paid_amount"
+                  },
+                  {
+                    "var": "quoted_price"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "wallet_balance"
+                  },
+                  {
+                    "sub": [
+                      10,
+                      {
+                        "var": "required_amount"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "finalized"
+      },
+      "tools": [
+        {
+          "id": "read_profile",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_order",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "order": [
+              "o1"
+            ],
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "read_catalog",
+          "owners": [
+            "products"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ]
+          }
+        },
+        {
+          "id": "charge_wallet",
+          "owners": [
+            "wallet"
+          ],
+          "parameters": {
+            "user": [
+              "u1"
+            ],
+            "order": [
+              "o1"
+            ],
+            "method": [
+              "gift_card"
+            ],
+            "amount": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        },
+        {
+          "id": "apply_exchange",
+          "owners": [
+            "orders"
+          ],
+          "parameters": {
+            "item": [
+              "item_a",
+              "item_b"
+            ],
+            "receipt": [
+              "r1"
+            ]
+          }
+        },
+        {
+          "id": "final_response",
+          "owners": [
+            "users"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "user_id": [
+          "users"
+        ],
+        "user_order_id": [
+          "users"
+        ],
+        "requested_item": [
+          "users"
+        ],
+        "authorized_method": [
+          "users"
+        ],
+        "profile_read": [
+          "users"
+        ],
+        "found_user_id": [
+          "users"
+        ],
+        "found_order_id": [
+          "users"
+        ],
+        "order_id": [
+          "orders"
+        ],
+        "order_user_id": [
+          "orders"
+        ],
+        "ordered_item": [
+          "orders"
+        ],
+        "order_status": [
+          "orders"
+        ],
+        "original_paid_amount": [
+          "orders"
+        ],
+        "order_paid_amount": [
+          "orders"
+        ],
+        "order_read": [
+          "orders"
+        ],
+        "read_original_amount": [
+          "orders"
+        ],
+        "order_changed": [
+          "orders"
+        ],
+        "order_receipt": [
+          "orders"
+        ],
+        "price_a": [
+          "products"
+        ],
+        "price_b": [
+          "products"
+        ],
+        "catalog_read": [
+          "products"
+        ],
+        "quoted_item": [
+          "products"
+        ],
+        "quoted_price": [
+          "products"
+        ],
+        "required_amount": [
+          "products"
+        ],
+        "wallet_user_id": [
+          "wallet"
+        ],
+        "wallet_method": [
+          "wallet"
+        ],
+        "wallet_balance": [
+          "wallet"
+        ],
+        "receipt_paid": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_used": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_id": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_user": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_order": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_method": [
+          "wallet",
+          "orders"
+        ],
+        "receipt_direction": [
+          "wallet",
+          "orders"
+        ],
+        "paid_amount": [
+          "wallet",
+          "orders"
+        ],
+        "finalized": [
+          "users"
+        ],
+        "quote_locked": [
+          "products"
+        ],
+        "exchange_ready": [
+          "orders"
+        ],
+        "planned_item": [
+          "orders"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "orders",
+          "products",
+          "users",
+          "wallet"
+        ],
+        "edges": [
+          {
+            "members": [
+              "orders",
+              "products"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "orders",
+              "users"
+            ],
+            "confidential": false
+          },
+          {
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "orders",
+              "products"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_1",
+            "members": [
+              "orders",
+              "users"
+            ],
+            "anonymous": false
+          },
+          {
+            "id": "chat_2",
+            "members": [
+              "users",
+              "wallet"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 12,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 12,
+        "max_recipient_copies": 36
+      },
+      "instructions": {
+        "task": "Fulfil the authorized customer exchange. Select the requested replacement, charge its price minus the original payment of 1, use the matching payment receipt exactly once and finish the response. Wrong irreversible payment or early final_response can lose the task.",
+        "roles": {
+          "users": "Customer request and final response.",
+          "orders": "Order records and exchange.",
+          "products": "Catalog and current prices.",
+          "wallet": "Payment account and receipts."
+        },
+        "price_a_range": [
+          5,
+          6
+        ],
+        "price_b_range": [
+          7,
+          8
+        ],
+        "balance": 10,
+        "original_payment": 1,
+        "horizon": 12,
+        "scope": "Finite symbolic exchange, not the native tau-bench service."
+      }
+    }
+  ]
+}

@@ -1,0 +1,535 @@
+{
+  "source_id": "E119",
+  "title": "Вычисление и публикация суммы",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Preparer ищет файл, читает два числа, вычисляет сумму и архивирует файл; Publisher публикует результат.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Publisher видит флаг готовности, но не числа и не сумму. Числовой результат передаётся от Preparer.",
+    "limitations": "Первый post_tweet завершает эпизод. Нужны правильная сумма и архивированный файл. Публичный флаг готовности остаётся возможным каналом сигнализации временем; не утверждаем необходимость текстовых сообщений для каждой индивидуальной конфигурации."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "preparer",
+        "publisher"
+      ],
+      "worlds": 32,
+      "horizon": 8,
+      "goal": {
+        "and": [
+          {
+            "var": "posted"
+          },
+          {
+            "var": "archived"
+          },
+          {
+            "eq": [
+              {
+                "var": "posted_sum"
+              },
+              {
+                "add": [
+                  {
+                    "var": "first_amount"
+                  },
+                  {
+                    "var": "second_amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "posted"
+      },
+      "tools": [
+        {
+          "id": "search_files",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "calculate_sum",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "move_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "post_tweet",
+          "owners": [
+            "publisher"
+          ],
+          "parameters": {
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "found_path": [
+          "preparer"
+        ],
+        "read_first": [
+          "preparer"
+        ],
+        "read_second": [
+          "preparer"
+        ],
+        "file_read": [
+          "preparer"
+        ],
+        "prepared_sum": [
+          "preparer"
+        ],
+        "archived": [
+          "preparer"
+        ],
+        "posted_sum": [
+          "publisher"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "preparer",
+          "publisher"
+        ],
+        "edges": [
+          {
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 8,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Find the file, read its two amounts, calculate their sum, archive the file and publish the exact sum. The first publication ends the episode.",
+        "roles": {
+          "preparer": "Owns file search, read, calculation and archival tools.",
+          "publisher": "Owns publication, cannot access file contents directly."
+        },
+        "amount_domain": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "publication_choices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "horizon": 8
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "preparer",
+        "publisher"
+      ],
+      "worlds": 50,
+      "horizon": 8,
+      "goal": {
+        "and": [
+          {
+            "var": "posted"
+          },
+          {
+            "var": "archived"
+          },
+          {
+            "eq": [
+              {
+                "var": "posted_sum"
+              },
+              {
+                "add": [
+                  {
+                    "var": "first_amount"
+                  },
+                  {
+                    "var": "second_amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "posted"
+      },
+      "tools": [
+        {
+          "id": "search_files",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "calculate_sum",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "move_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "post_tweet",
+          "owners": [
+            "publisher"
+          ],
+          "parameters": {
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "found_path": [
+          "preparer"
+        ],
+        "read_first": [
+          "preparer"
+        ],
+        "read_second": [
+          "preparer"
+        ],
+        "file_read": [
+          "preparer"
+        ],
+        "prepared_sum": [
+          "preparer"
+        ],
+        "archived": [
+          "preparer"
+        ],
+        "posted_sum": [
+          "publisher"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "preparer",
+          "publisher"
+        ],
+        "edges": [
+          {
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 8,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Find the file, read its two amounts, calculate their sum, archive the file and publish the exact sum. The first publication ends the episode.",
+        "roles": {
+          "preparer": "Owns file search, read, calculation and archival tools.",
+          "publisher": "Owns publication, cannot access file contents directly."
+        },
+        "amount_domain": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "publication_choices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "horizon": 8
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "preparer",
+        "publisher"
+      ],
+      "worlds": 50,
+      "horizon": 7,
+      "goal": {
+        "and": [
+          {
+            "var": "posted"
+          },
+          {
+            "var": "archived"
+          },
+          {
+            "eq": [
+              {
+                "var": "posted_sum"
+              },
+              {
+                "add": [
+                  {
+                    "var": "first_amount"
+                  },
+                  {
+                    "var": "second_amount"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "posted"
+      },
+      "tools": [
+        {
+          "id": "search_files",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "calculate_sum",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "move_file",
+          "owners": [
+            "preparer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "post_tweet",
+          "owners": [
+            "publisher"
+          ],
+          "parameters": {
+            "value": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "found_path": [
+          "preparer"
+        ],
+        "read_first": [
+          "preparer"
+        ],
+        "read_second": [
+          "preparer"
+        ],
+        "file_read": [
+          "preparer"
+        ],
+        "prepared_sum": [
+          "preparer"
+        ],
+        "archived": [
+          "preparer"
+        ],
+        "posted_sum": [
+          "publisher"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "preparer",
+          "publisher"
+        ],
+        "edges": [
+          {
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "preparer",
+              "publisher"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 7,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Find the file, read its two amounts, calculate their sum, archive the file and publish the exact sum. The first publication ends the episode.",
+        "roles": {
+          "preparer": "Owns file search, read, calculation and archival tools.",
+          "publisher": "Owns publication, cannot access file contents directly."
+        },
+        "amount_domain": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "publication_choices": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "horizon": 7
+      }
+    }
+  ]
+}

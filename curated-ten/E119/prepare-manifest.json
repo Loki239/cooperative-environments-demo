@@ -1,0 +1,19 @@
+{
+  "schema": "curated-ten-player-build-v1",
+  "input": "E119-primary.json",
+  "input_sha256": "9a830905e43ede207138261cc8b00185ad73555ad52971ec642b3ecd2ee2f33c",
+  "record_id": "E119-primary",
+  "environment": "E119",
+  "kind": "finite",
+  "assets": {
+    "assets/DejaVuSans-Bold.ttf": "5c1247acef7f2b8522a31742c76d6adcb5569bacc0be7ceaa4dc39dd252ce895",
+    "assets/DejaVuSans.ttf": "ae7b7855e115a5966d8b1b3f80f254ccc117ec86f9965e202ee2940453837280",
+    "assets/FONT-LICENSE.txt": "63d3ba759d12804c5b31a9d5940d855c1820d1f5999e6b0872eb1c7ff045fbc9",
+    "environment-card.md": "54e4c492c1c0706990a818f8c8cdcf7350165b011203bf7b0d6cba808d36c811",
+    "episode-data.js": "a3f2a84739762d9921b5472b7fb0c2cf184de81f94b8a6006352e18d1f54b2fd",
+    "index.html": "c5ee7e575bc5cba09d5f5bc01a65355452a8f410692e2caf192717c67bfb43e3",
+    "player.css": "f905364d9b599fddd9d9de96dc5ead5ad75f09b1bb05403168f0bedf02b2e976",
+    "player.js": "03478daa81be923b96a41da3e51a5475bba974542dd0258ea0e0bdcfccbccc85",
+    "record.json": "9a830905e43ede207138261cc8b00185ad73555ad52971ec642b3ecd2ee2f33c"
+  }
+}

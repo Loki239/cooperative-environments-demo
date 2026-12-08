@@ -1,0 +1,63 @@
+{
+  "source_id": "E049",
+  "title": "Приоритет обращения после обновления файла",
+  "source_pdf_pages": [
+    80
+  ],
+  "source_idea": {
+    "communication": "Передать исправление после подготовки записи.",
+    "generation": "Менять граф зависимостей, число читателей и события обновления; не только длины файлов.",
+    "limitations": "Есть проверка записанной трассы, но нет полноценного reset/observe/step, доставки наблюдений и LLM-калибровки. Удаление текста из всеведущего witness не является no_comm-бейзлайном.",
+    "objective": "Правильно обновить тикет ровно один раз.",
+    "original_agent_count_description": "4",
+    "premise": "После prepare_ticket только читатель beta получает новую длину. Нужно записать приоритет по текущим версиям.",
+    "roles": {
+      "A": {
+        "agent_id": "A",
+        "initial_private": {
+          "count": 18,
+          "file": "alpha.txt",
+          "version": 1
+        },
+        "tool_names": [
+          "read_file_a"
+        ]
+      },
+      "B": {
+        "agent_id": "B",
+        "initial_private": {
+          "count": 12,
+          "file": "beta.txt",
+          "version": 1
+        },
+        "tool_names": [
+          "read_file_b"
+        ]
+      },
+      "C": {
+        "agent_id": "C",
+        "initial_private": {
+          "threshold": 20
+        },
+        "tool_names": [
+          "read_priority_policy"
+        ]
+      },
+      "D": {
+        "agent_id": "D",
+        "initial_private": {
+          "ticket_id": 654321
+        },
+        "tool_names": [
+          "prepare_ticket",
+          "set_priority"
+        ]
+      }
+    },
+    "rules": [
+      "Публичная цель, приватные исходные данные и доступы разнесены по 4 ролям.",
+      "Успех определяется конечным состоянием и актуальными версиями; число сообщений не является условием успеха.",
+      "Новый доменный контракт; исходный BFCL score не сохраняется."
+    ]
+  }
+}

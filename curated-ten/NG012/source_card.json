@@ -1,0 +1,61 @@
+{
+  "source_id": "NG012",
+  "title": "BPI Challenge 2017: multi-offer loan application",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "A team of employees reviews the application and agrees on one of the acceptable proposals based on the applicant's responses as environmental events.",
+    "objective": "The team of employees completes the application with an agreed and acceptable solution; the applicant is modeled by the environment so as not to impose on him the interests that coincide with the bank.",
+    "roles": [
+      {
+        "actions": "Request confirmation; check for completeness; fix status",
+        "observations": "Composition of the dossier and results of the requested verification",
+        "role": "Document specialist"
+      },
+      {
+        "actions": "Determine acceptable ranges and reasons for failure",
+        "observations": "Verified facts and conditions of a simplified contract",
+        "role": "Admissibility evaluator"
+      },
+      {
+        "actions": "Form, replace or complete a sentence",
+        "observations": "List of acceptable proposals and response from the applicant from the environment",
+        "role": "Offer Manager"
+      }
+    ],
+    "communication": [
+      {
+        "changes_decision": "During the process, multiple proposals are possible for one application; The causal conditions for the change of sentences from the description have not been restored.",
+        "new_information": "Consecutive processing events and multiple sentences are confirmed. The content of private observations and the moment of receipt of new documents on this page have not been established.",
+        "origin": "source",
+        "recipient": "Participants in the original process; for detailed distribution of access see source_detail.roles.source",
+        "stage": "What does the source really describe?"
+      },
+      {
+        "changes_decision": "The team of employees completes the application with an agreed and acceptable solution; the applicant is modeled by the environment so as not to impose on him the interests that coincide with the bank.",
+        "new_information": "The result of checking the document or the applicant’s response appears after the request; another employee recalculates the acceptable conditions. This causality must be described separately.",
+        "origin": "adaptation",
+        "recipient": "Suggested observation owners from roles; roles and accesses are designed to adapt",
+        "stage": "Proposed environment setting"
+      }
+    ],
+    "generation": [
+      "Take one application and a small finite menu of acceptable proposals.",
+      "Separate fact checking, calculation of conditions and design, preserving the contribution of all roles."
+    ],
+    "limitations": [
+      "It is impossible to infer actual credit ratios from observed traces alone.",
+      "Do not automatically turn the client into a cooperative agent: his preferences may diverge from the interests of the organization.",
+      "Explicit rules for refusal, resubmission, and missing documents are needed.",
+      "Roles, observations, actions and the formal shared goal in the normalized card are proposals; the source statements are stored separately in source_detail.",
+      "Communication necessity, usefulness of each role, CPU solvability, and success of the model have not been tested."
+    ],
+    "source_facts": [
+      "This is a log of the processing of loan applications by a Dutch financial institution.",
+      "The data covers applications submitted through the online system in the year 2016 and subsequent events up to February 1 2017.",
+      "The system allows multiple offers per application; offers are distinguished by their own identifiers."
+    ],
+    "source_url": "https://research.tue.nl/p/en/datasets/bpi-challenge-2017",
+    "profile_reason": "There are natural objects and workflow branches; The chat effect requires a new visibility model.",
+    "provenance": "NG source-review entry; no PDF pages. Roles, private observations and finite utility are proposed adaptations."
+  }
+}

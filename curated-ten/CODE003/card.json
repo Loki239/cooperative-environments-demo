@@ -1,0 +1,564 @@
+{
+  "source_id": "CODE003",
+  "title": "Дедупликация событий",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Владелец документации читает приватное правило идентичности, разработчик выбирает ключ и пакетный дедупликатор.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Разработчик должен узнать, уникален ли id глобально, внутри источника, клиента, сессии или их комбинации. Публичные smoke-тесты не раскрывают приватное правило.",
+    "limitations": "Конечный выбор программ. V1/V2/V3 содержат 3/5/8 правил ключа и горизонты 6/4/3. Цель не является немедленным terminal: нужно сохранить правильную программу до конца эпизода."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "docs_owner",
+        "developer"
+      ],
+      "worlds": 3,
+      "horizon": 6,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "key_code"
+              },
+              {
+                "var": "identity_policy"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "seen_keys"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "scan_keys"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": false,
+      "tools": [
+        {
+          "id": "read_docs",
+          "owners": [
+            "docs_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "write_key",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "global",
+              "per_source",
+              "per_tenant"
+            ]
+          }
+        },
+        {
+          "id": "write_batch",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "seen_keys",
+              "scan_keys",
+              "keep_all"
+            ]
+          }
+        },
+        {
+          "id": "run_unit",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "run_integration",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "docs_policy": [
+          "docs_owner"
+        ],
+        "key_code": [
+          "developer"
+        ],
+        "batch_code": [
+          "developer"
+        ],
+        "key_unit": [
+          "developer"
+        ],
+        "batch_unit": [
+          "developer"
+        ],
+        "integration": [
+          "developer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "developer",
+          "docs_owner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 6,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 6,
+        "max_recipient_copies": 6
+      },
+      "instructions": {
+        "task": "Implement event identity keys and a batch deduplicator using those keys. Final implementations must satisfy the private identity specification.",
+        "roles": {
+          "docs_owner": "Can read the identity contract; cannot edit modules.",
+          "developer": "Can select key and batch implementations and run public smoke tests; cannot read the contract."
+        },
+        "key_fields": {
+          "global": [
+            "id"
+          ],
+          "per_source": [
+            "id",
+            "source"
+          ],
+          "per_tenant": [
+            "id",
+            "tenant"
+          ]
+        },
+        "smoke_tests": "Public tests check code presence and batch mechanics only; passing them does not certify the private identity policy.",
+        "code_mode": "Finite implementation choices, not arbitrary source-code generation.",
+        "horizon": 6
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "docs_owner",
+        "developer"
+      ],
+      "worlds": 5,
+      "horizon": 4,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "key_code"
+              },
+              {
+                "var": "identity_policy"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "seen_keys"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "scan_keys"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": false,
+      "tools": [
+        {
+          "id": "read_docs",
+          "owners": [
+            "docs_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "write_key",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "global",
+              "per_source",
+              "per_tenant",
+              "per_session",
+              "per_source_and_tenant"
+            ]
+          }
+        },
+        {
+          "id": "write_batch",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "seen_keys",
+              "scan_keys",
+              "keep_all"
+            ]
+          }
+        },
+        {
+          "id": "run_unit",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "run_integration",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "docs_policy": [
+          "docs_owner"
+        ],
+        "key_code": [
+          "developer"
+        ],
+        "batch_code": [
+          "developer"
+        ],
+        "key_unit": [
+          "developer"
+        ],
+        "batch_unit": [
+          "developer"
+        ],
+        "integration": [
+          "developer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "developer",
+          "docs_owner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 4,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 6,
+        "max_recipient_copies": 6
+      },
+      "instructions": {
+        "task": "Implement event identity keys and a batch deduplicator using those keys. Final implementations must satisfy the private identity specification.",
+        "roles": {
+          "docs_owner": "Can read the identity contract; cannot edit modules.",
+          "developer": "Can select key and batch implementations and run public smoke tests; cannot read the contract."
+        },
+        "key_fields": {
+          "global": [
+            "id"
+          ],
+          "per_source": [
+            "id",
+            "source"
+          ],
+          "per_tenant": [
+            "id",
+            "tenant"
+          ],
+          "per_session": [
+            "id",
+            "session"
+          ],
+          "per_source_and_tenant": [
+            "id",
+            "source",
+            "tenant"
+          ]
+        },
+        "smoke_tests": "Public tests check code presence and batch mechanics only; passing them does not certify the private identity policy.",
+        "code_mode": "Finite implementation choices, not arbitrary source-code generation.",
+        "horizon": 4
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "docs_owner",
+        "developer"
+      ],
+      "worlds": 8,
+      "horizon": 3,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "key_code"
+              },
+              {
+                "var": "identity_policy"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "seen_keys"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "batch_code"
+                  },
+                  "scan_keys"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": false,
+      "tools": [
+        {
+          "id": "read_docs",
+          "owners": [
+            "docs_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "write_key",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "global",
+              "per_source",
+              "per_tenant",
+              "per_session",
+              "per_source_and_tenant",
+              "per_source_and_session",
+              "per_tenant_and_session",
+              "per_source_and_tenant_and_session"
+            ]
+          }
+        },
+        {
+          "id": "write_batch",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {
+            "implementation": [
+              "seen_keys",
+              "scan_keys",
+              "keep_all"
+            ]
+          }
+        },
+        {
+          "id": "run_unit",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "run_integration",
+          "owners": [
+            "developer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "docs_policy": [
+          "docs_owner"
+        ],
+        "key_code": [
+          "developer"
+        ],
+        "batch_code": [
+          "developer"
+        ],
+        "key_unit": [
+          "developer"
+        ],
+        "batch_unit": [
+          "developer"
+        ],
+        "integration": [
+          "developer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "developer",
+          "docs_owner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "developer",
+              "docs_owner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 3,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 6,
+        "max_recipient_copies": 6
+      },
+      "instructions": {
+        "task": "Implement event identity keys and a batch deduplicator using those keys. Final implementations must satisfy the private identity specification.",
+        "roles": {
+          "docs_owner": "Can read the identity contract; cannot edit modules.",
+          "developer": "Can select key and batch implementations and run public smoke tests; cannot read the contract."
+        },
+        "key_fields": {
+          "global": [
+            "id"
+          ],
+          "per_source": [
+            "id",
+            "source"
+          ],
+          "per_tenant": [
+            "id",
+            "tenant"
+          ],
+          "per_session": [
+            "id",
+            "session"
+          ],
+          "per_source_and_tenant": [
+            "id",
+            "source",
+            "tenant"
+          ],
+          "per_source_and_session": [
+            "id",
+            "source",
+            "session"
+          ],
+          "per_tenant_and_session": [
+            "id",
+            "tenant",
+            "session"
+          ],
+          "per_source_and_tenant_and_session": [
+            "id",
+            "source",
+            "tenant",
+            "session"
+          ]
+        },
+        "smoke_tests": "Public tests check code presence and batch mechanics only; passing them does not certify the private identity policy.",
+        "code_mode": "Finite implementation choices, not arbitrary source-code generation.",
+        "horizon": 3
+      }
+    }
+  ]
+}

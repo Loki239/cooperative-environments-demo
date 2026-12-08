@@ -482,6 +482,15 @@
           else link.removeAttribute('href');
           row.appendChild(link);
           if (demo.kind) row.appendChild(element('span', 'secondary-text', ' · ' + demo.kind));
+          if (demo.gif && isSafeHref(demo.gif)) {
+            const preview = element('img', 'demo-gif');
+            preview.src = demo.gif;
+            preview.alt = 'CPU-повтор ' + (demo.title || card.id);
+            preview.loading = 'lazy';
+            preview.width = 360;
+            preview.height = 360;
+            row.appendChild(preview);
+          }
           demoSection.appendChild(row);
         }
         els.detail.appendChild(demoSection);

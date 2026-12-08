@@ -1,0 +1,422 @@
+{
+  "source_id": "E118",
+  "title": "Пополнение счёта по приватной котировке",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "QuoteOwner получает котировку фиксированного актива, FundingOwner должен внести точно эту сумму.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Один агент умеет читать котировку, другой — пополнять счёт. FundingOwner не наблюдает результат get_quote.",
+    "limitations": "Первое пополнение завершает эпизод. Неправильная сумма может быть допустимым вызовом с нулевой наградой. Это конечная задача точного пополнения, не полноценный биржевой симулятор."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "QuoteOwner",
+        "FundingOwner"
+      ],
+      "worlds": 3,
+      "horizon": 4,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "quote_result"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "funded_amount"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "gt": [
+          {
+            "var": "funded_amount"
+          },
+          0
+        ]
+      },
+      "tools": [
+        {
+          "id": "get_quote",
+          "owners": [
+            "QuoteOwner"
+          ],
+          "parameters": {
+            "share": [
+              "FIXED_SHARE"
+            ]
+          }
+        },
+        {
+          "id": "fund_account",
+          "owners": [
+            "FundingOwner"
+          ],
+          "parameters": {
+            "amount": [
+              1,
+              2,
+              3
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "share": [
+          "QuoteOwner"
+        ],
+        "quote_result": [
+          "QuoteOwner"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "FundingOwner",
+          "QuoteOwner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 4,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 4,
+        "max_recipient_copies": 4
+      },
+      "instructions": {
+        "task": "Пополнить счёт ровно на текущую котировку. Первое пополнение завершает игру, исправить сумму нельзя.",
+        "roles": {
+          "QuoteOwner": "Получает котировку через get_quote, не может пополнять.",
+          "FundingOwner": "Пополняет через fund_account, котировку непосредственно не видит."
+        },
+        "quote_domain": [
+          1,
+          2,
+          3
+        ],
+        "allowed_amounts": [
+          1,
+          2,
+          3
+        ],
+        "horizon": 4
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "QuoteOwner",
+        "FundingOwner"
+      ],
+      "worlds": 5,
+      "horizon": 4,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "quote_result"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "funded_amount"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "gt": [
+          {
+            "var": "funded_amount"
+          },
+          0
+        ]
+      },
+      "tools": [
+        {
+          "id": "get_quote",
+          "owners": [
+            "QuoteOwner"
+          ],
+          "parameters": {
+            "share": [
+              "FIXED_SHARE"
+            ]
+          }
+        },
+        {
+          "id": "fund_account",
+          "owners": [
+            "FundingOwner"
+          ],
+          "parameters": {
+            "amount": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "share": [
+          "QuoteOwner"
+        ],
+        "quote_result": [
+          "QuoteOwner"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "FundingOwner",
+          "QuoteOwner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 4,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 4,
+        "max_recipient_copies": 4
+      },
+      "instructions": {
+        "task": "Пополнить счёт ровно на текущую котировку. Первое пополнение завершает игру, исправить сумму нельзя.",
+        "roles": {
+          "QuoteOwner": "Получает котировку через get_quote, не может пополнять.",
+          "FundingOwner": "Пополняет через fund_account, котировку непосредственно не видит."
+        },
+        "quote_domain": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "allowed_amounts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "horizon": 4
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "QuoteOwner",
+        "FundingOwner"
+      ],
+      "worlds": 7,
+      "horizon": 4,
+      "goal": {
+        "and": [
+          {
+            "eq": [
+              {
+                "var": "quote_result"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "funded_amount"
+              },
+              {
+                "var": "current_quote"
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "gt": [
+          {
+            "var": "funded_amount"
+          },
+          0
+        ]
+      },
+      "tools": [
+        {
+          "id": "get_quote",
+          "owners": [
+            "QuoteOwner"
+          ],
+          "parameters": {
+            "share": [
+              "FIXED_SHARE"
+            ]
+          }
+        },
+        {
+          "id": "fund_account",
+          "owners": [
+            "FundingOwner"
+          ],
+          "parameters": {
+            "amount": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "share": [
+          "QuoteOwner"
+        ],
+        "quote_result": [
+          "QuoteOwner"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "FundingOwner",
+          "QuoteOwner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "FundingOwner",
+              "QuoteOwner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 4,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 4,
+        "max_recipient_copies": 4
+      },
+      "instructions": {
+        "task": "Пополнить счёт ровно на текущую котировку. Первое пополнение завершает игру, исправить сумму нельзя.",
+        "roles": {
+          "QuoteOwner": "Получает котировку через get_quote, не может пополнять.",
+          "FundingOwner": "Пополняет через fund_account, котировку непосредственно не видит."
+        },
+        "quote_domain": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "allowed_amounts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "horizon": 4
+      }
+    }
+  ]
+}

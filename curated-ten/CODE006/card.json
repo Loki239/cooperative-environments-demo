@@ -1,0 +1,153 @@
+{
+  "source_id": "CODE006",
+  "title": "Свёртка полиномов и сериализация",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Два разработчика выбирают компоненты умножения полиномов и сериализации. Читатель порядка вывода владеет свёрткой, читатель модуля вычислений — сериализатором.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Передать mod5/mod7 автору свёртки и ascending/descending автору сериализатора. Приёмка сверяет три полиномиальных вывода.",
+    "limitations": "Исходная конечная версия H=6, четыре мира. Выбор готовых реализаций, не свободное написание Python. commit однократен; smoke необязателен. Исходная карточка неточна в распределении спецификаций: card.json отражает фактический перекрёстный доступ. Исторический no-delivery максимум 3/4 относится только к этой сетке и протоколу."
+  },
+  "executable_variants": [
+    {
+      "id": "base",
+      "path": "variants/base",
+      "actors": [
+        "convolution_owner",
+        "format_owner"
+      ],
+      "worlds": 4,
+      "horizon": 6,
+      "goal": {
+        "and": [
+          {
+            "var": "release_checked"
+          },
+          {
+            "var": "release_passed"
+          }
+        ]
+      },
+      "terminal": {
+        "var": "release_checked"
+      },
+      "tools": [
+        {
+          "id": "read_modulus_spec",
+          "owners": [
+            "format_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "read_order_spec",
+          "owners": [
+            "convolution_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "commit_convolution",
+          "owners": [
+            "convolution_owner"
+          ],
+          "parameters": {
+            "modulus": [
+              "mod5",
+              "mod7"
+            ]
+          }
+        },
+        {
+          "id": "commit_serializer",
+          "owners": [
+            "format_owner"
+          ],
+          "parameters": {
+            "order": [
+              "ascending",
+              "descending"
+            ]
+          }
+        },
+        {
+          "id": "smoke_convolution",
+          "owners": [
+            "convolution_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "smoke_serializer",
+          "owners": [
+            "format_owner"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "check_release",
+          "owners": [
+            "format_owner"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "modulus_spec": [
+          "format_owner"
+        ],
+        "order_spec": [
+          "convolution_owner"
+        ],
+        "convolution_smoke_passed": [
+          "convolution_owner"
+        ],
+        "serializer_smoke_passed": [
+          "format_owner"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "convolution_owner",
+          "format_owner"
+        ],
+        "edges": [
+          {
+            "members": [
+              "convolution_owner",
+              "format_owner"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "convolution_owner",
+              "format_owner"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 6,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 6,
+        "max_recipient_copies": 6
+      },
+      "instructions": {
+        "task": "Два разработчика выбирают компоненты умножения полиномов и сериализации. Читатель порядка вывода владеет свёрткой, читатель модуля вычислений — сериализатором.",
+        "communication": "Передать mod5/mod7 автору свёртки и ascending/descending автору сериализатора. Приёмка сверяет три полиномиальных вывода.",
+        "notes": "Исходная конечная версия H=6, четыре мира. Выбор готовых реализаций, не свободное написание Python. commit однократен; smoke необязателен. Исходная карточка неточна в распределении спецификаций: card.json отражает фактический перекрёстный доступ. Исторический no-delivery максимум 3/4 относится только к этой сетке и протоколу.",
+        "roles": [
+          "convolution_owner",
+          "format_owner"
+        ]
+      }
+    }
+  ]
+}

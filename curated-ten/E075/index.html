@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Записанный эпизод</title><link rel="stylesheet" href="player.css"></head>
+<body><main><svg id="scene" viewBox="0 0 720 720" role="img" aria-label="Записанный эпизод многоагентной среды"></svg>
+<section class="controls"><button id="play">▶ Смотреть</button><input id="seek" type="range" min="0" value="0" aria-label="Время эпизода"><span id="position"></span></section>
+<p class="note">CPU-повтор сохранённой стратегии. Это иллюстрация правил, а не игра Qwen. Показан обзор ролей; частные данные подписаны владельцем.</p>
+<details><summary>Действия, сообщения и наблюдения текущего такта</summary><pre id="raw"></pre></details>
+<details><summary>Исходная запись и происхождение</summary><p><a href="record.json" download>Скачать полную JSON-запись</a> · <a href="environment-card.md">Карточка среды</a></p><pre id="provenance"></pre></details>
+</main><script src="episode-data.js"></script><script src="player.js"></script></body></html>

@@ -1,0 +1,30 @@
+# E049 — Ticket priority after a file refresh
+
+| Aspect | Summary |
+| --- | --- |
+| Task | Set a ticket's priority using the current alpha–beta sum and policy threshold. |
+| Agents | A handles alpha; B handles beta; C handles policy; D prepares and updates the ticket. |
+| Observations | Each role sees only its own domain state; beta refreshes privately for B after ticket preparation. |
+| Actions | Read counts and policy, prepare the ticket, then commit one priority with current versions. |
+| Communication | One shared chat lets all four roles exchange values and version numbers. |
+| Dynamics | Preparation replaces stale beta version 1 with version 2; publication is irreversible. |
+| Turns | Selected V3: at most 10 simultaneous decision ticks. |
+| Reward | One point for correct published priority and matching versions; otherwise zero. |
+
+**Configurable:** Ensemble index and delivery; selected V3 has 32 starts, alpha 18–21, refreshed beta 1–4, threshold 22–23.
+
+**World, roles and objective.** Ticket `654321` must receive `high` when current `alpha_count + beta_count >= threshold`, otherwise `low`. A privately observes alpha and its fixed version 1; C privately observes the threshold. Their read tools populate additional readout fields, but the values are already in their initial observations. B initially sees beta 12/version 1 and the same stale cached reading. D's `prepare_ticket` reveals the instance's new beta only to B and changes its version to 2; the cached beta reading remains stale until refreshed. D alone sees the ticket/prepared/published/priority state. There is no domain-state field visible to every role; round and accessible chat histories provide shared timing. The future beta parameter is initially observer-only.
+
+**Tools.** A owns `read_file_a()`; C owns `read_priority_policy()`. B owns `read_file_b()`, legal only when beta is already version 2. D owns `prepare_ticket(ticket_id=654321)` once, and `set_priority(ticket_id=654321, priority, alpha_version, beta_version)` once after preparation. Priority choices are `high|low`, alpha version is `1`, and the schema permits beta `1|2` while the guard requires `2`. A concurrent prepare/read-beta pair fails: both guards inspect the old version. Supplying the wrong priority with valid versions is legal but loses. Reading tools themselves are not explicit success conditions; a successful episode does not establish that the agent used the correct evidence.
+
+**Channels and outcome.** All four roles share named `chat_0`. Six graph edges compile to this group chat, not six pair chats; one send is delivered to three other roles and costs three recipient copies. Each role has 10 messages/30 recipient copies. The first accepted priority publication ends play. Shared reward is 1 iff prepared and published, both recorded versions equal current versions, and the priority matches the current sum/threshold. Failure or horizon exhaustion without this goal scores 0; there is no partial credit.
+
+**Calls, timing and delivery.** Every actor submits one `{"id":"tool_name","args":{...}}` call per tick: an owned tool, `wait`, or `send_message(chat_id, content)`. Exact schema keys/domains apply; menus show ownership, not satisfied guards. All actions read the pre-tick state and commit together. Invalid calls, false guards, conflicting writes or invariant violations terminate with reward 0 and no commit. Accepted ticks increment `round`; waiting and sending consume a tick.
+
+Messages are named free text (at most 1,600 characters), not verified domain facts. Channel members share delivered history. Delay 1 means a send at round *r* appears after commit at chat `tick=r+1`, usable next decision. Simultaneous messages form one batch; stored order is not causal order. A failed joint tick delivers none of its proposed sends. `delivery=False` suppresses delivery but charges accepted sends. Each role's policy retains only its own observations/calls and accessible chats, not observer snapshots or others' private histories.
+
+**Configuration evidence.** `environment_sets/curated_ten_20261208/E049/variants/V3/{world,communication,ensemble,instructions}.json`, with role/variant context in `E049/README.md`. The equivalent selected frozen case is `data/curated_twenty_20261208/frozen/repo/data/curated_twenty_20261208/cases/E049_V3`. One real success reproduced exactly, including its largely uninformative message; its score is not proof of correct reasoning or necessary communication.
+
+**Replay boundary.** Preserve exact rules, contract, ensemble index and input hash. Native records contain pre-action `observations`/`calls`, post-action `feedback`/observer-only `controller_state_after`; `trace.tick` is the pre-action round and `seed` is the ensemble index. A rejected action does not advance the round. `api.run_reference(trace=True)` instead returns observations/calls/result without hidden snapshots or an explicit step tick. Its CPU policy is not a model score. An adapter must verify deterministic replay, distinguish attempted sends from delivered batches, and keep hidden truth separate from agent knowledge. Missing data stays unknown; incompatible rules must be rejected. Records/audits belong outside this card package. Browser playback/export is not certified by this analysis.
+
+**Evidence.** Repository `nortem/multi-agent-communication-envs`, inspected 2026-12-08, checkout `a58f65fa77ae700ca8d4a28a02b16186d652c64a`. Paths are repository-relative. Bundle implementation: `environment_sets/curated_ten_20261208/api.py:41–112`; its `runtime/kernel.py:209–304`, `runtime/communication_runtime.py:12–158`, `runtime/rewards.py:123–127`, and `runtime/public_rules.py:5–17`. Native producer: `data/curated_twenty_20261208/frozen/repo/data/psrl_mc_ready_20261130/cases.py:46–77`; derived loader: `research/new_procedural_assistance/cases.py:60–74` within that frozen repository. Source hashes, exact real-record replay checks and visual event meanings: `artifacts/curated-ten-20261208/work/source-audit-group-b.json`. No model/API/GPU execution was performed.

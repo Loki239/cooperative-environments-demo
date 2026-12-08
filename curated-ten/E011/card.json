@@ -1,0 +1,353 @@
+{
+  "source_id": "E011",
+  "title": "Передача потока нужной камеры",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Наблюдатель знает нужную камеру, оператор может передать её поток в диспетчерскую.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Наблюдатель не управляет потоком; оператор не видит выбранную камеру. Передаётся её идентификатор.",
+    "limitations": "V1/V2/V3: 4/12/16 камер, горизонты 4/3/2. Первая передача завершает эпизод; ошибочный выбор необратим."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "observer",
+        "operator"
+      ],
+      "worlds": 4,
+      "horizon": 4,
+      "goal": {
+        "and": [
+          {
+            "var": "transfer_finished"
+          },
+          {
+            "var": "transfer_correct"
+          }
+        ]
+      },
+      "terminal": {
+        "var": "transfer_finished"
+      },
+      "tools": [
+        {
+          "id": "transfer_surveillance",
+          "owners": [
+            "operator"
+          ],
+          "parameters": {
+            "camera": [
+              "camera_01",
+              "camera_02",
+              "camera_03",
+              "camera_04"
+            ],
+            "destination": [
+              "control_room"
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "observed_camera": [
+          "observer"
+        ],
+        "transfer_finished": [
+          "operator"
+        ],
+        "transfer_correct": [
+          "operator"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "observer",
+          "operator"
+        ],
+        "edges": [
+          {
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 4,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 3,
+        "max_recipient_copies": 3
+      },
+      "instructions": {
+        "task": "Transfer the observed surveillance feed to control_room. Only the first transfer counts and ends the episode.",
+        "roles": {
+          "observer": "Sees the actual camera; cannot transfer feeds.",
+          "operator": "Can transfer a feed; does not see which camera was observed."
+        },
+        "cameras": [
+          "camera_01",
+          "camera_02",
+          "camera_03",
+          "camera_04"
+        ],
+        "horizon": 4
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "observer",
+        "operator"
+      ],
+      "worlds": 12,
+      "horizon": 3,
+      "goal": {
+        "and": [
+          {
+            "var": "transfer_finished"
+          },
+          {
+            "var": "transfer_correct"
+          }
+        ]
+      },
+      "terminal": {
+        "var": "transfer_finished"
+      },
+      "tools": [
+        {
+          "id": "transfer_surveillance",
+          "owners": [
+            "operator"
+          ],
+          "parameters": {
+            "camera": [
+              "camera_01",
+              "camera_02",
+              "camera_03",
+              "camera_04",
+              "camera_05",
+              "camera_06",
+              "camera_07",
+              "camera_08",
+              "camera_09",
+              "camera_10",
+              "camera_11",
+              "camera_12"
+            ],
+            "destination": [
+              "control_room"
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "observed_camera": [
+          "observer"
+        ],
+        "transfer_finished": [
+          "operator"
+        ],
+        "transfer_correct": [
+          "operator"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "observer",
+          "operator"
+        ],
+        "edges": [
+          {
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 3,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 3,
+        "max_recipient_copies": 3
+      },
+      "instructions": {
+        "task": "Transfer the observed surveillance feed to control_room. Only the first transfer counts and ends the episode.",
+        "roles": {
+          "observer": "Sees the actual camera; cannot transfer feeds.",
+          "operator": "Can transfer a feed; does not see which camera was observed."
+        },
+        "cameras": [
+          "camera_01",
+          "camera_02",
+          "camera_03",
+          "camera_04",
+          "camera_05",
+          "camera_06",
+          "camera_07",
+          "camera_08",
+          "camera_09",
+          "camera_10",
+          "camera_11",
+          "camera_12"
+        ],
+        "horizon": 3
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "observer",
+        "operator"
+      ],
+      "worlds": 16,
+      "horizon": 2,
+      "goal": {
+        "and": [
+          {
+            "var": "transfer_finished"
+          },
+          {
+            "var": "transfer_correct"
+          }
+        ]
+      },
+      "terminal": {
+        "var": "transfer_finished"
+      },
+      "tools": [
+        {
+          "id": "transfer_surveillance",
+          "owners": [
+            "operator"
+          ],
+          "parameters": {
+            "camera": [
+              "camera_01",
+              "camera_02",
+              "camera_03",
+              "camera_04",
+              "camera_05",
+              "camera_06",
+              "camera_07",
+              "camera_08",
+              "camera_09",
+              "camera_10",
+              "camera_11",
+              "camera_12",
+              "camera_13",
+              "camera_14",
+              "camera_15",
+              "camera_16"
+            ],
+            "destination": [
+              "control_room"
+            ]
+          }
+        }
+      ],
+      "private_observations": {
+        "observed_camera": [
+          "observer"
+        ],
+        "transfer_finished": [
+          "operator"
+        ],
+        "transfer_correct": [
+          "operator"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "observer",
+          "operator"
+        ],
+        "edges": [
+          {
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "observer",
+              "operator"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 2,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 3,
+        "max_recipient_copies": 3
+      },
+      "instructions": {
+        "task": "Transfer the observed surveillance feed to control_room. Only the first transfer counts and ends the episode.",
+        "roles": {
+          "observer": "Sees the actual camera; cannot transfer feeds.",
+          "operator": "Can transfer a feed; does not see which camera was observed."
+        },
+        "cameras": [
+          "camera_01",
+          "camera_02",
+          "camera_03",
+          "camera_04",
+          "camera_05",
+          "camera_06",
+          "camera_07",
+          "camera_08",
+          "camera_09",
+          "camera_10",
+          "camera_11",
+          "camera_12",
+          "camera_13",
+          "camera_14",
+          "camera_15",
+          "camera_16"
+        ],
+        "horizon": 2
+      }
+    }
+  ]
+}

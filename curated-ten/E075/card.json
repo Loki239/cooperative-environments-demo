@@ -1,0 +1,991 @@
+{
+  "source_id": "E075",
+  "title": "Покупка подходящей упаковки",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Покупатель работает с магазином, корзиной и бюджетом; клиент знает требуемую категорию и разрешает замену.",
+    "objective": "Условие goal/reward в каждой неизменённой world.json; точная формула приведена в executable_variants.",
+    "communication": "Нужно передать ограничения клиента и получить разрешение для допустимой замены.",
+    "limitations": "V1/V2/V3 расширяют ассортимент замен. Цель допускает подходящую разрешённую замену даже при наличии исходного товара; текстовое предпочтение исходного товара не является отдельным штрафом."
+  },
+  "executable_variants": [
+    {
+      "id": "V1",
+      "path": "variants/V1",
+      "actors": [
+        "customer",
+        "buyer"
+      ],
+      "worlds": 8,
+      "horizon": 8,
+      "goal": {
+        "and": [
+          {
+            "var": "checked_out"
+          },
+          {
+            "le": [
+              {
+                "var": "spent"
+              },
+              {
+                "var": "budget"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "original"
+                    ]
+                  },
+                  {
+                    "var": "original_available"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "rice"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "rice"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "yogurt"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "yogurt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "oat_drink"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "oat_drink"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "checked_out"
+      },
+      "tools": [
+        {
+          "id": "visit_shop",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "authorize_replacement",
+          "owners": [
+            "customer"
+          ],
+          "parameters": {
+            "item": [
+              "none",
+              "rice",
+              "yogurt",
+              "oat_drink"
+            ]
+          }
+        },
+        {
+          "id": "select_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {
+            "item": [
+              "original",
+              "rice",
+              "yogurt",
+              "oat_drink"
+            ]
+          }
+        },
+        {
+          "id": "remove_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "checkout",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "diet": [
+          "customer"
+        ],
+        "budget": [
+          "buyer"
+        ],
+        "shop_visited": [
+          "buyer"
+        ],
+        "original_available": [
+          "buyer"
+        ],
+        "replacement_price": [
+          "buyer"
+        ],
+        "replacement_authorization": [
+          "customer"
+        ],
+        "basket": [
+          "buyer"
+        ],
+        "basket_cost": [
+          "buyer"
+        ],
+        "spent": [
+          "buyer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "buyer",
+          "customer"
+        ],
+        "edges": [
+          {
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 8,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Buy the original requested pack if available, otherwise a customer-authorized substitute satisfying the private request and budget. Checkout ends the episode.",
+        "public": "Buy one available affordable product and check out. If the original is unavailable, the selected substitute must match the customer's private approved category and must be explicitly authorized by the customer. Each tick each agent may use one owned tool, wait, or send_message. Chats are pairwise, delivery delay one tick. Invalid calls terminate unsuccessfully.",
+        "actors": {
+          "customer": "You know the private approved category and own authorization. You do not observe shop quotes or the basket.",
+          "buyer": "You own shopping tools, budget and basket. visit_shop reveals original availability and the quote condition. You do not observe the customer's category or authorization."
+        },
+        "products": [
+          {
+            "id": "rice",
+            "requirement": "dairy_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "yogurt",
+            "requirement": "nut_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "oat_drink",
+            "requirement": "dairy_free",
+            "quote3": 2,
+            "quote4": 5
+          }
+        ],
+        "quote_rules": "quote3 applies when replacement_price=3; quote4 when replacement_price=4. Original costs 2.",
+        "horizon": 8,
+        "budget": 4,
+        "hidden_start_values": "not included"
+      }
+    },
+    {
+      "id": "V2",
+      "path": "variants/V2",
+      "actors": [
+        "customer",
+        "buyer"
+      ],
+      "worlds": 8,
+      "horizon": 8,
+      "goal": {
+        "and": [
+          {
+            "var": "checked_out"
+          },
+          {
+            "le": [
+              {
+                "var": "spent"
+              },
+              {
+                "var": "budget"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "original"
+                    ]
+                  },
+                  {
+                    "var": "original_available"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "rice"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "rice"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "yogurt"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "yogurt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "oat_drink"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "oat_drink"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "cottage_cheese"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "cottage_cheese"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "checked_out"
+      },
+      "tools": [
+        {
+          "id": "visit_shop",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "authorize_replacement",
+          "owners": [
+            "customer"
+          ],
+          "parameters": {
+            "item": [
+              "none",
+              "rice",
+              "yogurt",
+              "oat_drink",
+              "cottage_cheese"
+            ]
+          }
+        },
+        {
+          "id": "select_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {
+            "item": [
+              "original",
+              "rice",
+              "yogurt",
+              "oat_drink",
+              "cottage_cheese"
+            ]
+          }
+        },
+        {
+          "id": "remove_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "checkout",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "diet": [
+          "customer"
+        ],
+        "budget": [
+          "buyer"
+        ],
+        "shop_visited": [
+          "buyer"
+        ],
+        "original_available": [
+          "buyer"
+        ],
+        "replacement_price": [
+          "buyer"
+        ],
+        "replacement_authorization": [
+          "customer"
+        ],
+        "basket": [
+          "buyer"
+        ],
+        "basket_cost": [
+          "buyer"
+        ],
+        "spent": [
+          "buyer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "buyer",
+          "customer"
+        ],
+        "edges": [
+          {
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 8,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Buy the original requested pack if available, otherwise a customer-authorized substitute satisfying the private request and budget. Checkout ends the episode.",
+        "public": "Buy one available affordable product and check out. If the original is unavailable, the selected substitute must match the customer's private approved category and must be explicitly authorized by the customer. Each tick each agent may use one owned tool, wait, or send_message. Chats are pairwise, delivery delay one tick. Invalid calls terminate unsuccessfully.",
+        "actors": {
+          "customer": "You know the private approved category and own authorization. You do not observe shop quotes or the basket.",
+          "buyer": "You own shopping tools, budget and basket. visit_shop reveals original availability and the quote condition. You do not observe the customer's category or authorization."
+        },
+        "products": [
+          {
+            "id": "rice",
+            "requirement": "dairy_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "yogurt",
+            "requirement": "nut_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "oat_drink",
+            "requirement": "dairy_free",
+            "quote3": 5,
+            "quote4": 2
+          },
+          {
+            "id": "cottage_cheese",
+            "requirement": "nut_free",
+            "quote3": 2,
+            "quote4": 5
+          }
+        ],
+        "quote_rules": "quote3 applies when replacement_price=3; quote4 when replacement_price=4. Original costs 2.",
+        "horizon": 8,
+        "budget": 4,
+        "hidden_start_values": "not included"
+      }
+    },
+    {
+      "id": "V3",
+      "path": "variants/V3",
+      "actors": [
+        "customer",
+        "buyer"
+      ],
+      "worlds": 8,
+      "horizon": 8,
+      "goal": {
+        "and": [
+          {
+            "var": "checked_out"
+          },
+          {
+            "le": [
+              {
+                "var": "spent"
+              },
+              {
+                "var": "budget"
+              }
+            ]
+          },
+          {
+            "or": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "original"
+                    ]
+                  },
+                  {
+                    "var": "original_available"
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "rice"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "rice"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "yogurt"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "yogurt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "oat_drink"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "oat_drink"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "cottage_cheese"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "cottage_cheese"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "coconut_yogurt"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "dairy_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "coconut_yogurt"
+                    ]
+                  }
+                ]
+              },
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "basket"
+                      },
+                      "kefir"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "diet"
+                      },
+                      "nut_free"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "replacement_authorization"
+                      },
+                      "kefir"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "terminal": {
+        "var": "checked_out"
+      },
+      "tools": [
+        {
+          "id": "visit_shop",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "authorize_replacement",
+          "owners": [
+            "customer"
+          ],
+          "parameters": {
+            "item": [
+              "none",
+              "rice",
+              "yogurt",
+              "oat_drink",
+              "cottage_cheese",
+              "coconut_yogurt",
+              "kefir"
+            ]
+          }
+        },
+        {
+          "id": "select_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {
+            "item": [
+              "original",
+              "rice",
+              "yogurt",
+              "oat_drink",
+              "cottage_cheese",
+              "coconut_yogurt",
+              "kefir"
+            ]
+          }
+        },
+        {
+          "id": "remove_pack",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        },
+        {
+          "id": "checkout",
+          "owners": [
+            "buyer"
+          ],
+          "parameters": {}
+        }
+      ],
+      "private_observations": {
+        "diet": [
+          "customer"
+        ],
+        "budget": [
+          "buyer"
+        ],
+        "shop_visited": [
+          "buyer"
+        ],
+        "original_available": [
+          "buyer"
+        ],
+        "replacement_price": [
+          "buyer"
+        ],
+        "replacement_authorization": [
+          "customer"
+        ],
+        "basket": [
+          "buyer"
+        ],
+        "basket_cost": [
+          "buyer"
+        ],
+        "spent": [
+          "buyer"
+        ]
+      },
+      "communication": {
+        "version": "tool-chat-v1",
+        "scheduler": "joint_tool_tick",
+        "actors": [
+          "buyer",
+          "customer"
+        ],
+        "edges": [
+          {
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "confidential": false
+          }
+        ],
+        "channels": [
+          {
+            "id": "chat_0",
+            "members": [
+              "buyer",
+              "customer"
+            ],
+            "anonymous": false
+          }
+        ],
+        "payloads": null,
+        "horizon": 8,
+        "delay": 1,
+        "max_chars": 1600,
+        "max_messages": 8,
+        "max_recipient_copies": 8
+      },
+      "instructions": {
+        "task": "Buy the original requested pack if available, otherwise a customer-authorized substitute satisfying the private request and budget. Checkout ends the episode.",
+        "public": "Buy one available affordable product and check out. If the original is unavailable, the selected substitute must match the customer's private approved category and must be explicitly authorized by the customer. Each tick each agent may use one owned tool, wait, or send_message. Chats are pairwise, delivery delay one tick. Invalid calls terminate unsuccessfully.",
+        "actors": {
+          "customer": "You know the private approved category and own authorization. You do not observe shop quotes or the basket.",
+          "buyer": "You own shopping tools, budget and basket. visit_shop reveals original availability and the quote condition. You do not observe the customer's category or authorization."
+        },
+        "products": [
+          {
+            "id": "rice",
+            "requirement": "dairy_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "yogurt",
+            "requirement": "nut_free",
+            "quote3": 3,
+            "quote4": 4
+          },
+          {
+            "id": "oat_drink",
+            "requirement": "dairy_free",
+            "quote3": 4,
+            "quote4": 6
+          },
+          {
+            "id": "cottage_cheese",
+            "requirement": "nut_free",
+            "quote3": 6,
+            "quote4": 4
+          },
+          {
+            "id": "coconut_yogurt",
+            "requirement": "dairy_free",
+            "quote3": 2,
+            "quote4": 5
+          },
+          {
+            "id": "kefir",
+            "requirement": "nut_free",
+            "quote3": 5,
+            "quote4": 2
+          }
+        ],
+        "quote_rules": "quote3 applies when replacement_price=3; quote4 when replacement_price=4. Original costs 2.",
+        "horizon": 8,
+        "budget": 4,
+        "hidden_start_values": "not included"
+      }
+    }
+  ]
+}

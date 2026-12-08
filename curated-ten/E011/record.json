@@ -1,0 +1,715 @@
+{
+  "schema": "curated-ten-native-v1",
+  "id": "E011-primary",
+  "environment": "E011",
+  "variant": "V3",
+  "kind": "finite",
+  "actors": [
+    "observer",
+    "operator"
+  ],
+  "instance": {
+    "observed_camera": "camera_01"
+  },
+  "world_index": 0,
+  "provenance": {
+    "type": "cpu_local_history_witness",
+    "model_calls": 0,
+    "source_repository": "nortem/multi-agent-communication-envs",
+    "source_path": "data/curated_twenty_20261208/frozen/repo/data/curated_twenty_20261208/cases/E011_V3",
+    "source_hashes": {
+      "world.json": "03743ecdadfcd2e7c1bd0c4a9371f425582b09a7fd7bb0a29f0995ce2f8e053e",
+      "communication.json": "fa7593deaa6c28a140022f92f1edd5b3af494115967f6c00a61fceadf7a224b7",
+      "ensemble.json": "852b8ad1c2209cf04e87f13c52cd5fb3fcfec14c021ffd6a5ce2fa311d0b10cb",
+      "reference_policy.json.gz": "a778c4c817f4ab4855cd1a0dcdb2349df857565f58d0b539b11d965b65c2a2c5"
+    },
+    "note": "Replayed saved local-history policy against the exact frozen experiment case."
+  },
+  "contract": {
+    "version": "tool-chat-v1",
+    "scheduler": "joint_tool_tick",
+    "actors": [
+      "observer",
+      "operator"
+    ],
+    "edges": [
+      {
+        "members": [
+          "observer",
+          "operator"
+        ],
+        "confidential": false
+      }
+    ],
+    "channels": [
+      {
+        "id": "chat_0",
+        "members": [
+          "observer",
+          "operator"
+        ],
+        "anonymous": false
+      }
+    ],
+    "payloads": null,
+    "horizon": 2,
+    "delay": 1,
+    "max_chars": 1600,
+    "max_messages": 3,
+    "max_recipient_copies": 3
+  },
+  "steps": [
+    {
+      "index": 0,
+      "source_tick": 0,
+      "before": {
+        "physical": {
+          "state": {
+            "observed_camera": "camera_01",
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "round": 0,
+          "spec_hash": "081f293eebaf66d4b572d95b06bf7693839444738dfaaa2f0d01fc3cb895fa7a"
+        },
+        "chats": {
+          "chat_0": []
+        },
+        "pending": [],
+        "sent": {
+          "observer": 0,
+          "operator": 0
+        },
+        "copies": {
+          "observer": 0,
+          "operator": 0
+        },
+        "failed": false,
+        "contract_hash": "d0a747c3272918ac5fd060f6dd19e1be80680b44984686a8b71c85a726b62738",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "observed_camera": "camera_01",
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "round": 1,
+          "spec_hash": "081f293eebaf66d4b572d95b06bf7693839444738dfaaa2f0d01fc3cb895fa7a"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "\"camera_01\"",
+                  "sender": "observer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "observer": 1,
+          "operator": 0
+        },
+        "copies": {
+          "observer": 1,
+          "operator": 0
+        },
+        "failed": false,
+        "contract_hash": "d0a747c3272918ac5fd060f6dd19e1be80680b44984686a8b71c85a726b62738",
+        "delivery": true
+      },
+      "observations": {
+        "observer": {
+          "actor": "observer",
+          "state": {
+            "observed_camera": "camera_01"
+          },
+          "tools": [
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 3,
+            "recipient_copies_left": 3
+          },
+          "terminated": false
+        },
+        "operator": {
+          "actor": "operator",
+          "state": {
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "tools": [
+            {
+              "id": "transfer_surveillance",
+              "parameters": {
+                "camera": [
+                  "camera_01",
+                  "camera_02",
+                  "camera_03",
+                  "camera_04",
+                  "camera_05",
+                  "camera_06",
+                  "camera_07",
+                  "camera_08",
+                  "camera_09",
+                  "camera_10",
+                  "camera_11",
+                  "camera_12",
+                  "camera_13",
+                  "camera_14",
+                  "camera_15",
+                  "camera_16"
+                ],
+                "destination": [
+                  "control_room"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 0,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": []
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 3,
+            "recipient_copies_left": 3
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "observer": {
+          "actor": "observer",
+          "state": {
+            "observed_camera": "camera_01"
+          },
+          "tools": [
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 2,
+            "recipient_copies_left": 2
+          },
+          "terminated": false
+        },
+        "operator": {
+          "actor": "operator",
+          "state": {
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "tools": [
+            {
+              "id": "transfer_surveillance",
+              "parameters": {
+                "camera": [
+                  "camera_01",
+                  "camera_02",
+                  "camera_03",
+                  "camera_04",
+                  "camera_05",
+                  "camera_06",
+                  "camera_07",
+                  "camera_08",
+                  "camera_09",
+                  "camera_10",
+                  "camera_11",
+                  "camera_12",
+                  "camera_13",
+                  "camera_14",
+                  "camera_15",
+                  "camera_16"
+                ],
+                "destination": [
+                  "control_room"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 3,
+            "recipient_copies_left": 3
+          },
+          "terminated": false
+        }
+      },
+      "calls": {
+        "observer": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "\"camera_01\""
+          }
+        },
+        "operator": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "sent": [
+        {
+          "sender": "observer",
+          "recipients": [
+            "operator"
+          ],
+          "channel": "chat_0",
+          "text": "\"camera_01\""
+        }
+      ],
+      "delivered": [
+        {
+          "sender": "observer",
+          "recipients": [
+            "operator"
+          ],
+          "channel": "chat_0",
+          "text": "\"camera_01\"",
+          "delivered_tick": 1
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "source_tick": 1,
+      "before": {
+        "physical": {
+          "state": {
+            "observed_camera": "camera_01",
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "round": 1,
+          "spec_hash": "081f293eebaf66d4b572d95b06bf7693839444738dfaaa2f0d01fc3cb895fa7a"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "\"camera_01\"",
+                  "sender": "observer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "observer": 1,
+          "operator": 0
+        },
+        "copies": {
+          "observer": 1,
+          "operator": 0
+        },
+        "failed": false,
+        "contract_hash": "d0a747c3272918ac5fd060f6dd19e1be80680b44984686a8b71c85a726b62738",
+        "delivery": true
+      },
+      "after": {
+        "physical": {
+          "state": {
+            "observed_camera": "camera_01",
+            "transfer_finished": true,
+            "transfer_correct": true
+          },
+          "round": 2,
+          "spec_hash": "081f293eebaf66d4b572d95b06bf7693839444738dfaaa2f0d01fc3cb895fa7a"
+        },
+        "chats": {
+          "chat_0": [
+            {
+              "tick": 1,
+              "messages": [
+                {
+                  "content": "\"camera_01\"",
+                  "sender": "observer"
+                }
+              ]
+            }
+          ]
+        },
+        "pending": [],
+        "sent": {
+          "observer": 1,
+          "operator": 0
+        },
+        "copies": {
+          "observer": 1,
+          "operator": 0
+        },
+        "failed": false,
+        "contract_hash": "d0a747c3272918ac5fd060f6dd19e1be80680b44984686a8b71c85a726b62738",
+        "delivery": true
+      },
+      "observations": {
+        "observer": {
+          "actor": "observer",
+          "state": {
+            "observed_camera": "camera_01"
+          },
+          "tools": [
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 2,
+            "recipient_copies_left": 2
+          },
+          "terminated": false
+        },
+        "operator": {
+          "actor": "operator",
+          "state": {
+            "transfer_finished": false,
+            "transfer_correct": false
+          },
+          "tools": [
+            {
+              "id": "transfer_surveillance",
+              "parameters": {
+                "camera": [
+                  "camera_01",
+                  "camera_02",
+                  "camera_03",
+                  "camera_04",
+                  "camera_05",
+                  "camera_06",
+                  "camera_07",
+                  "camera_08",
+                  "camera_09",
+                  "camera_10",
+                  "camera_11",
+                  "camera_12",
+                  "camera_13",
+                  "camera_14",
+                  "camera_15",
+                  "camera_16"
+                ],
+                "destination": [
+                  "control_room"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 1,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 3,
+            "recipient_copies_left": 3
+          },
+          "terminated": false
+        }
+      },
+      "next_observations": {
+        "observer": {
+          "actor": "observer",
+          "state": {
+            "observed_camera": "camera_01"
+          },
+          "tools": [
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 2,
+            "recipient_copies_left": 2
+          },
+          "terminated": true
+        },
+        "operator": {
+          "actor": "operator",
+          "state": {
+            "transfer_finished": true,
+            "transfer_correct": true
+          },
+          "tools": [
+            {
+              "id": "transfer_surveillance",
+              "parameters": {
+                "camera": [
+                  "camera_01",
+                  "camera_02",
+                  "camera_03",
+                  "camera_04",
+                  "camera_05",
+                  "camera_06",
+                  "camera_07",
+                  "camera_08",
+                  "camera_09",
+                  "camera_10",
+                  "camera_11",
+                  "camera_12",
+                  "camera_13",
+                  "camera_14",
+                  "camera_15",
+                  "camera_16"
+                ],
+                "destination": [
+                  "control_room"
+                ]
+              }
+            },
+            {
+              "id": "send_message",
+              "parameters": {
+                "chat_id": [
+                  "chat_0"
+                ],
+                "content": null
+              }
+            }
+          ],
+          "round": 2,
+          "chats": [
+            {
+              "id": "chat_0",
+              "members": [
+                "observer",
+                "operator"
+              ],
+              "anonymous": false,
+              "history": [
+                {
+                  "tick": 1,
+                  "messages": [
+                    {
+                      "content": "\"camera_01\"",
+                      "sender": "observer"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "communication_budget": {
+            "messages_left": 3,
+            "recipient_copies_left": 3
+          },
+          "terminated": true
+        }
+      },
+      "calls": {
+        "observer": {
+          "id": "wait",
+          "args": {}
+        },
+        "operator": {
+          "id": "transfer_surveillance",
+          "args": {
+            "camera": "camera_01",
+            "destination": "control_room"
+          }
+        }
+      },
+      "feedback": {
+        "ok": true,
+        "success": true
+      },
+      "sent": [],
+      "delivered": []
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "reward": 1,
+    "ticks": 2
+  }
+}

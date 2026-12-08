@@ -159,3 +159,5 @@ p { max-width: 80ch; margin: .55rem 0 0; }
   .download-links { display: grid; gap: .3rem; }
   .load-error { align-items: flex-start; flex-direction: column; }
 }
+
+.demo-gif{display:block;width:min(100%,360px);height:auto;margin-top:12px;border-radius:14px;border:1px solid #dfe7e2}
