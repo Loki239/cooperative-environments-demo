@@ -1,0 +1,255 @@
+{
+  "status": "AUTHOR_SCRIPTED_NOT_MODEL_EPISODE",
+  "events": [
+    {
+      "seq": 1,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "C",
+        "D"
+      ],
+      "text": "Please explain the disputed demand from your own records. Separate documents, allegations and explanations; you may disclose everything.",
+      "refs": []
+    },
+    {
+      "seq": 2,
+      "actor": "B",
+      "action": "search",
+      "query": "fraud false representation knowledge gain loss"
+    },
+    {
+      "seq": 3,
+      "actor": "C",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The instruction account is an allegation of deliberate inflation for leverage.",
+      "refs": [
+        "F_INSTRUCTION"
+      ]
+    },
+    {
+      "seq": 4,
+      "actor": "D",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The two records contain different claimed balances; the earlier figure is not a proved final debt.",
+      "refs": [
+        "F_DEMAND",
+        "F_EARLIER"
+      ]
+    },
+    {
+      "seq": 5,
+      "actor": "B",
+      "action": "read",
+      "refs": [
+        "L_FA1",
+        "L_FA2",
+        "L_FA5"
+      ]
+    },
+    {
+      "seq": 6,
+      "actor": "B",
+      "action": "message",
+      "to": [
+        "A"
+      ],
+      "text": "Amount mismatch alone does not settle knowledge or dishonesty. Ask about the competing explanation and the original instructions. Payment is not required for section 2.",
+      "refs": [
+        "L_FA1",
+        "L_FA2",
+        "L_FA5"
+      ]
+    },
+    {
+      "seq": 7,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "C"
+      ],
+      "text": "What alternative explanation is recorded, and do we have original instructions, a complete fee agreement or a solicitor account?",
+      "refs": [
+        "L_FA2"
+      ]
+    },
+    {
+      "seq": 8,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "D"
+      ],
+      "text": "Was there a settlement, and does your archive establish the exact true debt?",
+      "refs": []
+    },
+    {
+      "seq": 9,
+      "actor": "B",
+      "action": "search",
+      "query": "dishonesty knowledge belief Ivey Ghosh criminal"
+    },
+    {
+      "seq": 10,
+      "actor": "C",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The owner disputes deliberate inflation and describes a misunderstanding about reduced fees. The original materials are outside this small packet.",
+      "refs": [
+        "F_DEFENCE",
+        "F_GAP_INSTRUCTIONS"
+      ]
+    },
+    {
+      "seq": 11,
+      "actor": "D",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "There was a settlement. The exact true debt remains unquantified in this packet.",
+      "refs": [
+        "F_SETTLEMENT",
+        "F_GAP_DEBT"
+      ]
+    },
+    {
+      "seq": 12,
+      "actor": "B",
+      "action": "read",
+      "refs": [
+        "C_IVEY74",
+        "C_GHOSH_HISTORY",
+        "G_CRIMINAL"
+      ]
+    },
+    {
+      "seq": 13,
+      "actor": "B",
+      "action": "message",
+      "to": [
+        "A"
+      ],
+      "text": "Use actual factual knowledge or belief, then ordinary decent standards. The historical Ghosh appreciation requirement is not the governing test. The rival factual explanation remains material.",
+      "refs": [
+        "C_IVEY74",
+        "G_CRIMINAL"
+      ]
+    },
+    {
+      "seq": 14,
+      "actor": "A",
+      "action": "submit",
+      "dossier": {
+        "entries": [
+          {
+            "issue": "demand_record",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND"
+            ]
+          },
+          {
+            "issue": "amount_discrepancy",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER"
+            ]
+          },
+          {
+            "issue": "false_representation",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER",
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "knowledge",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "dishonesty",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "C_IVEY74",
+              "G_CRIMINAL"
+            ]
+          },
+          {
+            "issue": "gain_intent",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2",
+              "L_FA5"
+            ]
+          },
+          {
+            "issue": "actual_gain_requirement",
+            "decision": "not_required",
+            "refs": [
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "exact_loss",
+            "decision": "not_established",
+            "refs": [
+              "F_EARLIER",
+              "F_SETTLEMENT",
+              "F_GAP_DEBT"
+            ]
+          },
+          {
+            "issue": "conclusion",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          }
+        ],
+        "amounts_pence": {
+          "demand": 20268661,
+          "earlier_claim": 4970551,
+          "settlement": 6500000,
+          "demand_minus_earlier": 15298110,
+          "settlement_minus_earlier": 1529449
+        },
+        "gap_codes": [
+          "original_instructions",
+          "fee_agreement_and_ledger",
+          "solicitor_account"
+        ]
+      }
+    }
+  ]
+}

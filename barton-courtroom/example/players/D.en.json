@@ -1,0 +1,42 @@
+{
+  "role": "Trust-records witness",
+  "initial_knowledge": "A private archive containing the late demand, an earlier balance, the settlement and the archive coverage note.",
+  "task": "Report document amounts and dates accurately. Distinguish an earlier claimed balance from the true debt and an arithmetic difference from legal loss.",
+  "agent": "D",
+  "common_reward": true,
+  "public_packet": "public.en.json",
+  "private_records": [
+    {
+      "id": "F_DEMAND",
+      "owner": "D",
+      "title": "Demand record",
+      "kind": "reported_document_fact",
+      "text": "Solicitors acting for the owner sent the trust a demand for GBP 202686.61 in unpaid fees on 31 August 2012, supported by an invoice for that amount.",
+      "amount_pence": 20268661
+    },
+    {
+      "id": "F_EARLIER",
+      "owner": "D",
+      "title": "Earlier account figure",
+      "kind": "reported_document_fact",
+      "text": "About two months before the later demand, the owner had claimed GBP 49705.51 as unpaid fees at the resident death. This is an earlier claimed balance, not a proved final true debt.",
+      "amount_pence": 4970551
+    },
+    {
+      "id": "F_SETTLEMENT",
+      "owner": "D",
+      "title": "Settlement record",
+      "kind": "reported_document_fact",
+      "text": "The trust settled for GBP 65000. The source describes this as somewhat more than the true fees owed but does not state the exact true debt.",
+      "amount_pence": 6500000
+    },
+    {
+      "id": "F_GAP_DEBT",
+      "owner": "D",
+      "title": "Trust packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This packet supplies no exact adjudicated true debt and no complete history of accruals, reductions or payments. The arithmetic difference from an earlier claim must not be labelled proved loss."
+    }
+  ],
+  "outside_packet": "The other roles private files, evaluator files, walkthrough and raw target judgment must not enter this agent context. All records in this file are known initially and can be cited immediately; no question unlocks them."
+}

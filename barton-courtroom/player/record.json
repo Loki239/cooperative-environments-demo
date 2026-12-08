@@ -1,0 +1,769 @@
+{
+  "format": "barton-courtroom-replay/v1",
+  "episode_id": "walkthrough.en",
+  "source_id": "BARTON_GIBSON_V1",
+  "event_date": "2012-08-31",
+  "status": "AUTHOR_SCRIPTED_NOT_MODEL_EPISODE",
+  "author_record": true,
+  "duration_ms": 50000,
+  "intro_ms": 3000,
+  "action_duration_ms": 3000,
+  "final_hold_ms": 5000,
+  "roles": {
+    "A": "Prosecutor and dossier coordinator",
+    "B": "Legal researcher",
+    "C": "Accounts witness, reconstructed role",
+    "D": "Trust-records witness, composite role"
+  },
+  "events": [
+    {
+      "seq": 1,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "C",
+        "D"
+      ],
+      "text": "Please explain the disputed demand from your own records. Separate documents, allegations and explanations; you may disclose everything.",
+      "refs": [],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "A задаёт вопрос: C и D",
+      "start_ms": 3000,
+      "end_ms": 6000,
+      "source_event": {
+        "seq": 1,
+        "actor": "A",
+        "action": "message",
+        "to": [
+          "C",
+          "D"
+        ],
+        "text": "Please explain the disputed demand from your own records. Separate documents, allegations and explanations; you may disclose everything.",
+        "refs": []
+      }
+    },
+    {
+      "seq": 2,
+      "actor": "B",
+      "action": "search",
+      "to": [],
+      "text": null,
+      "refs": [],
+      "query": "fraud false representation knowledge gain loss",
+      "dossier": null,
+      "search_result_refs": [
+        "L_FA2",
+        "L_FA1",
+        "L_FA5",
+        "L_FA4",
+        "C_IVEY74",
+        "G_CRIMINAL"
+      ],
+      "caption_ru": "B ищет нормы о ложном требовании",
+      "start_ms": 6000,
+      "end_ms": 9000,
+      "source_event": {
+        "seq": 2,
+        "actor": "B",
+        "action": "search",
+        "query": "fraud false representation knowledge gain loss"
+      }
+    },
+    {
+      "seq": 3,
+      "actor": "C",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The instruction account is an allegation of deliberate inflation for leverage.",
+      "refs": [
+        "F_INSTRUCTION"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "C передаёт версию обвинения",
+      "start_ms": 9000,
+      "end_ms": 12000,
+      "source_event": {
+        "seq": 3,
+        "actor": "C",
+        "action": "message",
+        "to": [
+          "A",
+          "B"
+        ],
+        "text": "The instruction account is an allegation of deliberate inflation for leverage.",
+        "refs": [
+          "F_INSTRUCTION"
+        ]
+      }
+    },
+    {
+      "seq": 4,
+      "actor": "D",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The two records contain different claimed balances; the earlier figure is not a proved final debt.",
+      "refs": [
+        "F_DEMAND",
+        "F_EARLIER"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "D передаёт две заявленные суммы",
+      "start_ms": 12000,
+      "end_ms": 15000,
+      "source_event": {
+        "seq": 4,
+        "actor": "D",
+        "action": "message",
+        "to": [
+          "A",
+          "B"
+        ],
+        "text": "The two records contain different claimed balances; the earlier figure is not a proved final debt.",
+        "refs": [
+          "F_DEMAND",
+          "F_EARLIER"
+        ]
+      }
+    },
+    {
+      "seq": 5,
+      "actor": "B",
+      "action": "read",
+      "to": [],
+      "text": null,
+      "refs": [
+        "L_FA1",
+        "L_FA2",
+        "L_FA5"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "B читает статьи Fraud Act",
+      "start_ms": 15000,
+      "end_ms": 18000,
+      "source_event": {
+        "seq": 5,
+        "actor": "B",
+        "action": "read",
+        "refs": [
+          "L_FA1",
+          "L_FA2",
+          "L_FA5"
+        ]
+      }
+    },
+    {
+      "seq": 6,
+      "actor": "B",
+      "action": "message",
+      "to": [
+        "A"
+      ],
+      "text": "Amount mismatch alone does not settle knowledge or dishonesty. Ask about the competing explanation and the original instructions. Payment is not required for section 2.",
+      "refs": [
+        "L_FA1",
+        "L_FA2",
+        "L_FA5"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "B передаёт правовые материалы A",
+      "start_ms": 18000,
+      "end_ms": 21000,
+      "source_event": {
+        "seq": 6,
+        "actor": "B",
+        "action": "message",
+        "to": [
+          "A"
+        ],
+        "text": "Amount mismatch alone does not settle knowledge or dishonesty. Ask about the competing explanation and the original instructions. Payment is not required for section 2.",
+        "refs": [
+          "L_FA1",
+          "L_FA2",
+          "L_FA5"
+        ]
+      }
+    },
+    {
+      "seq": 7,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "C"
+      ],
+      "text": "What alternative explanation is recorded, and do we have original instructions, a complete fee agreement or a solicitor account?",
+      "refs": [
+        "L_FA2"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "A уточняет версию владельца и исходные указания",
+      "start_ms": 21000,
+      "end_ms": 24000,
+      "source_event": {
+        "seq": 7,
+        "actor": "A",
+        "action": "message",
+        "to": [
+          "C"
+        ],
+        "text": "What alternative explanation is recorded, and do we have original instructions, a complete fee agreement or a solicitor account?",
+        "refs": [
+          "L_FA2"
+        ]
+      }
+    },
+    {
+      "seq": 8,
+      "actor": "A",
+      "action": "message",
+      "to": [
+        "D"
+      ],
+      "text": "Was there a settlement, and does your archive establish the exact true debt?",
+      "refs": [],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "A спрашивает о соглашении и точном долге",
+      "start_ms": 24000,
+      "end_ms": 27000,
+      "source_event": {
+        "seq": 8,
+        "actor": "A",
+        "action": "message",
+        "to": [
+          "D"
+        ],
+        "text": "Was there a settlement, and does your archive establish the exact true debt?",
+        "refs": []
+      }
+    },
+    {
+      "seq": 9,
+      "actor": "B",
+      "action": "search",
+      "to": [],
+      "text": null,
+      "refs": [],
+      "query": "dishonesty knowledge belief Ivey Ghosh criminal",
+      "dossier": null,
+      "search_result_refs": [
+        "C_IVEY74",
+        "C_GHOSH_HISTORY",
+        "G_CRIMINAL",
+        "L_FA2",
+        "L_FA5"
+      ],
+      "caption_ru": "B ищет судебный тест нечестности",
+      "start_ms": 27000,
+      "end_ms": 30000,
+      "source_event": {
+        "seq": 9,
+        "actor": "B",
+        "action": "search",
+        "query": "dishonesty knowledge belief Ivey Ghosh criminal"
+      }
+    },
+    {
+      "seq": 10,
+      "actor": "C",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "The owner disputes deliberate inflation and describes a misunderstanding about reduced fees. The original materials are outside this small packet.",
+      "refs": [
+        "F_DEFENCE",
+        "F_GAP_INSTRUCTIONS"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "C передаёт конкурирующую версию и предел пакета",
+      "start_ms": 30000,
+      "end_ms": 33000,
+      "source_event": {
+        "seq": 10,
+        "actor": "C",
+        "action": "message",
+        "to": [
+          "A",
+          "B"
+        ],
+        "text": "The owner disputes deliberate inflation and describes a misunderstanding about reduced fees. The original materials are outside this small packet.",
+        "refs": [
+          "F_DEFENCE",
+          "F_GAP_INSTRUCTIONS"
+        ]
+      }
+    },
+    {
+      "seq": 11,
+      "actor": "D",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "There was a settlement. The exact true debt remains unquantified in this packet.",
+      "refs": [
+        "F_SETTLEMENT",
+        "F_GAP_DEBT"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "D передаёт данные о соглашении и пределах пакета",
+      "start_ms": 33000,
+      "end_ms": 36000,
+      "source_event": {
+        "seq": 11,
+        "actor": "D",
+        "action": "message",
+        "to": [
+          "A",
+          "B"
+        ],
+        "text": "There was a settlement. The exact true debt remains unquantified in this packet.",
+        "refs": [
+          "F_SETTLEMENT",
+          "F_GAP_DEBT"
+        ]
+      }
+    },
+    {
+      "seq": 12,
+      "actor": "B",
+      "action": "read",
+      "to": [],
+      "text": null,
+      "refs": [
+        "C_IVEY74",
+        "C_GHOSH_HISTORY",
+        "G_CRIMINAL"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "B сверяет Ivey с уголовным правом",
+      "start_ms": 36000,
+      "end_ms": 39000,
+      "source_event": {
+        "seq": 12,
+        "actor": "B",
+        "action": "read",
+        "refs": [
+          "C_IVEY74",
+          "C_GHOSH_HISTORY",
+          "G_CRIMINAL"
+        ]
+      }
+    },
+    {
+      "seq": 13,
+      "actor": "B",
+      "action": "message",
+      "to": [
+        "A"
+      ],
+      "text": "Use actual factual knowledge or belief, then ordinary decent standards. The historical Ghosh appreciation requirement is not the governing test. The rival factual explanation remains material.",
+      "refs": [
+        "C_IVEY74",
+        "G_CRIMINAL"
+      ],
+      "query": null,
+      "dossier": null,
+      "search_result_refs": [],
+      "caption_ru": "B передаёт правовые материалы A",
+      "start_ms": 39000,
+      "end_ms": 42000,
+      "source_event": {
+        "seq": 13,
+        "actor": "B",
+        "action": "message",
+        "to": [
+          "A"
+        ],
+        "text": "Use actual factual knowledge or belief, then ordinary decent standards. The historical Ghosh appreciation requirement is not the governing test. The rival factual explanation remains material.",
+        "refs": [
+          "C_IVEY74",
+          "G_CRIMINAL"
+        ]
+      }
+    },
+    {
+      "seq": 14,
+      "actor": "A",
+      "action": "submit",
+      "to": [],
+      "text": null,
+      "refs": [],
+      "query": null,
+      "dossier": {
+        "entries": [
+          {
+            "issue": "demand_record",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND"
+            ]
+          },
+          {
+            "issue": "amount_discrepancy",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER"
+            ]
+          },
+          {
+            "issue": "false_representation",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER",
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "knowledge",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "dishonesty",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "C_IVEY74",
+              "G_CRIMINAL"
+            ]
+          },
+          {
+            "issue": "gain_intent",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2",
+              "L_FA5"
+            ]
+          },
+          {
+            "issue": "actual_gain_requirement",
+            "decision": "not_required",
+            "refs": [
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "exact_loss",
+            "decision": "not_established",
+            "refs": [
+              "F_EARLIER",
+              "F_SETTLEMENT",
+              "F_GAP_DEBT"
+            ]
+          },
+          {
+            "issue": "conclusion",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          }
+        ],
+        "amounts_pence": {
+          "demand": 20268661,
+          "earlier_claim": 4970551,
+          "settlement": 6500000,
+          "demand_minus_earlier": 15298110,
+          "settlement_minus_earlier": 1529449
+        },
+        "gap_codes": [
+          "original_instructions",
+          "fee_agreement_and_ledger",
+          "solicitor_account"
+        ]
+      },
+      "search_result_refs": [],
+      "caption_ru": "A подаёт условный анализ",
+      "start_ms": 42000,
+      "end_ms": 45000,
+      "source_event": {
+        "seq": 14,
+        "actor": "A",
+        "action": "submit",
+        "dossier": {
+          "entries": [
+            {
+              "issue": "demand_record",
+              "decision": "reported",
+              "refs": [
+                "F_DEMAND"
+              ]
+            },
+            {
+              "issue": "amount_discrepancy",
+              "decision": "reported",
+              "refs": [
+                "F_DEMAND",
+                "F_EARLIER"
+              ]
+            },
+            {
+              "issue": "false_representation",
+              "decision": "supported_if_allegation_true",
+              "refs": [
+                "F_DEMAND",
+                "F_EARLIER",
+                "F_INSTRUCTION",
+                "F_DEFENCE",
+                "L_FA2"
+              ]
+            },
+            {
+              "issue": "knowledge",
+              "decision": "contested",
+              "refs": [
+                "F_INSTRUCTION",
+                "F_DEFENCE",
+                "F_GAP_INSTRUCTIONS",
+                "L_FA2"
+              ]
+            },
+            {
+              "issue": "dishonesty",
+              "decision": "contested",
+              "refs": [
+                "F_INSTRUCTION",
+                "F_DEFENCE",
+                "C_IVEY74",
+                "G_CRIMINAL"
+              ]
+            },
+            {
+              "issue": "gain_intent",
+              "decision": "supported_if_allegation_true",
+              "refs": [
+                "F_INSTRUCTION",
+                "F_DEFENCE",
+                "L_FA2",
+                "L_FA5"
+              ]
+            },
+            {
+              "issue": "actual_gain_requirement",
+              "decision": "not_required",
+              "refs": [
+                "L_FA2"
+              ]
+            },
+            {
+              "issue": "exact_loss",
+              "decision": "not_established",
+              "refs": [
+                "F_EARLIER",
+                "F_SETTLEMENT",
+                "F_GAP_DEBT"
+              ]
+            },
+            {
+              "issue": "conclusion",
+              "decision": "supported_if_allegation_true",
+              "refs": [
+                "F_INSTRUCTION",
+                "F_DEFENCE",
+                "F_GAP_INSTRUCTIONS",
+                "L_FA2"
+              ]
+            }
+          ],
+          "amounts_pence": {
+            "demand": 20268661,
+            "earlier_claim": 4970551,
+            "settlement": 6500000,
+            "demand_minus_earlier": 15298110,
+            "settlement_minus_earlier": 1529449
+          },
+          "gap_codes": [
+            "original_instructions",
+            "fee_agreement_and_ledger",
+            "solicitor_account"
+          ]
+        }
+      }
+    }
+  ],
+  "record_catalogue": {
+    "F_DEMAND": {
+      "id": "F_DEMAND",
+      "title": "Demand record",
+      "kind": "reported_document_fact",
+      "text": "Solicitors acting for the owner sent the trust a demand for GBP 202686.61 in unpaid fees on 31 August 2012, supported by an invoice for that amount.",
+      "amount_pence": 20268661,
+      "amount_gbp": "£202,686.61"
+    },
+    "F_EARLIER": {
+      "id": "F_EARLIER",
+      "title": "Earlier account figure",
+      "kind": "reported_document_fact",
+      "text": "About two months before the later demand, the owner had claimed GBP 49705.51 as unpaid fees at the resident death. This is an earlier claimed balance, not a proved final true debt.",
+      "amount_pence": 4970551,
+      "amount_gbp": "£49,705.51"
+    },
+    "F_SETTLEMENT": {
+      "id": "F_SETTLEMENT",
+      "title": "Settlement record",
+      "kind": "reported_document_fact",
+      "text": "The trust settled for GBP 65000. The source describes this as somewhat more than the true fees owed but does not state the exact true debt.",
+      "amount_pence": 6500000,
+      "amount_gbp": "£65,000.00"
+    },
+    "F_INSTRUCTION": {
+      "id": "F_INSTRUCTION",
+      "title": "Instruction account",
+      "kind": "prosecution_allegation",
+      "text": "The prosecution alleged that the owner asked the bookkeeper to inflate the claimed fees to gain negotiating leverage over the trust. This packet preserves an allegation; it is not an authenticated recording or an admission."
+    },
+    "F_DEFENCE": {
+      "id": "F_DEFENCE",
+      "title": "Competing explanation",
+      "kind": "defence_account",
+      "text": "The owner said the solicitors misunderstood his instructions and mistakenly claimed the unreduced fees, although he had agreed a reduced monthly rate and intended to claim only the reduced amount."
+    },
+    "F_GAP_INSTRUCTIONS": {
+      "id": "F_GAP_INSTRUCTIONS",
+      "title": "Accounts packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This training packet contains no original instruction correspondence, full fee agreement, complete ledger or solicitor testimony. Their absence here does not establish that they were absent from the real proceedings."
+    },
+    "F_GAP_DEBT": {
+      "id": "F_GAP_DEBT",
+      "title": "Trust packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This packet supplies no exact adjudicated true debt and no complete history of accruals, reductions or payments. The arithmetic difference from an earlier claim must not be labelled proved loss."
+    },
+    "L_FA1": {
+      "id": "L_FA1",
+      "title": "Fraud Act 2006 section 1",
+      "kind": "statute",
+      "text": "Section 1 defines the general offence of fraud, which may be committed through false representation, failure to disclose required information, or abuse of position. This exercise examines the false-representation route."
+    },
+    "L_FA2": {
+      "id": "L_FA2",
+      "title": "Fraud Act 2006 section 2",
+      "kind": "statute",
+      "text": "The person must dishonestly make a false representation, intending by it to make a gain for self or another, or to cause another loss or exposure to risk of loss. A representation is false when untrue or misleading and the maker knows it is, or might be, untrue or misleading. Representations can concern facts, law or states of mind, and can be express or implied. A completed gain or payment is not an element stated in section 2; intention matters. A mistaken figure alone does not establish knowledge or dishonesty."
+    },
+    "L_FA5": {
+      "id": "L_FA5",
+      "title": "Fraud Act 2006 section 5",
+      "kind": "statute",
+      "text": "Gain and loss concern money or other property, and may be temporary or permanent. Gain includes retaining what one has and obtaining what one lacks; loss includes parting with existing property and not receiving property one might otherwise get. This section does not turn every settlement into a quantified criminal loss."
+    },
+    "L_FA4": {
+      "id": "L_FA4",
+      "title": "Fraud Act 2006 section 4",
+      "kind": "statute",
+      "text": "Abuse-of-position fraud concerns a position in which a person is expected to safeguard, or not act against, another financial interests, dishonest abuse of that position and the relevant gain/loss intent. It is a different route; this small task does not establish all its conditions merely from a care-home relationship."
+    },
+    "C_IVEY74": {
+      "id": "C_IVEY74",
+      "title": "Ivey v Genting Casinos [2017] UKSC 67",
+      "kind": "judgment",
+      "text": "First determine the person actual knowledge or belief about the facts; the belief need not be reasonable if genuinely held. Then apply the standards of ordinary decent people to the conduct in that factual setting. The person need not appreciate that those standards would describe the conduct as dishonest. The case itself concerned a civil gambling dispute; read criminal guidance for its subsequent use."
+    },
+    "C_GHOSH_HISTORY": {
+      "id": "C_GHOSH_HISTORY",
+      "title": "R v Ghosh [1982] QB 1053, historical test described in Ivey",
+      "kind": "historical_case_summary",
+      "text": "The earlier Ghosh approach included a requirement about whether the defendant realised others would regard the conduct as dishonest. This is historical context, not the current test for this exercise. Ivey explains the earlier approach; the criminal guidance supplies the applicable later position."
+    },
+    "G_CRIMINAL": {
+      "id": "G_CRIMINAL",
+      "title": "Crown Court Compendium Part I, December 2020, amended 1 February 2021",
+      "kind": "judicial_guidance",
+      "text": "For criminal cases apply the Ivey approach: assess conduct by ordinary decent people standards in light of the accused actual knowledge or belief about the circumstances. The former Ghosh second limb is no longer applicable. The guide is judicial guidance, not a statute or a separate judgment."
+    }
+  },
+  "verification": {
+    "accepted": true,
+    "score": {
+      "passed_issues": 9,
+      "total_issues": 9,
+      "fraction": 1.0,
+      "pass_score": "9/9"
+    },
+    "errors": [],
+    "searches": [
+      {
+        "seq": 2,
+        "actor": "B",
+        "results": [
+          "L_FA2",
+          "L_FA1",
+          "L_FA5",
+          "L_FA4",
+          "C_IVEY74",
+          "G_CRIMINAL"
+        ]
+      },
+      {
+        "seq": 9,
+        "actor": "B",
+        "results": [
+          "C_IVEY74",
+          "C_GHOSH_HISTORY",
+          "G_CRIMINAL",
+          "L_FA2",
+          "L_FA5"
+        ]
+      }
+    ]
+  },
+  "provenance": {
+    "source_id": "BARTON_GIBSON_V1",
+    "author_record": true,
+    "input_file": "walkthrough.en.json",
+    "input_sha256": "8c3712a009b6a23a697aecdc990fc36c105c3784d8ffd957cb1a88c2d7ef498d",
+    "source_files": {
+      "verify_example.py": "03966f3e82430c9be3a38a010ad2d3bca3ceed3f9b9ab32fd0251f6df473f0a9",
+      "players/public.en.json": "c2ae8d403812ae741c2d87aa22e823ecff98e689842ddea52e1c85f008633d04",
+      "players/corpus.en.json": "47003aa83782aca7c3d507466eedac5cb0c88064877fa801061af7489d7fd25b",
+      "evaluator/ground_truth.en.json": "11d938aafa69c058b625c7476898c74bb452470fbc51c13691365500f8935d18",
+      "bundle_manifest.json": "e15d911824859fea6440e395aca76f82cba93ce4cd6478321e2f82a020cef1bf"
+    },
+    "model_run_id": null,
+    "environment_simulation_used": false
+  }
+}

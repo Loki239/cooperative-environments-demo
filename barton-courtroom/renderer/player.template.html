@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Barton/Gibson · courtroom replay</title>
+  <link rel="stylesheet" href="player.css">
+  <script src="player.js" defer></script>
+  <script id="episode-json" type="application/json">@@EPISODE_JSON@@</script>
+</head>
+<body>
+  <main>
+    <section class="controls interactive-only" aria-label="Элементы управления повтором">
+      <button id="play-button" type="button">Старт</button>
+      <input id="timeline" type="range" min="0" max="1000" value="0" aria-label="Позиция повтора">
+      <output id="time-label">0.0 с</output>
+    </section>
+    <div class="stage-frame" aria-label="Courtroom episode replay">
+      <div id="stage-root"></div>
+    </div>
+    <details class="details interactive-only">
+      <summary>Сообщения, ссылки и происхождение данных</summary>
+      <div id="details-content"></div>
+    </details>
+  </main>
+</body>
+</html>

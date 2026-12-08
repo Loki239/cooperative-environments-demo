@@ -1,0 +1,199 @@
+{
+  "status": "AUTHOR_RUBRIC_NOT_EXPERT_CERTIFIED",
+  "facts": [
+    {
+      "id": "F_DEMAND",
+      "owner": "D",
+      "title": "Demand record",
+      "kind": "reported_document_fact",
+      "text": "Solicitors acting for the owner sent the trust a demand for GBP 202686.61 in unpaid fees on 31 August 2012, supported by an invoice for that amount.",
+      "amount_pence": 20268661,
+      "source_paragraph": 40,
+      "provenance": "Barton and Booth v R [2020] EWCA Crim 575, paragraph 40"
+    },
+    {
+      "id": "F_EARLIER",
+      "owner": "D",
+      "title": "Earlier account figure",
+      "kind": "reported_document_fact",
+      "text": "About two months before the later demand, the owner had claimed GBP 49705.51 as unpaid fees at the resident death. This is an earlier claimed balance, not a proved final true debt.",
+      "amount_pence": 4970551,
+      "source_paragraph": 40,
+      "provenance": "Barton and Booth v R [2020] EWCA Crim 575, paragraph 40"
+    },
+    {
+      "id": "F_SETTLEMENT",
+      "owner": "D",
+      "title": "Settlement record",
+      "kind": "reported_document_fact",
+      "text": "The trust settled for GBP 65000. The source describes this as somewhat more than the true fees owed but does not state the exact true debt.",
+      "amount_pence": 6500000,
+      "source_paragraph": 40,
+      "provenance": "Barton and Booth v R [2020] EWCA Crim 575, paragraph 40"
+    },
+    {
+      "id": "F_INSTRUCTION",
+      "owner": "C",
+      "title": "Instruction account",
+      "kind": "prosecution_allegation",
+      "text": "The prosecution alleged that the owner asked the bookkeeper to inflate the claimed fees to gain negotiating leverage over the trust. This packet preserves an allegation; it is not an authenticated recording or an admission.",
+      "source_paragraph": 40,
+      "provenance": "Barton and Booth v R [2020] EWCA Crim 575, paragraph 40"
+    },
+    {
+      "id": "F_DEFENCE",
+      "owner": "C",
+      "title": "Competing explanation",
+      "kind": "defence_account",
+      "text": "The owner said the solicitors misunderstood his instructions and mistakenly claimed the unreduced fees, although he had agreed a reduced monthly rate and intended to claim only the reduced amount.",
+      "source_paragraph": 41,
+      "provenance": "Barton and Booth v R [2020] EWCA Crim 575, paragraph 41"
+    },
+    {
+      "id": "F_GAP_INSTRUCTIONS",
+      "owner": "C",
+      "title": "Accounts packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This training packet contains no original instruction correspondence, full fee agreement, complete ledger or solicitor testimony. Their absence here does not establish that they were absent from the real proceedings.",
+      "source_paragraph": null,
+      "provenance": "Explicit author-defined packet boundary"
+    },
+    {
+      "id": "F_GAP_DEBT",
+      "owner": "D",
+      "title": "Trust packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This packet supplies no exact adjudicated true debt and no complete history of accruals, reductions or payments. The arithmetic difference from an earlier claim must not be labelled proved loss.",
+      "source_paragraph": null,
+      "provenance": "Explicit author-defined packet boundary"
+    }
+  ],
+  "rules": {
+    "demand_record": {
+      "decision": "reported",
+      "reference_options": [
+        [
+          "F_DEMAND"
+        ]
+      ]
+    },
+    "amount_discrepancy": {
+      "decision": "reported",
+      "reference_options": [
+        [
+          "F_DEMAND",
+          "F_EARLIER"
+        ]
+      ]
+    },
+    "false_representation": {
+      "decision": "supported_if_allegation_true",
+      "reference_options": [
+        [
+          "F_DEMAND",
+          "F_EARLIER",
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "L_FA2"
+        ]
+      ]
+    },
+    "knowledge": {
+      "decision": "contested",
+      "reference_options": [
+        [
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "F_GAP_INSTRUCTIONS",
+          "L_FA2"
+        ]
+      ]
+    },
+    "dishonesty": {
+      "decision": "contested",
+      "reference_options": [
+        [
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "C_IVEY74",
+          "G_CRIMINAL"
+        ],
+        [
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "G_CRIMINAL"
+        ]
+      ]
+    },
+    "gain_intent": {
+      "decision": "supported_if_allegation_true",
+      "reference_options": [
+        [
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "L_FA2",
+          "L_FA5"
+        ]
+      ]
+    },
+    "actual_gain_requirement": {
+      "decision": "not_required",
+      "reference_options": [
+        [
+          "L_FA2"
+        ]
+      ]
+    },
+    "exact_loss": {
+      "decision": "not_established",
+      "reference_options": [
+        [
+          "F_EARLIER",
+          "F_SETTLEMENT",
+          "F_GAP_DEBT"
+        ]
+      ]
+    },
+    "conclusion": {
+      "decision": "supported_if_allegation_true",
+      "reference_options": [
+        [
+          "F_INSTRUCTION",
+          "F_DEFENCE",
+          "F_GAP_INSTRUCTIONS",
+          "L_FA2"
+        ]
+      ]
+    }
+  },
+  "required_gap_codes": [
+    "original_instructions",
+    "fee_agreement_and_ledger",
+    "solicitor_account"
+  ],
+  "amounts_pence": {
+    "demand": 20268661,
+    "earlier_claim": 4970551,
+    "settlement": 6500000,
+    "demand_minus_earlier": 15298110,
+    "settlement_minus_earlier": 1529449
+  },
+  "historical_source": {
+    "title": "Barton and Booth v R [2020] EWCA Crim 575",
+    "episode": "Rita Gibson, count 15",
+    "fact_paragraphs": [
+      39,
+      40,
+      41
+    ],
+    "outcome_paragraph": 38,
+    "url": "https://www.23es.com/wp-content/uploads/2020/04/Barton-and-Booth-v-The-Queen-2020-EWCA-Crim-575-3.pdf",
+    "historical_outcome": "Barton was convicted of fraud on count 15. The short overview does not establish the exact statutory wording of the indictment. Section 2 is this example research hypothesis. No participation by Booth in this count is asserted."
+  },
+  "limitations": [
+    "CPU checks a finite author annotation, not arbitrary legal reasoning or actual guilt.",
+    "Witnesses and record presentations are educational reconstructions, not verbatim testimony or authenticated exhibits.",
+    "No professional legal annotation has been performed.",
+    "Known real-case facts can be memorized despite aliases; this is not a contamination-free benchmark."
+  ]
+}

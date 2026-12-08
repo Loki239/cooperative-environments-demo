@@ -1,0 +1,51 @@
+[
+  {
+    "id": "L_FA1",
+    "title": "Fraud Act 2006 section 1",
+    "kind": "statute",
+    "locator": "s.1(1)-(2)",
+    "available_on": "2007-01-15"
+  },
+  {
+    "id": "L_FA2",
+    "title": "Fraud Act 2006 section 2",
+    "kind": "statute",
+    "locator": "s.2(1)-(5)",
+    "available_on": "2007-01-15"
+  },
+  {
+    "id": "L_FA5",
+    "title": "Fraud Act 2006 section 5",
+    "kind": "statute",
+    "locator": "s.5(2)-(4)",
+    "available_on": "2007-01-15"
+  },
+  {
+    "id": "L_FA4",
+    "title": "Fraud Act 2006 section 4",
+    "kind": "statute",
+    "locator": "s.4(1)-(2)",
+    "available_on": "2007-01-15"
+  },
+  {
+    "id": "C_IVEY74",
+    "title": "Ivey v Genting Casinos [2017] UKSC 67",
+    "kind": "judgment",
+    "locator": "paragraph 74",
+    "available_on": "2017-10-25"
+  },
+  {
+    "id": "C_GHOSH_HISTORY",
+    "title": "R v Ghosh [1982] QB 1053, historical test described in Ivey",
+    "kind": "historical_case_summary",
+    "locator": "Ivey paragraphs 54-57 describing Ghosh; not the original Ghosh transcript",
+    "available_on": "2017-10-25"
+  },
+  {
+    "id": "G_CRIMINAL",
+    "title": "Crown Court Compendium Part I, December 2020, amended 1 February 2021",
+    "kind": "judicial_guidance",
+    "locator": "section 8-6 Dishonesty, legal summary, printed pages 8-19 to 8-21; scenario examples excluded",
+    "available_on": "2021-02-01"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "recorded_at_moscow": "2026-12-08T03:05:34+03:00",
+  "claim_id": "LEGAL_BARTON_GIBSON_INITIAL_DISCLOSURE",
+  "claim": "For this one finite authored packet, full initial disclosure is sufficient for the author reference dossier.",
+  "status": "SUPPORTED_BY_CPU_AUDIT_IN_THIS_PACKET_ONLY",
+  "independent_case_units": 1,
+  "positive_author_trace_variants": 3,
+  "gameplay_model_calls": 0,
+  "unit_tests_passed": 9,
+  "counterexamples_rejected": 13,
+  "late_communication_advantage": "NOT_MEASURED",
+  "source": "../verification.json",
+  "boundaries": [
+    "No learned team policy was tested.",
+    "The three traces are variants of one packet, not three independent cases.",
+    "No claim about arbitrary legal reasoning or professional legal adequacy."
+  ]
+}

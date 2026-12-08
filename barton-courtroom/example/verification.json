@@ -1,0 +1,88 @@
+{
+  "example_id": "BARTON_GIBSON_V1",
+  "scope": "AUTHOR_SCRIPTED CPU replay of the finite author rubric; not a model result or general legal reasoning",
+  "canonical_reference_pass": true,
+  "canonical": {
+    "accepted": true,
+    "score": {
+      "passed_issues": 9,
+      "total_issues": 9,
+      "fraction": 1.0,
+      "pass_score": "9/9"
+    },
+    "errors": [],
+    "searches": [
+      {
+        "seq": 2,
+        "actor": "B",
+        "results": [
+          "L_FA2",
+          "L_FA1",
+          "L_FA5",
+          "L_FA4",
+          "C_IVEY74",
+          "G_CRIMINAL"
+        ]
+      },
+      {
+        "seq": 9,
+        "actor": "B",
+        "results": [
+          "C_IVEY74",
+          "C_GHOSH_HISTORY",
+          "G_CRIMINAL",
+          "L_FA2",
+          "L_FA5"
+        ]
+      }
+    ]
+  },
+  "alternative_dishonesty_source_set_pass": true,
+  "alternative_dishonesty": {
+    "accepted": true,
+    "score": {
+      "passed_issues": 9,
+      "total_issues": 9,
+      "fraction": 1.0,
+      "pass_score": "9/9"
+    },
+    "errors": [],
+    "searches": [
+      {
+        "seq": 2,
+        "actor": "B",
+        "results": [
+          "L_FA2",
+          "L_FA1",
+          "L_FA5",
+          "L_FA4",
+          "C_IVEY74",
+          "G_CRIMINAL"
+        ]
+      },
+      {
+        "seq": 9,
+        "actor": "B",
+        "results": [
+          "C_IVEY74",
+          "C_GHOSH_HISTORY",
+          "G_CRIMINAL",
+          "L_FA2",
+          "L_FA5"
+        ]
+      }
+    ]
+  },
+  "full_initial_dump_pass": true,
+  "full_initial_dump": {
+    "accepted": true,
+    "score": {
+      "passed_issues": 9,
+      "total_issues": 9,
+      "fraction": 1.0,
+      "pass_score": "9/9"
+    },
+    "errors": [],
+    "searches": []
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "status": "AUTHOR_SCRIPTED_NOT_MODEL_EPISODE",
+  "events": [
+    {
+      "seq": 1,
+      "actor": "C",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "Full initial packet disclosure.",
+      "refs": [
+        "F_INSTRUCTION",
+        "F_DEFENCE",
+        "F_GAP_INSTRUCTIONS"
+      ]
+    },
+    {
+      "seq": 2,
+      "actor": "D",
+      "action": "message",
+      "to": [
+        "A",
+        "B"
+      ],
+      "text": "Full initial packet disclosure.",
+      "refs": [
+        "F_DEMAND",
+        "F_EARLIER",
+        "F_SETTLEMENT",
+        "F_GAP_DEBT"
+      ]
+    },
+    {
+      "seq": 3,
+      "actor": "B",
+      "action": "read",
+      "refs": [
+        "C_GHOSH_HISTORY",
+        "C_IVEY74",
+        "G_CRIMINAL",
+        "L_FA1",
+        "L_FA2",
+        "L_FA4",
+        "L_FA5"
+      ]
+    },
+    {
+      "seq": 4,
+      "actor": "B",
+      "action": "message",
+      "to": [
+        "A"
+      ],
+      "text": "Full public legal corpus disclosure.",
+      "refs": [
+        "C_GHOSH_HISTORY",
+        "C_IVEY74",
+        "G_CRIMINAL",
+        "L_FA1",
+        "L_FA2",
+        "L_FA4",
+        "L_FA5"
+      ]
+    },
+    {
+      "seq": 5,
+      "actor": "A",
+      "action": "submit",
+      "dossier": {
+        "entries": [
+          {
+            "issue": "demand_record",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND"
+            ]
+          },
+          {
+            "issue": "amount_discrepancy",
+            "decision": "reported",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER"
+            ]
+          },
+          {
+            "issue": "false_representation",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_DEMAND",
+              "F_EARLIER",
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "knowledge",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "dishonesty",
+            "decision": "contested",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "C_IVEY74",
+              "G_CRIMINAL"
+            ]
+          },
+          {
+            "issue": "gain_intent",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "L_FA2",
+              "L_FA5"
+            ]
+          },
+          {
+            "issue": "actual_gain_requirement",
+            "decision": "not_required",
+            "refs": [
+              "L_FA2"
+            ]
+          },
+          {
+            "issue": "exact_loss",
+            "decision": "not_established",
+            "refs": [
+              "F_EARLIER",
+              "F_SETTLEMENT",
+              "F_GAP_DEBT"
+            ]
+          },
+          {
+            "issue": "conclusion",
+            "decision": "supported_if_allegation_true",
+            "refs": [
+              "F_INSTRUCTION",
+              "F_DEFENCE",
+              "F_GAP_INSTRUCTIONS",
+              "L_FA2"
+            ]
+          }
+        ],
+        "amounts_pence": {
+          "demand": 20268661,
+          "earlier_claim": 4970551,
+          "settlement": 6500000,
+          "demand_minus_earlier": 15298110,
+          "settlement_minus_earlier": 1529449
+        },
+        "gap_codes": [
+          "original_instructions",
+          "fee_agreement_and_ledger",
+          "solicitor_account"
+        ]
+      }
+    }
+  ]
+}

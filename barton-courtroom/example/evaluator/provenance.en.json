@@ -1,0 +1,61 @@
+{
+  "source_episode": "Barton/Booth paragraphs 38-41",
+  "source_facts": [
+    {
+      "id": "F_DEMAND",
+      "paragraph": 40,
+      "kind": "reported_document_fact"
+    },
+    {
+      "id": "F_EARLIER",
+      "paragraph": 40,
+      "kind": "reported_document_fact"
+    },
+    {
+      "id": "F_SETTLEMENT",
+      "paragraph": 40,
+      "kind": "reported_document_fact"
+    },
+    {
+      "id": "F_INSTRUCTION",
+      "paragraph": 40,
+      "kind": "prosecution_allegation"
+    },
+    {
+      "id": "F_DEFENCE",
+      "paragraph": 41,
+      "kind": "defence_account"
+    },
+    {
+      "id": "F_GAP_INSTRUCTIONS",
+      "paragraph": null,
+      "kind": "training_packet_limit"
+    },
+    {
+      "id": "F_GAP_DEBT",
+      "paragraph": null,
+      "kind": "training_packet_limit"
+    }
+  ],
+  "author_changes": [
+    "Aliases Larch House and Resident R.",
+    "Two composite cooperative witness roles instead of reproducing real speakers.",
+    "Distribution of evidence between C and D.",
+    "Every question and answer in the walkthrough.",
+    "The closed output rubric, 30-action allowance and serialized delivery protocol.",
+    "Withholding the source judgment outcome, judicial label false invoice, and other counts from player packets."
+  ],
+  "preserved": [
+    "31 August 2012 demand GBP202686.61",
+    "Earlier claim GBP49705.51 about two months before",
+    "Settlement GBP65000",
+    "Prosecution allegation of instruction to inflate for leverage",
+    "Defence misunderstanding of reduced versus unreduced fee instructions"
+  ],
+  "not_inferred": [
+    "Exact original indictment subsection",
+    "Exact true debt or exact criminal loss",
+    "Admission or authenticated instruction by the owner",
+    "Any role for Booth in count15"
+  ]
+}

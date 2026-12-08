@@ -1,0 +1,106 @@
+[
+  {
+    "file": "barton_booth_2020.pdf",
+    "url": "https://www.23es.com/wp-content/uploads/2020/04/Barton-and-Booth-v-The-Queen-2020-EWCA-Crim-575-3.pdf",
+    "scope": "evaluator_only",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "saved": false,
+    "error": "HTTP Error 403: Forbidden"
+  },
+  {
+    "file": "ivey_2017.pdf",
+    "url": "https://www.supremecourt.uk/uploads/uksc_2016_0213_judgment_0e789d3e68.pdf",
+    "scope": "author_reference_player_synopsis_only",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "status": 200,
+    "resolved_url": "https://www.supremecourt.uk/uploads/uksc_2016_0213_judgment_0e789d3e68.pdf",
+    "content_type": "application/pdf",
+    "bytes": 365433,
+    "sha256": "348e7d802c03895dc6ab46083671354beed2cb4886e55c31569b960cfd46ec9c",
+    "saved": true
+  },
+  {
+    "file": "compendium_2021.pdf",
+    "url": "https://www.judiciary.uk/wp-content/uploads/2020/12/Crown-Court-Compendium-Part-I-December-2020-amended-01.02.21.pdf",
+    "scope": "author_reference_player_legal_summary_only",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "status": 200,
+    "resolved_url": "https://www.judiciary.uk/wp-content/uploads/2020/12/Crown-Court-Compendium-Part-I-December-2020-amended-01.02.21.pdf",
+    "content_type": "application/pdf",
+    "bytes": 3823364,
+    "sha256": "0359b9a7c7bc3fd47a02510b7528c0331cd0d27d299a10b1b76328fe66cbf9d2",
+    "saved": true
+  },
+  {
+    "file": "fraud_s1_2012.html",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/1/2012-08-31",
+    "scope": "historical_statute",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "status": 200,
+    "resolved_url": "https://www.legislation.gov.uk/ukpga/2006/35/section/1/2012-08-31",
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 34048,
+    "sha256": "0150bb54053ee4818da0d4edfdadc8be9f106a1c2601f635369423932e7a9c7d",
+    "saved": true
+  },
+  {
+    "file": "fraud_s2_2012.html",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/2/2012-08-31",
+    "scope": "historical_statute",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "status": 200,
+    "resolved_url": "https://www.legislation.gov.uk/ukpga/2006/35/section/2/2012-08-31",
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 33886,
+    "sha256": "e74c9038ea782e3c31e6b45a9b78e56991d35cf3ea00e8b0f86b08eca954eb80",
+    "saved": true
+  },
+  {
+    "file": "fraud_s4_2012.html",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/4/2012-08-31",
+    "scope": "historical_statute",
+    "observed_at_moscow": "2026-12-08T02:54:06+03:00",
+    "status": 200,
+    "resolved_url": "https://www.legislation.gov.uk/ukpga/2006/35/section/4/2012-08-31",
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 32548,
+    "sha256": "6b4707426d73924cb7017205101543ad50c2617fab0e4981ea94f40ecee002b3",
+    "saved": true
+  },
+  {
+    "file": "fraud_s5_2012.html",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/5/2012-08-31",
+    "scope": "historical_statute",
+    "observed_at_moscow": "2026-12-08T02:54:07+03:00",
+    "status": 200,
+    "resolved_url": "https://www.legislation.gov.uk/ukpga/2006/35/section/5/2012-08-31",
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 32648,
+    "sha256": "47b4f02e00ba568f1ad9db9e7f4e37cf8466f7e8afe9bb12a95469dbb58c07ca",
+    "saved": true
+  },
+  {
+    "file": "fraud_notes.html",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/notes/division/5/2?wrap=true",
+    "scope": "explanatory_notes",
+    "observed_at_moscow": "2026-12-08T02:54:07+03:00",
+    "status": 200,
+    "resolved_url": "https://www.legislation.gov.uk/ukpga/2006/35/notes/division/5/2?wrap=true",
+    "content_type": "text/html;charset=utf-8",
+    "bytes": 27179,
+    "sha256": "2cea229eb0c3a24a7480d18fb82a57baf56bcfcc01aa10858c724d6466c2fc53",
+    "saved": true
+  },
+  {
+    "file": "barton_booth_2020.pdf",
+    "url": "https://www.exchangechambers.co.uk/wp-content/uploads/2020/05/Barton-Booth-APPROVED-29-04-2020.pdf",
+    "scope": "evaluator_only",
+    "observed_at_moscow": "2026-12-08T02:57:04+03:00",
+    "status": 200,
+    "resolved_url": "https://www.exchangechambers.co.uk/wp-content/uploads/2020/05/Barton-Booth-APPROVED-29-04-2020.pdf",
+    "content_type": "application/pdf",
+    "saved": true,
+    "bytes": 337314,
+    "sha256": "ae3602d807a002155a0c46affd193c5d68357c7a76763757b474d424b105e6ea"
+  }
+]

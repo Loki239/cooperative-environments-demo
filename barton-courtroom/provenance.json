@@ -1,0 +1,67 @@
+{
+  "kind": "AUTHOR_SCRIPTED_COURTROOM_DEMONSTRATION",
+  "source_example": "legal_criminal_concept_20261208/barton_gibson_example_v1",
+  "source_trace": "evaluator/walkthrough.en.json",
+  "source_trace_sha256": "8c3712a009b6a23a697aecdc990fc36c105c3784d8ffd957cb1a88c2d7ef498d",
+  "source_bundle_sha256": "4d753b380f0267db642043b18bdcf20dfa187c137448e3625aa263401d8d6342",
+  "agents": 4,
+  "shared_team_reward": true,
+  "witnesses_are_team_models": true,
+  "model_gameplay_calls": 0,
+  "source_actions": 14,
+  "cpu_result": "9/9 under finite authored dossier rubric",
+  "outcome": "Conditional dossier; exact loss and factual intent remain unresolved in the reduced packet",
+  "author_adaptations": [
+    "Courtroom setting and schematic positions",
+    "Composite witness roles and educational aliases",
+    "Authored questions and replies",
+    "Animation timestamps and shortened Russian captions"
+  ],
+  "sources": {
+    "judgment": "https://www.23es.com/wp-content/uploads/2020/04/Barton-and-Booth-v-The-Queen-2020-EWCA-Crim-575-3.pdf",
+    "paragraphs": [
+      38,
+      39,
+      40,
+      41
+    ]
+  },
+  "limits": [
+    "Not a historical trial recording",
+    "Not a live model game",
+    "CPU score is not a guilt verdict",
+    "Full initial disclosure also passes; benefit of repeated dialogue unmeasured"
+  ],
+  "renderer_format": "barton-courtroom-replay/v1",
+  "player_duration_ms": 50000,
+  "renderer_documentation_note": "Source links in the published environment card are rebased to the sibling example directory.",
+  "browser_checks": "Main and initial-disclosure traces: delivery timing, deterministic seeks, object motion and isolated-copy preparation passed.",
+  "media": {
+    "episode.gif": {
+      "sha256": "6eeafcf18be9d5c03150633896702e0112660dab984d7457cb971600a0900437",
+      "bytes": 3326234
+    },
+    "poster.png": {
+      "sha256": "0bd308828e8867c4ad5f6aa74f921d0ce5ac198a462bc02878139ab1bce8444e",
+      "bytes": 187043
+    },
+    "dimensions": [
+      1280,
+      900
+    ],
+    "duration_ms": 51000,
+    "decoded_frames": 1020
+  },
+  "publication_path_rebases": [
+    "Environment-card source links point to ../example/.",
+    "Export sidecar html.path points to player/index.html; original source HTML hash is preserved."
+  ],
+  "player_files_sha256": {
+    "index.html": "388289bf0a0ee1bd3ee3c782b55baa095f47f43048142e8c43d2fc1cde95196e",
+    "record.json": "748567f8189b2f3f92082646af1900e33f41ca3ae3f806925163cb2f941cc072",
+    "prepare-manifest.json": "f2cb8e3794be5f5adc39adb0ffcaf69723687113f56663bccc68c2d8017d8114",
+    "walkthrough.en.json": "8c3712a009b6a23a697aecdc990fc36c105c3784d8ffd957cb1a88c2d7ef498d",
+    "player.css": "7a03fc1ff623a196c7b990872bbea55cb5ea68eca58072d66eef96fe073dcbae",
+    "player.js": "473f6a732c738807d23e9e8222d5582060fb33b4041b19a09561264711d6816c"
+  }
+}

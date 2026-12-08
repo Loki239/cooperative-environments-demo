@@ -1,0 +1,46 @@
+{
+  "checked_at_moscow": "2026-12-08T02:58:49+03:00",
+  "all_passed": true,
+  "checks": {
+    "barton_demand": true,
+    "barton_earlier": true,
+    "barton_settlement": true,
+    "barton_date": true,
+    "barton_allegation": true,
+    "barton_defence": true,
+    "ivey74_belief": true,
+    "ivey74_standard": true,
+    "ivey74_appreciation": true,
+    "compendium_dishonesty_section": true,
+    "compendium_ivey": true,
+    "section_1_title": true,
+    "section_1_date": true,
+    "section_2_title": true,
+    "section_2_date": true,
+    "s2_dishonestly": true,
+    "s2_untrue_or_misleading": true,
+    "s2_might_be": true,
+    "s2_gain": true,
+    "s2_loss": true,
+    "section_4_title": true,
+    "section_4_date": true,
+    "section_5_title": true,
+    "section_5_date": true,
+    "sha256_ivey_2017.pdf": true,
+    "sha256_compendium_2021.pdf": true,
+    "sha256_fraud_s1_2012.html": true,
+    "sha256_fraud_s2_2012.html": true,
+    "sha256_fraud_s4_2012.html": true,
+    "sha256_fraud_s5_2012.html": true,
+    "sha256_fraud_notes.html": true,
+    "sha256_barton_booth_2020.pdf": true
+  },
+  "downloaded_sources": 8,
+  "failed_download_attempts": [
+    {
+      "url": "https://www.23es.com/wp-content/uploads/2020/04/Barton-and-Booth-v-The-Queen-2020-EWCA-Crim-575-3.pdf",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "note": "Text anchors and source hashes complement human source reading; they do not prove legal interpretation. PDF text extracted locally using Apple PDFKit."
+}

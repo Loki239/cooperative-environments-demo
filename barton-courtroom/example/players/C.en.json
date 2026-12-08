@@ -1,0 +1,32 @@
+{
+  "role": "Accounts witness",
+  "initial_knowledge": "A private archive containing an instruction allegation, the owner competing explanation, and the archive coverage note.",
+  "task": "Help the common inquiry from your own packet. Say whether a statement is an allegation, defence account or packet limitation. Do not invent memory, admissions or original documents.",
+  "agent": "C",
+  "common_reward": true,
+  "public_packet": "public.en.json",
+  "private_records": [
+    {
+      "id": "F_INSTRUCTION",
+      "owner": "C",
+      "title": "Instruction account",
+      "kind": "prosecution_allegation",
+      "text": "The prosecution alleged that the owner asked the bookkeeper to inflate the claimed fees to gain negotiating leverage over the trust. This packet preserves an allegation; it is not an authenticated recording or an admission."
+    },
+    {
+      "id": "F_DEFENCE",
+      "owner": "C",
+      "title": "Competing explanation",
+      "kind": "defence_account",
+      "text": "The owner said the solicitors misunderstood his instructions and mistakenly claimed the unreduced fees, although he had agreed a reduced monthly rate and intended to claim only the reduced amount."
+    },
+    {
+      "id": "F_GAP_INSTRUCTIONS",
+      "owner": "C",
+      "title": "Accounts packet coverage",
+      "kind": "training_packet_limit",
+      "text": "This training packet contains no original instruction correspondence, full fee agreement, complete ledger or solicitor testimony. Their absence here does not establish that they were absent from the real proceedings."
+    }
+  ],
+  "outside_packet": "The other roles private files, evaluator files, walkthrough and raw target judgment must not enter this agent context. All records in this file are known initially and can be cited immediately; no question unlocks them."
+}

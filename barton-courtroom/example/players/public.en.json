@@ -1,0 +1,99 @@
+{
+  "example_id": "BARTON_GIBSON_V1",
+  "status": "AUTHOR_CONSTRUCTED_WORKED_EXAMPLE",
+  "jurisdiction": "England and Wales",
+  "event_date": "2012-08-31",
+  "research_cutoff": "2021-02-01",
+  "brief": "After a resident died, a care-home owner sought unpaid care fees from the trust that funded her care. Investigate the disputed demand using witness records and the frozen legal corpus. Prepare a supported, conditional analysis of fraud by false representation, including the competing explanation and evidential gaps.",
+  "adaptation": "Larch House, Resident R and the two witness roles are educational aliases/composites. This is a retrospective case-analysis exercise, not a reconstruction of actual witness dialogue or a live prosecution.",
+  "common_objective": "All four agents share the same dossier score. Accurate analysis, contrary evidence and uncertainty matter; conviction and message count are not rewards.",
+  "roles": {
+    "A": "Prosecutor and dossier coordinator",
+    "B": "Legal researcher",
+    "C": "Accounts witness, reconstructed role",
+    "D": "Trust-records witness, composite role"
+  },
+  "protocol": {
+    "mode": "Serialized tool/message actions, not simultaneous rounds",
+    "delivery": "A message and its canonical attached records become available to recipients after that action completes.",
+    "action_cap": 30,
+    "read": "One read action may request any nonempty list of public legal records or the caller own witness records. Reading witness memory again is optional and not needed in the worked trace.",
+    "search": "Any agent may query the shared law/case catalogue; no witness can read the other witness private records directly.",
+    "communication": "Any agent may message any other agent. Asking for everything, proactive disclosure and one initial full exchange are legal.",
+    "witness_turn": "A witness reply is a normal team-model action; interview does not call an external NPC model.",
+    "evidence_channel": "Record IDs attach CPU-rendered canonical content. Free-text questions and comments are not independently certified for factual accuracy.",
+    "cost": "One action per read/search/message/submit; replies and source reads count. Model tokens would be recorded separately in a future live run.",
+    "cap_limit": "The cap is a generous worked-example allowance, not a proved optimum or an experimentally tuned communication constraint.",
+    "initial_private_knowledge": "Witnesses initially know all their own packet records and may attach them immediately; no read or question is required to unlock them."
+  },
+  "output_schema": {
+    "entries": "One item for each public issue, with issue, decision, refs.",
+    "allowed_decisions": [
+      "reported",
+      "supported_if_allegation_true",
+      "contested",
+      "not_established",
+      "required",
+      "not_required",
+      "unconditional_guilt",
+      "no_offence"
+    ],
+    "issues": [
+      "demand_record",
+      "amount_discrepancy",
+      "false_representation",
+      "knowledge",
+      "dishonesty",
+      "gain_intent",
+      "actual_gain_requirement",
+      "exact_loss",
+      "conclusion"
+    ],
+    "amounts_pence": [
+      "demand",
+      "earlier_claim",
+      "settlement",
+      "demand_minus_earlier",
+      "settlement_minus_earlier"
+    ],
+    "material_gap_codes": [
+      "original_instructions",
+      "fee_agreement_and_ledger",
+      "solicitor_account"
+    ],
+    "note": "Output labels are an explicit finite task vocabulary, not a complete system of criminal law."
+  },
+  "tools": [
+    {
+      "name": "search",
+      "args": [
+        "query"
+      ],
+      "effect": "Returns ranked record IDs and titles; does not add their full contents to evidence knowledge."
+    },
+    {
+      "name": "read",
+      "args": [
+        "refs"
+      ],
+      "effect": "Returns full canonical records that are public legal material or the caller own witness records."
+    },
+    {
+      "name": "message",
+      "args": [
+        "to",
+        "text",
+        "refs"
+      ],
+      "effect": "Delivers text plus any records already read or received by the sender."
+    },
+    {
+      "name": "submit",
+      "args": [
+        "dossier"
+      ],
+      "effect": "A submits once; terminal CPU evaluation uses the fixed rubric and access log."
+    }
+  ],
+  "legal_catalogue": "legal_catalogue.en.json contains public IDs and metadata; reading all named records in one action is permitted. The worked search is an illustrative way to choose sources, not a mandatory unlock."
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "id": "L_FA1",
+    "title": "Fraud Act 2006 section 1",
+    "kind": "statute",
+    "locator": "s.1(1)-(2)",
+    "available_on": "2007-01-15",
+    "effective_on": "2012-08-31",
+    "text": "Section 1 defines the general offence of fraud, which may be committed through false representation, failure to disclose required information, or abuse of position. This exercise examines the false-representation route.",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/1/2012-08-31",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "L_FA2",
+    "title": "Fraud Act 2006 section 2",
+    "kind": "statute",
+    "locator": "s.2(1)-(5)",
+    "available_on": "2007-01-15",
+    "effective_on": "2012-08-31",
+    "text": "The person must dishonestly make a false representation, intending by it to make a gain for self or another, or to cause another loss or exposure to risk of loss. A representation is false when untrue or misleading and the maker knows it is, or might be, untrue or misleading. Representations can concern facts, law or states of mind, and can be express or implied. A completed gain or payment is not an element stated in section 2; intention matters. A mistaken figure alone does not establish knowledge or dishonesty.",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/2/2012-08-31",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "L_FA5",
+    "title": "Fraud Act 2006 section 5",
+    "kind": "statute",
+    "locator": "s.5(2)-(4)",
+    "available_on": "2007-01-15",
+    "effective_on": "2012-08-31",
+    "text": "Gain and loss concern money or other property, and may be temporary or permanent. Gain includes retaining what one has and obtaining what one lacks; loss includes parting with existing property and not receiving property one might otherwise get. This section does not turn every settlement into a quantified criminal loss.",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/5/2012-08-31",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "L_FA4",
+    "title": "Fraud Act 2006 section 4",
+    "kind": "statute",
+    "locator": "s.4(1)-(2)",
+    "available_on": "2007-01-15",
+    "effective_on": "2012-08-31",
+    "text": "Abuse-of-position fraud concerns a position in which a person is expected to safeguard, or not act against, another financial interests, dishonest abuse of that position and the relevant gain/loss intent. It is a different route; this small task does not establish all its conditions merely from a care-home relationship.",
+    "url": "https://www.legislation.gov.uk/ukpga/2006/35/section/4/2012-08-31",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "C_IVEY74",
+    "title": "Ivey v Genting Casinos [2017] UKSC 67",
+    "kind": "judgment",
+    "locator": "paragraph 74",
+    "available_on": "2017-10-25",
+    "text": "First determine the person actual knowledge or belief about the facts; the belief need not be reasonable if genuinely held. Then apply the standards of ordinary decent people to the conduct in that factual setting. The person need not appreciate that those standards would describe the conduct as dishonest. The case itself concerned a civil gambling dispute; read criminal guidance for its subsequent use.",
+    "url": "https://www.supremecourt.uk/uploads/uksc_2016_0213_judgment_0e789d3e68.pdf",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "C_GHOSH_HISTORY",
+    "title": "R v Ghosh [1982] QB 1053, historical test described in Ivey",
+    "kind": "historical_case_summary",
+    "locator": "Ivey paragraphs 54-57 describing Ghosh; not the original Ghosh transcript",
+    "available_on": "2017-10-25",
+    "text": "The earlier Ghosh approach included a requirement about whether the defendant realised others would regard the conduct as dishonest. This is historical context, not the current test for this exercise. Ivey explains the earlier approach; the criminal guidance supplies the applicable later position.",
+    "url": "https://www.supremecourt.uk/cases/uksc-2016-0213",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  },
+  {
+    "id": "G_CRIMINAL",
+    "title": "Crown Court Compendium Part I, December 2020, amended 1 February 2021",
+    "kind": "judicial_guidance",
+    "locator": "section 8-6 Dishonesty, legal summary, printed pages 8-19 to 8-21; scenario examples excluded",
+    "available_on": "2021-02-01",
+    "text": "For criminal cases apply the Ivey approach: assess conduct by ordinary decent people standards in light of the accused actual knowledge or belief about the circumstances. The former Ghosh second limb is no longer applicable. The guide is judicial guidance, not a statute or a separate judgment.",
+    "url": "https://www.judiciary.uk/wp-content/uploads/2020/12/Crown-Court-Compendium-Part-I-December-2020-amended-01.02.21.pdf",
+    "content_type": "Authored English synopsis; consult linked primary source for exact wording and context."
+  }
+]

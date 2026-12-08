@@ -1,0 +1,10 @@
+{
+  "role": "Legal researcher",
+  "initial_knowledge": "The public brief and searchable legal catalogue; no witness facts or answer key.",
+  "task": "Find and read provisions and decisions, explain what facts matter, return exact record references and limitations.",
+  "agent": "B",
+  "common_reward": true,
+  "public_packet": "public.en.json",
+  "private_records": [],
+  "outside_packet": "The other roles private files, evaluator files, walkthrough and raw target judgment must not enter this agent context. All records in this file are known initially and can be cited immediately; no question unlocks them."
+}
