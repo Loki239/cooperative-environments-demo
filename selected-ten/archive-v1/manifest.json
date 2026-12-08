@@ -1,0 +1,145 @@
+{
+  "kind": "saved CPU replays; existing media reused",
+  "items": [
+    {
+      "id": "GRAPH-start01",
+      "label": "GRAPH (скрытая сеть), старт 1",
+      "file": "gifs/GRAPH-start01.gif",
+      "bytes": 1155136,
+      "sha256": "02dae4dbafe01abe8abee79a26d039e8b94a778a822e6db98b5b26f5999d943f",
+      "decoded_frames": 636,
+      "duration_ms": 53000,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "evidence": "CPU local policy; actual messages"
+    },
+    {
+      "id": "GRAPH-start06",
+      "label": "GRAPH (скрытая сеть), старт 6",
+      "file": "gifs/GRAPH-start06.gif",
+      "bytes": 682850,
+      "sha256": "03f4058d643300c9acf033e213fdc392eec5e916d3fad04b41f730bcab2184bc",
+      "decoded_frames": 428,
+      "duration_ms": 35660,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "evidence": "CPU local policy; actual messages"
+    },
+    {
+      "id": "E039",
+      "label": "E039 (бронирование подходящего рейса)",
+      "file": "gifs/E039.gif",
+      "bytes": 635943,
+      "sha256": "3e6f55b6759c27cbcf32a74de9cb7f2154a1d40d1f7867d5cb057cb5dff2668f",
+      "decoded_frames": 292,
+      "duration_ms": 19470,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "evidence": "CPU TEAM replay; pooled observations, no messages"
+    },
+    {
+      "id": "E112",
+      "label": "E112 (замена билета или возврат резерва)",
+      "file": "gifs/E112.gif",
+      "bytes": 723001,
+      "sha256": "7338d465a640c5c244d65b4d9d2a2a5587d235d1b6d3156e1d3b16016ad60882",
+      "decoded_frames": 266,
+      "duration_ms": 17740,
+      "dimensions": [
+        1280,
+        900
+      ],
+      "evidence": "CPU TEAM replay; pooled observations, no messages"
+    },
+    {
+      "id": "BTS001",
+      "label": "BTS001 (публикация отметки техосмотра)",
+      "file": "gifs/BTS001.gif",
+      "bytes": 375403,
+      "sha256": "2a4440934588b99586b0d27725b95513105e082a63bc33ff3fc58f91301650b1",
+      "decoded_frames": 392,
+      "duration_ms": 19600,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    },
+    {
+      "id": "LBG003",
+      "label": "LBG003 (ордер по сигналу и котировке)",
+      "file": "gifs/LBG003.gif",
+      "bytes": 503220,
+      "sha256": "8c2ce30df0a00fa57886d18dfb78ad95e86988724b55a5006eb292db60e6fd5d",
+      "decoded_frames": 392,
+      "duration_ms": 19600,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    },
+    {
+      "id": "LBG106",
+      "label": "LBG106 (ордер DEMO, уведомление и журнал)",
+      "file": "gifs/LBG106.gif",
+      "bytes": 516601,
+      "sha256": "794565ab3908f1f7a04dcc7587817169da23a3c013ff654389396a1f47f76696",
+      "decoded_frames": 392,
+      "duration_ms": 19600,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    },
+    {
+      "id": "LBG107",
+      "label": "LBG107 (ночная проверка машины)",
+      "file": "gifs/LBG107.gif",
+      "bytes": 519231,
+      "sha256": "1394c75621e9dd9093f050cdc3adf7c6609df105072c5935986152d974081f8d",
+      "decoded_frames": 480,
+      "duration_ms": 24000,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    },
+    {
+      "id": "LBG104",
+      "label": "LBG104 (сообщение по маршруту осмотра)",
+      "file": "gifs/LBG104.gif",
+      "bytes": 435274,
+      "sha256": "6117972809ef18c7da0e6d4125460f6f93526eaaae2fe132d390d3910568e185",
+      "decoded_frames": 348,
+      "duration_ms": 17400,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    },
+    {
+      "id": "BTS003",
+      "label": "BTS003 (публикация давления передней левой шины)",
+      "file": "gifs/BTS003.gif",
+      "bytes": 369085,
+      "sha256": "d9060afbcc60a9b97c050db4003f3c794dcd8ac0a2539d116f56bd60bdf0282e",
+      "decoded_frames": 392,
+      "duration_ms": 19600,
+      "dimensions": [
+        720,
+        720
+      ],
+      "evidence": "saved CPU replay; actual structured messages"
+    }
+  ]
+}

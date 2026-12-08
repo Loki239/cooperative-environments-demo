@@ -1,0 +1,708 @@
+{
+  "backends": [
+    "MessageAPI",
+    "TradingBot",
+    "TwitterAPI"
+  ],
+  "description": "Наблюдатель читает комментарий BUY или SELL и передаёт сигнал брокеру. Брокер отдельно получает текущую котировку DEMO и выставляет одну акцию в направлении сигнала по этой цене. Оповещатель публикует сведения о созданной заявке и отправляет тот же текст операционному столу.",
+  "goal": {
+    "args": [
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "orders",
+              "200",
+              "order_type"
+            ]
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TwitterAPI",
+                      "comments",
+                      "7",
+                      0,
+                      "content"
+                    ]
+                  },
+                  {
+                    "literal": "BUY"
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "literal": "Buy"
+              },
+              {
+                "literal": "Sell"
+              }
+            ],
+            "op": "if"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "orders",
+              "200",
+              "price"
+            ]
+          },
+          {
+            "state": [
+              "TradingBot",
+              "stocks",
+              "DEMO",
+              "price"
+            ]
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "orders",
+              "200",
+              "amount"
+            ]
+          },
+          {
+            "literal": 1
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "orders",
+              "200",
+              "symbol"
+            ]
+          },
+          {
+            "literal": "DEMO"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "orders",
+              "200",
+              "status"
+            ]
+          },
+          {
+            "literal": "Open"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "order_counter"
+            ]
+          },
+          {
+            "args": [
+              {
+                "initial": [
+                  "TradingBot",
+                  "order_counter"
+                ]
+              },
+              {
+                "literal": 1
+              }
+            ],
+            "op": "add"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TwitterAPI",
+              "tweets",
+              "8",
+              "content"
+            ]
+          },
+          {
+            "args": [
+              {
+                "literal": "Сделка по сигналу "
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TradingBot",
+                      "orders",
+                      "200",
+                      "order_type"
+                    ]
+                  }
+                ],
+                "op": "str"
+              },
+              {
+                "literal": " по цене "
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TradingBot",
+                      "orders",
+                      "200",
+                      "price"
+                    ]
+                  }
+                ],
+                "op": "str"
+              },
+              {
+                "literal": " USD."
+              }
+            ],
+            "op": "concat"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "TwitterAPI",
+              "tweet_counter"
+            ]
+          },
+          {
+            "args": [
+              {
+                "initial": [
+                  "TwitterAPI",
+                  "tweet_counter"
+                ]
+              },
+              {
+                "literal": 1
+              }
+            ],
+            "op": "add"
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "MessageAPI",
+              "inbox",
+              0,
+              "USR002"
+            ]
+          },
+          {
+            "state": [
+              "TwitterAPI",
+              "tweets",
+              "8",
+              "content"
+            ]
+          }
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "MessageAPI",
+              "message_count"
+            ]
+          },
+          {
+            "literal": 1
+          }
+        ],
+        "op": "eq"
+      }
+    ],
+    "op": "and"
+  },
+  "goal_description": "В хранилище есть ровно одна новая заявка на одну акцию DEMO с направлением из комментария и текущей ценой. Публичный твит точно описывает сохранённые поля заявки, а операционный стол получил этот же текст.",
+  "id": "LBG003",
+  "information_edges": [
+    {
+      "from": "n_signal",
+      "reason": "Направление заявки должно соответствовать комментарию, который прочитал наблюдатель.",
+      "to": "n_order"
+    },
+    {
+      "from": "n_quote",
+      "reason": "Брокер выставляет заявку по текущей котировке DEMO.",
+      "to": "n_order"
+    },
+    {
+      "from": "n_order",
+      "reason": "Публичная запись должна сообщать фактические направление и цену сохранённой заявки.",
+      "to": "n_tweet"
+    },
+    {
+      "from": "n_tweet",
+      "reason": "Операционный стол должен получить тот же текст, который опубликован.",
+      "to": "n_notify"
+    }
+  ],
+  "nodes": [
+    {
+      "backend": "TwitterAPI",
+      "id": "n_signal",
+      "role": "Наблюдатель",
+      "tool": "get_tweet_comments",
+      "variants": [
+        {
+          "tweet_id": 7
+        }
+      ]
+    },
+    {
+      "backend": "TradingBot",
+      "id": "n_quote",
+      "role": "Брокер",
+      "tool": "get_stock_info",
+      "variants": [
+        {
+          "symbol": "DEMO"
+        }
+      ]
+    },
+    {
+      "backend": "TradingBot",
+      "id": "n_order",
+      "role": "Брокер",
+      "tool": "place_order",
+      "variants": [
+        {
+          "amount": 1,
+          "order_type": {
+            "args": [
+              {
+                "args": [
+                  {
+                    "local": [
+                      "n_signal",
+                      0,
+                      "content"
+                    ]
+                  },
+                  {
+                    "literal": "BUY"
+                  }
+                ],
+                "op": "eq"
+              },
+              {
+                "literal": "Buy"
+              },
+              {
+                "literal": "Sell"
+              }
+            ],
+            "op": "if"
+          },
+          "price": {
+            "local": [
+              "n_quote",
+              "price"
+            ]
+          },
+          "symbol": "DEMO"
+        }
+      ]
+    },
+    {
+      "backend": "TwitterAPI",
+      "id": "n_tweet",
+      "role": "Оповещатель",
+      "tool": "post_tweet",
+      "variants": [
+        {
+          "content": {
+            "args": [
+              {
+                "literal": "Сделка по сигналу "
+              },
+              {
+                "args": [
+                  {
+                    "local": [
+                      "n_order",
+                      "order_type"
+                    ]
+                  }
+                ],
+                "op": "str"
+              },
+              {
+                "literal": " по цене "
+              },
+              {
+                "args": [
+                  {
+                    "local": [
+                      "n_order",
+                      "price"
+                    ]
+                  }
+                ],
+                "op": "str"
+              },
+              {
+                "literal": " USD."
+              }
+            ],
+            "op": "concat"
+          }
+        }
+      ]
+    },
+    {
+      "backend": "MessageAPI",
+      "id": "n_notify",
+      "role": "Оповещатель",
+      "tool": "send_message",
+      "variants": [
+        {
+          "message": {
+            "local": [
+              "n_tweet",
+              "content"
+            ]
+          },
+          "receiver_id": "USR002"
+        }
+      ]
+    }
+  ],
+  "rationale": "Сигнал и котировка заданы независимо: при каждой из двух цен встречаются оба направления BUY и SELL, поэтому цена сама по себе не определяет сигнал. Роли наблюдателя, брокера и оповещателя выполняют отдельные действия через все три выбранных backend. Цель проверяет фактические поля сохранённой заявки, точный текст твита и текст в inbox операционного стола; область вывода ограничена этими четырьмя мирами и заданными действиями.",
+  "roles": {
+    "Брокер": "Получает котировку DEMO и выставляет одну акцию в направлении переданного сигнала.",
+    "Наблюдатель": "Читает комментарий под сигналом и сообщает его брокеру.",
+    "Оповещатель": "Публикует фактические поля заявки и пересылает тот же текст операционному столу."
+  },
+  "schema_version": "backend-graph/v2",
+  "title": "Сделка по независимому сигналу и котировке",
+  "turn_order": [
+    "Наблюдатель",
+    "Брокер",
+    "Наблюдатель",
+    "Брокер",
+    "Брокер",
+    "Оповещатель",
+    "Оповещатель"
+  ],
+  "witness": [
+    {
+      "kind": "call",
+      "node": "n_signal",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "n_quote",
+      "variant": 0
+    },
+    {
+      "key": "n_signal",
+      "kind": "send",
+      "to": "Брокер"
+    },
+    {
+      "kind": "call",
+      "node": "n_order",
+      "variant": 0
+    },
+    {
+      "key": "n_order",
+      "kind": "send",
+      "to": "Оповещатель"
+    },
+    {
+      "kind": "call",
+      "node": "n_tweet",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "n_notify",
+      "variant": 0
+    }
+  ],
+  "worlds": [
+    {
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Операционный стол": "USR002",
+          "Оповещатель": "USR001"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 108.0,
+            "percent_change": 0.8,
+            "price": 110.0,
+            "volume": 120
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      },
+      "TwitterAPI": {
+        "authenticated": true,
+        "comments": {
+          "7": [
+            {
+              "content": "BUY",
+              "username": "desk_a"
+            }
+          ]
+        },
+        "following_list": [],
+        "password": "demo-password",
+        "retweets": {},
+        "tweet_counter": 8,
+        "tweets": {
+          "7": {
+            "content": "Направление сделки",
+            "id": 7,
+            "mentions": [],
+            "tags": [],
+            "username": "signal_board"
+          }
+        },
+        "username": "signal_board"
+      }
+    },
+    {
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Операционный стол": "USR002",
+          "Оповещатель": "USR001"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 108.0,
+            "percent_change": 0.8,
+            "price": 110.0,
+            "volume": 120
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      },
+      "TwitterAPI": {
+        "authenticated": true,
+        "comments": {
+          "7": [
+            {
+              "content": "SELL",
+              "username": "desk_b"
+            }
+          ]
+        },
+        "following_list": [],
+        "password": "demo-password",
+        "retweets": {},
+        "tweet_counter": 8,
+        "tweets": {
+          "7": {
+            "content": "Направление сделки",
+            "id": 7,
+            "mentions": [],
+            "tags": [],
+            "username": "signal_board"
+          }
+        },
+        "username": "signal_board"
+      }
+    },
+    {
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Операционный стол": "USR002",
+          "Оповещатель": "USR001"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 119.5,
+            "MA(5)": 118.0,
+            "percent_change": -0.6,
+            "price": 117.5,
+            "volume": 82
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      },
+      "TwitterAPI": {
+        "authenticated": true,
+        "comments": {
+          "7": [
+            {
+              "content": "BUY",
+              "username": "desk_a"
+            }
+          ]
+        },
+        "following_list": [],
+        "password": "demo-password",
+        "retweets": {},
+        "tweet_counter": 8,
+        "tweets": {
+          "7": {
+            "content": "Направление сделки",
+            "id": 7,
+            "mentions": [],
+            "tags": [],
+            "username": "signal_board"
+          }
+        },
+        "username": "signal_board"
+      }
+    },
+    {
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Операционный стол": "USR002",
+          "Оповещатель": "USR001"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 119.5,
+            "MA(5)": 118.0,
+            "percent_change": -0.6,
+            "price": 117.5,
+            "volume": 82
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      },
+      "TwitterAPI": {
+        "authenticated": true,
+        "comments": {
+          "7": [
+            {
+              "content": "SELL",
+              "username": "desk_b"
+            }
+          ]
+        },
+        "following_list": [],
+        "password": "demo-password",
+        "retweets": {},
+        "tweet_counter": 8,
+        "tweets": {
+          "7": {
+            "content": "Направление сделки",
+            "id": 7,
+            "mentions": [],
+            "tags": [],
+            "username": "signal_board"
+          }
+        },
+        "username": "signal_board"
+      }
+    }
+  ]
+}

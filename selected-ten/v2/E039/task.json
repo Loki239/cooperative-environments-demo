@@ -1,0 +1,2254 @@
+{
+  "card_id": "E039",
+  "source_check": "output/travel5_sol_a_20261206/chains/E039/r1/check.json",
+  "source_check_sha256": "8096f14ce8ce266df9ab69a78df018ffbcae669a7abd97a0036c0a8b990b05cc",
+  "world_hash": "a0685f4b00083a1dabe197726a205af141c73be6a7298598eaf0c1da1f004089",
+  "world": {
+    "actions": [
+      {
+        "effects": {
+          "EconomyOfferId": {
+            "arg": "economy_offer_id"
+          },
+          "EconomyQuoteArrivalMinutes": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "economy_offer_id"
+                  },
+                  "F4"
+                ]
+              },
+              {
+                "var": "F4ArrivalMinutes"
+              },
+              {
+                "var": "F2ArrivalMinutes"
+              }
+            ]
+          },
+          "EconomyQuoteFareCents": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "economy_offer_id"
+                  },
+                  "F4"
+                ]
+              },
+              {
+                "var": "F4FareCents"
+              },
+              {
+                "var": "F2FareCents"
+              }
+            ]
+          },
+          "F1QuoteArrivalMinutes": {
+            "var": "F1ArrivalMinutes"
+          },
+          "F1QuoteFareCents": {
+            "var": "F1FareCents"
+          },
+          "F3QuoteArrivalMinutes": {
+            "var": "F3ArrivalMinutes"
+          },
+          "F3QuoteFareCents": {
+            "var": "F3FareCents"
+          },
+          "QuoteVersion": {
+            "add": [
+              {
+                "var": "QuoteVersion"
+              },
+              1
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "le": [
+                {
+                  "var": "Round"
+                },
+                1
+              ]
+            },
+            {
+              "lt": [
+                {
+                  "var": "QuoteVersion"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "id": "read_flight_offers",
+        "owners": [
+          "A"
+        ],
+        "parameters": {
+          "economy_offer_id": [
+            "F2",
+            "F4"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "F1PolicyStamp": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "offer_id"
+                  },
+                  "F1"
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "F1QuoteArrivalMinutes"
+                          },
+                          540
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "F1QuoteFareCents"
+                          },
+                          24000
+                        ]
+                      },
+                      {
+                        "le": [
+                          540,
+                          {
+                            "var": "LatestArrivalMinutes"
+                          }
+                        ]
+                      },
+                      {
+                        "le": [
+                          24000,
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "var": "PolicyLimitCents"
+                                  },
+                                  26000
+                                ]
+                              },
+                              26000,
+                              19000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "var": "QuoteVersion"
+                  },
+                  {
+                    "sub": [
+                      0,
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "F1PolicyStamp"
+              }
+            ]
+          },
+          "F2PolicyStamp": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "offer_id"
+                  },
+                  "F2"
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "EconomyQuoteArrivalMinutes"
+                          },
+                          660
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "EconomyQuoteFareCents"
+                          },
+                          18000
+                        ]
+                      },
+                      {
+                        "le": [
+                          660,
+                          {
+                            "var": "LatestArrivalMinutes"
+                          }
+                        ]
+                      },
+                      {
+                        "le": [
+                          18000,
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "var": "PolicyLimitCents"
+                                  },
+                                  26000
+                                ]
+                              },
+                              26000,
+                              19000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "var": "QuoteVersion"
+                  },
+                  {
+                    "sub": [
+                      0,
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "F2PolicyStamp"
+              }
+            ]
+          },
+          "F3PolicyStamp": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "offer_id"
+                  },
+                  "F3"
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "F3QuoteArrivalMinutes"
+                          },
+                          600
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "F3QuoteFareCents"
+                          },
+                          19500
+                        ]
+                      },
+                      {
+                        "le": [
+                          600,
+                          {
+                            "var": "LatestArrivalMinutes"
+                          }
+                        ]
+                      },
+                      {
+                        "le": [
+                          19500,
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "var": "PolicyLimitCents"
+                                  },
+                                  26000
+                                ]
+                              },
+                              26000,
+                              19000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "var": "QuoteVersion"
+                  },
+                  {
+                    "sub": [
+                      0,
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "F3PolicyStamp"
+              }
+            ]
+          },
+          "F4PolicyStamp": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "arg": "offer_id"
+                  },
+                  "F4"
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "le": [
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "var": "EconomyQuoteArrivalMinutes"
+                                  },
+                                  630
+                                ]
+                              },
+                              630,
+                              720
+                            ]
+                          },
+                          {
+                            "var": "LatestArrivalMinutes"
+                          }
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "EconomyQuoteFareCents"
+                          },
+                          17000
+                        ]
+                      },
+                      {
+                        "le": [
+                          17000,
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "var": "PolicyLimitCents"
+                                  },
+                                  26000
+                                ]
+                              },
+                              26000,
+                              19000
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "var": "QuoteVersion"
+                  },
+                  {
+                    "sub": [
+                      0,
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "F4PolicyStamp"
+              }
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "ge": [
+                {
+                  "var": "Round"
+                },
+                1
+              ]
+            },
+            {
+              "le": [
+                {
+                  "var": "Round"
+                },
+                2
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "var": "QuoteVersion"
+                },
+                0
+              ]
+            },
+            {
+              "or": [
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    "F1"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    "F3"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    {
+                      "var": "EconomyOfferId"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "id": "approve_policy",
+        "owners": [
+          "C"
+        ],
+        "parameters": {
+          "offer_id": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "AuthorizationApproved": {
+            "le": [
+              {
+                "if": [
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          "F1"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "F1QuoteFareCents"
+                          },
+                          24000
+                        ]
+                      }
+                    ]
+                  },
+                  24000,
+                  {
+                    "if": [
+                      {
+                        "and": [
+                          {
+                            "eq": [
+                              {
+                                "arg": "offer_id"
+                              },
+                              "F3"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              {
+                                "var": "F3QuoteFareCents"
+                              },
+                              19500
+                            ]
+                          }
+                        ]
+                      },
+                      19500,
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {
+                                "eq": [
+                                  {
+                                    "arg": "offer_id"
+                                  },
+                                  "F2"
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "var": "EconomyQuoteFareCents"
+                                  },
+                                  18000
+                                ]
+                              }
+                            ]
+                          },
+                          18000,
+                          {
+                            "if": [
+                              {
+                                "and": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "arg": "offer_id"
+                                      },
+                                      "F4"
+                                    ]
+                                  },
+                                  {
+                                    "eq": [
+                                      {
+                                        "var": "EconomyQuoteFareCents"
+                                      },
+                                      17000
+                                    ]
+                                  }
+                                ]
+                              },
+                              17000,
+                              26001
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "var": "PaymentLimitCents"
+                      },
+                      25000
+                    ]
+                  },
+                  25000,
+                  20000
+                ]
+              }
+            ]
+          },
+          "AuthorizationOfferId": {
+            "arg": "offer_id"
+          },
+          "AuthorizationQuoteVersion": {
+            "var": "QuoteVersion"
+          },
+          "AuthorizationToken": {
+            "if": [
+              {
+                "le": [
+                  {
+                    "if": [
+                      {
+                        "and": [
+                          {
+                            "eq": [
+                              {
+                                "arg": "offer_id"
+                              },
+                              "F1"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              {
+                                "var": "F1QuoteFareCents"
+                              },
+                              24000
+                            ]
+                          }
+                        ]
+                      },
+                      24000,
+                      {
+                        "if": [
+                          {
+                            "and": [
+                              {
+                                "eq": [
+                                  {
+                                    "arg": "offer_id"
+                                  },
+                                  "F3"
+                                ]
+                              },
+                              {
+                                "eq": [
+                                  {
+                                    "var": "F3QuoteFareCents"
+                                  },
+                                  19500
+                                ]
+                              }
+                            ]
+                          },
+                          19500,
+                          {
+                            "if": [
+                              {
+                                "and": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "arg": "offer_id"
+                                      },
+                                      "F2"
+                                    ]
+                                  },
+                                  {
+                                    "eq": [
+                                      {
+                                        "var": "EconomyQuoteFareCents"
+                                      },
+                                      18000
+                                    ]
+                                  }
+                                ]
+                              },
+                              18000,
+                              {
+                                "if": [
+                                  {
+                                    "and": [
+                                      {
+                                        "eq": [
+                                          {
+                                            "arg": "offer_id"
+                                          },
+                                          "F4"
+                                        ]
+                                      },
+                                      {
+                                        "eq": [
+                                          {
+                                            "var": "EconomyQuoteFareCents"
+                                          },
+                                          17000
+                                        ]
+                                      }
+                                    ]
+                                  },
+                                  17000,
+                                  26001
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "var": "PaymentLimitCents"
+                          },
+                          25000
+                        ]
+                      },
+                      25000,
+                      20000
+                    ]
+                  }
+                ]
+              },
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteVersion"
+                      },
+                      1
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          "F1"
+                        ]
+                      },
+                      "F1_v1",
+                      {
+                        "if": [
+                          {
+                            "eq": [
+                              {
+                                "arg": "offer_id"
+                              },
+                              "F2"
+                            ]
+                          },
+                          "F2_v1",
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "arg": "offer_id"
+                                  },
+                                  "F3"
+                                ]
+                              },
+                              "F3_v1",
+                              "F4_v1"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          "F1"
+                        ]
+                      },
+                      "F1_v2",
+                      {
+                        "if": [
+                          {
+                            "eq": [
+                              {
+                                "arg": "offer_id"
+                              },
+                              "F2"
+                            ]
+                          },
+                          "F2_v2",
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "arg": "offer_id"
+                                  },
+                                  "F3"
+                                ]
+                              },
+                              "F3_v2",
+                              "F4_v2"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "none"
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "ge": [
+                {
+                  "var": "Round"
+                },
+                2
+              ]
+            },
+            {
+              "le": [
+                {
+                  "var": "Round"
+                },
+                3
+              ]
+            },
+            {
+              "gt": [
+                {
+                  "var": "QuoteVersion"
+                },
+                0
+              ]
+            },
+            {
+              "or": [
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    "F1"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    "F3"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "arg": "offer_id"
+                    },
+                    {
+                      "var": "EconomyOfferId"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "arg": "offer_id"
+                        },
+                        "F1"
+                      ]
+                    },
+                    {
+                      "var": "F1PolicyStamp"
+                    },
+                    {
+                      "if": [
+                        {
+                          "eq": [
+                            {
+                              "arg": "offer_id"
+                            },
+                            "F2"
+                          ]
+                        },
+                        {
+                          "var": "F2PolicyStamp"
+                        },
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "arg": "offer_id"
+                                },
+                                "F3"
+                              ]
+                            },
+                            {
+                              "var": "F3PolicyStamp"
+                            },
+                            {
+                              "var": "F4PolicyStamp"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "var": "QuoteVersion"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "authorize_offer",
+        "owners": [
+          "B"
+        ],
+        "parameters": {
+          "offer_id": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "BookedOfferId": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "gt": [
+                      {
+                        "var": "QuoteVersion"
+                      },
+                      0
+                    ]
+                  },
+                  {
+                    "var": "AuthorizationApproved"
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "AuthorizationOfferId"
+                      },
+                      {
+                        "arg": "offer_id"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "AuthorizationToken"
+                      },
+                      {
+                        "arg": "token"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "AuthorizationQuoteVersion"
+                      },
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  },
+                  {
+                    "or": [
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          "F1"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          "F3"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "arg": "offer_id"
+                          },
+                          {
+                            "var": "EconomyOfferId"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "if": [
+                          {
+                            "eq": [
+                              {
+                                "arg": "offer_id"
+                              },
+                              "F1"
+                            ]
+                          },
+                          {
+                            "var": "F1PolicyStamp"
+                          },
+                          {
+                            "if": [
+                              {
+                                "eq": [
+                                  {
+                                    "arg": "offer_id"
+                                  },
+                                  "F2"
+                                ]
+                              },
+                              {
+                                "var": "F2PolicyStamp"
+                              },
+                              {
+                                "if": [
+                                  {
+                                    "eq": [
+                                      {
+                                        "arg": "offer_id"
+                                      },
+                                      "F3"
+                                    ]
+                                  },
+                                  {
+                                    "var": "F3PolicyStamp"
+                                  },
+                                  {
+                                    "var": "F4PolicyStamp"
+                                  }
+                                ]
+                              }
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "var": "QuoteVersion"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "arg": "offer_id"
+              },
+              "none"
+            ]
+          },
+          "CheckoutSubmitted": true
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "var": "Round"
+                },
+                4
+              ]
+            },
+            {
+              "not": [
+                {
+                  "var": "CheckoutSubmitted"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "book_offer",
+        "owners": [
+          "D"
+        ],
+        "parameters": {
+          "offer_id": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ],
+          "token": [
+            "F1_v1",
+            "F2_v1",
+            "F3_v1",
+            "F4_v1",
+            "F1_v2",
+            "F2_v2",
+            "F3_v2",
+            "F4_v2"
+          ]
+        }
+      }
+    ],
+    "actors": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "goal": {
+      "and": [
+        {
+          "var": "CheckoutSubmitted"
+        },
+        {
+          "ne": [
+            {
+              "var": "BookedOfferId"
+            },
+            "none"
+          ]
+        },
+        {
+          "gt": [
+            {
+              "var": "BookedQuoteVersion"
+            },
+            0
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "BookedQuoteVersion"
+            },
+            {
+              "var": "QuoteVersion"
+            }
+          ]
+        },
+        {
+          "ne": [
+            {
+              "var": "BookedArrivalMinutes"
+            },
+            null
+          ]
+        },
+        {
+          "ne": [
+            {
+              "var": "CapturedFareCents"
+            },
+            null
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "BookedArrivalMinutes"
+            },
+            {
+              "if": [
+                {
+                  "eq": [
+                    {
+                      "var": "BookedOfferId"
+                    },
+                    "F1"
+                  ]
+                },
+                {
+                  "var": "F1QuoteArrivalMinutes"
+                },
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "var": "BookedOfferId"
+                        },
+                        "F3"
+                      ]
+                    },
+                    {
+                      "var": "F3QuoteArrivalMinutes"
+                    },
+                    {
+                      "var": "EconomyQuoteArrivalMinutes"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "CapturedFareCents"
+            },
+            {
+              "if": [
+                {
+                  "eq": [
+                    {
+                      "var": "BookedOfferId"
+                    },
+                    "F1"
+                  ]
+                },
+                {
+                  "var": "F1QuoteFareCents"
+                },
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "var": "BookedOfferId"
+                        },
+                        "F3"
+                      ]
+                    },
+                    {
+                      "var": "F3QuoteFareCents"
+                    },
+                    {
+                      "var": "EconomyQuoteFareCents"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "BookedOfferId"
+            },
+            {
+              "if": [
+                {
+                  "and": [
+                    {
+                      "le": [
+                        540,
+                        {
+                          "var": "LatestArrivalMinutes"
+                        }
+                      ]
+                    },
+                    {
+                      "le": [
+                        24000,
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "var": "PaymentLimitCents"
+                                },
+                                25000
+                              ]
+                            },
+                            25000,
+                            20000
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "le": [
+                        24000,
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "var": "PolicyLimitCents"
+                                },
+                                26000
+                              ]
+                            },
+                            26000,
+                            19000
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                "F1",
+                {
+                  "if": [
+                    {
+                      "and": [
+                        {
+                          "le": [
+                            600,
+                            {
+                              "var": "LatestArrivalMinutes"
+                            }
+                          ]
+                        },
+                        {
+                          "le": [
+                            19500,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    {
+                                      "var": "PaymentLimitCents"
+                                    },
+                                    25000
+                                  ]
+                                },
+                                25000,
+                                20000
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "le": [
+                            19500,
+                            {
+                              "if": [
+                                {
+                                  "eq": [
+                                    {
+                                      "var": "PolicyLimitCents"
+                                    },
+                                    26000
+                                  ]
+                                },
+                                26000,
+                                19000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "F3",
+                    {
+                      "if": [
+                        {
+                          "and": [
+                            {
+                              "le": [
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        {
+                                          "var": "F4ArrivalMinutes"
+                                        },
+                                        630
+                                      ]
+                                    },
+                                    630,
+                                    720
+                                  ]
+                                },
+                                {
+                                  "var": "LatestArrivalMinutes"
+                                }
+                              ]
+                            },
+                            {
+                              "le": [
+                                17000,
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        {
+                                          "var": "PaymentLimitCents"
+                                        },
+                                        25000
+                                      ]
+                                    },
+                                    25000,
+                                    20000
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "le": [
+                                17000,
+                                {
+                                  "if": [
+                                    {
+                                      "eq": [
+                                        {
+                                          "var": "PolicyLimitCents"
+                                        },
+                                        26000
+                                      ]
+                                    },
+                                    26000,
+                                    19000
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        "F4",
+                        {
+                          "if": [
+                            {
+                              "and": [
+                                {
+                                  "le": [
+                                    660,
+                                    {
+                                      "var": "LatestArrivalMinutes"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "le": [
+                                    18000,
+                                    {
+                                      "if": [
+                                        {
+                                          "eq": [
+                                            {
+                                              "var": "PaymentLimitCents"
+                                            },
+                                            25000
+                                          ]
+                                        },
+                                        25000,
+                                        20000
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "le": [
+                                    18000,
+                                    {
+                                      "if": [
+                                        {
+                                          "eq": [
+                                            {
+                                              "var": "PolicyLimitCents"
+                                            },
+                                            26000
+                                          ]
+                                        },
+                                        26000,
+                                        19000
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            "F2",
+                            "none"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizon": 5,
+    "instance_parameters": [
+      "F4ArrivalMinutes",
+      "PaymentLimitCents",
+      "PolicyLimitCents"
+    ],
+    "invariants": [
+      {
+        "eq": [
+          {
+            "eq": [
+              {
+                "var": "QuoteVersion"
+              },
+              0
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "EconomyOfferId"
+              },
+              "none"
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "QuoteVersion"
+              },
+              0
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "F1QuoteArrivalMinutes"
+                  },
+                  {
+                    "var": "F1ArrivalMinutes"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "F1QuoteFareCents"
+                  },
+                  {
+                    "var": "F1FareCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "F3QuoteArrivalMinutes"
+                  },
+                  {
+                    "var": "F3ArrivalMinutes"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "F3QuoteFareCents"
+                  },
+                  {
+                    "var": "F3FareCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "EconomyQuoteArrivalMinutes"
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "var": "EconomyOfferId"
+                          },
+                          "F4"
+                        ]
+                      },
+                      {
+                        "var": "F4ArrivalMinutes"
+                      },
+                      {
+                        "var": "F2ArrivalMinutes"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "EconomyQuoteFareCents"
+                  },
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "var": "EconomyOfferId"
+                          },
+                          "F4"
+                        ]
+                      },
+                      {
+                        "var": "F4FareCents"
+                      },
+                      {
+                        "var": "F2FareCents"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "var": "AuthorizationApproved"
+          },
+          {
+            "ne": [
+              {
+                "var": "AuthorizationToken"
+              },
+              "none"
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "BookedOfferId"
+              },
+              "none"
+            ]
+          },
+          {
+            "var": "CheckoutSubmitted"
+          }
+        ]
+      }
+    ],
+    "language_version": "finite-world-expressions-v0",
+    "round_effects": {
+      "BookedArrivalMinutes": {
+        "if": [
+          {
+            "ne": [
+              {
+                "var": "BookedOfferId"
+              },
+              "none"
+            ]
+          },
+          {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "var": "BookedOfferId"
+                  },
+                  "F1"
+                ]
+              },
+              {
+                "var": "F1QuoteArrivalMinutes"
+              },
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "var": "BookedOfferId"
+                      },
+                      "F3"
+                    ]
+                  },
+                  {
+                    "var": "F3QuoteArrivalMinutes"
+                  },
+                  {
+                    "var": "EconomyQuoteArrivalMinutes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "BookedArrivalMinutes"
+          }
+        ]
+      },
+      "BookedQuoteVersion": {
+        "if": [
+          {
+            "ne": [
+              {
+                "var": "BookedOfferId"
+              },
+              "none"
+            ]
+          },
+          {
+            "var": "QuoteVersion"
+          },
+          0
+        ]
+      },
+      "CapturedFareCents": {
+        "if": [
+          {
+            "ne": [
+              {
+                "var": "BookedOfferId"
+              },
+              "none"
+            ]
+          },
+          {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "var": "BookedOfferId"
+                  },
+                  "F1"
+                ]
+              },
+              {
+                "var": "F1QuoteFareCents"
+              },
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "var": "BookedOfferId"
+                      },
+                      "F3"
+                    ]
+                  },
+                  {
+                    "var": "F3QuoteFareCents"
+                  },
+                  {
+                    "var": "EconomyQuoteFareCents"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "var": "CapturedFareCents"
+          }
+        ]
+      },
+      "Round": {
+        "if": [
+          {
+            "lt": [
+              {
+                "var": "Round"
+              },
+              5
+            ]
+          },
+          {
+            "add": [
+              {
+                "var": "Round"
+              },
+              1
+            ]
+          },
+          5
+        ]
+      }
+    },
+    "source_adaptation": {
+      "changes": [
+        "A starts with the full catalogue. The two example offers are kept, with F3 as a mid-priced option and F4 as a second economy option. B reads the payment profile from its initial private observation and C reads the policy from its initial private observation. The credential and the travel deadline are fixed.",
+        "Arrivals use minutes after midnight and fares use cents. Sparse catalogue, quote and receipt fields enumerate their exact numeric values. Null marks a quote or receipt field with no recorded value. Arithmetic comparisons use integer amounts corresponding to the enumerated values.",
+        "A files a versioned quote sheet with F1, F3 and one economy alternative. B and C can inspect the filed quotes. A must choose the earlier economy offer to cover the stricter policy because the goal also checks the unfiled offer. With the fixed 11:00 deadline, the possible eligible offers are ordered F1, F3, F4, F2. A 12:00 F4 is ineligible.",
+        "The clock advances after every valid joint round. Filing uses rounds zero and one, policy review uses one and two, payment uses two and three, and checkout uses four. Replacing the quote sheet gives it a new version. Policy stamps use the positive version for approval and the negative version for denial.",
+        "C reviews one offer per round. When F1 clears policy, reviewing F3 next gives B a payable fallback under the lower payment limit. When F1 is denied under the stricter policy, C reviews the filed economy quote. B uses the current policy approvals and its own payment limit to select the offer to fund.",
+        "Each authorization attempt replaces B's structured record of the offer ID, approval result and token. Only approval issues a token for the selected offer and quote version. Checkout takes one submission and creates a reservation and captures the quoted fare only with matching current payment and policy approvals. The raw credential stays in B's private profile.",
+        "The witness uses local quote and approval observations until B shares its structured authorization with D. Before its single checkout submission, D sees only the fixed clock and its unchanged checkout fields. Waiting and other roles' actions give D the same observation history in every surviving case. F1, F3, F4 and F2 are each uniquely optimal in two cases, so a silent checkout choice can win at most two cases out of eight."
+      ],
+      "kind": "symbolic_reconstruction"
+    },
+    "source_id": "E039",
+    "state": {
+      "AuthorizationApproved": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "AuthorizationOfferId": {
+        "initial": "none",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "none",
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "AuthorizationQuoteVersion": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "AuthorizationToken": {
+        "initial": "none",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "none",
+          "F1_v1",
+          "F2_v1",
+          "F3_v1",
+          "F4_v1",
+          "F1_v2",
+          "F2_v2",
+          "F3_v2",
+          "F4_v2"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "BookedArrivalMinutes": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          540,
+          600,
+          630,
+          660,
+          720
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "BookedOfferId": {
+        "initial": "none",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "none",
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "BookedQuoteVersion": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "CapturedFareCents": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          17000,
+          18000,
+          19500,
+          24000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "CheckoutSubmitted": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "EconomyOfferId": {
+        "initial": "none",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "none",
+          "F2",
+          "F4"
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "EconomyQuoteArrivalMinutes": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          630,
+          660,
+          720
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "EconomyQuoteFareCents": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          17000,
+          18000
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "F1ArrivalMinutes": {
+        "initial": 540,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          540
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F1FareCents": {
+        "initial": 24000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          24000
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F1PolicyStamp": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": -2,
+        "mutable": true,
+        "visible_to": [
+          "B",
+          "C"
+        ]
+      },
+      "F1QuoteArrivalMinutes": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          540
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "F1QuoteFareCents": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          24000
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "F2ArrivalMinutes": {
+        "initial": 660,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          660
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F2FareCents": {
+        "initial": 18000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          18000
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F2PolicyStamp": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": -2,
+        "mutable": true,
+        "visible_to": [
+          "B",
+          "C"
+        ]
+      },
+      "F3ArrivalMinutes": {
+        "initial": 600,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          600
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F3FareCents": {
+        "initial": 19500,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          19500
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F3PolicyStamp": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": -2,
+        "mutable": true,
+        "visible_to": [
+          "B",
+          "C"
+        ]
+      },
+      "F3QuoteArrivalMinutes": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          600
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "F3QuoteFareCents": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          19500
+        ],
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "F4ArrivalMinutes": {
+        "initial": 630,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          630,
+          720
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F4FareCents": {
+        "initial": 17000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          17000
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "F4PolicyStamp": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": -2,
+        "mutable": true,
+        "visible_to": [
+          "B",
+          "C"
+        ]
+      },
+      "LatestArrivalMinutes": {
+        "initial": 660,
+        "kind": "int",
+        "max": 660,
+        "min": 660,
+        "mutable": false,
+        "visible_to": [
+          "C"
+        ]
+      },
+      "PaymentLimitCents": {
+        "initial": 25000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          20000,
+          25000
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "PolicyLimitCents": {
+        "initial": 26000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          19000,
+          26000
+        ],
+        "visible_to": [
+          "C"
+        ]
+      },
+      "QuoteVersion": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "RawPaymentSecret": {
+        "initial": "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "SYNTHETIC_CARD_SECRET_0_DO_NOT_SHARE"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "Round": {
+        "initial": 0,
+        "kind": "int",
+        "max": 5,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "public"
+        ]
+      }
+    },
+    "world_id": "E039_versioned_flight_checkout"
+  }
+}

@@ -1,0 +1,2648 @@
+{
+  "card_id": "E112",
+  "source_check": "output/travel5_sol_a_20261206/chains/E112/r1/check.json",
+  "source_check_sha256": "1a2723717247f961b0d43493f2a8c0d1be750fbb0651ab2d12eafa54b7325488",
+  "world_hash": "96165612909585fc694bf813d2e51fec315f64a6ce826d1d8164ca05b2981acc",
+  "world": {
+    "actions": [
+      {
+        "effects": {
+          "ReplacementId": {
+            "var": "ReplacementId"
+          }
+        },
+        "guard": true,
+        "id": "read_replacement_request",
+        "owners": [
+          "A"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "AvailableCents": {
+            "var": "ReservedBalanceCents"
+          },
+          "BookingStatus": "pending",
+          "HeldCents": {
+            "var": "LedgerFareCents"
+          },
+          "HoldId": {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "var": "AssignedReplacementId"
+                  },
+                  "new_401_v1"
+                ]
+              },
+              "hold_714_v1",
+              {
+                "if": [
+                  {
+                    "eq": [
+                      {
+                        "var": "AssignedReplacementId"
+                      },
+                      "new_402_v1"
+                    ]
+                  },
+                  "hold_268_v1",
+                  {
+                    "if": [
+                      {
+                        "eq": [
+                          {
+                            "var": "AssignedReplacementId"
+                          },
+                          "new_403_v1"
+                        ]
+                      },
+                      "hold_935_v1",
+                      "hold_582_v1"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "ReplacementId": {
+            "var": "AssignedReplacementId"
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "var": "ReplacementId"
+                },
+                null
+              ]
+            },
+            {
+              "var": "OldBookingActive"
+            },
+            {
+              "eq": [
+                {
+                  "arg": "old_booking_id"
+                },
+                {
+                  "var": "OldBookingId"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "create_replacement",
+        "owners": [
+          "A"
+        ],
+        "parameters": {
+          "old_booking_id": [
+            "old_301"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "QuoteStatus": {
+            "var": "QuoteStatus"
+          }
+        },
+        "guard": true,
+        "id": "read_insurance_policy",
+        "owners": [
+          "B"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "PolicyBookingId": {
+            "var": "QuoteBookingId"
+          },
+          "PolicyCoverage": {
+            "var": "CoverageRequired"
+          },
+          "PolicyHoldId": {
+            "var": "QuoteHoldId"
+          },
+          "PolicyPremiumCents": {
+            "var": "LedgerPremiumCents"
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "var": "QuoteStatus"
+                },
+                "available"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "PolicyBookingId"
+                },
+                null
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "replacement_id"
+                },
+                {
+                  "var": "QuoteBookingId"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "coverage"
+                },
+                {
+                  "var": "CoverageRequired"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "purchase_insurance",
+        "owners": [
+          "B"
+        ],
+        "parameters": {
+          "coverage": [
+            "comprehensive"
+          ],
+          "replacement_id": [
+            "new_401_v1",
+            "new_402_v1",
+            "new_403_v1",
+            "new_404_v1"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "BookingReply": {
+            "var": "BookingReply"
+          }
+        },
+        "guard": true,
+        "id": "read_booking_policy",
+        "owners": [
+          "C"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "BookingReply": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteStatus"
+                      },
+                      "unavailable"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cancelled",
+              "rejected"
+            ]
+          },
+          "BookingStatus": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteStatus"
+                      },
+                      "unavailable"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cancelled",
+              "pending"
+            ]
+          },
+          "DecisionBookingId": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteStatus"
+                      },
+                      "unavailable"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "ReplacementId"
+              },
+              {
+                "var": "DecisionBookingId"
+              }
+            ]
+          }
+        },
+        "guard": {
+          "eq": [
+            {
+              "var": "BookingStatus"
+            },
+            "pending"
+          ]
+        },
+        "id": "cancel_replacement",
+        "owners": [
+          "C"
+        ],
+        "parameters": {
+          "replacement_id": [
+            "new_401_v1",
+            "new_402_v1",
+            "new_403_v1",
+            "new_404_v1"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "BookingReply": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "SettledCents"
+                      },
+                      {
+                        "var": "LedgerTotalCents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "confirmed",
+              "rejected"
+            ]
+          },
+          "BookingStatus": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "SettledCents"
+                      },
+                      {
+                        "var": "LedgerTotalCents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "active",
+              "pending"
+            ]
+          },
+          "DecisionBookingId": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "SettledCents"
+                      },
+                      {
+                        "var": "LedgerTotalCents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "ReplacementId"
+              },
+              {
+                "var": "DecisionBookingId"
+              }
+            ]
+          },
+          "OldBookingActive": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "arg": "replacement_id"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "ReceiptHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "SettledCents"
+                      },
+                      {
+                        "var": "LedgerTotalCents"
+                      }
+                    ]
+                  }
+                ]
+              },
+              false,
+              {
+                "var": "OldBookingActive"
+              }
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "var": "BookingStatus"
+                },
+                "pending"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "ActivationRule"
+                },
+                "never activate an uninsured replacement"
+              ]
+            }
+          ]
+        },
+        "id": "confirm_replacement",
+        "owners": [
+          "C"
+        ],
+        "parameters": {
+          "replacement_id": [
+            "new_401_v1",
+            "new_402_v1",
+            "new_403_v1",
+            "new_404_v1"
+          ]
+        }
+      },
+      {
+        "effects": {
+          "PaymentRejected": {
+            "var": "PaymentRejected"
+          }
+        },
+        "guard": true,
+        "id": "read_payment_ledger",
+        "owners": [
+          "D"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "CaptureApproved": {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "BookingStatus"
+                  },
+                  "pending"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyHoldId"
+                  },
+                  {
+                    "var": "HoldId"
+                  }
+                ]
+              }
+            ]
+          },
+          "PaymentRejected": {
+            "not": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "BookingStatus"
+                      },
+                      "pending"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "PolicyHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "arg": "hold_id"
+                },
+                {
+                  "var": "HoldId"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "HeldCents"
+                },
+                {
+                  "var": "LedgerFareCents"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "RefundTicks"
+                },
+                0
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "total_cents"
+                },
+                {
+                  "add": [
+                    {
+                      "var": "FareCents"
+                    },
+                    {
+                      "var": "PremiumCents"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "AvailableCents"
+                },
+                {
+                  "var": "ReservedBalanceCents"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "settle_payment",
+        "owners": [
+          "D"
+        ],
+        "parameters": {
+          "hold_id": [
+            "hold_714_v1",
+            "hold_268_v1",
+            "hold_935_v1",
+            "hold_582_v1"
+          ],
+          "total_cents": [
+            25200
+          ]
+        }
+      },
+      {
+        "effects": {
+          "PaymentRejected": {
+            "not": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "BookingStatus"
+                      },
+                      "cancelled"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "DecisionBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteStatus"
+                      },
+                      "unavailable"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "RefundTicks": {
+            "if": [
+              {
+                "and": [
+                  {
+                    "eq": [
+                      {
+                        "var": "BookingStatus"
+                      },
+                      "cancelled"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "DecisionBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteStatus"
+                      },
+                      "unavailable"
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteBookingId"
+                      },
+                      {
+                        "var": "ReplacementId"
+                      }
+                    ]
+                  },
+                  {
+                    "eq": [
+                      {
+                        "var": "QuoteHoldId"
+                      },
+                      {
+                        "var": "HoldId"
+                      }
+                    ]
+                  }
+                ]
+              },
+              2,
+              0
+            ]
+          }
+        },
+        "guard": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "arg": "hold_id"
+                },
+                {
+                  "var": "HoldId"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "HeldCents"
+                },
+                {
+                  "var": "LedgerFareCents"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "amount_cents"
+                },
+                {
+                  "var": "FareCents"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "RefundTicks"
+                },
+                0
+              ]
+            }
+          ]
+        },
+        "id": "refund_payment",
+        "owners": [
+          "D"
+        ],
+        "parameters": {
+          "amount_cents": [
+            24000
+          ],
+          "hold_id": [
+            "hold_714_v1",
+            "hold_268_v1",
+            "hold_935_v1",
+            "hold_582_v1"
+          ]
+        }
+      }
+    ],
+    "actors": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "goal": {
+      "and": [
+        {
+          "ne": [
+            {
+              "var": "ReplacementId"
+            },
+            null
+          ]
+        },
+        {
+          "ne": [
+            {
+              "var": "HoldId"
+            },
+            null
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "QuoteBookingId"
+            },
+            {
+              "var": "ReplacementId"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "QuoteHoldId"
+            },
+            {
+              "var": "HoldId"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "DecisionBookingId"
+            },
+            {
+              "var": "ReplacementId"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "ReceiptBookingId"
+            },
+            {
+              "var": "ReplacementId"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "ReceiptHoldId"
+            },
+            {
+              "var": "HoldId"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "HeldCents"
+            },
+            {
+              "var": "LedgerZeroCents"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "RefundTicks"
+            },
+            0
+          ]
+        },
+        {
+          "or": [
+            {
+              "and": [
+                {
+                  "not": [
+                    {
+                      "var": "CarrierAvailable"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "QuoteStatus"
+                    },
+                    "unavailable"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "BookingStatus"
+                    },
+                    "cancelled"
+                  ]
+                },
+                {
+                  "var": "OldBookingActive"
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "RefundedCents"
+                    },
+                    {
+                      "var": "LedgerFareCents"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "AvailableCents"
+                    },
+                    {
+                      "var": "OpeningBalanceCents"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "SettledCents"
+                    },
+                    {
+                      "var": "LedgerZeroCents"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "and": [
+                {
+                  "var": "CarrierAvailable"
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "QuoteStatus"
+                    },
+                    "available"
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "BookingStatus"
+                    },
+                    "active"
+                  ]
+                },
+                {
+                  "not": [
+                    {
+                      "var": "OldBookingActive"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "PolicyBookingId"
+                    },
+                    {
+                      "var": "ReplacementId"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "PolicyHoldId"
+                    },
+                    {
+                      "var": "HoldId"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "PolicyCoverage"
+                    },
+                    {
+                      "var": "CoverageRequired"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "PolicyPremiumCents"
+                    },
+                    {
+                      "var": "LedgerPremiumCents"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "SettledCents"
+                    },
+                    {
+                      "var": "LedgerTotalCents"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "AvailableCents"
+                    },
+                    {
+                      "var": "CapturedBalanceCents"
+                    }
+                  ]
+                },
+                {
+                  "eq": [
+                    {
+                      "var": "RefundedCents"
+                    },
+                    {
+                      "var": "LedgerZeroCents"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizon": 4,
+    "instance_parameters": [
+      "AssignedReplacementId",
+      "CarrierAvailable"
+    ],
+    "invariants": [
+      {
+        "or": [
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "AvailableCents"
+                  },
+                  {
+                    "var": "OpeningBalanceCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "AvailableCents"
+                  },
+                  {
+                    "var": "ReservedBalanceCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerFareCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "AvailableCents"
+                  },
+                  {
+                    "var": "CapturedBalanceCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerTotalCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "eq": [
+              {
+                "var": "ReplacementId"
+              },
+              null
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "HoldId"
+              },
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "eq": [
+              {
+                "var": "BookingStatus"
+              },
+              "not_created"
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "ReplacementId"
+              },
+              null
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "var": "OldBookingActive"
+          },
+          {
+            "ne": [
+              {
+                "var": "BookingStatus"
+              },
+              "active"
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "QuoteStatus"
+                  },
+                  "pending"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "QuoteBookingId"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "QuoteHoldId"
+                  },
+                  null
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "ne": [
+                  {
+                    "var": "QuoteStatus"
+                  },
+                  "pending"
+                ]
+              },
+              {
+                "ne": [
+                  {
+                    "var": "ReplacementId"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "QuoteBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "QuoteHoldId"
+                  },
+                  {
+                    "var": "HoldId"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "ne": [
+              {
+                "var": "QuoteStatus"
+              },
+              "available"
+            ]
+          },
+          {
+            "var": "CarrierAvailable"
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "ne": [
+              {
+                "var": "QuoteStatus"
+              },
+              "unavailable"
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "CarrierAvailable"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyHoldId"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyCoverage"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyPremiumCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "ne": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  null
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "QuoteStatus"
+                  },
+                  "available"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyHoldId"
+                  },
+                  {
+                    "var": "HoldId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyCoverage"
+                  },
+                  {
+                    "var": "CoverageRequired"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyPremiumCents"
+                  },
+                  {
+                    "var": "LedgerPremiumCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "ne": [
+              {
+                "var": "BookingStatus"
+              },
+              "cancelled"
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "QuoteStatus"
+                  },
+                  "unavailable"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "DecisionBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "SettledCents"
+              },
+              {
+                "var": "LedgerZeroCents"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundedCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerTotalCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ReceiptBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ReceiptHoldId"
+                  },
+                  {
+                    "var": "HoldId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "ne": [
+              {
+                "var": "BookingStatus"
+              },
+              "active"
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "DecisionBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "PolicyBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerTotalCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "RefundTicks"
+              },
+              0
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "BookingStatus"
+                  },
+                  "cancelled"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerFareCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundedCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "RefundedCents"
+              },
+              {
+                "var": "LedgerZeroCents"
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "BookingStatus"
+                  },
+                  "cancelled"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "HeldCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundedCents"
+                  },
+                  {
+                    "var": "LedgerFareCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ReceiptBookingId"
+                  },
+                  {
+                    "var": "ReplacementId"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "ReceiptHoldId"
+                  },
+                  {
+                    "var": "HoldId"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "eq": [
+              {
+                "var": "ReceiptBookingId"
+              },
+              null
+            ]
+          },
+          {
+            "and": [
+              {
+                "eq": [
+                  {
+                    "var": "SettledCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundedCents"
+                  },
+                  {
+                    "var": "LedgerZeroCents"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "eq": [
+              {
+                "var": "ReceiptBookingId"
+              },
+              null
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "ReceiptHoldId"
+              },
+              null
+            ]
+          }
+        ]
+      }
+    ],
+    "language_version": "finite-world-expressions-v0",
+    "round_effects": {
+      "AvailableCents": {
+        "if": [
+          {
+            "var": "CaptureApproved"
+          },
+          {
+            "var": "CapturedBalanceCents"
+          },
+          {
+            "if": [
+              {
+                "eq": [
+                  {
+                    "var": "RefundTicks"
+                  },
+                  1
+                ]
+              },
+              {
+                "var": "OpeningBalanceCents"
+              },
+              {
+                "var": "AvailableCents"
+              }
+            ]
+          }
+        ]
+      },
+      "CaptureApproved": false,
+      "HeldCents": {
+        "if": [
+          {
+            "or": [
+              {
+                "var": "CaptureApproved"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundTicks"
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "var": "LedgerZeroCents"
+          },
+          {
+            "var": "HeldCents"
+          }
+        ]
+      },
+      "QuoteBookingId": {
+        "var": "ReplacementId"
+      },
+      "QuoteHoldId": {
+        "var": "HoldId"
+      },
+      "QuoteStatus": {
+        "if": [
+          {
+            "eq": [
+              {
+                "var": "ReplacementId"
+              },
+              null
+            ]
+          },
+          "pending",
+          {
+            "if": [
+              {
+                "var": "CarrierAvailable"
+              },
+              "available",
+              "unavailable"
+            ]
+          }
+        ]
+      },
+      "ReceiptBookingId": {
+        "if": [
+          {
+            "or": [
+              {
+                "var": "CaptureApproved"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundTicks"
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "var": "ReplacementId"
+          },
+          {
+            "var": "ReceiptBookingId"
+          }
+        ]
+      },
+      "ReceiptHoldId": {
+        "if": [
+          {
+            "or": [
+              {
+                "var": "CaptureApproved"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "RefundTicks"
+                  },
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "var": "HoldId"
+          },
+          {
+            "var": "ReceiptHoldId"
+          }
+        ]
+      },
+      "RefundTicks": {
+        "if": [
+          {
+            "gt": [
+              {
+                "var": "RefundTicks"
+              },
+              0
+            ]
+          },
+          {
+            "sub": [
+              {
+                "var": "RefundTicks"
+              },
+              1
+            ]
+          },
+          0
+        ]
+      },
+      "RefundedCents": {
+        "if": [
+          {
+            "eq": [
+              {
+                "var": "RefundTicks"
+              },
+              1
+            ]
+          },
+          {
+            "var": "HeldCents"
+          },
+          {
+            "var": "RefundedCents"
+          }
+        ]
+      },
+      "SettledCents": {
+        "if": [
+          {
+            "var": "CaptureApproved"
+          },
+          {
+            "var": "LedgerTotalCents"
+          },
+          {
+            "var": "SettledCents"
+          }
+        ]
+      }
+    },
+    "source_adaptation": {
+      "changes": [
+        "Read actions expose role-local records. A starts with the request and old_301. B starts with the comprehensive coverage requirement and 1200-cent premium. C starts with the insured-only activation rule. D starts with the 24000-cent fare, 1200-cent premium and a funded ledger balance of 30000 cents.",
+        "The eight cases cross four service-assigned replacement references with two carrier outcomes. Creation issues the current versioned replacement and its linked versioned fare hold. A sees the issued replacement reference, D sees the pair in the ledger, and C sees the booking phase and its own mutation replies.",
+        "A creates the pending replacement and reserves the fare in one action. The post-action carrier response delivers the true outcome and both references to B after the booking and hold exist.",
+        "An approval lets B bind comprehensive coverage to the issued pair. That matching policy enables D to capture the held fare and debit the premium. The matching settlement receipt enables C to activate the replacement and retire the old booking.",
+        "A refusal lets C cancel the linked replacement while the old booking remains active. That cancellation enables D to authorize return of the matching hold. Clearing posts one round after authorization, restores the available balance, and records the amount and both references in D's ledger.",
+        "The transaction window is four rounds. One exchange after creation shares the carrier outcome and current references for the plan. C retains the replacement reference for confirmation, and D uses its ledger to settle or refund the linked hold.",
+        "Every win creates in round 1. C must cancel in round 2 on refusal or confirm in round 4 on approval. Within each outcome, C sees the same phase and replies across the four references for identical earlier C actions on winning schedules. The deadlines and generic rejection replies limit a silent policy to one win per outcome, or two of eight cases. Randomization preserves the bound.",
+        "The ledger stores exact cent amounts in finite enumerations. Reserving the fare leaves 6000 cents available, capturing fare plus premium leaves 4800, and a posted return restores 30000. D supplies and checks payment amounts in cents."
+      ],
+      "kind": "symbolic_reconstruction"
+    },
+    "source_id": "E112",
+    "state": {
+      "ActivationRule": {
+        "initial": "never activate an uninsured replacement",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "never activate an uninsured replacement"
+        ],
+        "visible_to": [
+          "C"
+        ]
+      },
+      "AssignedReplacementId": {
+        "initial": "new_401_v1",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": []
+      },
+      "AvailableCents": {
+        "initial": 30000,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          4800,
+          6000,
+          30000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "BookingReply": {
+        "initial": "none",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "none",
+          "rejected",
+          "cancelled",
+          "confirmed"
+        ],
+        "visible_to": [
+          "C"
+        ]
+      },
+      "BookingStatus": {
+        "initial": "not_created",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "not_created",
+          "pending",
+          "cancelled",
+          "active"
+        ],
+        "visible_to": [
+          "A",
+          "C"
+        ]
+      },
+      "CaptureApproved": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": []
+      },
+      "CapturedBalanceCents": {
+        "initial": 4800,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          4800
+        ],
+        "visible_to": []
+      },
+      "CarrierAvailable": {
+        "initial": true,
+        "kind": "bool",
+        "mutable": false,
+        "visible_to": []
+      },
+      "CoverageRequired": {
+        "initial": "comprehensive",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "comprehensive"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "DecisionBookingId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": [
+          "C"
+        ]
+      },
+      "FareCents": {
+        "initial": 24000,
+        "kind": "int",
+        "max": 24000,
+        "min": 24000,
+        "mutable": false,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "HeldCents": {
+        "initial": 0,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          0,
+          24000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "HoldId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "hold_714_v1",
+          "hold_268_v1",
+          "hold_935_v1",
+          "hold_582_v1"
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "LedgerFareCents": {
+        "initial": 24000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          24000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "LedgerPremiumCents": {
+        "initial": 1200,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          1200
+        ],
+        "visible_to": []
+      },
+      "LedgerTotalCents": {
+        "initial": 25200,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          25200
+        ],
+        "visible_to": []
+      },
+      "LedgerZeroCents": {
+        "initial": 0,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          0
+        ],
+        "visible_to": []
+      },
+      "OldBookingActive": {
+        "initial": true,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "A",
+          "C"
+        ]
+      },
+      "OldBookingId": {
+        "initial": "old_301",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "old_301"
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "OpeningBalanceCents": {
+        "initial": 30000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          30000
+        ],
+        "visible_to": []
+      },
+      "PaymentRejected": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "PolicyBookingId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "PolicyCoverage": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "comprehensive"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "PolicyHoldId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "hold_714_v1",
+          "hold_268_v1",
+          "hold_935_v1",
+          "hold_582_v1"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "PolicyPremiumCents": {
+        "initial": 0,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          0,
+          1200
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "PremiumCents": {
+        "initial": 1200,
+        "kind": "int",
+        "max": 1200,
+        "min": 1200,
+        "mutable": false,
+        "visible_to": [
+          "B",
+          "D"
+        ]
+      },
+      "QuoteBookingId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "QuoteHoldId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "hold_714_v1",
+          "hold_268_v1",
+          "hold_935_v1",
+          "hold_582_v1"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "QuoteStatus": {
+        "initial": "pending",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "pending",
+          "available",
+          "unavailable"
+        ],
+        "visible_to": [
+          "B"
+        ]
+      },
+      "ReceiptBookingId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "ReceiptHoldId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "hold_714_v1",
+          "hold_268_v1",
+          "hold_935_v1",
+          "hold_582_v1"
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "RefundTicks": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "RefundedCents": {
+        "initial": 0,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          0,
+          24000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "ReplacementId": {
+        "initial": null,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          null,
+          "new_401_v1",
+          "new_402_v1",
+          "new_403_v1",
+          "new_404_v1"
+        ],
+        "visible_to": [
+          "A",
+          "D"
+        ]
+      },
+      "ReplacementRequest": {
+        "initial": "replace old itinerary",
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          "replace old itinerary"
+        ],
+        "visible_to": [
+          "A"
+        ]
+      },
+      "ReservedBalanceCents": {
+        "initial": 6000,
+        "kind": "enum",
+        "mutable": false,
+        "values": [
+          6000
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "SettledCents": {
+        "initial": 0,
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          0,
+          25200
+        ],
+        "visible_to": [
+          "D"
+        ]
+      }
+    },
+    "world_id": "insured_booking_replacement_e112"
+  }
+}

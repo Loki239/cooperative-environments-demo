@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Повтор многоагентной задачи</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="page">
+    <div class="stage" id="stage" aria-label="Recorded backend task replay">
+      <svg id="scene" viewBox="0 0 720 720" role="img" aria-label="Replay is loading"></svg>
+    </div>
+    <section class="controls" aria-label="Replay controls">
+      <button id="play" type="button">▶ Воспроизвести</button>
+      <button id="back" type="button" aria-label="Предыдущее событие">Назад</button>
+      <button id="forward" type="button" aria-label="Следующее событие">Вперёд</button>
+      <label class="seek-label" for="seek">Время</label>
+      <input id="seek" type="range" min="0" max="0" value="0" step="1">
+      <span id="position" aria-live="polite">Загрузка записи</span>
+    </section>
+    <details class="record-details" id="record-details">
+      <summary>События и источник записи</summary>
+      <pre id="record-json"></pre>
+    </details>
+  </main>
+</body>
+</html>

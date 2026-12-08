@@ -1,0 +1,76 @@
+{
+  "format": "toolcall-caption-run-provenance/v1",
+  "record_kind": "captions-only replay of a recorded CPU episode",
+  "source_record": {
+    "path": "artifacts/bfcl-pilot-20261126/runs/LBG003/episode.json",
+    "sha256": "baa1ada6d603972216149bb70348ed753813de497b61cfc08fb05152bace9dc1"
+  },
+  "copied_record": {
+    "path": "episode.json",
+    "sha256": "baa1ada6d603972216149bb70348ed753813de497b61cfc08fb05152bace9dc1"
+  },
+  "source_task": {
+    "path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/submitted_task.json",
+    "sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9"
+  },
+  "source_renderer": {
+    "index_html": {
+      "path": "artifacts/bfcl-pilot-20261126/runs/LBG003/index.html",
+      "sha256": "def9be8522bd7c5591d5f1a3de21f7aa66ad8eefc072bbf5048d89e32a244667"
+    },
+    "player_js": {
+      "path": "artifacts/bfcl-pilot-20261126/runs/LBG003/player.js",
+      "sha256": "cf4853999c437e08754ab85aeaed703ca70e8774f33224636e0d05e90b4b1614"
+    },
+    "player_css": {
+      "path": "artifacts/bfcl-pilot-20261126/runs/LBG003/player.css",
+      "sha256": "d7f72cc363d14f82e7bb9147754e1ac6e4c8f66a330fea7047588efddc698155"
+    }
+  },
+  "presentation_only": {
+    "display_selector": "PRESENTATION_LABELS.LBG003",
+    "title_ru": "Ордер по сигналу и котировке",
+    "scope_ru": "Цель: создать ордер. Исполнение сделки не моделируется.",
+    "source_metadata_changed": false,
+    "native_events_changed": false,
+    "dynamic_summaries": {
+      "place_order": "Ордер на покупку/продажу {amount} {symbol} по {price}; статус {status}"
+    }
+  },
+  "native_event_count": 7,
+  "observed_at": "2026-12-08T03:02:33.774728+03:00",
+  "presentation_renderer": {
+    "package_player_js": {
+      "path": "artifacts/toolcall-minimal-v2-20261208/captions/renderer/player.js",
+      "sha256": "ee7207faf307eecc91c8a63a11c7fefc63011858a6e8e89878b5e6ab4a266bba"
+    },
+    "run_player_js": {
+      "path": "player.js",
+      "sha256": "ee7207faf307eecc91c8a63a11c7fefc63011858a6e8e89878b5e6ab4a266bba"
+    },
+    "run_assets": {
+      "index.html": {
+        "path": "index.html",
+        "sha256": "def9be8522bd7c5591d5f1a3de21f7aa66ad8eefc072bbf5048d89e32a244667"
+      },
+      "player.css": {
+        "path": "player.css",
+        "sha256": "d7f72cc363d14f82e7bb9147754e1ac6e4c8f66a330fea7047588efddc698155"
+      },
+      "player.js": {
+        "path": "player.js",
+        "sha256": "ee7207faf307eecc91c8a63a11c7fefc63011858a6e8e89878b5e6ab4a266bba"
+      }
+    }
+  },
+  "rendered_media": {
+    "path": "episode.gif",
+    "sha256": "2c810e16de07541767b402dfae5c2c9c2cb724ea611bb10dd216c432bd1255a8",
+    "export_sidecar": {
+      "path": "episode.gif.export.json",
+      "sha256": "c751813a1607571e8de843d9d1197d20b63976475aa0f5374d02aa48dae88291"
+    }
+  },
+  "source_hash_snapshot": "data/toolcall_minimal_v2_20261208/captions/source-hashes.json",
+  "rendered_at": "2026-12-08T03:14:51.096613+03:00"
+}

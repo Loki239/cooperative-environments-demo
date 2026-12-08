@@ -1,0 +1,755 @@
+{
+  "backends": [
+    "GorillaFileSystem",
+    "TicketAPI",
+    "VehicleControlAPI"
+  ],
+  "description": "Архивариус читает закрытый лист выезда, техник проверяет давление и включает фары, а диспетчер оформляет и закрывает заявку с точным сектором и показанием переднего левого колеса. В журнал смены записывается факт проверки.",
+  "goal": {
+    "args": [
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "state": [
+                  "TicketAPI",
+                  "ticket_queue"
+                ]
+              }
+            ],
+            "op": "len"
+          },
+          1
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TicketAPI",
+                      "ticket_queue"
+                    ]
+                  },
+                  0
+                ],
+                "op": "get"
+              },
+              "id"
+            ],
+            "op": "get"
+          },
+          100
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TicketAPI",
+                      "ticket_queue"
+                    ]
+                  },
+                  0
+                ],
+                "op": "get"
+              },
+              "title"
+            ],
+            "op": "get"
+          },
+          "Проверка выездной машины"
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TicketAPI",
+                      "ticket_queue"
+                    ]
+                  },
+                  0
+                ],
+                "op": "get"
+              },
+              "priority"
+            ],
+            "op": "get"
+          },
+          3
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TicketAPI",
+                      "ticket_queue"
+                    ]
+                  },
+                  0
+                ],
+                "op": "get"
+              },
+              "status"
+            ],
+            "op": "get"
+          },
+          "Resolved"
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "TicketAPI",
+                      "ticket_queue"
+                    ]
+                  },
+                  0
+                ],
+                "op": "get"
+              },
+              "resolution"
+            ],
+            "op": "get"
+          },
+          "Показание записано, фары включены"
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "VehicleControlAPI",
+              "headLightStatus"
+            ]
+          },
+          "on"
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "state": [
+              "GorillaFileSystem",
+              "files",
+              "dispatch-log.txt"
+            ]
+          },
+          "Смена приняла заявку на проверку машины"
+        ],
+        "op": "eq"
+      },
+      {
+        "args": [
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "GorillaFileSystem",
+                      "files",
+                      "work-order.txt"
+                    ]
+                  },
+                  "СЕВЕР"
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "VehicleControlAPI",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  34.0
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "state": [
+                              "TicketAPI",
+                              "ticket_queue"
+                            ]
+                          },
+                          0
+                        ],
+                        "op": "get"
+                      },
+                      "description"
+                    ],
+                    "op": "get"
+                  },
+                  "Сектор СЕВЕР; переднее левое колесо: 34 psi"
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "GorillaFileSystem",
+                      "files",
+                      "work-order.txt"
+                    ]
+                  },
+                  "СЕВЕР"
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "VehicleControlAPI",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  10.0
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "state": [
+                              "TicketAPI",
+                              "ticket_queue"
+                            ]
+                          },
+                          0
+                        ],
+                        "op": "get"
+                      },
+                      "description"
+                    ],
+                    "op": "get"
+                  },
+                  "Сектор СЕВЕР; переднее левое колесо: 10 psi"
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "GorillaFileSystem",
+                      "files",
+                      "work-order.txt"
+                    ]
+                  },
+                  "ЮГ"
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "VehicleControlAPI",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  34.0
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "state": [
+                              "TicketAPI",
+                              "ticket_queue"
+                            ]
+                          },
+                          0
+                        ],
+                        "op": "get"
+                      },
+                      "description"
+                    ],
+                    "op": "get"
+                  },
+                  "Сектор ЮГ; переднее левое колесо: 34 psi"
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          },
+          {
+            "args": [
+              {
+                "args": [
+                  {
+                    "state": [
+                      "GorillaFileSystem",
+                      "files",
+                      "work-order.txt"
+                    ]
+                  },
+                  "ЮГ"
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "state": [
+                      "VehicleControlAPI",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  10.0
+                ],
+                "op": "eq"
+              },
+              {
+                "args": [
+                  {
+                    "args": [
+                      {
+                        "args": [
+                          {
+                            "state": [
+                              "TicketAPI",
+                              "ticket_queue"
+                            ]
+                          },
+                          0
+                        ],
+                        "op": "get"
+                      },
+                      "description"
+                    ],
+                    "op": "get"
+                  },
+                  "Сектор ЮГ; переднее левое колесо: 10 psi"
+                ],
+                "op": "eq"
+              }
+            ],
+            "op": "and"
+          }
+        ],
+        "op": "or"
+      }
+    ],
+    "op": "and"
+  },
+  "goal_description": "В системе должна остаться единственная закрытая заявка с содержанием, соответствующим сектору из листа и фактическому давлению переднего левого колеса. Фары должны быть включены, а в каталоге должен появиться журнал проведённой проверки.",
+  "id": "LBG107",
+  "information_edges": [
+    {
+      "from": "bulletin_read",
+      "reason": "Сектор в заявке выбирается по содержимому файла, которое диспетчер сам не видит.",
+      "to": "ticket_create"
+    },
+    {
+      "from": "pressure_check",
+      "reason": "Точное давление переднего левого колеса в заявке зависит от частного показания техника.",
+      "to": "ticket_create"
+    }
+  ],
+  "nodes": [
+    {
+      "backend": "GorillaFileSystem",
+      "id": "bulletin_read",
+      "role": "Архивариус",
+      "tool": "cat",
+      "variants": [
+        {
+          "file_name": "work-order.txt"
+        }
+      ]
+    },
+    {
+      "backend": "VehicleControlAPI",
+      "id": "pressure_check",
+      "role": "Техник",
+      "tool": "check_tire_pressure",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "backend": "VehicleControlAPI",
+      "id": "headlights_on",
+      "role": "Техник",
+      "tool": "setHeadlights",
+      "variants": [
+        {
+          "mode": "on"
+        }
+      ]
+    },
+    {
+      "backend": "TicketAPI",
+      "id": "ticket_create",
+      "role": "Диспетчер",
+      "tool": "create_ticket",
+      "variants": [
+        {
+          "description": "Сектор СЕВЕР; переднее левое колесо: 34 psi",
+          "priority": 3,
+          "title": "Проверка выездной машины"
+        },
+        {
+          "description": "Сектор СЕВЕР; переднее левое колесо: 10 psi",
+          "priority": 3,
+          "title": "Проверка выездной машины"
+        },
+        {
+          "description": "Сектор ЮГ; переднее левое колесо: 34 psi",
+          "priority": 3,
+          "title": "Проверка выездной машины"
+        },
+        {
+          "description": "Сектор ЮГ; переднее левое колесо: 10 psi",
+          "priority": 3,
+          "title": "Проверка выездной машины"
+        }
+      ]
+    },
+    {
+      "backend": "TicketAPI",
+      "id": "ticket_resolve",
+      "role": "Диспетчер",
+      "tool": "resolve_ticket",
+      "variants": [
+        {
+          "resolution": "Показание записано, фары включены",
+          "ticket_id": 100
+        }
+      ]
+    },
+    {
+      "backend": "GorillaFileSystem",
+      "id": "log_create",
+      "role": "Архивариус",
+      "tool": "touch",
+      "variants": [
+        {
+          "file_name": "dispatch-log.txt"
+        }
+      ]
+    },
+    {
+      "backend": "GorillaFileSystem",
+      "id": "log_write",
+      "role": "Архивариус",
+      "tool": "echo",
+      "variants": [
+        {
+          "content": "Смена приняла заявку на проверку машины",
+          "file_name": "dispatch-log.txt"
+        }
+      ]
+    }
+  ],
+  "rationale": "Сведения о секторе доступны только при чтении файла, а показание колеса — только при проверке машины. Диспетчер сопоставляет оба результата в заявке; исходные лист и показание меняются независимо. Файловый журнал и состояние фар дают проверяемые завершённые действия в своих системах.",
+  "roles": {
+    "Архивариус": "Читает лист выезда и в конце заносит отметку о проверке в файловый журнал.",
+    "Диспетчер": "По двум полученным сведениям создаёт и закрывает сервисную заявку.",
+    "Техник": "Снимает показание давления и включает фары машины для ночного выезда."
+  },
+  "schema_version": "backend-graph/v2",
+  "title": "Заявка на ночную проверку машины",
+  "turn_order": [
+    "Архивариус",
+    "Техник",
+    "Архивариус",
+    "Техник",
+    "Техник",
+    "Диспетчер",
+    "Диспетчер",
+    "Архивариус",
+    "Архивариус"
+  ],
+  "witness": [
+    {
+      "kind": "call",
+      "node": "bulletin_read",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "pressure_check",
+      "variant": 0
+    },
+    {
+      "key": "bulletin_read",
+      "kind": "send",
+      "to": "Диспетчер"
+    },
+    {
+      "key": "pressure_check",
+      "kind": "send",
+      "to": "Диспетчер"
+    },
+    {
+      "kind": "call",
+      "node": "headlights_on",
+      "variant": 0
+    },
+    {
+      "condition": {
+        "args": [
+          {
+            "local": [
+              "bulletin_read",
+              "file_content"
+            ]
+          },
+          "СЕВЕР"
+        ],
+        "op": "eq"
+      },
+      "else": {
+        "condition": {
+          "args": [
+            {
+              "local": [
+                "pressure_check",
+                "frontLeftTirePressure"
+              ]
+            },
+            34.0
+          ],
+          "op": "eq"
+        },
+        "else": {
+          "kind": "call",
+          "node": "ticket_create",
+          "variant": 3
+        },
+        "then": {
+          "kind": "call",
+          "node": "ticket_create",
+          "variant": 2
+        }
+      },
+      "then": {
+        "condition": {
+          "args": [
+            {
+              "local": [
+                "pressure_check",
+                "frontLeftTirePressure"
+              ]
+            },
+            34.0
+          ],
+          "op": "eq"
+        },
+        "else": {
+          "kind": "call",
+          "node": "ticket_create",
+          "variant": 1
+        },
+        "then": {
+          "kind": "call",
+          "node": "ticket_create",
+          "variant": 0
+        }
+      }
+    },
+    {
+      "kind": "call",
+      "node": "ticket_resolve",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "log_create",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "log_write",
+      "variant": 0
+    }
+  ],
+  "worlds": [
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "work-order.txt": {
+                "content": "СЕВЕР",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "TicketAPI": {
+        "current_user": "agent",
+        "ticket_counter": 100,
+        "ticket_queue": []
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "work-order.txt": {
+                "content": "СЕВЕР",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "TicketAPI": {
+        "current_user": "agent",
+        "ticket_counter": 100,
+        "ticket_queue": []
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 10.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "work-order.txt": {
+                "content": "ЮГ",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "TicketAPI": {
+        "current_user": "agent",
+        "ticket_counter": 100,
+        "ticket_queue": []
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "work-order.txt": {
+                "content": "ЮГ",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "TicketAPI": {
+        "current_user": "agent",
+        "ticket_counter": 100,
+        "ticket_queue": []
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 10.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    }
+  ]
+}

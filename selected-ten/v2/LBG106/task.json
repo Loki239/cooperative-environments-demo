@@ -1,0 +1,1123 @@
+{
+  "backends": [
+    "GorillaFileSystem",
+    "MessageAPI",
+    "TradingBot"
+  ],
+  "description": "Планировщик читает файл с разрешённым количеством, трейдер получает текущую цену DEMO и оформляет ордер, а регистратор уведомляет Bob и записывает параметры в журнал. ID задаёт order_counter и меняется независимо от количества и цены.",
+  "goal": {
+    "op": "and",
+    "args": [
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "initial": [
+                  "GorillaFileSystem",
+                  "files",
+                  "dispatch.txt"
+                ]
+              },
+              "BUY 1 DEMO; maximum authorized total 110 USD."
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "initial": [
+                  "GorillaFileSystem",
+                  "files",
+                  "dispatch.txt"
+                ]
+              },
+              "BUY 2 DEMO; maximum authorized total 220 USD."
+            ]
+          }
+        ]
+      },
+      {
+        "op": "or",
+        "args": [
+          {
+            "op": "eq",
+            "args": [
+              {
+                "initial": [
+                  "TradingBot",
+                  "stocks",
+                  "DEMO",
+                  "price"
+                ]
+              },
+              100.0
+            ]
+          },
+          {
+            "op": "eq",
+            "args": [
+              {
+                "initial": [
+                  "TradingBot",
+                  "stocks",
+                  "DEMO",
+                  "price"
+                ]
+              },
+              105.0
+            ]
+          }
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "state": [
+                  "TradingBot",
+                  "orders"
+                ]
+              },
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "initial": [
+                      "TradingBot",
+                      "order_counter"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "amount": {
+              "op": "if",
+              "args": [
+                {
+                  "op": "contains",
+                  "args": [
+                    {
+                      "initial": [
+                        "GorillaFileSystem",
+                        "files",
+                        "dispatch.txt"
+                      ]
+                    },
+                    "BUY 1 DEMO"
+                  ]
+                },
+                1,
+                2
+              ]
+            },
+            "id": {
+              "initial": [
+                "TradingBot",
+                "order_counter"
+              ]
+            },
+            "order_type": "Buy",
+            "price": {
+              "initial": [
+                "TradingBot",
+                "stocks",
+                "DEMO",
+                "price"
+              ]
+            },
+            "status": "Open",
+            "symbol": "DEMO"
+          }
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "state": [
+              "TradingBot",
+              "order_counter"
+            ]
+          },
+          {
+            "op": "add",
+            "args": [
+              {
+                "initial": [
+                  "TradingBot",
+                  "order_counter"
+                ]
+              },
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "state": [
+                  "MessageAPI",
+                  "inbox",
+                  0
+                ]
+              },
+              "USR002"
+            ]
+          },
+          {
+            "op": "concat",
+            "args": [
+              "Ордер ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "initial": [
+                      "TradingBot",
+                      "order_counter"
+                    ]
+                  }
+                ]
+              },
+              "",
+              ": купить ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "contains",
+                        "args": [
+                          {
+                            "initial": [
+                              "GorillaFileSystem",
+                              "files",
+                              "dispatch.txt"
+                            ]
+                          },
+                          "BUY 1 DEMO"
+                        ]
+                      },
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              " ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "args": [
+                              {
+                                "initial": [
+                                  "GorillaFileSystem",
+                                  "files",
+                                  "dispatch.txt"
+                                ]
+                              },
+                              "BUY 1 DEMO"
+                            ]
+                          },
+                          1,
+                          2
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  "акцию",
+                  "акции"
+                ]
+              },
+              " DEMO по цене ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "initial": [
+                          "TradingBot",
+                          "stocks",
+                          "DEMO",
+                          "price"
+                        ]
+                      },
+                      100.0
+                    ]
+                  },
+                  "100",
+                  "105"
+                ]
+              },
+              " USD."
+            ]
+          }
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "state": [
+              "MessageAPI",
+              "message_count"
+            ]
+          },
+          1
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "state": [
+              "GorillaFileSystem",
+              "files",
+              "audit.txt"
+            ]
+          },
+          {
+            "op": "concat",
+            "args": [
+              "Ордер ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "initial": [
+                      "TradingBot",
+                      "order_counter"
+                    ]
+                  }
+                ]
+              },
+              " зарегистрирован",
+              ": купить ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "op": "if",
+                    "args": [
+                      {
+                        "op": "contains",
+                        "args": [
+                          {
+                            "initial": [
+                              "GorillaFileSystem",
+                              "files",
+                              "dispatch.txt"
+                            ]
+                          },
+                          "BUY 1 DEMO"
+                        ]
+                      },
+                      1,
+                      2
+                    ]
+                  }
+                ]
+              },
+              " ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "op": "if",
+                        "args": [
+                          {
+                            "op": "contains",
+                            "args": [
+                              {
+                                "initial": [
+                                  "GorillaFileSystem",
+                                  "files",
+                                  "dispatch.txt"
+                                ]
+                              },
+                              "BUY 1 DEMO"
+                            ]
+                          },
+                          1,
+                          2
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  "акцию",
+                  "акции"
+                ]
+              },
+              " DEMO по цене ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "initial": [
+                          "TradingBot",
+                          "stocks",
+                          "DEMO",
+                          "price"
+                        ]
+                      },
+                      100.0
+                    ]
+                  },
+                  "100",
+                  "105"
+                ]
+              },
+              " USD."
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "goal_description": "Создать открытый ордер DEMO с ID текущего order_counter, количеством из dispatch.txt и текущей ценой. Bob получает уведомление об этом открытом ордере, а audit.txt содержит те же ID, количество и цену; исполнение покупки не заявляется.",
+  "id": "LBG106",
+  "information_edges": [
+    {
+      "from": "read_dispatch",
+      "reason": "Файл задаёт разрешённый объём покупки, который определяет число акций в ордере.",
+      "to": "place_order"
+    },
+    {
+      "from": "read_quote",
+      "reason": "Текущая цена DEMO задаёт цену лимитного ордера.",
+      "to": "place_order"
+    },
+    {
+      "from": "place_order",
+      "reason": "Уведомление должно точно передать цену и объём созданного ордера.",
+      "to": "notify_order"
+    },
+    {
+      "from": "place_order",
+      "reason": "Журнал должен содержать параметры фактически созданного ордера.",
+      "to": "write_audit"
+    }
+  ],
+  "nodes": [
+    {
+      "backend": "GorillaFileSystem",
+      "id": "read_dispatch",
+      "role": "Планировщик",
+      "tool": "cat",
+      "variants": [
+        {
+          "file_name": "dispatch.txt"
+        }
+      ]
+    },
+    {
+      "backend": "TradingBot",
+      "id": "read_quote",
+      "role": "Трейдер",
+      "tool": "get_stock_info",
+      "variants": [
+        {
+          "symbol": "DEMO"
+        }
+      ]
+    },
+    {
+      "backend": "TradingBot",
+      "id": "place_order",
+      "role": "Трейдер",
+      "tool": "place_order",
+      "variants": [
+        {
+          "amount": {
+            "op": "if",
+            "args": [
+              {
+                "op": "contains",
+                "args": [
+                  {
+                    "local": [
+                      "read_dispatch",
+                      "file_content"
+                    ]
+                  },
+                  "BUY 1 DEMO"
+                ]
+              },
+              1,
+              2
+            ]
+          },
+          "order_type": "Buy",
+          "price": {
+            "local": [
+              "read_quote",
+              "price"
+            ]
+          },
+          "symbol": "DEMO"
+        }
+      ]
+    },
+    {
+      "backend": "MessageAPI",
+      "id": "notify_order",
+      "role": "Регистратор",
+      "tool": "send_message",
+      "variants": [
+        {
+          "message": {
+            "op": "concat",
+            "args": [
+              "Ордер ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "local": [
+                      "place_order",
+                      "order_id"
+                    ]
+                  }
+                ]
+              },
+              "",
+              ": купить ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "local": [
+                      "place_order",
+                      "amount"
+                    ]
+                  }
+                ]
+              },
+              " ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "local": [
+                          "place_order",
+                          "amount"
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  "акцию",
+                  "акции"
+                ]
+              },
+              " DEMO по цене ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "local": [
+                          "place_order",
+                          "price"
+                        ]
+                      },
+                      100.0
+                    ]
+                  },
+                  "100",
+                  "105"
+                ]
+              },
+              " USD."
+            ]
+          },
+          "receiver_id": "USR002"
+        }
+      ]
+    },
+    {
+      "backend": "GorillaFileSystem",
+      "id": "write_audit",
+      "role": "Регистратор",
+      "tool": "echo",
+      "variants": [
+        {
+          "content": {
+            "op": "concat",
+            "args": [
+              "Ордер ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "local": [
+                      "place_order",
+                      "order_id"
+                    ]
+                  }
+                ]
+              },
+              " зарегистрирован",
+              ": купить ",
+              {
+                "op": "str",
+                "args": [
+                  {
+                    "local": [
+                      "place_order",
+                      "amount"
+                    ]
+                  }
+                ]
+              },
+              " ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "local": [
+                          "place_order",
+                          "amount"
+                        ]
+                      },
+                      1
+                    ]
+                  },
+                  "акцию",
+                  "акции"
+                ]
+              },
+              " DEMO по цене ",
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "eq",
+                    "args": [
+                      {
+                        "local": [
+                          "place_order",
+                          "price"
+                        ]
+                      },
+                      100.0
+                    ]
+                  },
+                  "100",
+                  "105"
+                ]
+              },
+              " USD."
+            ]
+          },
+          "file_name": "audit.txt"
+        }
+      ]
+    }
+  ],
+  "rationale": "Hand-authored parameter variant: четыре исходных сочетания количества и цены скрещены с order_counter 200/201. Ожидаемые ID, уведомление и audit вычисляются из исходного счётчика и результата native place_order; физические API, роли и расписание сохранены.",
+  "roles": {
+    "Планировщик": "Читает разрешённый объём поручения из рабочего файла и передаёт его трейдеру.",
+    "Регистратор": "Уведомляет Bob об ордере и записывает его параметры в файл аудита.",
+    "Трейдер": "Сверяет поручение с текущей ценой DEMO и создаёт ордер."
+  },
+  "schema_version": "backend-graph/v2",
+  "title": "Проверка и регистрация поручения DEMO",
+  "turn_order": [
+    "Планировщик",
+    "Планировщик",
+    "Трейдер",
+    "Трейдер",
+    "Трейдер",
+    "Регистратор",
+    "Регистратор"
+  ],
+  "witness": [
+    {
+      "kind": "call",
+      "node": "read_dispatch",
+      "variant": 0
+    },
+    {
+      "key": "read_dispatch",
+      "kind": "send",
+      "to": "Трейдер"
+    },
+    {
+      "kind": "call",
+      "node": "read_quote",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "place_order",
+      "variant": 0
+    },
+    {
+      "key": "place_order",
+      "kind": "send",
+      "to": "Регистратор"
+    },
+    {
+      "kind": "call",
+      "node": "notify_order",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "write_audit",
+      "variant": 0
+    }
+  ],
+  "worlds": [
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 1 DEMO; maximum authorized total 110 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 100.0,
+            "MA(5)": 100.0,
+            "percent_change": 0.0,
+            "price": 100.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 1 DEMO; maximum authorized total 110 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 201,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 100.0,
+            "MA(5)": 100.0,
+            "percent_change": 0.0,
+            "price": 100.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 1 DEMO; maximum authorized total 110 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 105.0,
+            "percent_change": 0.0,
+            "price": 105.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 1 DEMO; maximum authorized total 110 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 201,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 105.0,
+            "percent_change": 0.0,
+            "price": 105.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 2 DEMO; maximum authorized total 220 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 100.0,
+            "MA(5)": 100.0,
+            "percent_change": 0.0,
+            "price": 100.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 2 DEMO; maximum authorized total 220 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 201,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 100.0,
+            "MA(5)": 100.0,
+            "percent_change": 0.0,
+            "price": 100.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 2 DEMO; maximum authorized total 220 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 200,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 105.0,
+            "percent_change": 0.0,
+            "price": 105.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "audit.txt": {
+                "content": "Ожидает регистрации.",
+                "type": "file"
+              },
+              "dispatch.txt": {
+                "content": "BUY 2 DEMO; maximum authorized total 220 USD.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 2,
+        "user_map": {
+          "Alice": "USR001",
+          "Bob": "USR002"
+        }
+      },
+      "TradingBot": {
+        "account_info": {
+          "account_id": 200,
+          "balance": 5000.0,
+          "binding_card": 0
+        },
+        "authenticated": true,
+        "market_status": "Open",
+        "order_counter": 201,
+        "orders": {},
+        "stocks": {
+          "DEMO": {
+            "MA(20)": 105.0,
+            "MA(5)": 105.0,
+            "percent_change": 0.0,
+            "price": 105.0,
+            "volume": 100
+          }
+        },
+        "transaction_history": [],
+        "watch_list": []
+      }
+    }
+  ]
+}

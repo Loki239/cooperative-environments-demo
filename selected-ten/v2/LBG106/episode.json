@@ -1,0 +1,300 @@
+{
+  "schema_version": "backend-llm10-replay/v1",
+  "metadata": {
+    "episode_id": "LBG106-world-1",
+    "record_type": "saved CPU replay; not a model episode",
+    "task_id": "LBG106",
+    "title": "Проверка и регистрация поручения DEMO",
+    "description": "Планировщик читает файл с разрешённым количеством, трейдер получает текущую цену DEMO и оформляет ордер, а регистратор уведомляет Bob и записывает параметры в журнал. ID задаёт order_counter и меняется независимо от количества и цены.",
+    "goal_description": "Создать открытый ордер DEMO с ID текущего order_counter, количеством из dispatch.txt и текущей ценой. Bob получает уведомление об этом открытом ордере, а audit.txt содержит те же ID, количество и цену; исполнение покупки не заявляется.",
+    "world_index": 1,
+    "source_report_filename": "LBG106.minimal_v2.cpu_report.json",
+    "source_report_sha256": "79c329e15f45f2174200b9cbab183cd61acc8e667152efa887cde13e65e4cc42",
+    "success": true,
+    "event_count": 7,
+    "backends": [
+      "GorillaFileSystem",
+      "MessageAPI",
+      "TradingBot"
+    ],
+    "roles": [
+      {
+        "name": "Планировщик",
+        "description": "Читает разрешённый объём поручения из рабочего файла и передаёт его трейдеру."
+      },
+      {
+        "name": "Регистратор",
+        "description": "Уведомляет Bob об ордере и записывает его параметры в файл аудита."
+      },
+      {
+        "name": "Трейдер",
+        "description": "Сверяет поручение с текущей ценой DEMO и создаёт ордер."
+      }
+    ],
+    "turn_order": [
+      "Планировщик",
+      "Планировщик",
+      "Трейдер",
+      "Трейдер",
+      "Трейдер",
+      "Регистратор",
+      "Регистратор"
+    ],
+    "nodes": [
+      {
+        "id": "read_dispatch",
+        "role": "Планировщик",
+        "backend": "GorillaFileSystem",
+        "tool": "cat"
+      },
+      {
+        "id": "read_quote",
+        "role": "Трейдер",
+        "backend": "TradingBot",
+        "tool": "get_stock_info"
+      },
+      {
+        "id": "place_order",
+        "role": "Трейдер",
+        "backend": "TradingBot",
+        "tool": "place_order"
+      },
+      {
+        "id": "notify_order",
+        "role": "Регистратор",
+        "backend": "MessageAPI",
+        "tool": "send_message"
+      },
+      {
+        "id": "write_audit",
+        "role": "Регистратор",
+        "backend": "GorillaFileSystem",
+        "tool": "echo"
+      }
+    ],
+    "artifact_provenance": {
+      "version_kind": "hand-authored parameter variant",
+      "base_task_id": "LBG106",
+      "base_source_task_path": "data/toolcall_minimal_v2_20261208/bfcl/source/LBG106_submitted_task.json",
+      "base_source_task_sha256": "699af9759dc882531e35b0b0770053535ec526a5732e9ecc6775d4752488aa14",
+      "validation_kind": "native CPU runtime; finite menus; not generator acceptance",
+      "schema_profile": "data/toolcall_minimal_v2_20261208/bfcl/profiles/schema_profile8.py",
+      "schema_profile_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+      "world_count": 8,
+      "max_search_nodes": 100000
+    }
+  },
+  "decisions": [
+    {
+      "role": "Планировщик",
+      "slot": 0,
+      "action": {
+        "kind": "call",
+        "node": "read_dispatch",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Планировщик",
+      "slot": 1,
+      "action": {
+        "key": "read_dispatch",
+        "kind": "send",
+        "to": "Трейдер"
+      }
+    },
+    {
+      "role": "Трейдер",
+      "slot": 2,
+      "action": {
+        "kind": "call",
+        "node": "read_quote",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Трейдер",
+      "slot": 3,
+      "action": {
+        "kind": "call",
+        "node": "place_order",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Трейдер",
+      "slot": 4,
+      "action": {
+        "key": "place_order",
+        "kind": "send",
+        "to": "Регистратор"
+      }
+    },
+    {
+      "role": "Регистратор",
+      "slot": 5,
+      "action": {
+        "kind": "call",
+        "node": "notify_order",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Регистратор",
+      "slot": 6,
+      "action": {
+        "kind": "call",
+        "node": "write_audit",
+        "variant": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "slot": 0,
+      "actor": "Планировщик",
+      "action": {
+        "kind": "call",
+        "node": "read_dispatch",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "read_dispatch",
+      "backend": "GorillaFileSystem",
+      "tool": "cat",
+      "executed_args": {
+        "file_name": "dispatch.txt"
+      },
+      "result": {
+        "file_content": "BUY 1 DEMO; maximum authorized total 110 USD."
+      }
+    },
+    {
+      "slot": 1,
+      "actor": "Планировщик",
+      "action": {
+        "key": "read_dispatch",
+        "kind": "send",
+        "to": "Трейдер"
+      },
+      "kind": "message_delivered",
+      "sender": "Планировщик",
+      "recipient": "Трейдер",
+      "key": "read_dispatch",
+      "payload": {
+        "file_content": "BUY 1 DEMO; maximum authorized total 110 USD."
+      }
+    },
+    {
+      "slot": 2,
+      "actor": "Трейдер",
+      "action": {
+        "kind": "call",
+        "node": "read_quote",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "read_quote",
+      "backend": "TradingBot",
+      "tool": "get_stock_info",
+      "executed_args": {
+        "symbol": "DEMO"
+      },
+      "result": {
+        "MA(20)": 100.0,
+        "MA(5)": 100.0,
+        "percent_change": 0.0,
+        "price": 100.0,
+        "volume": 100
+      }
+    },
+    {
+      "slot": 3,
+      "actor": "Трейдер",
+      "action": {
+        "kind": "call",
+        "node": "place_order",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "place_order",
+      "backend": "TradingBot",
+      "tool": "place_order",
+      "executed_args": {
+        "amount": 1,
+        "order_type": "Buy",
+        "price": 100.0,
+        "symbol": "DEMO"
+      },
+      "result": {
+        "order_id": 201,
+        "order_type": "Buy",
+        "status": "Pending",
+        "price": 100.0,
+        "amount": 1
+      }
+    },
+    {
+      "slot": 4,
+      "actor": "Трейдер",
+      "action": {
+        "key": "place_order",
+        "kind": "send",
+        "to": "Регистратор"
+      },
+      "kind": "message_delivered",
+      "sender": "Трейдер",
+      "recipient": "Регистратор",
+      "key": "place_order",
+      "payload": {
+        "order_id": 201,
+        "order_type": "Buy",
+        "status": "Pending",
+        "price": 100.0,
+        "amount": 1
+      }
+    },
+    {
+      "slot": 5,
+      "actor": "Регистратор",
+      "action": {
+        "kind": "call",
+        "node": "notify_order",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "notify_order",
+      "backend": "MessageAPI",
+      "tool": "send_message",
+      "executed_args": {
+        "message": "Ордер 201: купить 1 акцию DEMO по цене 100 USD.",
+        "receiver_id": "USR002"
+      },
+      "result": {
+        "sent_status": true,
+        "message_id": {
+          "new_id": 67410
+        },
+        "message": "Message sent to 'USR002' successfully."
+      }
+    },
+    {
+      "slot": 6,
+      "actor": "Регистратор",
+      "action": {
+        "kind": "call",
+        "node": "write_audit",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "write_audit",
+      "backend": "GorillaFileSystem",
+      "tool": "echo",
+      "executed_args": {
+        "content": "Ордер 201 зарегистрирован: купить 1 акцию DEMO по цене 100 USD.",
+        "file_name": "audit.txt"
+      },
+      "result": null
+    }
+  ]
+}

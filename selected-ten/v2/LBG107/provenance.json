@@ -1,0 +1,73 @@
+{
+  "format": "toolcall-caption-run-provenance/v1",
+  "record_kind": "captions-only replay of a recorded CPU episode",
+  "source_record": {
+    "path": "artifacts/backend-llm10/runs/LBG107/episode.json",
+    "sha256": "a1c27fbc4a4776c8bba83f7b50bbd1b8eb44dad09fee6b0737e533cb592f74ab"
+  },
+  "copied_record": {
+    "path": "episode.json",
+    "sha256": "a1c27fbc4a4776c8bba83f7b50bbd1b8eb44dad09fee6b0737e533cb592f74ab"
+  },
+  "source_task": {
+    "path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/submitted_task.json",
+    "sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433"
+  },
+  "source_renderer": {
+    "index_html": {
+      "path": "artifacts/backend-llm10/runs/LBG107/index.html",
+      "sha256": "def9be8522bd7c5591d5f1a3de21f7aa66ad8eefc072bbf5048d89e32a244667"
+    },
+    "player_js": {
+      "path": "artifacts/backend-llm10/runs/LBG107/player.js",
+      "sha256": "cf4853999c437e08754ab85aeaed703ca70e8774f33224636e0d05e90b4b1614"
+    },
+    "player_css": {
+      "path": "artifacts/backend-llm10/runs/LBG107/player.css",
+      "sha256": "d7f72cc363d14f82e7bb9147754e1ac6e4c8f66a330fea7047588efddc698155"
+    }
+  },
+  "presentation_only": {
+    "display_selector": "PRESENTATION_LABELS.LBG107",
+    "title_ru": null,
+    "scope_ru": "Регистрация показаний; исправность и ремонт не оцениваются.",
+    "source_metadata_changed": false,
+    "native_events_changed": false
+  },
+  "native_event_count": 9,
+  "observed_at": "2026-12-08T03:02:33.778478+03:00",
+  "presentation_renderer": {
+    "package_player_js": {
+      "path": "artifacts/toolcall-minimal-v2-20261208/captions/renderer/player.js",
+      "sha256": "ee7207faf307eecc91c8a63a11c7fefc63011858a6e8e89878b5e6ab4a266bba"
+    },
+    "run_player_js": {
+      "path": "player.js",
+      "sha256": "23313a461613826808f723880e729b62728585ec7be400b07c5dacafaa987f0d"
+    },
+    "run_assets": {
+      "index.html": {
+        "path": "index.html",
+        "sha256": "def9be8522bd7c5591d5f1a3de21f7aa66ad8eefc072bbf5048d89e32a244667"
+      },
+      "player.css": {
+        "path": "player.css",
+        "sha256": "d7f72cc363d14f82e7bb9147754e1ac6e4c8f66a330fea7047588efddc698155"
+      },
+      "player.js": {
+        "path": "player.js",
+        "sha256": "23313a461613826808f723880e729b62728585ec7be400b07c5dacafaa987f0d"
+      }
+    }
+  },
+  "rendered_media": {
+    "path": "episode.gif",
+    "sha256": "a67f35d501f548236a67c7fbf870655849a0cfdfac6f3570c91f2e5f34c0bba9",
+    "export_sidecar": {
+      "path": "episode.gif.export.json",
+      "sha256": "ac44623ff817973c95333c6634af0ad3e5072fd15de83fd75d8286555eb46e66"
+    }
+  },
+  "source_hash_snapshot": "data/toolcall_minimal_v2_20261208/captions/source-hashes.json",
+  "rendered_at": "2026-12-08T03:14:51.096613+03:00"
+}

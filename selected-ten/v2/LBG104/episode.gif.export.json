@@ -1,0 +1,27 @@
+{
+  "format": "episode-export-v1",
+  "output": "episode.gif",
+  "html": {
+    "path": "index.html",
+    "sha256": "def9be8522bd7c5591d5f1a3de21f7aa66ad8eefc072bbf5048d89e32a244667"
+  },
+  "episode": null,
+  "replay_duration_ms": 16400,
+  "requested_fps": 20.0,
+  "frame_count": 348,
+  "nominal_media_duration_seconds": 17.4,
+  "viewport": {
+    "width": 720,
+    "height": 720
+  },
+  "encoded_size": {
+    "width": 720,
+    "height": 720
+  },
+  "hold_final_seconds": 1.0,
+  "final_state_included": true,
+  "codec": "gif/palette",
+  "audio": false,
+  "media_sha256": "b3a43a300fd47b2384317f77cf4bcc826fb3d95901fd7fbe6a7867cbd721bba6",
+  "timing_note": "Frames sample recorded replay time; the exact endpoint is held for at least one frame. GIF timing is quantized to centiseconds."
+}

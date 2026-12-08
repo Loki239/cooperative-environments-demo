@@ -1,0 +1,259 @@
+{
+  "schema_version": "backend-llm10-replay/v1",
+  "metadata": {
+    "episode_id": "LBG104-world-1",
+    "record_type": "saved CPU replay; not a model episode",
+    "task_id": "LBG104",
+    "title": "Сообщение по маршруту осмотра",
+    "description": "Координатор читает закрытый маршрут, инспектор отдельно проверяет шины, а диспетчер находит ID названного контакта через MessageAPI и передаёт ему фактическое показание. Карта Alice/Bob задаётся независимо от маршрута и давления.",
+    "goal_description": "Отправить контакту, указанному в route.txt, одно точное сообщение о показании переднего левого колеса. ID контакта берётся из текущей карты MessageAPI.",
+    "world_index": 1,
+    "source_report_filename": "LBG104.minimal_v2.cpu_report.json",
+    "source_report_sha256": "834df43475da609416c843f35bb440cd29d87b2e12c3871331a8e20d48448cc0",
+    "success": true,
+    "event_count": 6,
+    "backends": [
+      "GorillaFileSystem",
+      "MessageAPI",
+      "VehicleControlAPI"
+    ],
+    "roles": [
+      {
+        "name": "Диспетчер",
+        "description": "По маршруту находит ID пользователя и сообщает ему проверенное показание."
+      },
+      {
+        "name": "Инспектор",
+        "description": "Проверяет показания давления в шинах автомобиля."
+      },
+      {
+        "name": "Координатор",
+        "description": "Читает закрытый маршрут, в котором указан адресат сообщения."
+      }
+    ],
+    "turn_order": [
+      "Координатор",
+      "Координатор",
+      "Инспектор",
+      "Инспектор",
+      "Диспетчер",
+      "Диспетчер"
+    ],
+    "nodes": [
+      {
+        "id": "read_route",
+        "role": "Координатор",
+        "backend": "GorillaFileSystem",
+        "tool": "cat"
+      },
+      {
+        "id": "check_tires",
+        "role": "Инспектор",
+        "backend": "VehicleControlAPI",
+        "tool": "check_tire_pressure"
+      },
+      {
+        "id": "lookup_contact",
+        "role": "Диспетчер",
+        "backend": "MessageAPI",
+        "tool": "get_user_id"
+      },
+      {
+        "id": "send_report",
+        "role": "Диспетчер",
+        "backend": "MessageAPI",
+        "tool": "send_message"
+      }
+    ],
+    "artifact_provenance": {
+      "version_kind": "hand-authored parameter variant",
+      "base_task_id": "LBG104",
+      "base_source_task_path": "data/toolcall_minimal_v2_20261208/bfcl/source/LBG104_submitted_task.json",
+      "base_source_task_sha256": "3165c049678aeb2e92781459b4e6597eeaf65948f32901ef95caf02a0007061e",
+      "validation_kind": "native CPU runtime; finite menus; not generator acceptance",
+      "schema_profile": "data/toolcall_minimal_v2_20261208/bfcl/profiles/schema_profile8.py",
+      "schema_profile_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+      "world_count": 8,
+      "max_search_nodes": 100000
+    }
+  },
+  "decisions": [
+    {
+      "role": "Координатор",
+      "slot": 0,
+      "action": {
+        "kind": "call",
+        "node": "read_route",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Координатор",
+      "slot": 1,
+      "action": {
+        "key": "read_route",
+        "kind": "send",
+        "to": "Диспетчер"
+      }
+    },
+    {
+      "role": "Инспектор",
+      "slot": 2,
+      "action": {
+        "kind": "call",
+        "node": "check_tires",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Инспектор",
+      "slot": 3,
+      "action": {
+        "key": "check_tires",
+        "kind": "send",
+        "to": "Диспетчер"
+      }
+    },
+    {
+      "role": "Диспетчер",
+      "slot": 4,
+      "action": {
+        "kind": "call",
+        "node": "lookup_contact",
+        "variant": 0
+      }
+    },
+    {
+      "role": "Диспетчер",
+      "slot": 5,
+      "action": {
+        "kind": "call",
+        "node": "send_report",
+        "variant": 0
+      }
+    }
+  ],
+  "events": [
+    {
+      "slot": 0,
+      "actor": "Координатор",
+      "action": {
+        "kind": "call",
+        "node": "read_route",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "read_route",
+      "backend": "GorillaFileSystem",
+      "tool": "cat",
+      "executed_args": {
+        "file_name": "route.txt"
+      },
+      "result": {
+        "file_content": "Получатель осмотра: Alice."
+      }
+    },
+    {
+      "slot": 1,
+      "actor": "Координатор",
+      "action": {
+        "key": "read_route",
+        "kind": "send",
+        "to": "Диспетчер"
+      },
+      "kind": "message_delivered",
+      "sender": "Координатор",
+      "recipient": "Диспетчер",
+      "key": "read_route",
+      "payload": {
+        "file_content": "Получатель осмотра: Alice."
+      }
+    },
+    {
+      "slot": 2,
+      "actor": "Инспектор",
+      "action": {
+        "kind": "call",
+        "node": "check_tires",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "check_tires",
+      "backend": "VehicleControlAPI",
+      "tool": "check_tire_pressure",
+      "executed_args": {},
+      "result": {
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0,
+        "healthy_tire_pressure": false,
+        "car_info": {}
+      }
+    },
+    {
+      "slot": 3,
+      "actor": "Инспектор",
+      "action": {
+        "key": "check_tires",
+        "kind": "send",
+        "to": "Диспетчер"
+      },
+      "kind": "message_delivered",
+      "sender": "Инспектор",
+      "recipient": "Диспетчер",
+      "key": "check_tires",
+      "payload": {
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0,
+        "healthy_tire_pressure": false,
+        "car_info": {}
+      }
+    },
+    {
+      "slot": 4,
+      "actor": "Диспетчер",
+      "action": {
+        "kind": "call",
+        "node": "lookup_contact",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "lookup_contact",
+      "backend": "MessageAPI",
+      "tool": "get_user_id",
+      "executed_args": {
+        "user": "Alice"
+      },
+      "result": {
+        "user_id": "USR003"
+      }
+    },
+    {
+      "slot": 5,
+      "actor": "Диспетчер",
+      "action": {
+        "kind": "call",
+        "node": "send_report",
+        "variant": 0
+      },
+      "kind": "tool_call",
+      "node": "send_report",
+      "backend": "MessageAPI",
+      "tool": "send_message",
+      "executed_args": {
+        "receiver_id": "USR003",
+        "message": "Осмотр: переднее левое колесо — 20 psi; требуется срочная проверка."
+      },
+      "result": {
+        "sent_status": true,
+        "message_id": {
+          "new_id": 67410
+        },
+        "message": "Message sent to 'USR003' successfully."
+      }
+    }
+  ]
+}

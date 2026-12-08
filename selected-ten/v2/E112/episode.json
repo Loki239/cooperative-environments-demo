@@ -1,0 +1,517 @@
+{
+  "version": "travel-object-scene-v1",
+  "card_id": "E112",
+  "episode_id": "E112-minimal-v2-case02",
+  "configuration_id": "booking401_unavailable",
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "source": {
+    "series": "travel5_sol_a_20261206",
+    "card_id": "E112",
+    "revision": 1,
+    "artifact": "chains/E112/r1/check.json",
+    "check_sha256": "1a2723717247f961b0d43493f2a8c0d1be750fbb0651ab2d12eafa54b7325488",
+    "world_hash": "96165612909585fc694bf813d2e51fec315f64a6ce826d1d8164ca05b2981acc",
+    "raw_response_sha256": "8f713b3fdad19aa0870115a46d89fa83dd058e19e984803676ad79271755cb90",
+    "generator_response_id": "resp_00784d2dd1f99370016b15b935289487d2bb81a10561caf328",
+    "runtime_source_sha256": {
+      "quantitative_policy_search.py": "6a6be1cff41d71bd2fe9186d8b48ef68dd7cab624e1cbe75ffcbb40941cdaca2",
+      "quantitative_communication_admission.py": "483e0651f3adbe1d30111f3cf2d8770258d03ef6b3e930e9cdae7763ca41fd7d",
+      "symbolic_search.py": "8dc656719aaed2d24bdcfa1f1fe4f15017183f8f224a9f24be70be2d0f988641",
+      "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+      "contracts.py": "512cfb8176dc760dbb33ca16287f23b52c62fa774b0cc7f61ae97e34371f20cc",
+      "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+      "rewards.py": "62ad922260dc4bd0d9574324102d4a5b5f484b6b338f3766628e0338019732a1"
+    },
+    "origin": "CPU_TEAM_saved_witness_pruned_actions",
+    "model_gameplay": false,
+    "messages_recorded": false,
+    "information_protocol": "Truthful union of lawful observations before every ACT; node memory and public clock only.",
+    "note": "Native CPU replay of a pruned saved witness. Ideal TEAM observation union; no model gameplay or recorded messages.",
+    "source_certificate_hash": "624e8d08ad3acae6acd883b5406549e447e1ad817c37bb2abcc0207685e426b1",
+    "source_policy_hash": "0f6b279e472309ae1d201cef6f79290b1b2cc710ac34e358984c42f9a81fe37c",
+    "minimal_v2_actions_sha256": "9e866d08cf5ad3b42d022ab07767d2f74145e32a1a5bde6ac6fc58006e16599c",
+    "minimal_v2_rule": "Replace every saved read_payment_ledger no-op with wait; keep the automatic refund round.",
+    "source_runtime_path": "output/travel5_sol_a_20261206/runtime/research/world_synthesis_prototype",
+    "source_check_path": "output/travel5_sol_a_20261206/chains/E112/r1/check.json"
+  },
+  "field_visibility": {
+    "ActivationRule": [
+      "C"
+    ],
+    "AvailableCents": [
+      "D"
+    ],
+    "BookingReply": [
+      "C"
+    ],
+    "BookingStatus": [
+      "A",
+      "C"
+    ],
+    "CoverageRequired": [
+      "B"
+    ],
+    "DecisionBookingId": [
+      "C"
+    ],
+    "FareCents": [
+      "D"
+    ],
+    "HeldCents": [
+      "D"
+    ],
+    "HoldId": [
+      "D"
+    ],
+    "LedgerFareCents": [
+      "D"
+    ],
+    "OldBookingActive": [
+      "A",
+      "C"
+    ],
+    "OldBookingId": [
+      "A"
+    ],
+    "PaymentRejected": [
+      "D"
+    ],
+    "PolicyBookingId": [
+      "B"
+    ],
+    "PolicyCoverage": [
+      "B"
+    ],
+    "PolicyHoldId": [
+      "B"
+    ],
+    "PolicyPremiumCents": [
+      "B"
+    ],
+    "PremiumCents": [
+      "B",
+      "D"
+    ],
+    "QuoteBookingId": [
+      "B"
+    ],
+    "QuoteHoldId": [
+      "B"
+    ],
+    "QuoteStatus": [
+      "B"
+    ],
+    "ReceiptBookingId": [
+      "D"
+    ],
+    "ReceiptHoldId": [
+      "D"
+    ],
+    "RefundTicks": [
+      "D"
+    ],
+    "RefundedCents": [
+      "D"
+    ],
+    "ReplacementId": [
+      "A",
+      "D"
+    ],
+    "ReplacementRequest": [
+      "A"
+    ],
+    "ReservedBalanceCents": [
+      "D"
+    ],
+    "SettledCents": [
+      "D"
+    ]
+  },
+  "initial": {
+    "BookingStatus": "not_created",
+    "OldBookingActive": true,
+    "OldBookingId": "old_301",
+    "ReplacementId": null,
+    "ReplacementRequest": "replace old itinerary",
+    "CoverageRequired": "comprehensive",
+    "PolicyBookingId": null,
+    "PolicyCoverage": null,
+    "PolicyHoldId": null,
+    "PolicyPremiumCents": 0,
+    "PremiumCents": 1200,
+    "QuoteBookingId": null,
+    "QuoteHoldId": null,
+    "QuoteStatus": "pending",
+    "ActivationRule": "never activate an uninsured replacement",
+    "BookingReply": "none",
+    "DecisionBookingId": null,
+    "AvailableCents": 30000,
+    "FareCents": 24000,
+    "HeldCents": 0,
+    "HoldId": null,
+    "LedgerFareCents": 24000,
+    "PaymentRejected": false,
+    "ReceiptBookingId": null,
+    "ReceiptHoldId": null,
+    "RefundTicks": 0,
+    "RefundedCents": 0,
+    "ReservedBalanceCents": 6000,
+    "SettledCents": 0
+  },
+  "steps": [
+    {
+      "step": 1,
+      "before": {
+        "BookingStatus": "not_created",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": null,
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": null,
+        "QuoteHoldId": null,
+        "QuoteStatus": "pending",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "none",
+        "DecisionBookingId": null,
+        "AvailableCents": 30000,
+        "FareCents": 24000,
+        "HeldCents": 0,
+        "HoldId": null,
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 0,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "after": {
+        "BookingStatus": "pending",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "none",
+        "DecisionBookingId": null,
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 0,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "actions": {
+        "A": {
+          "args": {
+            "old_booking_id": "old_301"
+          },
+          "id": "create_replacement"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "success": false
+    },
+    {
+      "step": 2,
+      "before": {
+        "BookingStatus": "pending",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "none",
+        "DecisionBookingId": null,
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 0,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "after": {
+        "BookingStatus": "cancelled",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "cancelled",
+        "DecisionBookingId": "new_401_v1",
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 0,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {
+            "replacement_id": "new_401_v1"
+          },
+          "id": "cancel_replacement"
+        },
+        "D": {
+          "args": {},
+          "id": "wait"
+        }
+      },
+      "success": false
+    },
+    {
+      "step": 3,
+      "before": {
+        "BookingStatus": "cancelled",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "cancelled",
+        "DecisionBookingId": "new_401_v1",
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 0,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "after": {
+        "BookingStatus": "cancelled",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "cancelled",
+        "DecisionBookingId": "new_401_v1",
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 1,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "args": {
+            "amount_cents": 24000,
+            "hold_id": "hold_714_v1"
+          },
+          "id": "refund_payment"
+        }
+      },
+      "success": false
+    },
+    {
+      "step": 4,
+      "before": {
+        "BookingStatus": "cancelled",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "cancelled",
+        "DecisionBookingId": "new_401_v1",
+        "AvailableCents": 6000,
+        "FareCents": 24000,
+        "HeldCents": 24000,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": null,
+        "ReceiptHoldId": null,
+        "RefundTicks": 1,
+        "RefundedCents": 0,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "after": {
+        "BookingStatus": "cancelled",
+        "OldBookingActive": true,
+        "OldBookingId": "old_301",
+        "ReplacementId": "new_401_v1",
+        "ReplacementRequest": "replace old itinerary",
+        "CoverageRequired": "comprehensive",
+        "PolicyBookingId": null,
+        "PolicyCoverage": null,
+        "PolicyHoldId": null,
+        "PolicyPremiumCents": 0,
+        "PremiumCents": 1200,
+        "QuoteBookingId": "new_401_v1",
+        "QuoteHoldId": "hold_714_v1",
+        "QuoteStatus": "unavailable",
+        "ActivationRule": "never activate an uninsured replacement",
+        "BookingReply": "cancelled",
+        "DecisionBookingId": "new_401_v1",
+        "AvailableCents": 30000,
+        "FareCents": 24000,
+        "HeldCents": 0,
+        "HoldId": "hold_714_v1",
+        "LedgerFareCents": 24000,
+        "PaymentRejected": false,
+        "ReceiptBookingId": "new_401_v1",
+        "ReceiptHoldId": "hold_714_v1",
+        "RefundTicks": 0,
+        "RefundedCents": 24000,
+        "ReservedBalanceCents": 6000,
+        "SettledCents": 0
+      },
+      "actions": {
+        "A": {
+          "args": {},
+          "id": "wait"
+        },
+        "B": {
+          "args": {},
+          "id": "wait"
+        },
+        "C": {
+          "args": {},
+          "id": "wait"
+        },
+        "D": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "success": true
+    }
+  ],
+  "outcome": {
+    "success": true,
+    "rounds": 4,
+    "horizon": 4,
+    "final_state_hash": "1c099866bc60b6b83b2bc8b7bcd12f3c1b1856815f6b77f0e7c7dbe34d65e7d7"
+  }
+}
