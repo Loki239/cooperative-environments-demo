@@ -1,0 +1,42 @@
+[
+  {
+    "requested_item": "item_a",
+    "price_a": 3,
+    "price_b": 5
+  },
+  {
+    "requested_item": "item_a",
+    "price_a": 3,
+    "price_b": 6
+  },
+  {
+    "requested_item": "item_a",
+    "price_a": 4,
+    "price_b": 5
+  },
+  {
+    "requested_item": "item_a",
+    "price_a": 4,
+    "price_b": 6
+  },
+  {
+    "requested_item": "item_b",
+    "price_a": 3,
+    "price_b": 5
+  },
+  {
+    "requested_item": "item_b",
+    "price_a": 3,
+    "price_b": 6
+  },
+  {
+    "requested_item": "item_b",
+    "price_a": 4,
+    "price_b": 5
+  },
+  {
+    "requested_item": "item_b",
+    "price_a": 4,
+    "price_b": 6
+  }
+]

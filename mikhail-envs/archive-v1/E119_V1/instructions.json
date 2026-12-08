@@ -1,0 +1,24 @@
+{
+  "task": "Find the file, read its two amounts, calculate their sum, archive the file and publish the exact sum. The first publication ends the episode.",
+  "roles": {
+    "preparer": "Owns file search, read, calculation and archival tools.",
+    "publisher": "Owns publication, cannot access file contents directly."
+  },
+  "amount_domain": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "publication_choices": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "horizon": 8
+}

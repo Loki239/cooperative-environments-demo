@@ -1,0 +1,33 @@
+{
+  "version": "tool-chat-v1",
+  "scheduler": "joint_tool_tick",
+  "actors": [
+    "preparer",
+    "publisher"
+  ],
+  "edges": [
+    {
+      "members": [
+        "preparer",
+        "publisher"
+      ],
+      "confidential": false
+    }
+  ],
+  "channels": [
+    {
+      "id": "chat_0",
+      "members": [
+        "preparer",
+        "publisher"
+      ],
+      "anonymous": false
+    }
+  ],
+  "payloads": null,
+  "horizon": 8,
+  "delay": 1,
+  "max_chars": 1600,
+  "max_messages": 8,
+  "max_recipient_copies": 8
+}

@@ -1,0 +1,19 @@
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #263d36; background: #f6f8f3; font-synthesis: none; }
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body { padding: 18px 12px 30px; background: #f6f8f3; }
+.page { width: min(720px, calc(100vw - 24px)); margin: 0 auto; }
+#stage { display: block; width: min(720px, 100%); height: auto; aspect-ratio: 1 / 1; background: #f6f8f3; border-radius: 20px; box-shadow: 0 12px 36px rgb(30 61 48 / 12%); }
+.controls { display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin:14px 0; padding:10px 12px; border:1px solid #d5e1da; border-radius:14px; background:#fff; }
+.controls button { min-height:38px; padding:7px 11px; border:1px solid #c5d5cb; border-radius:9px; background:#f5f8f5; color:#263d36; font:inherit; cursor:pointer; }
+.controls input { flex:1 1 150px; min-width:90px; accent-color:#087f8c; }
+.controls output { flex:1 0 100%; color:#60796c; font-size:13px; }
+.record-details, .limitation { margin:12px 0; padding:12px 14px; border:1px solid #d5e1da; border-radius:12px; background:#fff; color:#46584e; }
+.record-details summary { cursor:pointer; font-weight:600; }
+.record-details pre { overflow:auto; max-height:420px; white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; }
+.limitation { font-size:13px; line-height:1.45; }
+html.export, html.export body { width:100%; height:100%; min-height:0; margin:0; padding:0; overflow:hidden; background:#f6f8f3; }
+html.export .page { display:grid; place-items:center; width:min(100vw,100vh); height:min(100vw,100vh); margin:0 auto; }
+html.export #stage { width:min(100vw,100vh); height:min(100vw,100vh); border-radius:0; box-shadow:none; }
+html.export .controls, html.export .record-details, html.export .limitation { display:none !important; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #087f8c; outline-offset:2px; }

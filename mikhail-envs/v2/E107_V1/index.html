@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Повтор среды · mikhail-ten-v2</title>
+  <link rel="stylesheet" href="player.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="controls" aria-label="Управление повтором">
+      <button id="play" type="button">▶ Воспроизвести</button>
+      <button id="back" type="button">Назад</button>
+      <button id="forward" type="button">Вперёд</button>
+      <label for="seek">Время</label>
+      <input id="seek" type="range" min="0" max="0" value="0" step="1">
+      <output id="position">Загрузка</output>
+    </section>
+    <svg id="stage" viewBox="0 0 720 720" role="img" aria-label="Загрузка CPU-повтора"></svg>
+    <details class="record-details">
+      <summary>Полная запись, сообщения и источник</summary>
+      <pre id="record-json"></pre>
+    </details>
+    <p id="limitation" class="limitation"></p>
+  </main>
+</body>
+</html>

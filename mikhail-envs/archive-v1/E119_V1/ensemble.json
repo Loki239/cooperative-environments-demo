@@ -1,0 +1,162 @@
+[
+  {
+    "initial_directory": "inbox",
+    "first_amount": 1,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 1,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 1,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 1,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 2,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 2,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 2,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 2,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 3,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 3,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 3,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 3,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 4,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 4,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 4,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "inbox",
+    "first_amount": 4,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 1,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 1,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 1,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 1,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 2,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 2,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 2,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 2,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 3,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 3,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 3,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 3,
+    "second_amount": 4
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 4,
+    "second_amount": 1
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 4,
+    "second_amount": 2
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 4,
+    "second_amount": 3
+  },
+  {
+    "initial_directory": "drafts",
+    "first_amount": 4,
+    "second_amount": 4
+  }
+]

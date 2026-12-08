@@ -1,0 +1,3443 @@
+{
+  "actors": [
+    {
+      "id": "A",
+      "role": "Reads alpha."
+    },
+    {
+      "id": "B",
+      "role": "Reads the refreshed beta."
+    },
+    {
+      "id": "C",
+      "role": "Reads the priority threshold."
+    },
+    {
+      "id": "D",
+      "role": "Prepares and updates the ticket."
+    }
+  ],
+  "case_id": "E049_V3",
+  "config": {
+    "ensemble_index": 31,
+    "overrides": {
+      "alpha_count": 21,
+      "beta_after_count": 4,
+      "threshold": 23
+    }
+  },
+  "contract": {
+    "actors": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "channels": [
+      {
+        "anonymous": false,
+        "id": "chat_0",
+        "members": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "delay": 1,
+    "edges": [
+      {
+        "confidential": false,
+        "members": [
+          "A",
+          "B"
+        ]
+      },
+      {
+        "confidential": false,
+        "members": [
+          "A",
+          "C"
+        ]
+      },
+      {
+        "confidential": false,
+        "members": [
+          "A",
+          "D"
+        ]
+      },
+      {
+        "confidential": false,
+        "members": [
+          "B",
+          "C"
+        ]
+      },
+      {
+        "confidential": false,
+        "members": [
+          "B",
+          "D"
+        ]
+      },
+      {
+        "confidential": false,
+        "members": [
+          "C",
+          "D"
+        ]
+      }
+    ],
+    "horizon": 10,
+    "max_chars": 1600,
+    "max_messages": 10,
+    "max_recipient_copies": 30,
+    "payloads": null,
+    "scheduler": "joint_tool_tick",
+    "version": "tool-chat-v1"
+  },
+  "episode_id": "E049_V3-ep-0032",
+  "family": "E049",
+  "format": "mikhail-replay-v1",
+  "initial": {
+    "chats": {
+      "chat_0": []
+    },
+    "observations": {
+      "A": {
+        "actor": "A",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 10,
+          "recipient_copies_left": 30
+        },
+        "round": 0,
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 0,
+          "alpha_version": 1
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "read_file_a",
+            "parameters": {}
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      },
+      "B": {
+        "actor": "B",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 10,
+          "recipient_copies_left": 30
+        },
+        "round": 0,
+        "state": {
+          "beta_count": 12,
+          "beta_read": 12,
+          "beta_read_version": 1,
+          "beta_version": 1
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "read_file_b",
+            "parameters": {}
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      },
+      "C": {
+        "actor": "C",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 10,
+          "recipient_copies_left": 30
+        },
+        "round": 0,
+        "state": {
+          "policy_read": 0,
+          "threshold": 23
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "read_priority_policy",
+            "parameters": {}
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      },
+      "D": {
+        "actor": "D",
+        "chats": [
+          {
+            "anonymous": false,
+            "history": [],
+            "id": "chat_0",
+            "members": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          }
+        ],
+        "communication_budget": {
+          "messages_left": 10,
+          "recipient_copies_left": 30
+        },
+        "round": 0,
+        "state": {
+          "prepared": false,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "ticket_id": 654321
+        },
+        "terminated": false,
+        "tools": [
+          {
+            "id": "prepare_ticket",
+            "parameters": {
+              "ticket_id": [
+                654321
+              ]
+            }
+          },
+          {
+            "id": "set_priority",
+            "parameters": {
+              "alpha_version": [
+                1
+              ],
+              "beta_version": [
+                1,
+                2
+              ],
+              "priority": [
+                "high",
+                "low"
+              ],
+              "ticket_id": [
+                654321
+              ]
+            }
+          },
+          {
+            "id": "send_message",
+            "parameters": {
+              "chat_id": [
+                "chat_0"
+              ],
+              "content": null
+            }
+          }
+        ]
+      }
+    },
+    "state": {
+      "alpha_count": 21,
+      "alpha_read": 0,
+      "alpha_version": 1,
+      "beta_after_count": 4,
+      "beta_count": 12,
+      "beta_read": 12,
+      "beta_read_version": 1,
+      "beta_version": 1,
+      "policy_read": 0,
+      "prepared": false,
+      "priority": "unset",
+      "priority_alpha_version": 0,
+      "priority_beta_version": 0,
+      "published": false,
+      "threshold": 23,
+      "ticket_id": 654321
+    }
+  },
+  "outcome": {
+    "rewards": {
+      "team": 1
+    },
+    "success": true,
+    "terminal": true,
+    "ticks": 4
+  },
+  "source": {
+    "commit": "1a0210b8e31c3779024adf3330e1cabae745a7a1",
+    "evidence_kind": "saved common_policy replay through frozen ChatWorld/history_key",
+    "hashes": {
+      "data/mikhail_ten_20261208/import-manifest.json": "4f03668633781c9b6ceb3c36457386055c7f642df194b5845953fc7060c1f92d",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/admission.json": "c1b99b901f363e884218ee76e59ecab4e5fb4fdb6c1046cf7e614fe237fc9cff",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/certificate.json.gz": "55ca5a63c88c136d48ff579b1c9b010b0292b6df30cc12bffb6fef5e7cb9eb16",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/communication.json": "3d7811dda78f7b1d4e56fbdf3ca06059e5373f5b9bdb84e40867218e98e31950",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/consistency.json": "c55f438941b114fe730c1dda4ae30689adc350d02312de80b2b93199fe39daf1",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/ensemble.json": "c518dcdcc34b7fb244e4597c22b68d468f0f18c44cf4056006259e93ba567e38",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/graph.json": "352f24cd32cde2c3ed579f2f946e6c2ebc759b83c9284ee98b1ecf72616cb048",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/instructions.json": "8d1388f1448926e537f709bdd5aaf66ff97c4bead63442a246c2422b76c27506",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/inventory.json": "30b4c886f24a7cb64c5ba9865736cd99a63fdc964ca695af742662e7d07e7bad",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/recipe.json": "e3457f9190ce9855e3105ea1abd13fbebd42cf5bd9800ce4ebd512e6a3248f31",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/cases/E049_V3/world.json": "9712dcf16fd2822d1642a0b6423af8a53df0f5400b1f77bb6899696c71f28812",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/manifest.json": "b7cfaec3f3d2678f376988e69732edd3560ca2e06b4d0e956e338f6d5404fdbc",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+      "data/mikhail_ten_20261208/source/data/toolcall_five_20261207/frozen/repo/research/world_synthesis_prototype/rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db"
+    },
+    "import_manifest_sha256": "4f03668633781c9b6ceb3c36457386055c7f642df194b5845953fc7060c1f92d",
+    "snapshot": "frozen-manifest-sha256:b7cfaec3f3d2678f376988e69732edd3560ca2e06b4d0e956e338f6d5404fdbc"
+  },
+  "steps": [
+    {
+      "after": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 12,
+              "beta_read_version": 1,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 12,
+          "beta_read_version": 1,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 0,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 0,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 0,
+            "state": {
+              "beta_count": 12,
+              "beta_read": 12,
+              "beta_read_version": 1,
+              "beta_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 0,
+            "state": {
+              "policy_read": 0,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 0,
+            "state": {
+              "prepared": false,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 0,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 12,
+          "beta_read": 12,
+          "beta_read_version": 1,
+          "beta_version": 1,
+          "policy_read": 0,
+          "prepared": false,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "read_file_a"
+          },
+          "actor": "A"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "B"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "read_priority_policy"
+          },
+          "actor": "C"
+        },
+        {
+          "action": {
+            "args": {
+              "ticket_id": 654321
+            },
+            "id": "prepare_ticket"
+          },
+          "actor": "D"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 0
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "21",
+                  "sender": "A"
+                },
+                {
+                  "content": "23",
+                  "sender": "C"
+                }
+              ],
+              "tick": 2
+            }
+          ]
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 2,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 2,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 4,
+              "beta_read_version": 2,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 2,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 2,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 4,
+          "beta_read_version": 2,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": []
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 12,
+              "beta_read_version": 1,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 1,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 12,
+          "beta_read_version": 1,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {
+              "chat_id": "chat_0",
+              "content": "21"
+            },
+            "id": "send_message"
+          },
+          "actor": "A"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "read_file_b"
+          },
+          "actor": "B"
+        },
+        {
+          "action": {
+            "args": {
+              "chat_id": "chat_0",
+              "content": "23"
+            },
+            "id": "send_message"
+          },
+          "actor": "C"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "D"
+        }
+      ],
+      "deliveries": [
+        {
+          "channel": "chat_0",
+          "members": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "messages": [
+            {
+              "content": "21",
+              "sender": "A"
+            },
+            {
+              "content": "23",
+              "sender": "C"
+            }
+          ],
+          "tick": 2
+        }
+      ],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 1
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "21",
+                  "sender": "A"
+                },
+                {
+                  "content": "23",
+                  "sender": "C"
+                }
+              ],
+              "tick": 2
+            },
+            {
+              "messages": [
+                {
+                  "content": "4",
+                  "sender": "B"
+                }
+              ],
+              "tick": 3
+            }
+          ]
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 4,
+              "beta_read_version": 2,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 3,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 4,
+          "beta_read_version": 2,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "21",
+                  "sender": "A"
+                },
+                {
+                  "content": "23",
+                  "sender": "C"
+                }
+              ],
+              "tick": 2
+            }
+          ]
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 2,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 2,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 4,
+              "beta_read_version": 2,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 2,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 2,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 4,
+          "beta_read_version": 2,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "A"
+        },
+        {
+          "action": {
+            "args": {
+              "chat_id": "chat_0",
+              "content": "4"
+            },
+            "id": "send_message"
+          },
+          "actor": "B"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "C"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "D"
+        }
+      ],
+      "deliveries": [
+        {
+          "channel": "chat_0",
+          "members": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "messages": [
+            {
+              "content": "4",
+              "sender": "B"
+            }
+          ],
+          "tick": 3
+        }
+      ],
+      "feedback": {
+        "ok": true,
+        "success": false
+      },
+      "tick": 2
+    },
+    {
+      "after": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "21",
+                  "sender": "A"
+                },
+                {
+                  "content": "23",
+                  "sender": "C"
+                }
+              ],
+              "tick": 2
+            },
+            {
+              "messages": [
+                {
+                  "content": "4",
+                  "sender": "B"
+                }
+              ],
+              "tick": 3
+            }
+          ]
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 4,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 4,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 4,
+              "beta_read_version": 2,
+              "beta_version": 2
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 4,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 4,
+            "state": {
+              "prepared": true,
+              "priority": "high",
+              "priority_alpha_version": 1,
+              "priority_beta_version": 2,
+              "published": true,
+              "ticket_id": 654321
+            },
+            "terminated": true,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 4,
+          "beta_read_version": 2,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "high",
+          "priority_alpha_version": 1,
+          "priority_beta_version": 2,
+          "published": true,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "before": {
+        "chats": {
+          "chat_0": [
+            {
+              "messages": [
+                {
+                  "content": "21",
+                  "sender": "A"
+                },
+                {
+                  "content": "23",
+                  "sender": "C"
+                }
+              ],
+              "tick": 2
+            },
+            {
+              "messages": [
+                {
+                  "content": "4",
+                  "sender": "B"
+                }
+              ],
+              "tick": 3
+            }
+          ]
+        },
+        "observations": {
+          "A": {
+            "actor": "A",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "alpha_count": 21,
+              "alpha_read": 21,
+              "alpha_version": 1
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_a",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "B": {
+            "actor": "B",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "beta_count": 4,
+              "beta_read": 4,
+              "beta_read_version": 2,
+              "beta_version": 2
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_file_b",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "C": {
+            "actor": "C",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 9,
+              "recipient_copies_left": 27
+            },
+            "round": 3,
+            "state": {
+              "policy_read": 23,
+              "threshold": 23
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "read_priority_policy",
+                "parameters": {}
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          },
+          "D": {
+            "actor": "D",
+            "chats": [
+              {
+                "anonymous": false,
+                "history": [
+                  {
+                    "messages": [
+                      {
+                        "content": "21",
+                        "sender": "A"
+                      },
+                      {
+                        "content": "23",
+                        "sender": "C"
+                      }
+                    ],
+                    "tick": 2
+                  },
+                  {
+                    "messages": [
+                      {
+                        "content": "4",
+                        "sender": "B"
+                      }
+                    ],
+                    "tick": 3
+                  }
+                ],
+                "id": "chat_0",
+                "members": [
+                  "A",
+                  "B",
+                  "C",
+                  "D"
+                ]
+              }
+            ],
+            "communication_budget": {
+              "messages_left": 10,
+              "recipient_copies_left": 30
+            },
+            "round": 3,
+            "state": {
+              "prepared": true,
+              "priority": "unset",
+              "priority_alpha_version": 0,
+              "priority_beta_version": 0,
+              "published": false,
+              "ticket_id": 654321
+            },
+            "terminated": false,
+            "tools": [
+              {
+                "id": "prepare_ticket",
+                "parameters": {
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "set_priority",
+                "parameters": {
+                  "alpha_version": [
+                    1
+                  ],
+                  "beta_version": [
+                    1,
+                    2
+                  ],
+                  "priority": [
+                    "high",
+                    "low"
+                  ],
+                  "ticket_id": [
+                    654321
+                  ]
+                }
+              },
+              {
+                "id": "send_message",
+                "parameters": {
+                  "chat_id": [
+                    "chat_0"
+                  ],
+                  "content": null
+                }
+              }
+            ]
+          }
+        },
+        "state": {
+          "alpha_count": 21,
+          "alpha_read": 21,
+          "alpha_version": 1,
+          "beta_after_count": 4,
+          "beta_count": 4,
+          "beta_read": 4,
+          "beta_read_version": 2,
+          "beta_version": 2,
+          "policy_read": 23,
+          "prepared": true,
+          "priority": "unset",
+          "priority_alpha_version": 0,
+          "priority_beta_version": 0,
+          "published": false,
+          "threshold": 23,
+          "ticket_id": 654321
+        }
+      },
+      "calls": [
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "A"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "B"
+        },
+        {
+          "action": {
+            "args": {},
+            "id": "wait"
+          },
+          "actor": "C"
+        },
+        {
+          "action": {
+            "args": {
+              "alpha_version": 1,
+              "beta_version": 2,
+              "priority": "high",
+              "ticket_id": 654321
+            },
+            "id": "set_priority"
+          },
+          "actor": "D"
+        }
+      ],
+      "deliveries": [],
+      "feedback": {
+        "ok": true,
+        "success": true
+      },
+      "tick": 3
+    }
+  ],
+  "title": "Файлы и приоритет тикета",
+  "variant": "V3",
+  "world": {
+    "actions": [
+      {
+        "effects": {
+          "alpha_read": {
+            "var": "alpha_count"
+          }
+        },
+        "guard": true,
+        "id": "read_file_a",
+        "owners": [
+          "A"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "beta_read": {
+            "var": "beta_count"
+          },
+          "beta_read_version": {
+            "var": "beta_version"
+          }
+        },
+        "guard": {
+          "eq": [
+            {
+              "var": "beta_version"
+            },
+            2
+          ]
+        },
+        "id": "read_file_b",
+        "owners": [
+          "B"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "policy_read": {
+            "var": "threshold"
+          }
+        },
+        "guard": true,
+        "id": "read_priority_policy",
+        "owners": [
+          "C"
+        ],
+        "parameters": {}
+      },
+      {
+        "effects": {
+          "beta_count": {
+            "var": "beta_after_count"
+          },
+          "beta_version": 2,
+          "prepared": true
+        },
+        "guard": {
+          "and": [
+            {
+              "not": [
+                {
+                  "var": "prepared"
+                }
+              ]
+            },
+            {
+              "not": [
+                {
+                  "var": "published"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "ticket_id"
+                },
+                {
+                  "var": "ticket_id"
+                }
+              ]
+            }
+          ]
+        },
+        "id": "prepare_ticket",
+        "owners": [
+          "D"
+        ],
+        "parameters": {
+          "ticket_id": [
+            654321
+          ]
+        }
+      },
+      {
+        "effects": {
+          "priority": {
+            "arg": "priority"
+          },
+          "priority_alpha_version": {
+            "arg": "alpha_version"
+          },
+          "priority_beta_version": {
+            "arg": "beta_version"
+          },
+          "published": true
+        },
+        "guard": {
+          "and": [
+            {
+              "var": "prepared"
+            },
+            {
+              "not": [
+                {
+                  "var": "published"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "ticket_id"
+                },
+                {
+                  "var": "ticket_id"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "alpha_version"
+                },
+                1
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "arg": "beta_version"
+                },
+                2
+              ]
+            }
+          ]
+        },
+        "id": "set_priority",
+        "owners": [
+          "D"
+        ],
+        "parameters": {
+          "alpha_version": [
+            1
+          ],
+          "beta_version": [
+            1,
+            2
+          ],
+          "priority": [
+            "high",
+            "low"
+          ],
+          "ticket_id": [
+            654321
+          ]
+        }
+      }
+    ],
+    "actors": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "goal": {
+      "and": [
+        {
+          "var": "prepared"
+        },
+        {
+          "var": "published"
+        },
+        {
+          "eq": [
+            {
+              "var": "priority_alpha_version"
+            },
+            {
+              "var": "alpha_version"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "priority_beta_version"
+            },
+            {
+              "var": "beta_version"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "priority"
+            },
+            {
+              "if": [
+                {
+                  "ge": [
+                    {
+                      "add": [
+                        {
+                          "var": "alpha_count"
+                        },
+                        {
+                          "var": "beta_count"
+                        }
+                      ]
+                    },
+                    {
+                      "var": "threshold"
+                    }
+                  ]
+                },
+                "high",
+                "low"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "horizon": 10,
+    "instance_parameters": [
+      "alpha_count",
+      "beta_after_count",
+      "threshold"
+    ],
+    "invariants": [
+      {
+        "or": [
+          {
+            "and": [
+              {
+                "not": [
+                  {
+                    "var": "prepared"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "beta_version"
+                  },
+                  1
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "beta_count"
+                  },
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "prepared"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "beta_version"
+                  },
+                  2
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "beta_count"
+                  },
+                  {
+                    "var": "beta_after_count"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "not": [
+              {
+                "var": "published"
+              }
+            ]
+          },
+          {
+            "var": "prepared"
+          }
+        ]
+      },
+      {
+        "le": [
+          {
+            "var": "beta_read_version"
+          },
+          {
+            "var": "beta_version"
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "ne": [
+              {
+                "var": "beta_read_version"
+              },
+              {
+                "var": "beta_version"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "beta_read"
+              },
+              {
+                "var": "beta_count"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "and": [
+              {
+                "not": [
+                  {
+                    "var": "published"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "priority"
+                  },
+                  "unset"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "priority_alpha_version"
+                  },
+                  0
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "priority_beta_version"
+                  },
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "and": [
+              {
+                "var": "published"
+              },
+              {
+                "ne": [
+                  {
+                    "var": "priority"
+                  },
+                  "unset"
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "priority_alpha_version"
+                  },
+                  {
+                    "var": "alpha_version"
+                  }
+                ]
+              },
+              {
+                "eq": [
+                  {
+                    "var": "priority_beta_version"
+                  },
+                  {
+                    "var": "beta_version"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "alpha_read"
+              },
+              0
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "alpha_read"
+              },
+              {
+                "var": "alpha_count"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "or": [
+          {
+            "eq": [
+              {
+                "var": "policy_read"
+              },
+              0
+            ]
+          },
+          {
+            "eq": [
+              {
+                "var": "policy_read"
+              },
+              {
+                "var": "threshold"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "language_version": "finite-world-expressions-v0",
+    "source_adaptation": {
+      "changes": [
+        "Role/access allocation: A owns alpha observations; B owns beta observations; C owns the priority policy; D owns ticket preparation and publication.",
+        "World-independent authorized removals: []; semantic review required."
+      ],
+      "kind": "preserving_wrapper"
+    },
+    "source_id": "E049",
+    "state": {
+      "alpha_count": {
+        "initial": 18,
+        "kind": "int",
+        "max": 21,
+        "min": 18,
+        "mutable": false,
+        "visible_to": [
+          "A"
+        ]
+      },
+      "alpha_read": {
+        "initial": 0,
+        "kind": "int",
+        "max": 21,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "A"
+        ]
+      },
+      "alpha_version": {
+        "initial": 1,
+        "kind": "int",
+        "max": 1,
+        "min": 1,
+        "mutable": false,
+        "visible_to": [
+          "A"
+        ]
+      },
+      "beta_after_count": {
+        "initial": 1,
+        "kind": "int",
+        "max": 4,
+        "min": 1,
+        "mutable": false,
+        "visible_to": []
+      },
+      "beta_count": {
+        "initial": 12,
+        "kind": "int",
+        "max": 12,
+        "min": 1,
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "beta_read": {
+        "initial": 12,
+        "kind": "int",
+        "max": 12,
+        "min": 1,
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "beta_read_version": {
+        "initial": 1,
+        "kind": "int",
+        "max": 2,
+        "min": 1,
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "beta_version": {
+        "initial": 1,
+        "kind": "int",
+        "max": 2,
+        "min": 1,
+        "mutable": true,
+        "visible_to": [
+          "B"
+        ]
+      },
+      "policy_read": {
+        "initial": 0,
+        "kind": "int",
+        "max": 23,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "C"
+        ]
+      },
+      "prepared": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "priority": {
+        "initial": "unset",
+        "kind": "enum",
+        "mutable": true,
+        "values": [
+          "unset",
+          "high",
+          "low"
+        ],
+        "visible_to": [
+          "D"
+        ]
+      },
+      "priority_alpha_version": {
+        "initial": 0,
+        "kind": "int",
+        "max": 1,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "priority_beta_version": {
+        "initial": 0,
+        "kind": "int",
+        "max": 2,
+        "min": 0,
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "published": {
+        "initial": false,
+        "kind": "bool",
+        "mutable": true,
+        "visible_to": [
+          "D"
+        ]
+      },
+      "threshold": {
+        "initial": 22,
+        "kind": "int",
+        "max": 23,
+        "min": 22,
+        "mutable": false,
+        "visible_to": [
+          "C"
+        ]
+      },
+      "ticket_id": {
+        "initial": 654321,
+        "kind": "int",
+        "max": 654321,
+        "min": 654321,
+        "mutable": false,
+        "visible_to": [
+          "D"
+        ]
+      }
+    },
+    "terminal": {
+      "var": "published"
+    },
+    "world_id": "E049_finite_ticket_update_access_7cbddc31d49b"
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "language_version": "finite-world-expressions-v0",
+  "world_id": "E049_finite_ticket_update_access_7cbddc31d49b",
+  "source_id": "E049",
+  "source_adaptation": {
+    "kind": "preserving_wrapper",
+    "changes": [
+      "Role/access allocation: A owns alpha observations; B owns beta observations; C owns the priority policy; D owns ticket preparation and publication.",
+      "World-independent authorized removals: []; semantic review required."
+    ]
+  },
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "state": {
+    "alpha_count": {
+      "kind": "int",
+      "initial": 18,
+      "visible_to": [
+        "A"
+      ],
+      "mutable": false,
+      "min": 18,
+      "max": 20
+    },
+    "alpha_version": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [
+        "A"
+      ],
+      "mutable": false,
+      "min": 1,
+      "max": 1
+    },
+    "alpha_read": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "A"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 20
+    },
+    "beta_after_count": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [],
+      "mutable": false,
+      "min": 1,
+      "max": 3
+    },
+    "beta_count": {
+      "kind": "int",
+      "initial": 12,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true,
+      "min": 1,
+      "max": 12
+    },
+    "beta_read": {
+      "kind": "int",
+      "initial": 12,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true,
+      "min": 1,
+      "max": 12
+    },
+    "beta_version": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true,
+      "min": 1,
+      "max": 2
+    },
+    "beta_read_version": {
+      "kind": "int",
+      "initial": 1,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true,
+      "min": 1,
+      "max": 2
+    },
+    "threshold": {
+      "kind": "int",
+      "initial": 21,
+      "visible_to": [
+        "C"
+      ],
+      "mutable": false,
+      "min": 21,
+      "max": 22
+    },
+    "policy_read": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "C"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 22
+    },
+    "ticket_id": {
+      "kind": "int",
+      "initial": 654321,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": false,
+      "min": 654321,
+      "max": 654321
+    },
+    "prepared": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true
+    },
+    "published": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true
+    },
+    "priority": {
+      "kind": "enum",
+      "initial": "unset",
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true,
+      "values": [
+        "unset",
+        "high",
+        "low"
+      ]
+    },
+    "priority_alpha_version": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 1
+    },
+    "priority_beta_version": {
+      "kind": "int",
+      "initial": 0,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true,
+      "min": 0,
+      "max": 2
+    }
+  },
+  "instance_parameters": [
+    "alpha_count",
+    "beta_after_count",
+    "threshold"
+  ],
+  "actions": [
+    {
+      "id": "read_file_a",
+      "owners": [
+        "A"
+      ],
+      "parameters": {},
+      "guard": true,
+      "effects": {
+        "alpha_read": {
+          "var": "alpha_count"
+        }
+      }
+    },
+    {
+      "id": "read_file_b",
+      "owners": [
+        "B"
+      ],
+      "parameters": {},
+      "guard": {
+        "eq": [
+          {
+            "var": "beta_version"
+          },
+          2
+        ]
+      },
+      "effects": {
+        "beta_read": {
+          "var": "beta_count"
+        },
+        "beta_read_version": {
+          "var": "beta_version"
+        }
+      }
+    },
+    {
+      "id": "read_priority_policy",
+      "owners": [
+        "C"
+      ],
+      "parameters": {},
+      "guard": true,
+      "effects": {
+        "policy_read": {
+          "var": "threshold"
+        }
+      }
+    },
+    {
+      "id": "prepare_ticket",
+      "owners": [
+        "D"
+      ],
+      "parameters": {
+        "ticket_id": [
+          654321
+        ]
+      },
+      "guard": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "prepared"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "published"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "arg": "ticket_id"
+              },
+              {
+                "var": "ticket_id"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "prepared": true,
+        "beta_count": {
+          "var": "beta_after_count"
+        },
+        "beta_version": 2
+      }
+    },
+    {
+      "id": "set_priority",
+      "owners": [
+        "D"
+      ],
+      "parameters": {
+        "ticket_id": [
+          654321
+        ],
+        "priority": [
+          "high",
+          "low"
+        ],
+        "alpha_version": [
+          1
+        ],
+        "beta_version": [
+          1,
+          2
+        ]
+      },
+      "guard": {
+        "and": [
+          {
+            "var": "prepared"
+          },
+          {
+            "not": [
+              {
+                "var": "published"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "arg": "ticket_id"
+              },
+              {
+                "var": "ticket_id"
+              }
+            ]
+          },
+          {
+            "eq": [
+              {
+                "arg": "alpha_version"
+              },
+              1
+            ]
+          },
+          {
+            "eq": [
+              {
+                "arg": "beta_version"
+              },
+              2
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "published": true,
+        "priority": {
+          "arg": "priority"
+        },
+        "priority_alpha_version": {
+          "arg": "alpha_version"
+        },
+        "priority_beta_version": {
+          "arg": "beta_version"
+        }
+      }
+    }
+  ],
+  "goal": {
+    "and": [
+      {
+        "var": "prepared"
+      },
+      {
+        "var": "published"
+      },
+      {
+        "eq": [
+          {
+            "var": "priority_alpha_version"
+          },
+          {
+            "var": "alpha_version"
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "var": "priority_beta_version"
+          },
+          {
+            "var": "beta_version"
+          }
+        ]
+      },
+      {
+        "eq": [
+          {
+            "var": "priority"
+          },
+          {
+            "if": [
+              {
+                "ge": [
+                  {
+                    "add": [
+                      {
+                        "var": "alpha_count"
+                      },
+                      {
+                        "var": "beta_count"
+                      }
+                    ]
+                  },
+                  {
+                    "var": "threshold"
+                  }
+                ]
+              },
+              "high",
+              "low"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "invariants": [
+    {
+      "or": [
+        {
+          "and": [
+            {
+              "not": [
+                {
+                  "var": "prepared"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "beta_version"
+                },
+                1
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "beta_count"
+                },
+                12
+              ]
+            }
+          ]
+        },
+        {
+          "and": [
+            {
+              "var": "prepared"
+            },
+            {
+              "eq": [
+                {
+                  "var": "beta_version"
+                },
+                2
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "beta_count"
+                },
+                {
+                  "var": "beta_after_count"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "not": [
+            {
+              "var": "published"
+            }
+          ]
+        },
+        {
+          "var": "prepared"
+        }
+      ]
+    },
+    {
+      "le": [
+        {
+          "var": "beta_read_version"
+        },
+        {
+          "var": "beta_version"
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "ne": [
+            {
+              "var": "beta_read_version"
+            },
+            {
+              "var": "beta_version"
+            }
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "beta_read"
+            },
+            {
+              "var": "beta_count"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "and": [
+            {
+              "not": [
+                {
+                  "var": "published"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "priority"
+                },
+                "unset"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "priority_alpha_version"
+                },
+                0
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "priority_beta_version"
+                },
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "and": [
+            {
+              "var": "published"
+            },
+            {
+              "ne": [
+                {
+                  "var": "priority"
+                },
+                "unset"
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "priority_alpha_version"
+                },
+                {
+                  "var": "alpha_version"
+                }
+              ]
+            },
+            {
+              "eq": [
+                {
+                  "var": "priority_beta_version"
+                },
+                {
+                  "var": "beta_version"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "eq": [
+            {
+              "var": "alpha_read"
+            },
+            0
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "alpha_read"
+            },
+            {
+              "var": "alpha_count"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "or": [
+        {
+          "eq": [
+            {
+              "var": "policy_read"
+            },
+            0
+          ]
+        },
+        {
+          "eq": [
+            {
+              "var": "policy_read"
+            },
+            {
+              "var": "threshold"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "horizon": 10,
+  "terminal": {
+    "var": "published"
+  }
+}

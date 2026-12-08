@@ -1,0 +1,42 @@
+[
+  {
+    "alpha_count": 18,
+    "beta_after_count": 1,
+    "threshold": 20
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 1,
+    "threshold": 21
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 2,
+    "threshold": 20
+  },
+  {
+    "alpha_count": 18,
+    "beta_after_count": 2,
+    "threshold": 21
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 1,
+    "threshold": 20
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 1,
+    "threshold": 21
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 2,
+    "threshold": 20
+  },
+  {
+    "alpha_count": 19,
+    "beta_after_count": 2,
+    "threshold": 21
+  }
+]

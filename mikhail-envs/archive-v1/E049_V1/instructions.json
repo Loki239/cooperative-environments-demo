@@ -1,0 +1,22 @@
+{
+  "task": "Prepare ticket 654321 and set its priority exactly once using the CURRENT alpha and beta counts: high if their sum is at least the policy threshold, low otherwise. Preparation replaces beta with version 2. Version-1 beta is stale; read_file_b reads version 2.",
+  "roles": {
+    "A": "Reads alpha.",
+    "B": "Reads the refreshed beta.",
+    "C": "Reads the priority threshold.",
+    "D": "Prepares and updates the ticket."
+  },
+  "alpha_range": [
+    18,
+    19
+  ],
+  "new_beta_range": [
+    1,
+    2
+  ],
+  "threshold_range": [
+    20,
+    21
+  ],
+  "horizon": 10
+}

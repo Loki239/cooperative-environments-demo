@@ -1,0 +1,57 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: #edf2ef; color: #23332d; font-family: Arial, Helvetica, sans-serif; }
+body { overflow-x: hidden; }
+.page { width: 100%; padding: 18px; }
+.card { width: 1280px; height: 900px; margin: 0 auto; overflow: hidden; background: #fff; box-shadow: 0 10px 38px #1e3c2b19; }
+.presentation { width: 1280px; height: 900px; padding: 24px 28px 18px; transform-origin: top left; overflow: hidden; background: #fff; }
+.top { height: 125px; border-bottom: 1px solid #dfe7e2; }
+.title-line { display: flex; align-items: baseline; gap: 16px; height: 44px; }
+.env-id { font-size: 26px; font-weight: 700; color: #1d5e48; white-space: nowrap; }
+h1 { margin: 0; font-size: 32px; line-height: 1.1; color: #1e3028; }
+.variant { margin-left: auto; font-size: 22px; font-weight: 700; color: #3a6956; white-space: nowrap; }
+.objective { margin: 6px 0 8px; max-width: 1160px; font-size: 22px; line-height: 1.25; color: #33463d; }
+.source-line { display: flex; align-items: center; gap: 14px; height: 27px; color: #62736b; font-size: 15px; }
+.cpu-badge { border: 1px solid #c8ddce; border-radius: 999px; padding: 4px 11px; color: #2e694d; font-weight: 700; font-size: 15px; background: #f4fbf6; }
+.caption { height: 58px; margin: 0; padding: 12px 0 8px; font-size: 25px; line-height: 1.25; color: #203b2e; font-weight: 600; white-space: nowrap; overflow: hidden; }
+.body-grid { display: grid; grid-template-columns: 490px 1fr; gap: 22px; height: 622px; }
+.left-column { display: grid; grid-template-rows: 330px 160px 118px; gap: 7px; min-width: 0; }
+.team-panel { min-width: 0; overflow: hidden; }
+.team-panel .communication-scene { margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; overflow: hidden; }
+.team-panel .section-head { height: 32px; display: flex; align-items: center; gap: 10px; }
+.team-panel .section-head h3 { margin: 0; font-size: 23px; color: #273f34; }
+.team-panel .section-head small, .team-panel .mail-motion { display: none; }
+.team-panel .comm-diagram { height: 285px; overflow: hidden; }
+.team-panel .comm-diagram > svg { width: 100%; height: auto; max-width: 490px; max-height: 285px; overflow: visible; }
+.team-panel .comm-capability-edge { stroke: #b7c8be; stroke-width: 2; }
+.team-panel .comm-route { stroke-width: 2.8; }
+.team-panel .comm-envelope { opacity: 1; }
+.team-panel .comm-moving { animation: none !important; offset-path: none !important; transform-box: view-box; }
+.team-panel .action-key, .team-panel .comm-events, .team-panel .empty { display: none; }
+.timeline-panel, .observations-panel { border-top: 1px solid #dce5df; padding-top: 7px; overflow: hidden; }
+.timeline-panel h2, .observations-panel h2 { margin: 0; font-size: 18px; color: #2c4739; }
+.timeline-panel p { margin: 3px 0 2px; color: #66776e; font-size: 12px; }
+.timeline-svg { width: 100%; height: 116px; display: block; overflow: visible; }
+.timeline-svg text { font-family: Arial, sans-serif; }
+.observation-row { display: flex; gap: 8px; align-items: flex-start; margin: 5px 0 0; font-size: 12px; line-height: 1.3; white-space: nowrap; }
+.observation-owner { min-width: 72px; font-weight: 700; color: var(--actor-color); }
+.observation-text { color: #33473d; overflow: hidden; text-overflow: ellipsis; }
+.objects-panel { min-width: 0; overflow: hidden; }
+.objects-svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.objects-svg text { font-family: Arial, sans-serif; }
+.bottom-line { height: 42px; margin-top: 9px; border-top: 1px solid #dfe7e2; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: #51665a; font-size: 15px; }
+.outcome-pill { display: inline-block; border-radius: 999px; padding: 6px 13px; font-weight: 700; background: #edf8ef; color: #2a6947; }
+.outcome-pill.failed { background: #fff1e9; color: #9c4c2b; }
+.controls { max-width: 1280px; display: flex; align-items: center; gap: 10px; margin: 14px auto; }
+.controls button { border: 1px solid #bfd2c5; border-radius: 7px; background: white; color: #284739; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+.controls input { flex: 1; }
+.controls output { min-width: 80px; color: #4c6256; font-size: 13px; }
+.record-details, .limitation { max-width: 1280px; margin: 12px auto; color: #46584e; }
+.record-details summary { cursor: pointer; font-weight: 700; }
+.record-details pre { max-height: 440px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: #fff; padding: 12px; border: 1px solid #dfe6e2; border-radius: 8px; }
+.limitation { font-size: 13px; line-height: 1.45; }
+.export-mode html, .export-mode body { width: 1280px; height: 900px; overflow: hidden; background: #fff; }
+.export-mode .page { width: 1280px; padding: 0; }
+.export-mode .card { width: 1280px; height: 900px; margin: 0; box-shadow: none; }
+.export-mode .presentation { transform: none !important; }
+.export-mode .controls, .export-mode .record-details, .export-mode .limitation { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .controls button { scroll-behavior: auto; } }
