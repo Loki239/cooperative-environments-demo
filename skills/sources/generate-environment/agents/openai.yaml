@@ -1,6 +1,6 @@
 interface:
   display_name: "Generate an Environment"
   short_description: "Project default for cooperative environment generation"
-  default_prompt: "Use $generate-environment for a new environment from the provided source. Follow the project-owned procedure, keep new model requests and answers in English, and use gpt-6.2-sol for every model stage, including semantic review."
+  default_prompt: "Use $generate-environment for a new environment from the provided source. Follow the project-owned procedure, keep new model requests and answers in English, and use gpt-6.2-sol for generation, repairs and ordinary semantic review. After a genuine CPU timeout, follow the bundled gpt-6.2-astra review procedure for a scoped operational PASS or concrete repair feedback."
 policy:
   allow_implicit_invocation: true

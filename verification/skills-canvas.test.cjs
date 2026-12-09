@@ -1,6 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../skills/data/skills.json')));
 const file = path.join(__dirname, '../skills/canvas.js');
 assert.ok(fs.existsSync(file), 'pan/zoom geometry is not implemented yet');
 const { fitView, zoomAt, layoutNodes, routeEdge, routeEdges, pathWithBridges } = require(file);
@@ -29,6 +30,11 @@ assert.equal(new Set([...layout.positions.values()].map(p => `${p.col}:${p.row}`
 assert.equal(layout.positions.get('stage-3').col, layout.positions.get('stage-4').col, 'snake turns down without crossing the graph');
 assert.equal(layout.positions.get('stage-7').col, layout.positions.get('stage-8').col);
 assert.deepEqual(layout.positions.get('repair'), {col:3, row:2});
+const generatorMode1 = data.skills.find(skill => skill.id === 'mikhail').modes.find(mode => mode.id === 'mode1');
+assert.equal(generatorMode1.nodes.length, 14, 'mode 1 has two scoped timeout reviewers');
+const compactMode1 = layoutNodes(generatorMode1.nodes);
+assert.equal(compactMode1.columns, 5, 'the 14-stage mode 1 map uses five columns');
+assert.equal(compactMode1.rows, 3, 'five columns keep the mode 1 map to three rows');
 assert.equal(typeof routeEdge, 'function', 'arrows must route around unrelated cards');
 function sampleSvg(d) {
   const tokens=d.match(/[MLQ]|-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/gi), samples=[];
@@ -47,9 +53,9 @@ function sampleSvg(d) {
   }
   return samples;
 }
-const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../skills/data/skills.json')));
 let checkedEdges = 0;
 let globalEdges = 0;
+let timeoutReviewEdges = 0;
 let transverseCrossings = 0;
 let nonBridgeableCrossings = 0;
 const routingStarted = performance.now();
@@ -82,6 +88,7 @@ for (const skill of data.skills) for (const graph of skill.modes || [skill]) {
     const from = boxes.find(b => b.id===edge.from), to = boxes.find(b => b.id===edge.to);
     const points = routeEdge(from, to, boxes);
     assert.ok(points.length >= 2, `${skill.id}/${edge.from}: route exists`);
+    if (edge.from.endsWith('-timeout-critic') || edge.to.endsWith('-timeout-critic')) timeoutReviewEdges++;
     for (let i=1; i<points.length; i++) {
       const a=points[i-1], b=points[i];
       assert.ok(a.x===b.x || a.y===b.y, 'orthogonal connectors');
@@ -141,16 +148,22 @@ for (const skill of data.skills) for (const graph of skill.modes || [skill]) {
           const key=`${i}:${j}:${x}:${y}`, proper=x>horizontal.lo&&x<horizontal.hi&&y>vertical.lo&&y<vertical.hi;
           const near=routes[i].points.some(p=>Math.hypot(p.x-x,p.y-y)<=5)||routes[j].points.some(p=>Math.hypot(p.x-x,p.y-y)<=5);
           const previous=crossingPoints.get(key);
-          crossingPoints.set(key,{proper:proper||Boolean(previous?.proper),near:near||Boolean(previous?.near)});
+          crossingPoints.set(key,{i,j,x,y,proper:proper||Boolean(previous?.proper),near:near||Boolean(previous?.near)});
         }
       }
     }
   }
+  const nonBridgeable = [];
   for(const crossing of crossingPoints.values()){
     if(crossing.proper&&!crossing.near) transverseCrossings++;
-    else nonBridgeableCrossings++;
+    else {
+      nonBridgeableCrossings++;
+      nonBridgeable.push({point:{x:crossing.x,y:crossing.y},edges:[routes[crossing.i].edge,routes[crossing.j].edge]});
+    }
   }
+  if(nonBridgeable.length) console.error(`${skill.id}/${graph.id} non-bridgeable crossings: ${JSON.stringify(nonBridgeable)}`);
 }
 const routingMs = performance.now() - routingStarted;
 assert.equal(nonBridgeableCrossings,0, 'real graphs avoid crossings at corners and ports');
-console.log(`PASS: fit, zoom anchor/limits, compact layout, ${checkedEdges} routes avoid unrelated cards; ${globalEdges} global routes have no shared segments or card hits; ${transverseCrossings} bridgeable transverse crossings, ${nonBridgeableCrossings} corner/near-bend crossings, in ${routingMs.toFixed(1)} ms`);
+assert.equal(timeoutReviewEdges, 12, 'all four scoped timeout-review routes are included in geometry checks');
+console.log(`PASS: fit, zoom anchor/limits, compact layout, ${checkedEdges} routes avoid unrelated cards; ${globalEdges} global routes (including ${timeoutReviewEdges} timeout-review routes) have no shared segments or card hits; ${transverseCrossings} bridgeable transverse crossings, ${nonBridgeableCrossings} corner/near-bend crossings, in ${routingMs.toFixed(1)} ms`);

@@ -34,16 +34,79 @@ class SkillMapContractTests(unittest.TestCase):
                         node["id"],
                     )
 
-    def test_mikhail_uses_selected_sol_and_gif_model_stays_unknown(self):
+    def test_mikhail_uses_selected_sol_except_scoped_timeout_critics(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))
         skills = {skill["id"]: skill for skill in data["skills"]}
+        models = {model["id"]: model for model in data["models"]}
+        self.assertEqual(models["gpt-6.2-astra"]["color"], "#b87522")
+        self.assertEqual(models["gpt-6.2-astra"]["fill"], "#fff1dc")
         mikhail_graphs = [skills["mikhail"]["nodes"]]
         mikhail_graphs.extend(mode["nodes"] for mode in skills["mikhail"].get("modes", []))
         mikhail_model_nodes = [
             node for nodes in mikhail_graphs for node in nodes if node["kind"] == "model"
         ]
         self.assertTrue(mikhail_model_nodes)
-        self.assertTrue(all(node.get("modelId") == "gpt-6.2-sol" for node in mikhail_model_nodes))
+        timeout_critics = [node for node in mikhail_model_nodes if node["id"].endswith("-timeout-critic")]
+        self.assertTrue(timeout_critics)
+        self.assertTrue(all(node.get("modelId") == "gpt-6.2-astra" for node in timeout_critics))
+        self.assertTrue(all(
+            node.get("modelId") == ("gpt-6.2-astra" if node in timeout_critics else "gpt-6.2-sol")
+            for node in mikhail_model_nodes
+        ))
+        expected_timeout_checks = {
+            "mode1": {"base-check", "final-check"},
+            "mode2": {"source-check", "allocation-check"},
+        }
+        titles = {
+            "base-check": "Astra · проверка базы",
+            "final-check": "Astra · финальная проверка",
+            "source-check": "Astra · проверка источника",
+            "allocation-check": "Astra · проверка распределения",
+        }
+        skill = skills["mikhail"]
+        self.assertIn("gpt-6.2-astra", skill["detail"])
+        self.assertIn("CPU_PASS", skill["detail"])
+        self.assertIn("пят", skill["detail"].lower())
+        self.assertIn("всю цепочку", skill["budget"]["explanation"].lower())
+        graphs = [("default", skill["nodes"])] + [(mode["id"], mode["nodes"]) for mode in skill.get("modes", [])]
+        for graph_id, nodes in graphs:
+            expected = expected_timeout_checks["mode2" if graph_id == "mode2" else "mode1"]
+            by_id = {node["id"]: node for node in nodes}
+            self.assertEqual(
+                {node["id"][:-len("-timeout-critic")] for node in nodes if node["id"].endswith("-timeout-critic")},
+                expected,
+                graph_id,
+            )
+            graph_edges = (skill if graph_id == "default" else next(m for m in skill["modes"] if m["id"] == graph_id))["edges"]
+            for check_id in expected:
+                critic = by_id[f"{check_id}-timeout-critic"]
+                self.assertEqual(critic["kind"], "model")
+                self.assertEqual(critic["title"], titles[check_id])
+                self.assertEqual(critic["modelId"], "gpt-6.2-astra")
+                self.assertEqual(set(critic["sources"]), {"generate-environment-timeout-review", "generate-environment-timeout-critic"})
+                self.assertEqual(critic["sources"][0], "generate-environment-timeout-critic")
+                self.assertIn("LLM_PASS_SCOPED", " ".join(critic["outputs"]))
+                self.assertIn("PASS от Astra", " ".join(critic["outputs"]))
+                self.assertIn("REPAIR_REQUIRED", " ".join(critic["outputs"]))
+                self.assertIn("UNKNOWN", " ".join(critic["outputs"]))
+                explanation = " ".join([critic["summary"], critic.get("note", ""), *critic["promptHighlights"]]).lower()
+                self.assertIn("gpt-6.2-astra", explanation)
+                self.assertIn("ожидани", explanation)
+                self.assertIn("cpu", explanation)
+                self.assertNotIn("gate", explanation)
+                timeout_edge = next(e for e in graph_edges if e["from"] == check_id and e["to"] == critic["id"])
+                self.assertEqual(timeout_edge["kind"], "conditional")
+                self.assertIn("таймаут", timeout_edge["label"].lower())
+                resume_edge = next(e for e in graph_edges if e["from"] == critic["id"] and e["to"] == check_id)
+                self.assertIn("LLM_PASS_SCOPED", resume_edge["label"])
+                self.assertIn("PASS от Astra", resume_edge["label"])
+                self.assertIn("повторять", resume_edge["label"].lower())
+                self.assertIn("остальные проверки группы", resume_edge["label"].lower())
+                self.assertFalse(any(e["from"] == critic["id"] and e["to"] in {"concept", "allocation", "semantic-review"} for e in graph_edges), "timeout review cannot bypass remaining checks in its CPU group")
+                repair_edge = next(e for e in graph_edges if e["from"] == critic["id"] and e["to"] == "repair")
+                self.assertEqual(repair_edge["kind"], "repair")
+            self.assertNotIn("concept-check-timeout-critic", by_id, graph_id)
+            self.assertNotIn("contract-check-timeout-critic", by_id, graph_id)
         semantic_reviews = [
             node for nodes in mikhail_graphs for node in nodes if node["id"] == "semantic-review"
         ]
@@ -93,7 +156,12 @@ class SkillMapContractTests(unittest.TestCase):
                         self.assertNotIn(source_id, {"mikhail-local-skill", "mikhail-upstream-skill", "mikhail-skill-sol-five"})
                     if skill["id"] == "mikhail" and node["kind"] == "model":
                         self.assertTrue(node["sources"], node["id"])
-                        self.assertTrue(all(manifest[s]["sourceKind"] == "builder-instruction-excerpt" for s in node["sources"]))
+                        expected_source_kinds = (
+                            {"project-skill", "prompt-template"}
+                            if node["id"].endswith("-timeout-critic")
+                            else {"builder-instruction-excerpt"}
+                        )
+                        self.assertEqual({manifest[s]["sourceKind"] for s in node["sources"]}, expected_source_kinds)
         for source in manifest.values():
             if source.get("translation"):
                 translation = source["translation"]

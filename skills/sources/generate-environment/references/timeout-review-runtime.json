@@ -1,0 +1,67 @@
+{
+  "variant": "astra-timeout-review-v1",
+  "patch_sha256": "91b1581b1c8b63b9a53d0e33f6bac9b51a76249474897e48dc94a7cc14c468e2",
+  "patch_roundtrip": "PASS",
+  "files": [
+    {
+      "path": "data/skills/comm-env-fast/scripts/fast_generate.py",
+      "before_sha256": "d6c8e76a55029880a82b9bf2e7d889fd6dfcb5d7ed6cca703338a2c4cdbb5ecb",
+      "after_sha256": "6afad2b74591fc51b2f064993e86b3541f14bf05e5ae985e1c4e1d840386188a"
+    },
+    {
+      "path": "research/world_synthesis_prototype/reward_preserving_adaptation.py",
+      "before_sha256": "0cd9389f1c3908bfffa5300e19cb197ce1fc0b49b0bbf475901880f3bd3542e2",
+      "after_sha256": "0be0881b9d4b0762a2d409d96aa5d24e08aae651674be241b699eaf47499a51b"
+    },
+    {
+      "path": "research/world_synthesis_prototype/generation_validation.py",
+      "before_sha256": "833e10f05a6ee07bee6594ccfecc53162255d633eda805b17337bbfadc8fcb8d",
+      "after_sha256": "052026bf321d3c1635804a8423d1b4ea91ae5071c2ee0de857e4041dc07510a5"
+    },
+    {
+      "path": "research/world_synthesis_prototype/subject_validation.py",
+      "before_sha256": "d2c73b89d0ef4e86ce1cd5ee245c1b42df250db94f419447e0e966c18284e3e9",
+      "after_sha256": "f808d36a834ac8c056766bafad18d74309ce23a4e05345a1bfb1fc7798ecb903"
+    },
+    {
+      "path": "research/world_synthesis_prototype/behavior_validation.py",
+      "before_sha256": "551c6c981ef841af2aca6c40a81b9102e55e73e1f8c735acc8368bb8c86dd41e",
+      "after_sha256": "e5f8851ccfb2461f76d80bd5bd0fc777a3a4ab5039b3d5ac683af5e1c5627028"
+    },
+    {
+      "path": "research/world_synthesis_prototype/strict_validation_v2.py",
+      "before_sha256": "8ed1394c538759973c0a3d071ca593163a86b6db9cc25aab115147e77afcdcb5",
+      "after_sha256": "1e4b1ae126a2ef6f916b9675bb5b271b9801a1ad7f3657591be4ee9f0898e7c9"
+    },
+    {
+      "path": "research/world_synthesis_prototype/timeout_review.py",
+      "before_sha256": null,
+      "after_sha256": "aa48b114f02fb2708e18d3d28ed3912e9f9cae268f1dde55258e6645bb1c0695"
+    },
+    {
+      "path": "research/world_synthesis_prototype/test_timeout_review.py",
+      "before_sha256": null,
+      "after_sha256": "92d06468e8f6c6a372193d3106b887c301257af07c7c713ad7b0a481203316c1"
+    },
+    {
+      "path": "research/world_synthesis_prototype/test_timeout_strict_v2.py",
+      "before_sha256": null,
+      "after_sha256": "e9332f1360596e1f4367c7a366f3e5fdf2aeebcebf68afbebf1c530694420656"
+    },
+    {
+      "path": "research/world_synthesis_prototype/test_timeout_cli.py",
+      "before_sha256": null,
+      "after_sha256": "885463595bd442d09af947c4b3ca9911e48c76ba513f41d2a3df8abf652b0806"
+    },
+    {
+      "path": "research/world_synthesis_prototype/test_generation_timeout_review.py",
+      "before_sha256": null,
+      "after_sha256": "3fc0a92bb8a8d08e1f97a672803b375781ea3e221ae70e40874df3e65035f73e"
+    },
+    {
+      "path": "research/world_synthesis_prototype/test_mode2_timeout_review.py",
+      "before_sha256": null,
+      "after_sha256": "0523a6356890f455a03a9dfb7c90c1a2889217dcc0a13d157016c452319c3331"
+    }
+  ]
+}

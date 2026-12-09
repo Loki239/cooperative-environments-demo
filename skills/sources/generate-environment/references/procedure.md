@@ -90,7 +90,7 @@ Mode 2 first checks up to two natural allocations, then allowed access removals 
 - Bin 1: text does not improve the optimum in this model.
 - Bin 2: attainable reward with delivered text exceeds the proven no-delivery upper bound.
 
-These are claims about strategy and value, not binary success and not the number of messages. An `UNKNOWN` result is not repaired by weakening the world or quietly increasing the horizon. The plan is frozen against the source-world hash. Do not expose hidden controller-only information or remove the team's last access to a fact or tool. Preserve rewards and teams, guards and effects, fields, parameters, goal, terminal condition, and horizon. Source-physics validation alone does not establish fidelity to the original task card.
+These are claims about strategy and value, not binary success and not the number of messages. An `UNKNOWN` result is not repaired by weakening the world or quietly increasing the horizon. A genuine timeout can instead receive a scoped Astra decision under the timeout-review procedure. The plan is frozen against the source-world hash. Do not expose hidden controller-only information or remove the team's last access to a fact or tool. Preserve rewards and teams, guards and effects, fields, parameters, goal, terminal condition, and horizon. Source-physics validation alone does not establish fidelity to the original task card.
 
 For full mode 2 admission, pass a frozen `--behavior-contract` describing readouts and order. Each candidate must pass it before numeric chat admission. Without it, the legacy `communication_only` result has `behavior_status=NOT_DECLARED` and `full_generation_admission=false`; that certificate does not establish readouts or late ordering. Never infer these requirements from a policy discovered after generation. The CLI's `--behavior-seconds` default is 60, but mode 2 checks share `--candidate-seconds` (default 10) and the shared chat budget. Set a sufficient CPU budget explicitly for a more expensive contract.
 
@@ -102,7 +102,7 @@ Graph verification is an optional acceleration only when a compatible, complete 
 
 ## 6. Model-call and repair cycle
 
-The `fast_generate.py` script prepares requests, executes CPU gates, and accounts for repairs. It does not make model calls. Use **`gpt-6.2-sol` for every model stage, including semantic review**. Keep semantic review at its existing point in the workflow and in the current review context; do not add a separate critic, reviewer, or generation stage. For every generator stage and allowed repair, start a fresh model context explicitly pinned to Sol with `fork_turns="none"`. Give that context only the prepared request path and this instruction: read only that request, execute its `messages`, save the complete JSON to `output_path`, and return the output file path. Do not pass other files, history, examples, validators, or network access. Do not ask the generator to self-check or disclose a proposed implementation.
+The `fast_generate.py` script prepares requests, executes CPU gates, and accounts for repairs. It does not make model calls. Use **`gpt-6.2-sol` for generation, repairs and the ordinary semantic review**. Keep ordinary semantic review at its existing point in the current context. A genuine CPU timeout activates the user-approved **`gpt-6.2-astra` reviewer** in a fresh context; follow [timeout review](timeout-review.md). No other extra reviewer is part of this procedure. For every generator stage and allowed repair, start a fresh model context explicitly pinned to Sol with `fork_turns="none"`. Give that context only the prepared request path and this instruction: read only that request, execute its `messages`, save the complete JSON to `output_path`, and return the output file path. Do not pass other files, history, examples, validators, or network access. Do not ask the generator to self-check or disclose a proposed implementation.
 
 New requests, responses, titles, descriptions, rules, feedback, and explanations are in English. Use ASCII IDs. The source card, exact quotations, and frozen files stay unchanged and untranslated. Check the language of each new brief and contract before sending; check newly authored response content before accepting it. The project-local runtime already applies the language policy in its prompts and feedback. Do not run the older `english_requests.py` helper on this runtime. CPU checks do not validate English grammar. Report to the user in the project's established conversation language.
 
@@ -112,7 +112,7 @@ Use this cycle:
 2. Send only that request to a fresh `gpt-6.2-sol` call.
 3. Run `check --run RUN_DIR` after the response. If accepted, run `advance --run RUN_DIR` to prepare the next stage. The final advance saves the result, accepted world if one exists, and a short description.
 4. On `REPAIR_REQUIRED`, run `feedback --run RUN_DIR`, then send the new stage request to a fresh `gpt-6.2-sol` call. Feedback contains only the previous response and observed errors; do not suggest your own mechanics implementation.
-5. On `UNKNOWN`, preserve the report and reason and stop that admission path. A timeout or incomplete search is not a world defect and not a model repair.
+5. On `UNKNOWN`, preserve the original CPU report and reason. A genuine CPU timeout follows [timeout review](timeout-review.md): Astra can approve only the timed-out gate for continuation or return a concrete material defect for Sol repair. Other UNKNOWN causes stop that path. The timeout and the critic call are not repairs; an additional corrected Sol response counts toward the same five repairs.
 
 Use the same runtime and run directory for:
 
@@ -137,13 +137,13 @@ Keep CPU findings separate from subject interpretation, model gameplay, and rese
 
 ### Mode 2
 
-Run safe source compilation and schema/type checks, then `validate_plan`, `compile_allocation`, and `run_adaptation`. The unallocated base need not already be communicative; `BASE_CPU_PASS` means structural checks only. Each candidate gets an independent runtime and certificate. The full source grid supports up to 64 worlds; above that, use an explicit `--ensemble` and record exactly what the resulting certificate covers. On final `UNKNOWN`, preserve all candidates and their reasons; do not create a fictional accepted `world.json`.
+Run safe source compilation and schema/type checks, then `validate_plan`, `compile_allocation`, and `run_adaptation`. The unallocated base need not already be communicative; `BASE_CPU_PASS` means structural checks only. Each candidate gets an independent runtime and certificate. The full source grid supports up to 64 worlds; above that, use an explicit `--ensemble` and record exactly what the resulting certificate covers. On unresolved final `UNKNOWN`, preserve all candidates and their reasons; do not create a fictional accepted `world.json`. A scoped Astra approval selects only its exact reviewed candidate and retains a model-based admission label.
 
 ### Mode 1 with the existing binary goal
 
 Do not remove checks to save time:
 
-- Base: native schema → safe compilation → `admit_world` with a shared TEAM, late dependencies, and role contribution. Base eligibility requires `eligible_for_model_eval=True`; the aggregate base status remains `needs_review`.
+- Base: native schema → safe compilation → `admit_world` with a shared TEAM, late dependencies, and role contribution. CPU-certified base eligibility requires `eligible_for_model_eval=True`; the aggregate base status remains `needs_review`. An approved Astra timeout decision is a separate operational admission and must not set this CPU eligibility field to true.
 - Concept and contract: `validate_stage_output` checks domains, ordering, and bindings.
 - Executable: structural checks and **`strict_validation_v2.validate_proposal`**. Preserve types and visibility, verify base/contract immutability, check full physical graphs for all 8 or 12 new cases, functional readouts, late ordering, contextual TEAM/NO_TEXT, and a shared TEAM with independent replay over the new grid.
 
@@ -151,7 +151,7 @@ The standard final ceilings are up to 120 seconds for analysis, up to 20 seconds
 
 ### Mode 1 with numeric reward or a separate terminal condition
 
-`strict_validation_v2.validate_proposal` is also mandatory. Before `STRUCTURE_PASS`, it checks functional readouts and late ordering from frozen `decision_stages`. Then `generation_validation.validate_generation` combines this result with numeric `tool_chat` admission. High reward cannot override a broken readout, early disclosure, or `UNKNOWN` physical check; in those cases chat-policy search does not start. Mode 1 requirements come from the frozen contract and cannot be replaced with `--behavior-contract`.
+`strict_validation_v2.validate_proposal` is also mandatory. Before `STRUCTURE_PASS`, it checks functional readouts and late ordering from frozen `decision_stages`. Then `generation_validation.validate_generation` combines this result with numeric `tool_chat` admission. High reward cannot override a broken readout or early disclosure. An unresolved `UNKNOWN` physical gate blocks chat-policy search; a genuine timeout can be resolved operationally by a scoped Astra PASS before the remaining checks run, with the original CPU uncertainty retained. Mode 1 requirements come from the frozen contract and cannot be replaced with `--behavior-contract`.
 
 Save `behavior_contract.json`, `behavior_report.json`, and `generation_admission.json`; save a separate `chat_certificate.json` when chat checks run. Reuse a physical report only when the world, grid, requirements, checker code, and actual chat horizon all match. An old binary TEAM is not a certificate for numeric reward. Do not relabel it `CPU_PASS` or treat old role/information checks as a numeric result.
 
@@ -161,7 +161,7 @@ The positive legacy status is `CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW`. Re
 
 Use the subject contract before and after generation as defined in [subject-check requirements](subject-checks.md). The limit is `--subject-seconds` (default 60). Incomplete validation remains `UNKNOWN`. For a mode 1 binary extension, source requirements are not automatically extracted from a natural-language card; the reviewer remains responsible for confirming that each predicate represents the actual source requirement.
 
-`UNKNOWN` means the check is incomplete or outside its proven scope. Preserve the candidate, status, and reason. Stop its admission path. Do not broaden the claim, increase limits silently, weaken the task, repair the world, or count it as a loss. If an explicit budget change is approved, prepare a new check and record the changed scope.
+`UNKNOWN` means the CPU check is incomplete or outside its proven scope. Preserve the candidate, raw status and reason. Genuine CPU timeouts may receive a separate scoped Astra decision under [timeout review](timeout-review.md). A model-based PASS permits continuation without claiming the missing CPU guarantee; other gates and known failures remain binding. Repair requires a concrete defect, not the timeout itself. Do not increase limits silently, weaken the task or count an unfinished check as a loss. If a budget change is explicitly approved, prepare a new check and record the changed scope.
 
 ## 8. Role usefulness and private information
 
@@ -186,7 +186,7 @@ The project uses **allowed adaptation** as its default: the card is a reference 
 
 Put every direct user requirement in `hard_requirements` and in reviewed `requirements` with `source_basis="user_requirement"`. Such a requirement can only have status `preserved`; otherwise a positive conclusion is impossible. Adaptation does not authorize violating a direct restriction, such as a prohibition on hand passes in goalball. List changed card dependencies in `card_dependency_changes` with `change_id`, exact `source_quote`, and `description`; connect them to allowed and actual adaptations. `PASS_SCOPED` may coexist with `card_fidelity="DECLARED_DEVIATIONS"`. `strict_card` rejects these changes. Do not automatically reclassify historical v1 decisions.
 
-After CPU resolution, review the source card and code in the current Sol context without an additional generator response. Cover the goal, constraints, solution paths, actor functions, and late information. In `source_contract`, include source quotations and bases, permitted and actual changes, a conclusion and JSON pointers for each requirement, the reviewer, and the limits of the conclusion. Do not authorize a change to the main task on the user's behalf. Card/world hashes and adaptation text must match. Never rewrite a model answer to obtain a positive conclusion.
+After CPU resolution or an explicitly recorded Astra timeout admission, review the source card and code in the current Sol context without an additional generator response. Cover the goal, constraints, solution paths, actor functions, and late information. In `source_contract`, include source quotations and bases, permitted and actual changes, a conclusion and JSON pointers for each requirement, the reviewer, and the limits of the conclusion. Do not authorize a change to the main task on the user's behalf. Card/world hashes and adaptation text must match. Never rewrite a model answer to obtain a positive conclusion.
 
 If the semantic review is incomplete, leave `REVIEW_PENDING` and say so explicitly. CPU readiness does not admit a world to a study of required roles. To validate a completed review, use a new output directory:
 
@@ -203,6 +203,6 @@ The `qwen_eval --strategy-factorial` control for strategy-given × delivery is a
 
 Keep the generated requests, model answers, and code feedback in the run folder. Return `result.json`, `summary_ru.txt`, and an accepted `world.json` only if one exists. If mode 2 selects no candidate, report `UNKNOWN` and the `access_search/` folder; do not present an unchecked candidate as the accepted world.
 
-In the user-facing report, briefly describe the world, actor functions, late branches, and exact CPU-check scope. Include the run and result paths, mode, runtime/pin, English language variant, `gpt-6.2-sol`, `returns_used` and its limit, plus links to the result JSON and description. Report CPU, subject, communication, and semantic-review statuses separately. State any obvious discrepancy from the source card directly without launching an unrequested additional review.
+In the user-facing report, briefly describe the world, actor functions, late branches, and exact CPU-check scope. Include the run and result paths, mode, runtime/pin, English language variant, `gpt-6.2-sol`, `returns_used` and its limit, plus links to the result JSON and description. Report CPU, subject, communication, and semantic-review statuses separately. Include any Astra timeout verdict, its gate and input identity, and whether workflow admission used model judgment; never relabel the raw CPU result as proven. State any obvious discrepancy from the source card directly without launching an unrequested additional review.
 
-Without a separate request, do not launch audit/reviewer agents, additional old × new parameter searches, demos, archives, PDFs, diagrams, websites, Qwen suites or dry runs, H200 jobs, or OpenRouter calls.
+The timeout reviewer is part of this approved procedure. Without a separate request, do not launch other audit/reviewer agents, additional old × new parameter searches, demos, archives, PDFs, diagrams, websites, Qwen suites or dry runs, H200 jobs, or OpenRouter calls.

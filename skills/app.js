@@ -5,12 +5,14 @@
   const NS = "http://www.w3.org/2000/svg";
   const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0, inspectorOpen: false, graphKey: null };
   let overviewCamera, processCamera;
-  const projectSkillSources = ["generate-environment-skill", "generate-environment-procedure", "generate-environment-subject-checks", "generate-environment-installation"];
+  const projectSkillSources = ["generate-environment-skill", "generate-environment-procedure", "generate-environment-subject-checks", "generate-environment-installation", "generate-environment-timeout-review", "generate-environment-timeout-critic"];
   const sourceNames = {
     "generate-environment-skill": "Наш скилл",
     "generate-environment-procedure": "Полная процедура",
     "generate-environment-subject-checks": "Предметные проверки",
     "generate-environment-installation": "Настройка движка",
+    "generate-environment-timeout-review": "Разбор таймаута CPU",
+    "generate-environment-timeout-critic": "Шаблон Astra · таймаут CPU",
     "mikhail-repair-instruction": "Ремонт · шаблон инструкции",
     "enrich-skill": "Инструкция предобработки",
     "enrich-critic-template": "Шаблон критика",
@@ -113,7 +115,9 @@
     let tab = ["description", "prompt", "skill", "flow"].includes(params.get("tab")) ? params.get("tab") : "description";
     const currentNode = nodes.find((item) => item.id === stage);
     if (skill.id !== "mikhail" && tab === "skill") tab = "description";
-    if (skill.id === "mikhail" && tab === "prompt" && (currentNode?.kind !== "model" || ["mikhail-local-skill", "mikhail-upstream-skill", "mikhail-skill-sol-five", ...projectSkillSources].includes(params.get("source")))) tab = "skill";
+    const requestedSource = params.get("source");
+    const projectSkillSource = ["mikhail-local-skill", "mikhail-upstream-skill", "mikhail-skill-sol-five", ...projectSkillSources].includes(requestedSource);
+    if (skill.id === "mikhail" && tab === "prompt" && (currentNode?.kind !== "model" || (projectSkillSource && !(currentNode?.sources || []).includes(requestedSource)))) tab = "skill";
     const sourceIds = tab === "skill" ? projectSkillSources : currentNode ? currentNode.sources || [] : [];
     const source = sourceIds.includes(params.get("source")) ? params.get("source") : sourceIds[0] || null;
     state.route = { skill: skill.id, mode, stage, tab, source };
@@ -154,7 +158,8 @@
       button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Открыть маршрут.`);
       button.append(text("span", "card-kicker", skill.role));
       button.append(text("h3", "card-title", skill.title));
-      if (["enrich", "mikhail"].includes(skill.id)) button.append(text("span", "skill-model", "gpt-6.2-sol"));
+      if (skill.id === "enrich") button.append(text("span", "skill-model", "gpt-6.2-sol"));
+      if (skill.id === "mikhail") button.append(text("span", "skill-model", "gpt-6.2-sol · gpt-6.2-astra при таймауте CPU"));
       if (skill.status === "not-found") button.append(text("span", "card-status", "Источник не подтверждён"));
       button.append(text("p", "card-summary", skill.summary));
       button.append(text("span", "card-open", "Открыть процесс"));
@@ -216,10 +221,10 @@
     if (!skill.budget) { box.hidden = true; return; }
     box.hidden = false;
     const note = document.createElement("span");
-    note.append(text("strong", "", `Модель — gpt-6.2-sol. До ${skill.budget.local} ремонтов.`));
+    note.append(text("strong", "", `gpt-6.2-sol · gpt-6.2-astra только при таймауте CPU. До ${skill.budget.local} ремонтов.`));
     note.append(text("span", "", ` ${skill.budget.explanation}`));
     box.append(note);
-    const button = text("button", "", "Открыть наш скилл · Sol · 5 ремонтов");
+    const button = text("button", "", "Открыть скилл · Sol / Astra при таймауте · 5 ремонтов");
     button.type = "button";
     button.addEventListener("click", () => {
       navigate({ ...state.route, tab: "skill", source: "generate-environment-skill" }, {focusDetails:true});
@@ -420,10 +425,11 @@
   }
   function statusDescription(source) {
     if (source.translation) return "Английская редакция для нашего проекта; оригинал сохранён отдельно для сверки.";
-    if (source.sourceKind === "project-skill") return "Наш поддерживаемый скилл: gpt-6.2-sol и пять ремонтов на всю цепочку. Скилл, полная процедура и инструкции — на английском.";
+    if (source.sourceKind === "project-skill") return "Наш поддерживаемый скилл: генерация, ремонт и обычный смысловой разбор на gpt-6.2-sol; gpt-6.2-astra только после фактического таймаута CPU. Пять ремонтов общие на всю цепочку. Скилл и процедуры — на английском.";
     if (source.status === "sent-example") return "Отправленный запрос из сохранённого примера обработки карточки насоса; это исторический пример.";
     if (source.status === "current-unsent") return "Актуальная стартовая инструкция; это не отправленный запрос.";
     if (source.sourceKind === "builder-instruction-excerpt") return "Точный фиксированный фрагмент сборщика запроса. Полный запрос собирается с данными запуска; этот текст не является сохранённым отправленным запросом.";
+    if (source.id === "generate-environment-timeout-critic") return "Точный шаблон Astra. Полный запрос дополняется кандидатом, требованиями и CPU-отчётом; это не сохранённый отправленный запрос.";
     if (source.sourceKind === "prompt-template") return "Точный текущий шаблон из локальной инструкции. Он отличается от отправленного запроса сохранённого примера.";
     if (source.sourceKind === "skill-instruction") return "Точная инструкция скилла; это не отправленный запрос модели.";
     const kinds = { "shared-input-contract":"Общий файловый контракт", "example-input":"Вход сохранённого примера", "prepared-request":"Подготовленный запрос", "model-response":"Ответ модели", "verification-summary":"Сводка проверок", "workflow-template":"Шаблон процесса", "starter-prompt":"Стартовая инструкция" };

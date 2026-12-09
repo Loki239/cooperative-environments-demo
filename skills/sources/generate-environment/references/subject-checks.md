@@ -2,7 +2,7 @@
 
 Before `prepare`, create a `subject_contract.json` independently of any generated answer. Extract the material operations, events, and constraints from the source card and user requirements, then bind them to the future field and action names. This is part of formalizing the source; it is not proof that natural-language meaning was translated correctly. Do not select only the properties that happen to fit a generated world. Describe any card change separately. A direct user requirement cannot be weakened.
 
-The contract is required for every new v6 chain and may not have an empty `checks` list. Freeze it by hash before base generation. Include it in every request, check it before `frozen_base.json`, and check it again on final candidates. In mode 2, check every candidate after the actual tool-owner assignment. A failure or `UNKNOWN` blocks admission to chat-policy search. Historical chains remain historical; they do not inherit this guarantee automatically.
+The contract is required for every new v6 chain and may not have an empty `checks` list. Freeze it by hash before base generation. Include it in every request, check it before `frozen_base.json`, and check it again on final candidates. In mode 2, check every candidate after the actual tool-owner assignment. A failure or unresolved `UNKNOWN` blocks admission to chat-policy search. For a genuine CPU timeout only, [Astra timeout review](timeout-review.md) may grant scoped operational continuation while preserving the original CPU UNKNOWN and its unverified properties. Historical chains remain historical; they do not inherit this guarantee automatically.
 
 ## Format
 
@@ -72,7 +72,7 @@ The narrow existing E009 checker, `research/world_synthesis_prototype/e009_sourc
 - Replay every SMT witness and counterexample against each state of runtime `World` and the shared model dispatcher `ChatWorld`, including rewards and observations. A discrepancy means checker error or `UNKNOWN`, not evidence that the generator is wrong.
 - Physical properties cover all legal physical calls. A send-message action is projected to `wait` only where `ChatWorld` itself does that. Channels, delay, message limits, and strategies are checked separately using real `tool_chat`. An ideal TEAM is a diagnostic upper-bound model only.
 - Final admission uses the actual chat horizon. A certificate cannot be transferred to a different scheduler, dispatcher, or physical runtime without an adapter, equivalence tests, and a fresh check.
-- For a base, check the full finite grid up to 64 instances. Mode 1 final checks use the new grid with prior defaults; mode 2 checks the declared source grid. This does not certify every future procedural variant. Time or grid limits produce `UNKNOWN`, never `PASS`.
+- For a base, check the full finite grid up to 64 instances. Mode 1 final checks use the new grid with prior defaults; mode 2 checks the declared source grid. This does not certify every future procedural variant. Time or grid limits produce CPU `UNKNOWN`, never CPU `PASS`; a separately recorded Astra decision does not change that result.
 - Store hashes of the world, requirements, grid, horizon, and checker code. A code change requires a new check; never rewrite a frozen result.
 
 To check a saved world independently, write to a new report file:

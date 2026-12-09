@@ -372,41 +372,61 @@
       "path": "generate-environment/SKILL.md",
       "sourceKind": "project-skill",
       "provenance": "Project skill: generate-environment/SKILL.md",
-      "revision": "project-en-sol5-v1",
+      "revision": "project-en-sol5-astra-timeout-v1",
       "status": "source",
-      "sourceSha256": "1636a54afd2fa9d4a686da6270c9a5557067d12e36f9ad4e35c47fb48bac439e",
-      "publishedSha256": "1636a54afd2fa9d4a686da6270c9a5557067d12e36f9ad4e35c47fb48bac439e"
+      "sourceSha256": "30f7ae8731fc6bc244e07e7eeac5e11378bd62d1767f9c1f2c18df9169fd5ed3",
+      "publishedSha256": "30f7ae8731fc6bc244e07e7eeac5e11378bd62d1767f9c1f2c18df9169fd5ed3"
     },
     {
       "id": "generate-environment-procedure",
       "path": "generate-environment/references/procedure.md",
       "sourceKind": "project-skill",
       "provenance": "Project skill: generate-environment/references/procedure.md",
-      "revision": "project-en-sol5-v1",
+      "revision": "project-en-sol5-astra-timeout-v1",
       "status": "source",
-      "sourceSha256": "2de9ea3b4a3f977ecc684d5558b4f49d2b03f577405065c07809dea7da58892b",
-      "publishedSha256": "2de9ea3b4a3f977ecc684d5558b4f49d2b03f577405065c07809dea7da58892b"
+      "sourceSha256": "105058e2e0b5b818dc867c50956296d92999b723908aed9e6c57e7a52a6d2435",
+      "publishedSha256": "105058e2e0b5b818dc867c50956296d92999b723908aed9e6c57e7a52a6d2435"
     },
     {
       "id": "generate-environment-subject-checks",
       "path": "generate-environment/references/subject-checks.md",
       "sourceKind": "project-skill",
       "provenance": "Project skill: generate-environment/references/subject-checks.md",
-      "revision": "project-en-sol5-v1",
+      "revision": "project-en-sol5-astra-timeout-v1",
       "status": "source",
-      "sourceSha256": "6416a658b90e5bf17761a449ffbedc780718a59f001286efbd85eef3b319b0ab",
-      "publishedSha256": "6416a658b90e5bf17761a449ffbedc780718a59f001286efbd85eef3b319b0ab"
+      "sourceSha256": "34b7ede4ab634ce5c7c579e51871296ec80b51f0708802c38c8c33126cac7221",
+      "publishedSha256": "34b7ede4ab634ce5c7c579e51871296ec80b51f0708802c38c8c33126cac7221"
     },
     {
       "id": "generate-environment-installation",
       "path": "generate-environment/references/installation.md",
       "sourceKind": "project-skill",
       "provenance": "Project skill: generate-environment/references/installation.md",
-      "revision": "project-en-sol5-v1",
+      "revision": "project-en-sol5-astra-timeout-v1",
       "status": "source",
-      "sourceSha256": "c7d1a8b8fafb8043fdd3a2a8da49f7fadb4b311018d203231b63244d0ca28ee5",
-      "publishedSha256": "73579d66cd0ae846b329b3db1b69bec45e2ed81515cce760f86c021e6f98ce4e",
+      "sourceSha256": "3b3cd3d3364255d8f969dab9fe6814c7f85d3a51011d0d2cdb12e239cfd64704",
+      "publishedSha256": "5e2c3a7ec5a620aa8e232b33abad4e5de21f2c78d4e025223cc5429912f71b36",
       "redaction": "The public setup replaces the local runtime path with /path/to/installed/runtime; all other text is identical."
+    },
+    {
+      "id": "generate-environment-timeout-review",
+      "path": "generate-environment/references/timeout-review.md",
+      "sourceKind": "project-skill",
+      "provenance": "Project skill: generate-environment/references/timeout-review.md",
+      "revision": "project-en-sol5-astra-timeout-v1",
+      "status": "source",
+      "sourceSha256": "ba94fc88138e25d8c97419d57aaa9bad285500f80aaba1347c26c8d35464c340",
+      "publishedSha256": "ba94fc88138e25d8c97419d57aaa9bad285500f80aaba1347c26c8d35464c340"
+    },
+    {
+      "id": "generate-environment-timeout-critic",
+      "path": "generate-environment/references/timeout-critic-prompt.md",
+      "sourceKind": "prompt-template",
+      "provenance": "Project skill: generate-environment/references/timeout-critic-prompt.md",
+      "revision": "project-en-sol5-astra-timeout-v1",
+      "status": "source",
+      "sourceSha256": "6e85089ebb5c8dc6667c0322440b3aba666dc8f2691b94b107c43418b7b317ed",
+      "publishedSha256": "6e85089ebb5c8dc6667c0322440b3aba666dc8f2691b94b107c43418b7b317ed"
     }
   ],
   "archivedSources": [

@@ -12,7 +12,7 @@
   function layoutNodes(nodes) {
     // Keep the main chain together; branch nodes use the remaining slots.
     const ordered = [...nodes].sort((a, b) => Number(Boolean(a.col)) - Number(Boolean(b.col)) || (a.row || 0) - (b.row || 0));
-    const columns = Math.min(4, Math.max(1, nodes.length));
+    const columns = Math.min(nodes.length > 12 ? 5 : 4, Math.max(1, nodes.length));
     const positions = new Map(ordered.map((node, index) => {
       const row = Math.floor(index / columns), column = index % columns;
       return [node.id, {col:row % 2 ? columns - 1 - column : column, row}];

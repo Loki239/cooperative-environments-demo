@@ -1,0 +1,2501 @@
+--- a/data/skills/comm-env-fast/scripts/fast_generate.py
++++ b/data/skills/comm-env-fast/scripts/fast_generate.py
+@@ -68,6 +68,8 @@
+         raise ValueError('Frozen chat settings changed')
+     if api['digest'](read(run / 'source_card.json')) != meta['source_card_hash']:
+         raise ValueError('Source card changed after preparation')
++    if meta.get('provided_base_path') and api['digest'](read(run/meta['provided_base_path']))!=meta.get('provided_base_hash'):
++        raise ValueError('Provided base changed after preparation')
+     for row in meta['accepted'].values():
+         if api['digest'](read(run / row['file'])) != row['hash']:
+             raise ValueError('Frozen upstream artifact changed: ' + row['file'])
+@@ -180,6 +182,398 @@
+     return result
+ 
+ 
++def _review_report(report):
++    """Keep useful gate summaries while withholding controller policies and traces."""
++    if isinstance(report, dict):
++        return {key: _review_report(value) for key, value in report.items()
++                if key not in {'controller_only', 'controller_only_policy_table', 'policy_table_controller_only',
++                    'plans', 'plan', 'witnesses_controller_only', 'witness', 'trace', 'joint_actions',
++                    'initial_overrides_controller_only', 'controller_only_analysis', 'analysis',
++                    'graph', 'nodes', 'transitions', 'joint_action_catalog', 'policy_table', 'policy',
++                    'counterexample', 'states', 'state_graph', 'worlds', 'solver_trace', 'search_trace', 'model'}}
++    if isinstance(report, list): return [_review_report(value) for value in report]
++    return report
++
++
++def _candidate_timeout_rows(run):
++    from research.world_synthesis_prototype.timeout_review import reviewable
++    rows=[]; search_path=run/'access_search'/'search.json'
++    if not search_path.is_file(): return rows
++    search=read(search_path)
++    pending=search.get('timeout_review')
++    if isinstance(pending,dict) and pending.get('status')=='required':
++        return [dict(gate=pending.get('gate'),candidate_id=pending.get('candidate_id'))]
++    for candidate in search.get('candidates',[]):
++        folder=run/'access_search'/candidate.get('artifact','')
++        cid=folder.name
++        subject=read(folder/'subject_report.json') if (folder/'subject_report.json').is_file() else None
++        admission=read(folder/'admission.json') if (folder/'admission.json').is_file() else None
++        certificate=read(folder/'certificate.json') if (folder/'certificate.json').is_file() else None
++        if subject and reviewable('candidate_subject',subject): rows.append(dict(gate='candidate_subject',candidate_id=cid))
++        behavior=admission.get('behavior') if admission else read(folder/'behavior_report.json') if (folder/'behavior_report.json').is_file() else None
++        if behavior and reviewable('candidate_behavior',behavior): rows.append(dict(gate='candidate_behavior',candidate_id=cid))
++        if certificate and reviewable('candidate_communication',certificate): rows.append(dict(gate='candidate_communication',candidate_id=cid))
++    return rows
++
++
++def _read_report_reference(run,source_ref):
++    raw_path,separator,selector=source_ref.partition(':')
++    path=(run/raw_path).resolve()
++    if not path.is_relative_to(run.resolve()) or not path.is_file():
++        raise ValueError('Timeout-review source report is missing or outside this run')
++    value=read(path)
++    if separator:
++        for key in selector.split('.'):
++            if not isinstance(value,dict) or key not in value:
++                raise ValueError('Timeout-review source report selector is stale')
++            value=value[key]
++    return value,raw_path
++
++
++def timeout_review_packet(run,meta,gate,candidate_id=None,source_ref=None,return_source=False):
++    """Bind one review to the current candidate, frozen inputs and raw timed-out report."""
++    from research.world_synthesis_prototype.timeout_review import reviewable, canonical_hash
++    report=None; world=None; communication=None; report_ref=None; candidate_id=candidate_id
++    if gate.startswith('candidate_'):
++        if not candidate_id: raise ValueError('Candidate review requires --candidate')
++        folder=run/'access_search'/candidate_id
++        if not folder.is_dir() or folder.name!=candidate_id: raise ValueError('Unknown mode-2 candidate')
++        if gate=='candidate_subject': report=read(folder/'subject_report.json');report_ref=f'access_search/{candidate_id}/subject_report.json'
++        elif gate=='candidate_behavior':
++            path=folder/'behavior_report.json';report=read(path);report_ref=f'access_search/{candidate_id}/behavior_report.json'
++        elif gate=='candidate_communication': report=read(folder/'certificate.json');report_ref=f'access_search/{candidate_id}/certificate.json'
++        else: raise ValueError('Unknown candidate gate')
++        world=read(folder/'world.json');communication=read(folder/'communication.json')
++        answer=read(run/meta['answer'])
++    else:
++        if source_ref:
++            report,report_path=_read_report_reference(run,source_ref)
++            report_ref=source_ref
++            checked=read(run/report_path)
++        else:
++            if not meta.get('last_check'): raise ValueError('No checked candidate to review')
++            checked=read(run/meta['last_check'])
++        if meta.get('subject_contract_hash'):
++            owner=checked if checked.get('validation_sources') is not None else None
++            if owner is None and meta.get('last_check') and (run/meta['last_check']).is_file():
++                candidate=read(run/meta['last_check'])
++                if candidate.get('validation_sources') is not None:owner=candidate
++            if owner is None or owner.get('validation_sources')!=validation_sources(meta):
++                raise ValueError('CPU report is stale after a validation-code change; rerun check')
++        if source_ref:
++            pass
++        elif gate in ('base_subject','final_subject'):
++            report=checked.get('subject_report');report_ref=meta['last_check']+':subject_report'
++        elif gate=='base_cpu' or gate=='final_physics': report=checked;report_ref=meta['last_check']
++        elif gate=='final_behavior':
++            admission=read(run/'generation_admission.json') if (run/'generation_admission.json').is_file() else checked
++            if admission.get('behavior') is not None:
++                report=admission['behavior'];report_ref='generation_admission.json:behavior'
++            else:
++                report=admission.get('behavior_report');report_ref=(('generation_admission.json' if admission is not checked else meta['last_check'])+':behavior_report')
++        elif gate=='final_communication':
++            admission=read(run/'generation_admission.json') if (run/'generation_admission.json').is_file() else checked
++            if admission.get('communication_certificate') is not None:
++                report=admission['communication_certificate'];report_ref='generation_admission.json:communication_certificate'
++            elif (run/'chat_certificate.json').is_file():
++                report=read(run/'chat_certificate.json');report_ref='chat_certificate.json'
++            else:
++                report=checked.get('communication_certificate');report_ref=meta['last_check']+':communication_certificate'
++        else: raise ValueError('Unknown timeout-review gate')
++        if gate=='base_cpu' or gate=='base_subject':
++            if meta.get('provided_base_path'): world=read(run/meta['provided_base_path'])
++            else: world=read(run/checked['compiled_file']) if checked.get('compiled_file') else read(run/meta['answer'])
++        else:
++            world=read(run/checked['compiled_file']) if checked.get('compiled_file') else read(run/'world.json') if (run/'world.json').is_file() else None
++        answer=read(run/meta['answer']) if meta.get('answer') and (run/meta['answer']).is_file() else read(run/meta['provided_base_path']) if meta.get('provided_base_path') else None
++        settings=read(run/'chat_settings.json') if (run/'chat_settings.json').is_file() else {}
++        communication=settings.get('contract')
++        if gate in ('final_behavior','final_communication'):
++            if (run/'communication.json').is_file():communication=read(run/'communication.json')
++            elif communication is None and world is not None:
++                from research.world_synthesis_prototype.communication_contract import make_contract
++                communication=make_contract(world)
++    if not reviewable(gate,report): raise ValueError('Requested gate is not a positively identified CPU timeout')
++    source_card=read(run/'source_card.json')
++    requirements=read(run/'subject_contract.json') if (run/'subject_contract.json').is_file() else None
++    frozen={}
++    for name in ('frozen_base.json','frozen_concept.json','frozen_contract.json','adaptation_plan.json','adaptation_settings.json','chat_settings.json'):
++        path=run/name
++        if path.is_file(): frozen[name]=_review_report(read(path))
++    if gate.startswith('candidate_'):
++        folder=run/'access_search'/candidate_id
++        communication=read(folder/'communication.json')
++    packet=dict(version='astra-timeout-review-packet-v1',run_id=meta['run_id'],adaptation_mode=meta.get('adaptation_mode',1),
++        stage=meta['stage'],gate=gate,candidate_id=candidate_id,
++        candidate=dict(rules=world,answer=answer,communication=communication),source_card=source_card,
++        requirements=requirements,frozen_inputs=frozen,cpu_report=_review_report(report),
++        cpu_report_hash=canonical_hash(report),cpu_report_ref=gate+':raw_report',
++        answer_hash=api_digest(run,meta),
++        input_settings_hashes={key:meta.get(key) for key in ('source_card_hash','subject_contract_hash','adaptation_settings_hash','chat_settings_hash')},
++        validation_sources_hash=canonical_hash(validation_sources(meta)) if meta.get('subject_contract_hash') else None)
++    return (packet,report_ref) if return_source else packet
++
++
++def api_digest(run,meta):
++    from research.world_synthesis_prototype.kernel import digest
++    answer=read(run/meta['answer']) if meta.get('answer') and (run/meta['answer']).is_file() else None
++    if answer is None and meta.get('provided_base_path'):
++        answer=read(run/meta['provided_base_path'])
++    return digest(answer)
++
++
++def timeout_review_gates(run,meta):
++    from research.world_synthesis_prototype.timeout_review import reviewable
++    rows=[]
++    if meta.get('last_check') and (run/meta['last_check']).is_file():
++        checked=read(run/meta['last_check'])
++        if meta.get('stage')=='base':
++            if reviewable('base_subject',checked.get('subject_report')): rows.append(dict(gate='base_subject',candidate_id=None))
++            if reviewable('base_cpu',checked): rows.append(dict(gate='base_cpu',candidate_id=None))
++        elif meta.get('stage')=='executable':
++            if reviewable('final_subject',checked.get('subject_report')): rows.append(dict(gate='final_subject',candidate_id=None))
++            if reviewable('final_physics',checked): rows.append(dict(gate='final_physics',candidate_id=None))
++            if reviewable('final_behavior',checked.get('behavior_report')): rows.append(dict(gate='final_behavior',candidate_id=None))
++    if (run/'generation_admission.json').is_file():
++        admission=read(run/'generation_admission.json')
++        if reviewable('final_behavior',admission.get('behavior')): rows.append(dict(gate='final_behavior',candidate_id=None))
++        certificate=admission.get('communication_certificate')
++        if certificate and reviewable('final_communication',certificate): rows.append(dict(gate='final_communication',candidate_id=None))
++    if (run/'chat_certificate.json').is_file():
++        certificate=read(run/'chat_certificate.json')
++        if reviewable('final_communication',certificate): rows.append(dict(gate='final_communication',candidate_id=None))
++    rows.extend(_candidate_timeout_rows(run))
++    # A recorded decision is not sent to Astra again for the same packet.
++    from research.world_synthesis_prototype.timeout_review import canonical_hash
++    fresh=[]
++    for row in rows:
++        try: packet=timeout_review_packet(run,meta,row['gate'],row.get('candidate_id'))
++        except (ValueError,KeyError,FileNotFoundError): continue
++        rid='atr_'+canonical_hash(packet)[:24]
++        if not (run/'timeout_reviews'/(rid+'.receipt.json')).is_file(): fresh.append(row)
++    return fresh
++
++
++def prepare_timeout_review(run,meta,gate,prompt,candidate_id=None):
++    from research.world_synthesis_prototype.timeout_review import make_request
++    packet,source_ref=timeout_review_packet(run,meta,gate,candidate_id,return_source=True)
++    return make_request(run,packet,prompt,gate,cpu_report_source=source_ref)
++
++
++def _review_receipt(run,meta,gate,candidate_id=None,expected_report=None,expected_world=None,expected_communication=None):
++    from research.world_synthesis_prototype.timeout_review import canonical_hash,receipt_current
++    for name in meta.get('timeout_review_receipts',[]):
++        receipt_path=run/name
++        if not receipt_path.is_file(): continue
++        receipt=read(receipt_path)
++        if receipt.get('gate')!=gate or receipt.get('verdict')!='PASS': continue
++        request_path=run/'timeout_reviews'/(receipt['request_id']+'.request.json')
++        if not request_path.is_file(): continue
++        request_data=read(request_path)
++        packet=timeout_review_packet(run,meta,gate,candidate_id,source_ref=request_data.get('cpu_report_source'))
++        if not receipt_current(receipt,packet):continue
++        if expected_report is not None and canonical_hash(expected_report)!=packet.get('cpu_report_hash'):continue
++        if expected_world is not None and expected_world!=packet.get('candidate',{}).get('rules'):continue
++        if expected_communication is not None and expected_communication!=packet.get('candidate',{}).get('communication'):continue
++        return receipt
++    return None
++
++
++def apply_timeout_review(run,meta,request_path,response_path,api):
++    from research.world_synthesis_prototype.timeout_review import (validate_request,validate_response,
++        write_receipt,canonical_hash)
++    request_path=Path(request_path).resolve(); response_path=Path(response_path).resolve()
++    if not request_path.is_relative_to(run.resolve()) or not response_path.is_relative_to(run.resolve()):
++        raise ValueError('Review request and response must stay inside the run folder')
++    request=read(request_path)
++    if not validate_request(request_path,request.get('packet')): raise ValueError('Timeout-review request is edited or corrupt')
++    response=read(response_path)
++    if not validate_response(request,response): raise ValueError('Invalid timeout-review response schema or identity')
++    receipt_name=f"timeout_reviews/{request['request_id']}.receipt.json"
++    receipt_path=run/receipt_name
++    if receipt_path.is_file():
++        existing=read(receipt_path)
++        if existing.get('response_hash')!=canonical_hash(response): raise ValueError('A different decision is already recorded for this packet')
++        return existing
++    packet=timeout_review_packet(run,meta,request.get('gate'),request.get('packet',{}).get('candidate_id'),
++        source_ref=request.get('cpu_report_source'))
++    if not validate_request(request_path,packet): raise ValueError('Timeout-review request is stale; prepare a new review')
++    receipt_path=write_receipt(run,request,response)
++    receipt=read(receipt_path)
++    meta.setdefault('timeout_review_receipts',[]).append(receipt_name)
++    verdict=response['verdict'];gate=request['gate'];candidate_id=packet.get('candidate_id')
++    if verdict=='PASS':
++        meta['timeout_review_status']='ACCEPTED_FOR_WORKFLOW_ONLY'
++        if gate in ('base_subject','final_subject'):
++            meta['timeout_resume_check']=dict(gate=gate,request_id=request['request_id'],source_check=meta.get('last_check'))
++        elif gate in ('base_cpu','final_physics'):
++            meta['timeout_resume_check']=dict(gate=gate,request_id=request['request_id'],source_check=meta.get('last_check'))
++        elif gate in ('final_behavior','final_communication'):
++            meta['timeout_resume_gate']=dict(gate=gate,request_id=request['request_id'],
++                source_check=meta.get('last_check') if gate=='final_behavior' else None)
++        if gate.startswith('candidate_'):
++            meta['timeout_resume_candidate']=dict(gate=gate,candidate_id=candidate_id,request_id=request['request_id'])
++        if gate=='final_behavior' and (run/'generation_admission.json').is_file():
++            _resume_final_chat_after_behavior_review(run,meta,api,receipt)
++            meta.pop('timeout_resume_gate',None)
++        elif gate=='final_communication' and (run/'result.json').is_file():
++            final=read(run/'result.json')
++            final['communication_cpu_status']=final.get('communication_status',final.get('status'))
++            final=_apply_timeout_acceptance(run,meta,final,'UNKNOWN',accepted_gate='final_communication')
++            write(run/'result.json',final)
++            if (run/'summary_ru.txt').is_file():
++                with (run/'summary_ru.txt').open('a',encoding='utf-8') as handle:
++                    handle.write('\nОснование продолжения: проверка Astra после CPU-тайм-аута коммуникационного допуска; численный сертификат остаётся UNKNOWN.\n')
++            meta['status']='FINISHED' if final.get('status')=='LLM_PASS_SCOPED' else 'TIMEOUT_REVIEW_REQUIRED'
++        else: meta['status']='TIMEOUT_REVIEW_ACCEPTED_PENDING_RESUME'
++        write(run/'run.json',meta)
++        return read(receipt_path)
++    if verdict=='UNKNOWN':
++        meta.update(timeout_review_status='UNKNOWN',status='TIMEOUT_REVIEW_UNKNOWN')
++        write(run/'run.json',meta)
++        return read(receipt_path)
++    if response.get('requires_new_chain'):
++        meta.update(timeout_review_status='NEW_CHAIN_REQUIRED',status='NEW_CHAIN_REQUIRED')
++        write(run/'run.json',meta)
++        return read(receipt_path)
++    if not meta.get('request'):
++        meta.update(timeout_review_status='NEW_CHAIN_REQUIRED',status='NEW_CHAIN_REQUIRED')
++        write(run/'run.json',meta)
++        return read(receipt_path)
++    findings=response['blocking_findings']
++    issues=[dict(code=row['code'],path=row['pointer'],observed=row['evidence'],expected=row['correction'],
++                  source='astra_timeout_review') for row in findings]
++    checked=read(run/meta['last_check']) if meta.get('last_check') and (run/meta['last_check']).is_file() else {}
++    answer=read(run/meta['answer']) if meta.get('answer') and (run/meta['answer']).is_file() else None
++    derived={k:v for k,v in checked.items() if k in ('answer_hash','answer_sha256','request_hash','validation_sources')}
++    derived.update(status='REPAIR_REQUIRED',issues=issues,unknown_reasons=[],
++        timeout_review_receipt=receipt_name,timeout_review_cpu_report=meta.get('last_check'))
++    if answer is not None:
++        derived.setdefault('answer_hash',api['digest'](answer))
++        derived.setdefault('answer_sha256',hashlib.sha256((run/meta['answer']).read_bytes()).hexdigest())
++    derived.setdefault('request_hash',meta.get('request_hash'))
++    if meta.get('subject_contract_hash'): derived.setdefault('validation_sources',validation_sources(meta))
++    derived_path=run/'timeout_reviews'/(request['request_id']+'.sol_feedback.json')
++    write(derived_path,derived)
++    meta.update(last_check=str(derived_path.relative_to(run)),status='REPAIR_REQUIRED',timeout_review_status='REPAIR_RETURNED_TO_SOL')
++    write(run/'run.json',meta)
++    feedback(run,meta,api)
++    if gate.startswith('candidate_') and meta.get('adaptation_mode')==2:
++        search=run/'access_search'
++        if search.exists():
++            archive=run/'timeout_reviews'/(request['request_id']+'.access_search')
++            if archive.exists():raise ValueError('Previous mode-2 candidate search is already archived')
++            search.rename(archive)
++            meta['timeout_review_archived_search']=str(archive.relative_to(run))
++        for key in ('timeout_resume_candidate','timeout_resume_check','timeout_resume_gate'):
++            meta.pop(key,None)
++        write(run/'run.json',meta)
++    return read(receipt_path)
++
++
++def _apply_timeout_acceptance(run,meta,result,cpu_status,accepted_gate=None):
++    accepted=[]
++    for name in meta.get('timeout_review_receipts',[]):
++        path=run/name
++        if not path.is_file(): continue
++        receipt=read(path)
++        if receipt.get('verdict')!='PASS': continue
++        request=run/'timeout_reviews'/(receipt['request_id']+'.request.json')
++        request_data=read(request) if request.is_file() else {}
++        packet=request_data.get('packet',{})
++        if not request_data:continue
++        from research.world_synthesis_prototype.timeout_review import receipt_current,validate_request
++        if not validate_request(request,packet) or not receipt_current(receipt,packet):continue
++        accepted.append(dict(gate=receipt.get('gate'),candidate_id=packet.get('candidate_id'),
++            cpu_status='UNKNOWN',receipt=name,review_model=receipt.get('review_model','gpt-6.2-astra')))
++    if not accepted: return result
++    result.update(acceptance_basis='astra_timeout_review',timeout_review_acceptances=accepted,
++        eligible_for_model_eval=False,full_generation_admission=False)
++    result.setdefault('cpu_status',cpu_status)
++    status=result.get('status')
++    blocker=status in {'UNKNOWN','REPAIR_REQUIRED','INVALID_INPUT','INVALID_OUTPUT'}
++    comm_receipt=any(row['gate']=='final_communication' for row in accepted)
++    subject_open=(result.get('subject_status') in (None,'PASS_SCOPED','MODEL_ACCEPTED') or
++                  any(row['gate']=='final_subject' for row in accepted))
++    behavior_open=(result.get('behavior_status') in (None,'PASS_SCOPED','MODEL_ACCEPTED') or
++                   any(row['gate']=='final_behavior' for row in accepted))
++    comm_only=(accepted_gate=='final_communication' and status=='UNKNOWN' and comm_receipt and
++        result.get('communication_cpu_status')=='UNKNOWN' and subject_open and behavior_open)
++    completed_workflow=comm_only or ((not blocker or result.get('workflow_status')=='PASS') and
++        result.get('workflow_status') in (None,'PASS','NOT_REQUIRED'))
++    hard_failure=status in {'REPAIR_REQUIRED','INVALID_INPUT','INVALID_OUTPUT'}
++    if hard_failure or blocker and not comm_only and result.get('workflow_status')!='PASS':
++        result['workflow_status']='BLOCKED_AT_LATER_CPU_GATE'
++    elif completed_workflow:
++        result['status']='LLM_PASS_SCOPED';result['workflow_status']='ACCEPTED_AFTER_TIMEOUT_REVIEW'
++    return result
++
++
++def timeout_review_next_action(run,meta,receipt):
++    gate=receipt.get('gate');verdict=receipt.get('verdict')
++    script=Path(meta['repo'])/'data/skills/comm-env-fast/scripts/fast_generate.py'
++    python=Path(meta['repo'])/'.venv/bin/python'
++    py=str(python) if python.is_file() else sys.executable
++    base=f"{py} {script} --repo {meta['repo']}"
++    if meta.get('status')=='STOPPED_REPAIR_LIMIT':return 'Stop this chain: the global Sol repair budget is exhausted.'
++    if verdict=='REPAIR_REQUIRED' and meta.get('status')=='AWAITING_GENERATOR':
++        return f"Send {run/meta['request']} to Sol and save its answer to {run/meta['answer']}; the global repair counter has already advanced."
++    if verdict=='UNKNOWN':return 'Stop this chain: Astra returned UNKNOWN; no gate was accepted and CPU UNKNOWN remains.'
++    if meta.get('status')=='NEW_CHAIN_REQUIRED':return 'Start a new generation chain with corrected frozen requirements; do not repair this frozen upstream input.'
++    if gate and gate.startswith('candidate_'):
++        return f"Run {base} advance --run {run} to resume this exact mode-2 candidate and continue later gates."
++    if gate in ('base_subject','final_subject','base_cpu','final_physics'):
++        return f"Run {base} check --run {run}, then {base} advance --run {run}."
++    if gate=='final_behavior' and meta.get('timeout_resume_gate'):
++        return f"Run {base} check --run {run}, then {base} advance --run {run}."
++    if meta.get('status')=='FINISHED':
++        return f"Inspect {run/'result.json'} and {run/'summary_ru.txt'}; preserve the recorded CPU UNKNOWN and review any remaining eligible gates."
++    gates=timeout_review_gates(run,meta)
++    if gates:return 'Prepare the next listed gate with prepare-review; the prior review only opened its named gate.'
++    return 'Inspect the current run status; no downstream gate is ready to continue.'
++
++
++def _resume_final_chat_after_behavior_review(run,meta,api,receipt):
++    from research.world_synthesis_prototype.communication_contract import make_contract
++    from research.world_synthesis_prototype.kernel import domain,digest
++    from research.world_synthesis_prototype.generation_validation import validate_generation
++    spec=read(run/'world.json');answer=read(run/meta['answer']);settings=read(run/'chat_settings.json')
++    contract=settings['contract'] or make_contract(spec)
++    ensemble=api['expected_ensemble'](read(run/'frozen_base.json'),answer,spec)
++    payloads=sorted({json.dumps(v,ensure_ascii=False) for f in spec['state'].values() for v in domain(f)})[:24]
++    graph=settings.get('action_graph')
++    options=dict(max_seconds=settings['seconds'],max_queries=settings['max_queries'],
++        search_payloads=contract['payloads'] if contract['payloads'] is not None else payloads,
++        support_scope='Full new hidden grid; original parameters fixed at defaults',role_seconds=1,
++        ideal_reference=None,verification_mode=settings.get('verification_mode','baseline'),action_graph=graph)
++    original=read(run/'generation_admission.json')
++    behavior_contract=read(run/'behavior_contract.json')
++    def timeout_receipt(gate,raw_report,world,communication):
++        return _review_receipt(run,meta,gate,expected_report=raw_report,expected_world=world,
++            expected_communication=communication) if gate=='final_behavior' else None
++    resumed=validate_generation(spec,contract,ensemble,behavior_contract,behavior_seconds=settings.get('behavior_seconds',60),
++        behavior_report=original.get('behavior'),timeout_review=timeout_receipt,**options)
++    write(run/'generation_admission_reviewed_chat.json',resumed)
++    chat=resumed.get('communication_certificate')
++    if chat:
++        write(run/'communication.json',contract);write(run/'chat_certificate.json',chat);write(run/'ensemble.json',ensemble)
++    if graph is not None: write(run/'action_graph.json',graph)
++    final=read(run/'result.json');final.update(status=resumed['status'],workflow_status=resumed.get('workflow_status'),
++        behavior_status='MODEL_ACCEPTED' if 'final_behavior' in resumed.get('workflow_review',{}) else resumed['behavior']['status'],
++        behavior_cpu_status=resumed['behavior']['status'],communication_status=resumed.get('communication_status','NOT_RUN'),
++        chat_certificate='chat_certificate.json',generation_admission='generation_admission_reviewed_chat.json',
++        full_generation_admission=False)
++    if chat and chat.get('status')=='UNKNOWN':final['communication_cpu_status']='UNKNOWN'
++    if resumed.get('workflow_status')=='PASS':_apply_timeout_acceptance(run,meta,final,'UNKNOWN')
++    write(run/'result.json',final)
++    if (not chat or chat.get('status')=='UNKNOWN') and timeout_review_gates(run,meta):
++        meta['status']='TIMEOUT_REVIEW_REQUIRED';meta['timeout_review_status']='ACCEPTED_BEHAVIOR_AWAITING_COMMUNICATION'
++    else:
++        meta['status']='FINISHED'
++    write(run/'run.json',meta)
++    return resumed
++
++
+ def prepare(args, repo, api):
+     from research.world_synthesis_prototype.subject_validation import validate_declaration
+     if not getattr(args,'subject_contract',None):
+@@ -223,6 +617,8 @@
+         meta['chat_settings_hash'] = api['digest'](settings)
+     if args.base:
+         spec=read(args.base)
++        write(run/'provided_base.json',spec)
++        meta.update(provided_base_path='provided_base.json',provided_base_hash=api['digest'](spec))
+         result=apply_subject_gate(dict(status='BASE_CPU_PASS',issues=[]),spec,meta,phase='base')
+         if result['status']=='BASE_CPU_PASS':
+             report=result.get('subject_report');result=base_check(spec,meta,api);result['subject_report']=report
+@@ -241,23 +637,85 @@
+ 
+ def check(run, meta, api):
+     ensure_frozen(run,meta,api)
++    resume=meta.get('timeout_resume_check')
++    resume_behavior=meta.get('timeout_resume_gate') if meta.get('timeout_resume_gate',{}).get('gate')=='final_behavior' else None
++    if resume and resume.get('source_check')!=meta.get('last_check'):
++        raise ValueError('Timeout-review resume no longer points to the checked CPU report')
++    if resume_behavior and resume_behavior.get('source_check')!=meta.get('last_check'):
++        raise ValueError('Behavior-review resume no longer points to the checked CPU report')
+     if meta.get('last_check'):
+         cached=read(run/meta['last_check'])
+-        if not meta.get('subject_contract_hash') or cached.get('validation_sources')==validation_sources(meta):return cached
+-        if not meta.get('request'):
++        if not resume and not resume_behavior and (not meta.get('subject_contract_hash') or cached.get('validation_sources')==validation_sources(meta)):return cached
++        if not meta.get('request') and not meta.get('provided_base_path'):
+             raise ValueError('Provided-base report is stale; prepare a new chain with the original base and requirements')
+-        meta['last_check']=None  # Code changed: recompute, never reuse the old proof.
++        if not resume and not resume_behavior: meta['last_check']=None  # Code changed: recompute, never reuse the old proof.
++    if meta.get('provided_base_path') and not meta.get('request'):
++        spec=read(run/meta['provided_base_path'])
++        source=read(run/resume['source_check']) if resume else read(run/'provided_base_check.json')
++        if resume and resume['gate']=='base_cpu' and _review_receipt(run,meta,'base_cpu'):
++            result=dict(source);result.update(status='BASE_CPU_PASS',cpu_status='UNKNOWN',issues=source.get('issues',[]),
++                timeout_review_acceptances=[dict(gate='base_cpu',cpu_status='UNKNOWN',
++                    receipt='timeout_reviews/'+resume['request_id']+'.receipt.json',basis='astra_timeout_review')])
++        else:
++            saved_subject=source.get('subject_report')
++            accepted_subject=_review_receipt(run,meta,'base_subject') if saved_subject and saved_subject.get('status')=='UNKNOWN' else None
++            if accepted_subject:
++                checked=dict(status='BASE_CPU_PASS',issues=[],subject_report=saved_subject)
++            else:
++                checked=apply_subject_gate(dict(status='BASE_CPU_PASS',issues=[],compiled_world=spec),spec,meta,phase='base')
++            if checked.get('status')=='BASE_CPU_PASS':
++                subject=checked.get('subject_report') or saved_subject
++                checked=base_check(spec,meta,api)
++                if subject:checked['subject_report']=subject
++            result=checked
++        result['answer_hash']=meta['provided_base_hash']
++        result['validation_sources']=validation_sources(meta)
++        if resume:
++            receipt=_review_receipt(run,meta,resume['gate'])
++            if not receipt:raise ValueError('Approved timeout review receipt is stale')
++            result.setdefault('timeout_review_acceptances',[]).append(dict(gate=resume['gate'],cpu_status='UNKNOWN',
++                receipt='timeout_reviews/'+receipt['request_id']+'.receipt.json',basis='astra_timeout_review'))
++            meta.pop('timeout_resume_check',None)
++        tag='base_provided_r'+str(meta['returns_used'])
++        if resume:tag+='_review_'+resume['request_id']
++        compiled='compiled_'+tag+'.json';write(run/compiled,spec)
++        result.update(compiled_file=compiled,compiled_hash=api['digest'](spec))
++        result['review_resume_source']=resume['source_check'] if resume else None
++        meta.update(last_check='check_'+tag+'.json',status=result['status'])
++        write(run/meta['last_check'],result);write(run/'run.json',meta)
++        return result
+     req = read(run/meta['request']); stage = meta['stage']
+     if api['digest'](req['messages']) != meta['request_hash']: raise ValueError('Request changed after preparation')
+     path = run/meta['answer']
+     if not path.is_file(): raise ValueError('Generator answer missing: '+str(path))
++    if resume and resume.get('gate')=='final_physics' and _review_receipt(run,meta,'final_physics'):
++        result=read(run/resume['source_check'])
++        result['timeout_review_acceptances']=[dict(gate='final_physics',cpu_status='UNKNOWN',
++            receipt='timeout_reviews/'+resume['request_id']+'.receipt.json',basis='astra_timeout_review')]
++        result['review_resume_source']=resume['source_check']
++        tag=stage+'_r'+str(meta['returns_used'])+'_review_'+resume['request_id']
++        analysis_source=run/('analysis_'+Path(resume['source_check']).stem.removeprefix('check_')+'.json.gz')
++        analysis_target=run/('analysis_'+tag+'.json.gz')
++        if analysis_source.is_file() and not analysis_target.exists():analysis_target.write_bytes(analysis_source.read_bytes())
++        meta.pop('timeout_resume_check',None)
++        meta.update(last_check='check_'+tag+'.json',status=result['status'])
++        write(run/meta['last_check'],result);write(run/'run.json',meta)
++        return result
+     answer = None
+     try:
+         answer = read(path)
+         if stage=='base':
+             spec = api['compile_table'](answer,source_id=meta['source_id'],agent_count=meta['agents'])
+-            result=apply_subject_gate(dict(status='BASE_CPU_PASS',issues=[],compiled_world=spec),spec,meta,phase='base')
+-            if result['status']=='BASE_CPU_PASS':
++            saved=read(run/resume['source_check']) if resume and resume['gate']=='base_subject' else None
++            accepted_cpu=_review_receipt(run,meta,'base_cpu') if resume and resume['gate']=='base_cpu' else None
++            accepted=_review_receipt(run,meta,'base_subject') if saved else None
++            if accepted_cpu:
++                result=dict(read(run/resume['source_check']));result.update(status='BASE_CPU_PASS',cpu_status='UNKNOWN',compiled_world=spec)
++            elif accepted:
++                result=dict(status='BASE_CPU_PASS',issues=[],compiled_world=spec,subject_report=saved.get('subject_report'))
++            else:
++                result=apply_subject_gate(dict(status='BASE_CPU_PASS',issues=[],compiled_world=spec),spec,meta,phase='base')
++            if result['status']=='BASE_CPU_PASS' and not accepted_cpu:
+                 report=result.get('subject_report');result=base_check(spec,meta,api)
+                 if report:result['subject_report']=report
+         elif stage=='allocation' and meta.get('adaptation_mode',1)==2:
+@@ -280,11 +738,32 @@
+                 settings=read(run/'chat_settings.json') if meta.get('communication_profile')=='tool_chat' else {}
+                 from research.world_synthesis_prototype.communication_contract import make_contract, validate_contract
+                 comm=validate_contract(spec,settings['contract']) if settings.get('contract') else make_contract(spec)
+-                result=apply_subject_gate(dict(status='STRUCTURE_PASS',issues=[],compiled_world=spec),spec,meta,
+-                    phase='final',ensemble=api['expected_ensemble'](base,answer,spec),proposal=answer,horizon=comm['horizon'])
++                source_check=resume['source_check'] if resume and resume['gate']=='final_subject' else resume_behavior['source_check'] if resume_behavior else None
++                saved=read(run/source_check) if source_check else None
++                accepted=_review_receipt(run,meta,'final_subject') if saved else None
++                if accepted:
++                    result=dict(status='STRUCTURE_PASS',issues=[],compiled_world=spec,subject_report=saved.get('subject_report'))
++                else:
++                    result=apply_subject_gate(dict(status='STRUCTURE_PASS',issues=[],compiled_world=spec),spec,meta,
++                        phase='final',ensemble=api['expected_ensemble'](base,answer,spec),proposal=answer,horizon=comm['horizon'])
+                 if result['status']=='STRUCTURE_PASS':
+-                    report=result.get('subject_report'); result = api['validate_proposal'](base,answer,max_seconds=120,policy_seconds=20,global_team_seconds=60)
++                    report=result.get('subject_report');kwargs={}
++                    if resume_behavior:
++                        previous=read(run/resume_behavior['source_check'])
++                        raw_behavior=previous.get('behavior_report')
++                        if raw_behavior is None:raise ValueError('Behavior timeout report disappeared from the source check')
++                        def timeout_receipt(gate,raw_report,world,communication):
++                            return _review_receipt(run,meta,'final_behavior',expected_report=raw_report,
++                                expected_world=world,expected_communication=communication) if gate=='final_behavior' else None
++                        kwargs.update(behavior_report=raw_behavior,timeout_review=timeout_receipt)
++                    result = api['validate_proposal'](base,answer,max_seconds=120,policy_seconds=20,global_team_seconds=60,**kwargs)
+                     if report:result['subject_report']=report
++                    if resume_behavior:
++                        receipt=_review_receipt(run,meta,'final_behavior')
++                        if not receipt:raise ValueError('Approved behavior timeout review receipt is stale')
++                        result['timeout_review_acceptances']=[dict(gate='final_behavior',cpu_status='UNKNOWN',
++                            receipt='timeout_reviews/'+receipt['request_id']+'.receipt.json',basis='astra_timeout_review')]
++                        result['review_resume_source']=resume_behavior['source_check']
+                 if result.get('requires_numeric_chat_admission') and meta.get('communication_profile')!='tool_chat':
+                     result.update(status='REPAIR_REQUIRED',issues=[dict(code='NUMERIC_REWARD_REQUIRES_TOOL_CHAT',
+                         observed='Legacy ideal TEAM is not a numeric/team communication certificate')])
+@@ -294,13 +773,24 @@
+         result={'status':'UNKNOWN','issues':[],'unknown_reasons':[str(exc)]}
+     result.update(stage=stage,answer_hash=api['digest'](answer),answer_sha256=hashlib.sha256(path.read_bytes()).hexdigest(),request_hash=api['digest'](req['messages']))
+     if meta.get('subject_contract_hash'):result['validation_sources']=validation_sources(meta)
+-    tag=stage+'_r'+str(meta['returns_used']); compiled=result.pop('compiled_world',None); analysis=result.pop('analysis',None)
++    tag=stage+'_r'+str(meta['returns_used']);
++    if resume:tag+='_review_'+resume['request_id']
++    elif resume_behavior:tag+='_review_'+resume_behavior['request_id']
++    compiled=result.pop('compiled_world',None); analysis=result.pop('analysis',None)
+     if compiled:
+         filename='compiled_'+tag+'.json'; write(run/filename,compiled)
+         result.update(compiled_file=filename,compiled_hash=api['digest'](compiled))
+     if analysis:
+         with gzip.open(run/('analysis_'+tag+'.json.gz'),'wt',encoding='utf-8') as handle:
+             json.dump(analysis,handle,ensure_ascii=False,separators=(',',':'))
++    if resume:
++        receipt=_review_receipt(run,meta,resume['gate'])
++        if not receipt: raise ValueError('Approved timeout review receipt is stale')
++        result['timeout_review_acceptances']=[dict(gate=resume['gate'],cpu_status='UNKNOWN',
++            receipt='timeout_reviews/'+receipt['request_id']+'.receipt.json',basis='astra_timeout_review')]
++        result['review_resume_source']=resume['source_check']
++        meta.pop('timeout_resume_check',None)
++    if resume_behavior:meta.pop('timeout_resume_gate',None)
+     meta.update(last_check='check_'+tag+'.json',status=result['status'])
+     write(run/meta['last_check'],result); write(run/'run.json',meta)
+     return result
+@@ -334,6 +824,13 @@
+     req['feedback_returns_max_global']=limit
+     req['feedback_returns_remaining_global']=repairs_remaining(meta)
+     req['request_hash']=api['digest'](req['messages'])
++    # A new Sol answer supersedes any Astra decision attached to this stage.
++    active=[]
++    for name in meta.get('timeout_review_receipts',[]):
++        receipt=read(run/name); request_path=run/'timeout_reviews'/(receipt['request_id']+'.request.json')
++        if request_path.is_file() and read(request_path).get('packet',{}).get('stage')!=meta['stage']:
++            active.append(name)
++    meta['timeout_review_receipts']=active
+     meta['history'].append({k:meta[k] for k in ('stage','request','answer','last_check')})
+     meta.update(request='request_'+tag+'.json',answer='answer_'+tag+'.json',last_check=None,
+                 status='AWAITING_GENERATOR',request_hash=req['request_hash'])
+@@ -347,10 +844,15 @@
+     result=read(run/meta['last_check'])
+     if meta.get('subject_contract_hash') and result.get('validation_sources')!=validation_sources(meta):
+         raise ValueError('Validation code changed; run check again before advance')
+-    if result['status'] not in ('BASE_CPU_PASS','STRUCTURE_PASS',PASS): raise ValueError('Cannot advance: '+result['status'])
+-    answer=read(run/meta['answer'])
++    raw_cpu_status=result['status']
++    reviewed_gate='base_cpu' if meta['stage']=='base' else 'final_physics' if meta['stage']=='executable' else None
++    reviewed_receipt=_review_receipt(run,meta,reviewed_gate) if reviewed_gate and raw_cpu_status=='UNKNOWN' else None
++    if result['status'] not in ('BASE_CPU_PASS','STRUCTURE_PASS',PASS) and not reviewed_receipt:
++        raise ValueError('Cannot advance: '+result['status'])
++    answer=read(run/meta['answer']) if meta.get('answer') and (run/meta['answer']).is_file() else read(run/meta['provided_base_path']) if meta.get('provided_base_path') else None
++    if answer is None:raise ValueError('Checked answer is missing')
+     if api['digest'](answer)!=result['answer_hash']: raise ValueError('Answer changed after checking')
+-    stage=meta['stage']; meta['history'].append({k:meta[k] for k in ('stage','request','answer','last_check')})
++    stage=meta['stage']; meta['history'].append({k:meta.get(k) for k in ('stage','request','answer','last_check')})
+     if stage == 'allocation' and meta.get('adaptation_mode',1)==2:
+         finish_preserving(run,meta,api,answer)
+         return
+@@ -362,11 +864,16 @@
+             from research.world_synthesis_prototype.communication_contract import make_contract
+             settings=read(run/'chat_settings.json') if meta.get('communication_profile')=='tool_chat' else {}
+             comm=settings.get('contract') or make_contract(spec)
+-            report=subject_gate(spec,meta,phase='final',ensemble=api['expected_ensemble'](read(run/'frozen_base.json'),answer,spec),proposal=answer,horizon=comm['horizon'])
+-            write(run/'subject_report.json',report)
+-            if report['status']!='PASS_SCOPED':
+-                meta.update(status=report['status']);write(run/'run.json',meta)
+-                raise ValueError('Final runtime subject gate did not pass: '+report['status'])
++            subject_report=result.get('subject_report')
++            accepted_subject=_review_receipt(run,meta,'final_subject') if subject_report and subject_report.get('status')=='UNKNOWN' else None
++            if not accepted_subject:
++                report=subject_gate(spec,meta,phase='final',ensemble=api['expected_ensemble'](read(run/'frozen_base.json'),answer,spec),proposal=answer,horizon=comm['horizon'])
++                if report['status']!='PASS_SCOPED':
++                    write(run/'subject_report.json',report)
++                    meta.update(status=report['status']);write(run/'run.json',meta)
++                    raise ValueError('Final runtime subject gate did not pass: '+report['status'])
++                subject_report=report
++            write(run/'subject_report.json',subject_report)
+         write(run/'world.json',spec)
+         numeric=result.get('requires_numeric_chat_admission',False)
+         from research.world_synthesis_prototype.rewards import reward_model
+@@ -379,7 +886,11 @@
+             'legacy_binary_admission':result.get('legacy_binary_admission','V2'),
+             'semantic_review':'not_performed','full_generation_admission':False,'paid_API_calls':0,'Qwen_runs':0})
+         if meta.get('subject_contract_hash'):
+-            final=read(run/'result.json');final.update(subject_status='PASS_SCOPED',subject_report='subject_report.json',subject_contract_hash=meta['subject_contract_hash']);write(run/'result.json',final)
++            subject_cpu_status=(subject_report or {}).get('status','UNKNOWN')
++            final=read(run/'result.json');final.update(
++                subject_status='MODEL_ACCEPTED' if accepted_subject else subject_cpu_status,
++                subject_cpu_status='UNKNOWN' if accepted_subject else subject_cpu_status,
++                subject_report='subject_report.json',subject_contract_hash=meta['subject_contract_hash']);write(run/'result.json',final)
+         quality = None
+         if meta.get('quality_checks') and not numeric:
+             ensemble=api['expected_ensemble'](read(run/'frozen_base.json'),answer,spec)
+@@ -407,8 +918,12 @@
+                 verification_mode=settings.get('verification_mode','baseline'),action_graph=graph)
+             if numeric:
+                 from research.world_synthesis_prototype.generation_validation import validate_generation
++                def timeout_receipt(gate,raw_report,world,communication):
++                    return _review_receipt(run,meta,gate,expected_report=raw_report,expected_world=world,
++                        expected_communication=communication) if gate in ('final_behavior','final_communication') else None
+                 combined=validate_generation(spec,contract,ensemble,result['behavior_contract'],
+-                    behavior_report=result.get('behavior_report'),behavior_seconds=settings.get('behavior_seconds',60),**options)
++                    behavior_report=result.get('behavior_report'),behavior_seconds=settings.get('behavior_seconds',60),
++                    timeout_review=timeout_receipt,**options)
+                 write(run/'generation_admission.json',combined)
+                 write(run/'behavior_contract.json',result['behavior_contract']);write(run/'behavior_report.json',combined['behavior'])
+                 chat=combined['communication_certificate']
+@@ -426,9 +941,14 @@
+             if graph is not None: write(run/'action_graph.json',graph)
+             final = read(run/'result.json')
+             if meta.get('subject_contract_hash'):
+-                final.update(subject_status='PASS_SCOPED',full_generation_admission=(chat['status']=='CERTIFIED_SCOPED'))
++                subject_cpu_status=(subject_report or {}).get('status','UNKNOWN')
++                final.update(subject_status='MODEL_ACCEPTED' if accepted_subject else subject_cpu_status,
++                    subject_cpu_status='UNKNOWN' if accepted_subject else subject_cpu_status,
++                    full_generation_admission=(chat['status']=='CERTIFIED_SCOPED' and not accepted_subject))
+             if numeric:
+-                final.update(generation_admission='generation_admission.json',behavior_status=combined['behavior']['status'],
++                final.update(generation_admission='generation_admission.json',
++                             behavior_status='MODEL_ACCEPTED' if 'final_behavior' in combined.get('workflow_review',{}) else combined['behavior']['status'],
++                             behavior_cpu_status=combined['behavior']['status'],
+                              full_generation_admission=combined['eligible_for_generation_admission'])
+             final.update(legacy_cpu_v2_status='NOT_APPLICABLE' if numeric else final['status'], status=chat['status'],
+                          communication_profile='tool_chat',communication_protocol=contract['version'], chat_certificate='chat_certificate.json',
+@@ -441,12 +961,18 @@
+                     generation_admission=combined if numeric else None,behavior_contract=result.get('behavior_contract') if numeric else None)
+                 final['quality'] = quality; meta['quality'] = 'quality_tool_chat/quality.json'
+             write(run/'result.json', final)
++        final=read(run/'result.json')
++        _apply_timeout_acceptance(run,meta,final,raw_cpu_status)
++        write(run/'result.json',final)
+         concept=read(run/'frozen_concept.json')
+         lines=[concept['title'],'',concept['physical_goal_in_words'],'','Роли: '+', '.join(spec['actors']),'','Поздние развилки:']
+         lines += [f"{i+1}. {s['observer']} → {s['recipient']}: {s['mechanism']}" for i,s in enumerate(concept['stages'])]
+-        final_status=read(run/'result.json')['status']
++        final_result=read(run/'result.json');final_status=final_result['status']
+         lines += ['',f"Объявлено {result['configurations']} новых конфигураций; старые параметры фиксированы в defaults. Финальный допуск: {final_status}.",
+                   f"Возвраты: {meta['returns_used']}/{repair_limit(meta)} на всю цепочку.",'Отдельная семантическая экспертиза и Qwen не выполнялись.']
++        if final_result.get('acceptance_basis')=='astra_timeout_review':
++            lines += ['Исходный CPU-статус: '+str(final_result.get('cpu_status')),
++                      'Основание продолжения: проверка Astra после CPU-тайм-аута; полный CPU-допуск этим не подтверждён.']
+         if quality:
+             lines += ['Сохранение смысла: '+quality['source_fidelity'],
+                       'Строгая полезность ролей: '+quality['role_usefulness'],
+@@ -475,13 +1001,29 @@
+     from research.world_synthesis_prototype.generation_quality import assess_chat
+     source=read(run/'frozen_base.json');settings=read(run/'adaptation_settings.json')
+     chat_settings=read(run/'chat_settings.json')
++    search_path=run/'access_search'/'search.json'
++    resume=None
++    if search_path.is_file():
++        prior=read(search_path);pending=prior.get('timeout_review')
++        if isinstance(pending,dict) and pending.get('status')=='required':
++            requested=meta.get('timeout_resume_candidate')
++            if not requested or requested.get('candidate_id')!=pending.get('candidate_id') or requested.get('gate')!=pending.get('gate'):
++                raise ValueError('Mode-2 search is paused at a timeout review; apply that exact review before resuming')
++            receipt=_review_receipt(run,meta,pending['gate'],pending['candidate_id'])
++            if not receipt:raise ValueError('Mode-2 timeout-review receipt is stale')
++            raw_report=read(search_path.parent/pending['report_path'])
++            resume=dict(candidate_id=pending['candidate_id'],gate=pending['gate'],cpu_report=raw_report)
++    def timeout_receipt(gate,candidate_id,cpu_report,world,communication):
++        return _review_receipt(run,meta,gate,candidate_id,expected_report=cpu_report,
++            expected_world=world,expected_communication=communication)
+     search=run_adaptation(source,plan,run/'access_search',ensemble=settings['ensemble'],contract=chat_settings['contract'],
+         max_candidates=settings['max_candidates'],max_removals=settings['max_removals'],target_bin=settings['target_bin'],
+         per_candidate_seconds=settings.get('candidate_seconds',10),
+         max_seconds=chat_settings['seconds'],max_queries=chat_settings['max_queries'],
+         verification_mode=chat_settings.get('verification_mode','baseline'),action_graph=chat_settings.get('action_graph'),
+         behavior_contract=chat_settings.get('behavior_contract'),behavior_seconds=chat_settings.get('behavior_seconds',60),
+-        subject_contract=meta.get('subject_contract'),subject_seconds=meta.get('subject_seconds',60))
++        subject_contract=meta.get('subject_contract'),subject_seconds=meta.get('subject_seconds',60),
++        timeout_review=timeout_receipt,resume=resume)
+     write(run/'adaptation_plan.json',plan)
+     graph=chat_settings.get('action_graph')
+     if graph is not None: write(run/'action_graph.json',graph)
+@@ -490,7 +1032,11 @@
+                 source_world_hash=api['digest'](source),search='access_search/search.json',selected=search['selected'],
+                 admission_profile=search['admission_profile'],full_generation_admission=search['full_generation_admission'],
+                 source_fidelity='REVIEW_REQUIRED',semantic_review='not_performed',model_calls=0,
++                timeout_review_acceptances=search.get('timeout_review_acceptances',[]),
+                 returns_used_global=meta['returns_used'],returns_max_global=repair_limit(meta))
++    if search['status'] in ('CERTIFIED_SCOPED','LLM_PASS_SCOPED') and search.get('timeout_review_acceptances'):
++        result.update(status='LLM_PASS_SCOPED',cpu_status='UNKNOWN',acceptance_basis='astra_timeout_review',
++            workflow_status='ACCEPTED_AFTER_TIMEOUT_REVIEW',eligible_for_model_eval=False,full_generation_admission=False)
+     if search['selected']:
+         selected=run/'access_search'/search['selected']
+         for name in ('world.json','communication.json','certificate.json'):
+@@ -500,8 +1046,19 @@
+         ensemble=read(run/'access_search/ensemble.json');write(run/'ensemble.json',ensemble)
+         world=read(run/'world.json');certificate=read(run/'chat_certificate.json')
+         result.update(world_hash=api['digest'](world),strategy=certificate['strategy'],communication_protocol=certificate['protocol'])
++        result['communication_status']=certificate['status']
++        behavior_report=read(selected/'behavior_report.json') if (selected/'behavior_report.json').is_file() else None
++        behavior_reviewed=any(row.get('candidate_id')==search['selected'] and row.get('gate')=='candidate_behavior'
++            for row in search.get('timeout_review_acceptances',[]))
++        if behavior_report:
++            result.update(behavior_status='MODEL_ACCEPTED' if behavior_reviewed else behavior_report['status'],
++                behavior_cpu_status='UNKNOWN' if behavior_reviewed else behavior_report['status'])
+         if meta.get('subject_contract_hash'):
+-            result.update(subject_status=read(selected/'subject_report.json')['status'],subject_report='subject_report.json',
++            subject_report=read(selected/'subject_report.json')
++            subject_reviewed=any(row.get('candidate_id')==search['selected'] and row.get('gate')=='candidate_subject'
++                for row in search.get('timeout_review_acceptances',[]))
++            result.update(subject_status='MODEL_ACCEPTED' if subject_reviewed else subject_report['status'],
++                          subject_cpu_status='UNKNOWN' if subject_reviewed else subject_report['status'],subject_report='subject_report.json',
+                           subject_contract_hash=meta['subject_contract_hash'])
+         quality=assess_chat(read(run/'source_card.json'),world,read(run/'communication.json'),ensemble,certificate,
+                             run/'quality_tool_chat',user_brief=meta.get('brief'),action_graph=graph,
+@@ -513,7 +1070,14 @@
+         '\nПроверено кандидатов: '+str(len(search['candidates']))+'\nВыбран: '+str(search['selected'])+
+         '\nВозвраты: '+str(meta['returns_used'])+'/'+str(repair_limit(meta))+' на всю цепочку.'+
+         '\nСмысловая верность исходной формализации требует отдельного разбора.\n',encoding='utf-8')
+-    meta['status']='FINISHED';write(run/'run.json',meta)
++    pending=search.get('timeout_review')
++    if isinstance(pending,dict) and pending.get('status')=='required':
++        meta['timeout_resume_candidate']=dict(gate=pending['gate'],candidate_id=pending['candidate_id'])
++        meta.update(status='TIMEOUT_REVIEW_REQUIRED',timeout_review_status='PENDING_CANDIDATE_GATE')
++    else:
++        meta.pop('timeout_resume_candidate',None)
++        meta['status']='FINISHED'
++    write(run/'run.json',meta)
+ 
+ 
+ def main():
+@@ -538,6 +1102,12 @@
+     new.add_argument('--behavior-seconds',type=float,default=60)
+     new.add_argument('--chat-verification-mode',choices=('baseline','graph'),default='baseline')
+     new.add_argument('--action-graph',type=Path,help='Existing graph; no automatic graph generation')
++    review_prepare=sub.add_parser('prepare-review',help='Prepare or reuse a review request after an identified CPU timeout')
++    review_prepare.add_argument('--run',type=Path,required=True);review_prepare.add_argument('--gate',required=True)
++    review_prepare.add_argument('--candidate');review_prepare.add_argument('--prompt',type=Path,required=True)
++    review_apply=sub.add_parser('apply-review',help='Validate an Astra response and record a workflow-only receipt')
++    review_apply.add_argument('--run',type=Path,required=True);review_apply.add_argument('--request',type=Path,required=True)
++    review_apply.add_argument('--response',type=Path,required=True)
+     for name in ('status','check','feedback','advance'): sub.add_parser(name).add_argument('--run',type=Path,required=True)
+     args=p.parse_args(); repo=args.repo.resolve()
+     if args.command=='prepare' and (not 0 <= args.chat_seconds < float('inf') or args.chat_max_queries < 0):
+@@ -562,8 +1132,35 @@
+         if args.command=='check': check(run,meta,api)
+         elif args.command=='feedback': feedback(run,meta,api)
+         elif args.command=='advance': advance(run,meta,api)
++        elif args.command=='prepare-review':
++            ensure_frozen(run,meta,api)
++            request=prepare_timeout_review(run,meta,args.gate,args.prompt.read_text(encoding='utf-8'),args.candidate)
++            request_data=read(request);response=run/request_data['response_path']
++            py=(repo/'.venv/bin/python')
++            py=str(py) if py.is_file() else sys.executable
++            apply_command=f"{py} {Path(__file__).resolve()} --repo {repo} apply-review --run {run} --request {request} --response {response}"
++            print(json.dumps(dict(run=str(run),request=str(request),response=str(response),gate=args.gate,
++                candidate_id=args.candidate,input_identity=request_data['input_identity'],
++                next_action=f"Review {request} with gpt-6.2-astra, save the exact-schema response to {response}, then run: {apply_command}"),
++                ensure_ascii=False,indent=2));return
++        elif args.command=='apply-review':
++            ensure_frozen(run,meta,api)
++            receipt=apply_timeout_review(run,meta,args.request,args.response,api)
++            out=dict(run=str(run),receipt=str(run/'timeout_reviews'/(receipt['request_id']+'.receipt.json')),
++                verdict=receipt['verdict'],timeout_review_status=meta.get('timeout_review_status'),
++                status=meta['status'],returns_used_global=meta['returns_used'],
++                returns_max_global=repair_limit(meta),feedback_returns_remaining_global=repairs_remaining(meta),
++                next_action=timeout_review_next_action(run,meta,receipt))
++            if meta.get('status')=='AWAITING_GENERATOR':
++                out.update(request=str(run/meta['request']),output_path=str(run/meta['answer']))
++            print(json.dumps(out,ensure_ascii=False,indent=2));return
+     out={'run':str(run),'stage':meta['stage'],'status':meta['status'],'returns_used_global':meta['returns_used'],
+          'returns_max_global':repair_limit(meta),'feedback_returns_remaining_global':repairs_remaining(meta)}
++    out['reviewable_gates']=timeout_review_gates(run,meta)
++    if meta.get('timeout_review_status'): out['timeout_review_status']=meta['timeout_review_status']
++    if meta.get('timeout_resume_check'): out['resume_check_required']=True
++    if meta.get('timeout_resume_gate'):out['resume_gate_required']=meta['timeout_resume_gate']
++    if meta.get('timeout_resume_candidate'): out['resume_candidate']=meta['timeout_resume_candidate']
+     if meta['status']=='AWAITING_GENERATOR': out.update(request=str(run/meta['request']),output_path=str(run/meta['answer']))
+     if meta.get('last_check'):
+         result=read(run/meta['last_check']); out.update(check=str(run/meta['last_check']),issues=result.get('issues',[]),unknown_reasons=result.get('unknown_reasons',[]))
+--- a/research/world_synthesis_prototype/reward_preserving_adaptation.py
++++ b/research/world_synthesis_prototype/reward_preserving_adaptation.py
+@@ -12,6 +12,7 @@
+ import math
+ from pathlib import Path
+ import time
++from typing import Callable, Optional
+ 
+ from research.communication_profiles.schema import validate as validate_schema
+ from .communication_contract import make_contract, validate_contract
+@@ -227,7 +228,9 @@
+ def run_adaptation(base, plan, output, *, ensemble=None, contract=None, max_candidates=16,
+                    max_removals=2, target_bin=None, max_seconds=60, per_candidate_seconds=10, max_queries=32,
+                    verification_mode="baseline", action_graph=None, behavior_contract=None, behavior_seconds=60,
+-                   subject_contract=None, subject_seconds=60):
++                   subject_contract=None, subject_seconds=60,
++                   timeout_review: Callable[[str, str, dict, dict, dict], Optional[dict]] = None,
++                   resume: Optional[dict] = None):
+     validate_plan(base, plan)
+     if verification_mode not in {"baseline", "graph"} or verification_mode == "graph" and action_graph is None:
+         raise ValueError("graph verification requires an explicitly supplied action graph")
+@@ -241,37 +244,132 @@
+     scope = "complete source parameter grid" if ensemble is None else "explicit supplied instances; other source parameters use defaults"
+     ensemble = source_ensemble(base) if ensemble is None else deepcopy(ensemble)
+     output = Path(output)
+-    output.mkdir(parents=True, exist_ok=False)
+-    write = lambda p, v: p.write_text(json.dumps(v, ensure_ascii=False, indent=2)+"\n")
+-    write(output/"source.json", base); write(output/"plan.json", plan); write(output/"ensemble.json", ensemble)
+-    if action_graph is not None: write(output/"action_graph.json", action_graph)
+-    if behavior_contract is not None: write(output/"behavior_contract.json", behavior_contract)
+-    if subject_contract is not None: write(output/'subject_contract.json', subject_contract)
+-    records, selected = [], None
++    adapter_code_sha256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
++    write = lambda p, v: p.write_text(json.dumps(v, ensure_ascii=False, indent=2, allow_nan=False)+"\n")
++    read = lambda p: json.loads(p.read_text(encoding="utf-8"))
++    settings = dict(ensemble=ensemble, contract=contract, max_candidates=max_candidates,
++        max_removals=max_removals, target_bin=target_bin, max_seconds=max_seconds,
++        per_candidate_seconds=per_candidate_seconds, max_queries=max_queries,
++        verification_mode=verification_mode, action_graph=action_graph,
++        behavior_contract=behavior_contract, behavior_seconds=behavior_seconds,
++        subject_contract=subject_contract, subject_seconds=subject_seconds,
++        adapter_code_sha256=adapter_code_sha256)
++    if resume is None:
++        output.mkdir(parents=True, exist_ok=False)
++        write(output/"source.json", base); write(output/"plan.json", plan); write(output/"ensemble.json", ensemble)
++        write(output/"run_settings.json", settings)
++        if action_graph is not None: write(output/"action_graph.json", action_graph)
++        if behavior_contract is not None: write(output/"behavior_contract.json", behavior_contract)
++        if subject_contract is not None: write(output/'subject_contract.json', subject_contract)
++        records, selected, pending_timeout = [], None, None
++        resume_index = None
++    else:
++        if not isinstance(resume, dict) or not output.is_dir() or not (output/"search.json").is_file():
++            raise ValueError("timeout resume requires the existing candidate search")
++        previous = read(output/"search.json")
++        if (read(output/"source.json") != base or read(output/"plan.json") != plan or
++                read(output/"run_settings.json") != settings):
++            raise ValueError("timeout resume inputs changed")
++        pending_timeout = previous.get("timeout_review")
++        if not isinstance(pending_timeout, dict) or pending_timeout.get("status") != "required":
++            raise ValueError("search has no pending timeout review")
++        if (resume.get("candidate_id") != pending_timeout.get("candidate_id") or
++                resume.get("gate") != pending_timeout.get("gate")):
++            raise ValueError("timeout resume does not identify the pending candidate gate")
++        report_path = output / pending_timeout["report_path"]
++        saved_report = read(report_path)
++        if (resume.get("cpu_report") != saved_report or
++                digest(saved_report) != pending_timeout.get("cpu_report_hash")):
++            raise ValueError("timeout resume report differs from the frozen CPU report")
++        records = deepcopy(previous.get("candidates", []))
++        selected = previous.get("selected")
++        resume_index = next((i for i, row in enumerate(records)
++                             if row.get("candidate_id") == resume["candidate_id"]), None)
++        if resume_index is None or records[resume_index].get("timeout_review_pending") != pending_timeout:
++            raise ValueError("timeout resume candidate record is stale")
+     result = dict(version=VERSION, adaptation_mode=2, source_hash=digest(base),
+         admission_profile="behavior_and_chat" if behavior_contract is not None else "communication_only",
+         behavior_contract_hash=digest(behavior_contract) if behavior_contract is not None else None,
+         subject_contract_hash=digest(subject_contract) if subject_contract is not None else None,
+         verification_mode=verification_mode, graph_generation="never_automatic",
+         action_graph_hash=digest(action_graph) if verification_mode=="graph" else None,
+-        adapter_code_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
++        adapter_code_sha256=adapter_code_sha256,
+         physical_signature=physical_signature(base), source_reward_preserved=True, scope=scope,
+         limits=dict(max_candidates=max_candidates, max_removals=max_removals, target_bin=target_bin,
+                     max_seconds=max_seconds, per_candidate_seconds=per_candidate_seconds), candidates=records)
+     def finish(status):
++        selected_row = next((row for row in records if row.get("artifact") == selected), None) if selected else None
++        reviewed_selected = bool((selected_row or {}).get("timeout_review_acceptances"))
++        if reviewed_selected:
++            if status == "CERTIFIED_SCOPED":
++                selected_row["communication_cpu_status"] = status
++            selected_row.update(status="LLM_PASS_SCOPED", cpu_status="UNKNOWN",
++                                acceptance_basis="astra_timeout_review")
++            status = "LLM_PASS_SCOPED"
+         result.update(status=status, selected=selected, elapsed_seconds=round(time.monotonic()-started, 6))
+-        result['full_generation_admission'] = bool(selected and behavior_contract is not None)
++        result['full_generation_admission'] = bool(selected and behavior_contract is not None and
++            not (selected_row or {}).get("timeout_review_acceptances"))
++        if status == "LLM_PASS_SCOPED":
++            result.update(cpu_status="UNKNOWN", acceptance_basis="astra_timeout_review",
++                          eligible_for_model_eval=False, full_generation_admission=False)
++            result["communication_cpu_status"] = (selected_row or {}).get(
++                "communication_cpu_status", (selected_row or {}).get("communication_status", "UNKNOWN"))
++        result['timeout_review_acceptances'] = [dict(candidate_id=row["candidate_id"], gate=gate,
++            cpu_status="UNKNOWN", review_verdict="PASS",
++            required_target_bin=target_bin if gate == "candidate_communication" else None,
++            request_id=row.get("timeout_review_receipts", {}).get(gate, {}).get("request_id"))
++            for row in records for gate in row.get("timeout_review_acceptances", [])]
++        result['timeout_review'] = deepcopy(pending_timeout)
+         write(output/"search.json", result)
+         return result
+-    for depth in range(max_removals+1):
+-        for pi, proposal in enumerate(plan["proposals"]):
+-            for edits in combinations(range(len(proposal["removable"])), depth):
++    def persist(path, value):
++        if path.exists():
++            if read(path) != value:
++                raise ValueError("candidate artifact changed during timeout resume: " + str(path))
++        else:
++            write(path, value)
++
++    def timeout_gate(row, gate, report, candidate_id, world, communication, folder, report_name):
++        nonlocal pending_timeout
++        from .timeout_review import reviewable
++        if not reviewable(gate, report):
++            return False, False
++        receipt = timeout_review(gate, candidate_id, deepcopy(report), deepcopy(world),
++                                 deepcopy(communication)) if timeout_review is not None else None
++        if isinstance(receipt, dict) and receipt.get("verdict") == "PASS" and receipt.get("gate") == gate:
++            accepted = row.setdefault("timeout_review_acceptances", [])
++            if gate not in accepted:
++                accepted.append(gate)
++            row.setdefault("timeout_review_receipts", {})[gate] = deepcopy(receipt)
++            row.pop("timeout_review_pending", None)
++            if pending_timeout and pending_timeout.get("candidate_id") == candidate_id and pending_timeout.get("gate") == gate:
++                pending_timeout = None
++            return True, True
++        pending_timeout = dict(status="required", candidate_id=candidate_id, gate=gate,
++            cpu_report_hash=digest(report), report_path=folder.name+"/"+report_name)
++        row["timeout_review_pending"] = deepcopy(pending_timeout)
++        row["status"] = "UNKNOWN"
++        row["artifact"] = folder.name
++        return False, True
++
++    candidates = [(pi, proposal, edits, "natural" if not edits else "access_search")
++        for depth in range(max_removals+1) for pi, proposal in enumerate(plan["proposals"])
++        for edits in combinations(range(len(proposal["removable"])), depth)]
++    for candidate_index, (pi, proposal, edits, stage) in enumerate(candidates):
++                if resume_index is not None and candidate_index < resume_index:
++                    continue
+                 remaining = max_seconds-(time.monotonic()-started)
+-                if len(records) >= max_candidates or remaining <= 0:
++                if candidate_index >= max_candidates or remaining <= 0:
+                     return finish("UNKNOWN")
+-                row = dict(proposal=pi, boundary=proposal["boundary"], removals=list(edits),
+-                           stage="natural" if not edits else "access_search")
+-                records.append(row)
++                candidate_id = "candidate_"+str(candidate_index).zfill(3)
++                if candidate_index < len(records):
++                    row = records[candidate_index]
++                    if row.get("candidate_id") != candidate_id:
++                        raise ValueError("saved candidate order changed during timeout resume")
++                else:
++                    row = dict(candidate_id=candidate_id, proposal=pi, boundary=proposal["boundary"],
++                               removals=list(edits), stage=stage)
++                    records.append(row)
+                 try:
+                     world = compile_allocation(base, proposal, edits)
+                     communication = make_contract(world) if contract is None else validate_contract(world, contract)
+@@ -280,36 +378,95 @@
+                         raise ValueError("reward-preserving mode requires unchanged source horizon")
+                 except ValueError as exc:
+                     row.update(status="INVALID_ACCESS", reason=str(exc)); continue
+-                folder = output/("candidate_"+str(len(records)-1).zfill(3)); folder.mkdir()
+-                write(folder/"world.json", world); write(folder/"communication.json", communication)
++                folder = output/candidate_id
++                if folder.exists() and resume_index != candidate_index:
++                    raise ValueError("candidate artifact already exists outside its pending resume")
++                folder.mkdir(exist_ok=True)
++                persist(folder/"world.json", world); persist(folder/"communication.json", communication)
+                 candidate_started=time.monotonic()
+                 if subject_contract is not None:
+-                    from .subject_validation import validate_subject
+-                    subject=validate_subject(world,subject_contract,phase='final',ensemble=ensemble,horizon=communication['horizon'],
+-                        max_seconds=min(subject_seconds,remaining,per_candidate_seconds))
+-                    write(folder/'subject_report.json',subject);row['subject_status']=subject['status']
++                    if (folder/'subject_report.json').is_file():
++                        subject=read(folder/'subject_report.json')
++                    else:
++                        from .subject_validation import validate_subject
++                        subject=validate_subject(world,subject_contract,phase='final',ensemble=ensemble,horizon=communication['horizon'],
++                            max_seconds=min(subject_seconds,remaining,per_candidate_seconds))
++                        write(folder/'subject_report.json',subject)
++                    row['subject_status']=subject['status']
+                     if subject['status']!='PASS_SCOPED':
+-                        row.update(status=subject['status'],artifact=folder.name,communication_status='NOT_RUN')
+-                        continue
++                        accepted, is_timeout = timeout_gate(row, "candidate_subject", subject, candidate_id,
++                            world, communication, folder, "subject_report.json")
++                        if not accepted:
++                            row.update(status=subject['status'],artifact=folder.name,communication_status='NOT_RUN')
++                            if is_timeout:
++                                return finish("UNKNOWN")
++                            continue
++                        row['subject_operational_status'] = "PASS"
+                 payloads = communication["payloads"]
+                 if payloads is None:
+                     payloads = sorted({json.dumps(v, ensure_ascii=False) for f in base["state"].values() for v in domain(f)})[:24]
+                 options = dict(search_payloads=payloads, max_seconds=max(0,min(remaining, per_candidate_seconds)-(time.monotonic()-candidate_started)),
+                     max_queries=max_queries, support_scope=scope, verification_mode=verification_mode, action_graph=action_graph)
++                admission = None
++                report_path = folder/"certificate.json"
+                 if behavior_contract is not None:
+                     from .generation_validation import validate_generation
+-                    admission = validate_generation(world, communication, ensemble, behavior_contract,
+-                        behavior_seconds=min(behavior_seconds, options['max_seconds']), total_seconds=options['max_seconds'], **options)
+-                    write(folder/'admission.json', admission);write(folder/'behavior_report.json',admission['behavior'])
+-                    report = admission['communication_certificate']
+-                    status = admission['status']
+-                    row['behavior_status'] = admission['behavior']['status']
++                    if (folder/'admission.json').is_file():
++                        admission=read(folder/'admission.json')
++                        behavior=read(folder/'behavior_report.json')
++                        report=read(report_path) if report_path.is_file() else admission.get('communication_certificate')
++                    else:
++                        admission = validate_generation(world, communication, ensemble, behavior_contract,
++                            behavior_seconds=min(behavior_seconds, options['max_seconds']), total_seconds=options['max_seconds'], **options)
++                        behavior=admission['behavior']; report=admission['communication_certificate']
++                        write(folder/'behavior_report.json',behavior)
++                        if report is not None: write(report_path,report)
++                        write(folder/'admission.json',admission)
++                    row['behavior_status'] = behavior['status']
++                    if behavior['status'] != 'PASS_SCOPED':
++                        accepted, is_timeout = timeout_gate(row, "candidate_behavior", behavior, candidate_id,
++                            world, communication, folder, "behavior_report.json")
++                        if not accepted:
++                            row.update(status=admission['status'],artifact=folder.name,communication_status='NOT_RUN')
++                            if is_timeout:
++                                return finish("UNKNOWN")
++                            continue
++                        row['behavior_operational_status'] = "PASS"
++                    if report is None:
++                        report = validate(world, communication, ensemble, **options)
++                        write(report_path, report)
++                        continuation = deepcopy(admission)
++                        continuation.update(status=report['status'], communication_status=report['status'],
++                            communication_certificate=report, eligible_for_generation_admission=False)
++                        write(folder/'continuation_admission.json',continuation)
+                 else:
+-                    report = validate(world, communication, ensemble, **options)
+-                    status = report['status'];row['behavior_status'] = 'NOT_DECLARED'
+-                if report is not None: write(folder/"certificate.json", report)
+-                row.update(status=status, strategy_bin=report["strategy"]["bin"] if report else None, artifact=folder.name,
++                    row['behavior_status'] = 'NOT_DECLARED'
++                    if report_path.is_file():
++                        report=read(report_path)
++                    else:
++                        report = validate(world, communication, ensemble, **options)
++                        write(report_path, report)
++                status = report['status'] if report is not None else "UNKNOWN"
++                accepted = is_timeout = False
++                if report is not None:
++                    accepted, is_timeout = timeout_gate(row, "candidate_communication", report, candidate_id,
++                        world, communication, folder, "certificate.json")
++                    if is_timeout:
++                        row['communication_status'] = status
++                        if accepted:
++                            row['communication_operational_status'] = "PASS"
++                        else:
++                            row.update(status="UNKNOWN",artifact=folder.name)
++                            return finish("UNKNOWN")
++                row.update(status=status, communication_cpu_status=status,
++                           strategy_bin=report["strategy"]["bin"] if report else None, artifact=folder.name,
+                            world_hash=digest(world), physical_signature=physical_signature(world))
++                if is_timeout and accepted and status == "UNKNOWN":
++                    # The review is workflow-only; retain the raw UNKNOWN and do not invent a CPU strategy bin.
++                    row.update(status="LLM_PASS_SCOPED", cpu_status="UNKNOWN", acceptance_basis="astra_timeout_review",
++                        strategy_bin=None, required_target_bin=target_bin)
++                    selected = folder.name
++                    return finish("LLM_PASS_SCOPED")
+                 if status == "CERTIFIED_SCOPED" and report is not None and report["strategy"]["bin"] in (1,2) and (
+                         target_bin is None or report["strategy"]["bin"] == target_bin):
+                     selected = folder.name
+--- a/research/world_synthesis_prototype/generation_validation.py
++++ b/research/world_synthesis_prototype/generation_validation.py
+@@ -12,16 +12,29 @@
+ from .communication_contract import validate_contract
+ from .kernel import digest
+ from .toolcall_validation import validate, certificate_current
++from .timeout_review import reviewable as timeout_reviewable
+ 
+-VERSION = "behavior-and-chat-admission-v1"
++VERSION = "behavior-and-chat-admission-v2"
+ 
+ 
+ def _source_hash():
+     return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+ 
+ 
++def _timeout_review_receipt(callback, gate, raw_report, spec, communication):
++    """Use a caller-verified current receipt only for a CPU timeout."""
++    if callback is None or not timeout_reviewable(gate, raw_report):
++        return None
++    receipt = callback(gate, raw_report, spec, communication)
++    if (isinstance(receipt, dict) and receipt.get("gate") == gate and
++            receipt.get("verdict") in {"PASS", "REPAIR_REQUIRED", "UNKNOWN"}):
++        return receipt
++    return None
++
++
+ def validate_generation(spec, communication, ensemble, behavior_contract, *,
+-                        behavior_seconds=60, behavior_report=None, total_seconds=None, **chat_options):
++                        behavior_seconds=60, behavior_report=None, communication_report=None,
++                        timeout_review=None, total_seconds=None, **chat_options):
+     started = time.monotonic()
+     communication = validate_contract(spec, communication)
+     current = behavior_report is not None and report_current(
+@@ -33,18 +46,52 @@
+                   wrapper_sha256=_source_hash(), behavior=behavior,
+                   behavior_evidence_reused=current, communication_certificate=None,
+                   communication_status="NOT_RUN", eligible_for_generation_admission=False,
+-                  action_graph_generated=False, model_calls=0,
++                  communication_evidence_reused=False, workflow_status="NOT_REQUIRED",
++                  workflow_review={}, action_graph_generated=False, model_calls=0,
+                   scope="Conjunction of declared bounded physical readout/order properties and the actual quantitative chat certificate. Semantic review and model evaluation remain separate.")
++    behavior_review = None
+     if behavior["status"] != "PASS_SCOPED":
+-        report.update(status=behavior["status"], issues=behavior["issues"], unknown_reasons=behavior["unknown_reasons"])
++        behavior_review = _timeout_review_receipt(timeout_review, "final_behavior", behavior, spec, communication)
++        if behavior_review is not None:
++            report["workflow_review"]["final_behavior"] = behavior_review
++    behavior_review_passed = behavior_review is not None and behavior_review["verdict"] == "PASS"
++    behavior_open = behavior["status"] == "PASS_SCOPED" or behavior_review_passed
++    if not behavior_open:
++        workflow_status = behavior_review["verdict"] if behavior_review else behavior["status"]
++        report.update(status=behavior["status"], workflow_status=workflow_status,
++                      issues=behavior["issues"], unknown_reasons=behavior["unknown_reasons"])
+     else:
+         if total_seconds is not None:
+             chat_options['max_seconds'] = min(chat_options.get('max_seconds', 30),
+                                              max(0, total_seconds-(time.monotonic()-started)))
+-        certificate = validate(spec, communication, ensemble, **chat_options)
+-        report.update(status=certificate["status"], communication_status=certificate["status"],
++        resume_weights = chat_options.get("weights") or (communication_report or {}).get("weights")
++        communication_current = communication_report is not None and certificate_current(
++            communication_report, spec, communication, ensemble, resume_weights,
++            action_graph=chat_options.get("action_graph"))
++        certificate = communication_report if communication_current else validate(spec, communication, ensemble, **chat_options)
++        communication_review = None
++        if certificate.get("status") == "UNKNOWN":
++            communication_review = _timeout_review_receipt(
++                timeout_review, "final_communication", certificate, spec, communication)
++            if communication_review is not None:
++                report["workflow_review"]["final_communication"] = communication_review
++        communication_open = certificate["status"] == "CERTIFIED_SCOPED" or (
++            communication_review is not None and communication_review["verdict"] == "PASS")
++        if behavior_open and communication_open:
++            workflow_status = "PASS" if report["workflow_review"] else "NOT_REQUIRED"
++        elif communication_review is not None and communication_review["verdict"] != "PASS":
++            workflow_status = communication_review["verdict"]
++        else:
++            workflow_status = certificate["status"]
++        raw_status = certificate["status"]
++        if behavior_review_passed and raw_status == "CERTIFIED_SCOPED":
++            raw_status = behavior["status"]
++        report.update(status=raw_status, communication_status=certificate["status"],
+                       communication_certificate=certificate, issues=[], unknown_reasons=[],
+-                      eligible_for_generation_admission=certificate["status"] == "CERTIFIED_SCOPED")
++                      communication_evidence_reused=communication_current, workflow_status=workflow_status,
++                      eligible_for_generation_admission=(certificate["status"] == "CERTIFIED_SCOPED" and
++                                                         behavior["status"] == "PASS_SCOPED" and
++                                                         not report["workflow_review"]))
+     report["elapsed_seconds"] = round(time.monotonic()-started, 6)
+     report["report_digest"] = digest(report)
+     return report
+--- a/research/world_synthesis_prototype/subject_validation.py
++++ b/research/world_synthesis_prototype/subject_validation.py
+@@ -212,6 +212,7 @@
+                 elif outcome == 'unsat':
+                     report['issues'].append(dict(code='REQUIRED_SUBJECT_EVENT_UNREACHABLE', requirement=row['id'], instance=cases[index]))
+                 else:
++                    evidence['solver_reason'] = engine.solver.reason_unknown()
+                     report['unknown_reasons'].append('subject_coverage:'+row['id'])
+                 engine.solver.pop(); result['coverage'].append(evidence)
+             if row['kind'] == 'reachable':
+@@ -226,6 +227,7 @@
+                     raise ValueError('subject counterexample did not replay')
+                 report['issues'].append(dict(code='SUBJECT_PROPERTY_VIOLATED', requirement=row['id'], tick=tick, counterexample=witness))
+             elif outcome != 'unsat':
++                result['violation_solver_reason'] = engine.solver.reason_unknown()
+                 report['unknown_reasons'].append('subject_property:'+row['id'])
+         except (EncodingLimit, ImportError, ValueError) as exc:
+             # Replay divergence is a validator fault; never blame the generator
+--- a/research/world_synthesis_prototype/behavior_validation.py
++++ b/research/world_synthesis_prototype/behavior_validation.py
+@@ -229,7 +229,10 @@
+         events.append(z.And(*terms))
+     engine.solver.add(z.Or(*events)); result = engine.solve()
+     if result != "sat":
+-        return dict(outcome=result, horizon_checked=horizon)
++        row = dict(outcome=result, horizon_checked=horizon)
++        if result == "unknown":
++            row["solver_reason"] = engine.solver.reason_unknown()
++        return row
+     model = engine.solver.model(); t = next(i for i, e in enumerate(events) if z.is_true(model.eval(e)))
+     a, states_a = engine.replay(left, model, t+1); b, states_b = engine.replay(right, model, t+1)
+     if (len(states_a) != t+2 or len(states_b) != t+2 or
+@@ -268,7 +271,10 @@
+         engine.solver.add(c.expression(spec["goal"], path["frames"][-1], {}).value)
+     result = engine.solve()
+     if result != "sat":
+-        return dict(outcome=result, horizon_checked=horizon)
++        row = dict(outcome=result, horizon_checked=horizon)
++        if result == "unknown":
++            row["solver_reason"] = engine.solver.reason_unknown()
++        return row
+     model = engine.solver.model(); t = next(i for i, e in enumerate(events) if z.is_true(model.eval(e)))
+     witness, states = engine.replay(path, model, None if scope == "goal_reaching" else t+1)
+     past = {call["id"] for joint in witness["plan"][:t] for call in joint.values()}
+--- a/research/world_synthesis_prototype/strict_validation_v2.py
++++ b/research/world_synthesis_prototype/strict_validation_v2.py
+@@ -294,7 +294,8 @@
+ 
+ 
+ def validate_proposal(base, proposal, analysis=None, *, max_seconds=120,
+-                      policy_seconds=20, global_team_seconds=60, max_beliefs=100000):
++                      policy_seconds=20, global_team_seconds=60, max_beliefs=100000,
++                      behavior_report=None, timeout_review=None):
+     """Mandatory entry point for NEW proposals, independent of old manifests.
+ 
+     Returns the admission report plus ``analysis`` and ``compiled_world`` for
+@@ -305,6 +306,9 @@
+     borrow binary TEAM proofs or equate behavior PASS with a reward certificate.
+     A supplied complete analysis is
+     accepted only after exact input hashes and the mandatory V2 checks.
++    An optional timeout callback returns an input-validated PASS receipt for the
++    behavioral gate only. Its raw UNKNOWN report stays intact; later admission
++    still runs. This callback is the caller's receipt-validation boundary.
+     """
+     try:
+         compiled = compile_extension(base, proposal)
+@@ -315,20 +319,29 @@
+     from .rewards import explicit_rewards
+     numeric = explicit_rewards(compiled) or 'terminal' in compiled
+     behavior = None
++    behavior_review = None
+     if numeric or any('success_predicate' in s for s in proposal['decision_stages']):
+-        from .behavior_validation import extension_contract, validate_behavior
++        from .behavior_validation import extension_contract, validate_behavior, report_current
+         try:
+             requirements = extension_contract(proposal)
+         except ValueError as exc:
+             return dict(version=VERSION,status='REPAIR_REQUIRED',issues=[dict(code='INVALID_STAGE_SUCCESS_CONTRACT',observed=str(exc))],unknown_reasons=[])
+-        behavior = validate_behavior(compiled, expected_ensemble(base, proposal, compiled),
++        ensemble = expected_ensemble(base, proposal, compiled)
++        current = behavior_report is not None and report_current(behavior_report, compiled, ensemble, requirements)
++        behavior = behavior_report if current else validate_behavior(compiled, ensemble,
+                                      requirements, max_seconds=max_seconds)
+-        if not numeric and behavior['status']!='PASS_SCOPED':
++        if timeout_review is not None:
++            from .timeout_review import reviewable
++            if reviewable('final_behavior', behavior):
++                receipt = timeout_review('final_behavior', behavior, compiled, None)
++                if receipt and receipt.get('verdict') == 'PASS' and receipt.get('gate') == 'final_behavior':
++                    behavior_review = dict(cpu_status=behavior['status'], status='MODEL_ACCEPTED', receipt=receipt)
++        if not numeric and behavior['status']!='PASS_SCOPED' and not behavior_review:
+             return dict(version=VERSION,status=behavior['status'],issues=behavior['issues'],unknown_reasons=behavior['unknown_reasons'],
+                 behavior_contract=requirements,behavior_report=behavior,compiled_world=compiled,model_calls=0,network_calls=0)
+     if numeric:
+         # Quantitative admission remains pending even after the physical checks pass.
+-        return dict(version=VERSION,status='STRUCTURE_PASS' if behavior['status']=='PASS_SCOPED' else behavior['status'],
++        result = dict(version=VERSION,status='STRUCTURE_PASS' if behavior['status']=='PASS_SCOPED' or behavior_review else behavior['status'],
+             issues=behavior['issues'],unknown_reasons=behavior['unknown_reasons'],
+             behavior_contract=requirements,behavior_report=behavior,
+             compiled_world=compiled,compiled_world_hash=digest(compiled),
+@@ -336,12 +349,28 @@
+             configurations=len(expected_ensemble(base,proposal,compiled)),
+             model_calls=0,network_calls=0,source_sha256=source_hashes(),
+             scope='Append-only compiler plus actual functional readouts and late ordering in their declared scopes. No binary TEAM, communication or role PASS; actual reward-aware tool-chat admission remains mandatory.')
++        if behavior_review:
++            result.update(workflow_behavior_review=behavior_review, full_generation_admission=False)
++        return result
+     if analysis is None:
+         analysis = ma.analyze(base, proposal, max_seconds=max_seconds, policy_seconds=policy_seconds)
+     report = admission(base, proposal, analysis, global_team_seconds=global_team_seconds,
+                        max_beliefs=max_beliefs)
++    # Keep resource causes available after the caller archives the large raw
++    # analysis separately. Never include controller policies in this summary.
++    report['analysis_cpu_evidence'] = {
++        'status': analysis.get('status'), 'reason': analysis.get('reason'),
++        'issues': deepcopy(analysis.get('issues', [])),
++        'axis_policy_checks': [
++            {'stage_id': row.get('stage_id'), **{
++                mode: {key: value for key, value in (row.get(mode) or {}).items()
++                       if key in ('outcome', 'reason', 'solver_reason')}
++                for mode in ('team', 'no_text')}}
++            for row in analysis.get('axis_policy_checks', [])],
++    }
+     report.update(analysis=analysis, compiled_world=compiled)
+     if behavior is not None: report.update(behavior_contract=requirements,behavior_report=behavior)
++    if behavior_review: report['workflow_behavior_review'] = behavior_review
+     return report
+ 
+ 
+--- /dev/null
++++ b/research/world_synthesis_prototype/timeout_review.py
+@@ -0,0 +1,251 @@
++"""Fail-closed receipts for model review after a positively identified CPU timeout."""
++import hashlib
++import json
++from pathlib import Path
++
++VERSION = "astra-timeout-review-v1"
++RESPONSE_SCHEMA = {
++    "type": "object", "required": ["request_id", "verdict", "rationale", "blocking_findings",
++        "requires_new_chain", "advisories", "unchecked_properties"], "additionalProperties": False,
++    "properties": {
++        "request_id": {"type": "string"}, "verdict": {"enum": ["PASS", "REPAIR_REQUIRED", "UNKNOWN"]},
++        "rationale": {"type": "string", "minLength": 1},
++        "blocking_findings": {"type": "array", "items": {"type": "object",
++            "required": ["code", "pointer", "evidence", "correction"], "additionalProperties": False,
++            "properties": {name: {"type": "string", "minLength": 1}
++                for name in ("code", "pointer", "evidence", "correction")}}},
++        "requires_new_chain": {"type": "boolean"},
++        "advisories": {"type": "array", "items": {"type": "string"}},
++        "unchecked_properties": {"type": "array", "items": {"type": "string"}},
++    },
++}
++
++_TIMEOUTS = {
++    "base_subject": ("subject_CPU_timeout:", "behavior_CPU_time_limit", "solver_reason:timeout"),
++    "final_subject": ("subject_CPU_timeout:", "behavior_CPU_time_limit", "solver_reason:timeout"),
++    "candidate_subject": ("subject_CPU_timeout:", "behavior_CPU_time_limit", "solver_reason:timeout"),
++    "final_behavior": ("behavior_CPU_time_limit", "solver_reason:timeout"),
++    "candidate_behavior": ("behavior_CPU_time_limit", "solver_reason:timeout"),
++    "final_physics": ("global_CPU_time_limit", "global_CPU_budget_expired_before_completion", "global_CPU_budget_exhausted_before_compilation",
++        "policy_or_global_CPU_budget_exhausted", "not_run_before_global_limit",
++        "independent_replay_not_completed_before_global_limit"),
++    "final_communication": ("time_budget_exhausted", "heuristic CPU budget exhausted",
++        "communication_CPU_time_limit", "solver_reason:timeout"),
++    "candidate_communication": ("time_budget_exhausted", "heuristic CPU budget exhausted",
++        "communication_CPU_time_limit", "solver_reason:timeout"),
++}
++_NEVER_REVIEW = ("dependency_missing", "dependency missing", "importerror", "unsupported", "encoding_limit",
++    "encoding limit", "mismatch", "invalid_", "invalid input", "schema", "state_limit", "memory_limit",
++    "query_limit", "max_queries", "max_beliefs", "replay_failed", "verification_failed", "incomplete_axis_domain")
++
++
++def canonical_hash(value):
++    raw = json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
++    return hashlib.sha256(raw).hexdigest()
++
++
++def _strings(value):
++    if isinstance(value, dict):
++        for key, child in value.items():
++            if key in {"reason", "solver_reason", "unknown_reasons", "unknown_reason", "error"}:
++                if isinstance(child, str):
++                    yield key + ":" + child
++                elif isinstance(child, list):
++                    yield from (row for row in child if isinstance(row, str))
++            yield from _strings(child)
++    elif isinstance(value, list):
++        for child in value:
++            yield from _strings(child)
++
++
++def reviewable(gate, report):
++    """Only a clean UNKNOWN with a positive, gate-specific CPU timeout qualifies."""
++    if not isinstance(report, dict) or report.get("status") not in {"UNKNOWN", "unknown"}:
++        return False
++    issues = report.get("issues", [])
++    if gate == "base_cpu":
++        if not isinstance(issues, list) or not issues or any(
++                row.get("code") != "CPU_SEARCH_UNKNOWN" or
++                row.get("observed", {}).get("reason") != "admission_CPU_budget"
++                for row in issues if isinstance(row, dict)):
++            return False
++        return all(isinstance(row, dict) and row.get("code") == "CPU_SEARCH_UNKNOWN" and
++                   row.get("observed", {}).get("reason") == "admission_CPU_budget" for row in issues)
++    if issues:
++        return False
++    reasons = [value.lower() for value in _strings(report)]
++    if any(bad in value for value in reasons for bad in _NEVER_REVIEW):
++        return False
++    if gate not in _TIMEOUTS:
++        return False
++    analysis = report.get('analysis_cpu_evidence', {})
++    if analysis.get('issues') or analysis.get('status') == 'INVALID_INPUT':
++        return False
++    if gate in {"base_subject", "final_subject", "candidate_subject"}:
++        # The CLI runs stage behavior only after the subject predicates pass;
++        # it then propagates that nested report's status/reasons unchanged.
++        behavior = report.get('stage_behavior')
++        if isinstance(behavior, dict) and behavior.get('status') == 'UNKNOWN':
++            return (report.get('unknown_reasons') == behavior.get('unknown_reasons') and
++                    reviewable('final_behavior', behavior))
++        return _subject_unknowns_are_timeouts(report)
++    if gate in {"final_behavior", "candidate_behavior"} and not _behavior_unknowns_are_timeouts(report):
++        return False
++    markers = tuple(marker.lower() for marker in _TIMEOUTS[gate])
++    # Z3 subject/behavior evidence is specific only when the solver reports timeout.
++    return any(marker in value for marker in markers for value in reasons)
++
++
++def _subject_unknowns_are_timeouts(report):
++    checks = {row.get("id"): row for row in report.get("checks", []) if isinstance(row, dict)}
++    markers = [row for row in report.get("unknown_reasons", []) if isinstance(row, str)]
++    for marker in markers:
++        if marker.startswith("subject_coverage:"):
++            row = checks.get(marker.split(":", 1)[1], {})
++            unknown = [case for case in row.get("coverage", []) if case.get("outcome") == "unknown"]
++            if not unknown or any(case.get("solver_reason") != "timeout" for case in unknown):
++                return False
++            continue
++        if marker.startswith("subject_property:"):
++            row = checks.get(marker.split(":", 1)[1], {})
++            if row.get("violation") != "unknown" or row.get("violation_solver_reason") != "timeout":
++                return False
++            continue
++        if marker.startswith("subject_CPU_timeout:"):
++            row = checks.get(marker.split(":", 1)[1], {})
++            if not _subject_row_timed_out(row):
++                return False
++            continue
++        if ": behavior_CPU_time_limit" in marker:
++            row = checks.get(marker.split(":", 1)[0], {})
++            if row.get("error") != "behavior_CPU_time_limit":
++                return False
++            continue
++        return False
++    return bool(markers)
++
++
++def _subject_row_timed_out(row):
++    coverage = [case for case in row.get("coverage", []) if case.get("outcome") == "unknown"]
++    return (any(case.get("solver_reason") == "timeout" for case in coverage) or
++            row.get("violation_solver_reason") == "timeout" or row.get("error") == "behavior_CPU_time_limit")
++
++
++def _behavior_unknowns_are_timeouts(report):
++    checks = {row.get("stage_id"): row for row in report.get("checks", []) if isinstance(row, dict)}
++    markers = [row for row in report.get("unknown_reasons", []) if isinstance(row, str)]
++    timeout_reasons = {"timeout", "behavior_CPU_time_limit"}
++    for marker in markers:
++        if marker == "behavior_CPU_time_limit":
++            continue
++        if marker.startswith("functional_readout_unproven:"):
++            row = checks.get(marker.split(":", 1)[1], {})
++            contexts = [context for context in row.get("readout_contexts", []) if context.get("outcome") == "unknown"]
++            if not contexts or any((context.get("solver_reason") or context.get("reason")) not in timeout_reasons for context in contexts):
++                return False
++            continue
++        if marker.startswith("late_order_unproven:"):
++            row = checks.get(marker.split(":", 1)[1], {}).get("ordering", {})
++            if row.get("outcome") != "unknown" or (row.get("solver_reason") or row.get("reason")) not in timeout_reasons:
++                return False
++            continue
++        # Any additional unknown is a separate unresolved condition.
++        if not ("timeout" in marker.lower() or "cpu_time_limit" in marker.lower()):
++            return False
++    return bool(markers)
++
++
++def _write_once(path, value):
++    path = Path(path); path.parent.mkdir(parents=True, exist_ok=True)
++    payload = json.dumps(value, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
++    try:
++        with path.open("x", encoding="utf-8") as handle:
++            handle.write(payload)
++    except FileExistsError:
++        existing = json.loads(path.read_text(encoding="utf-8"))
++        if existing != value:
++            raise ValueError("timeout-review artifact already exists with different content: " + str(path))
++    return path
++
++
++def make_request(run, packet, prompt, gate, cpu_report_source=None):
++    run = Path(run); reviews = run / "timeout_reviews"
++    binding_hash = canonical_hash(packet)
++    request_id = "atr_" + binding_hash[:24]
++    relative_response = "timeout_reviews/" + request_id + ".response.json"
++    relative_request = "timeout_reviews/" + request_id + ".request.json"
++    user_packet = dict(request_id=request_id, packet=packet, response_schema=RESPONSE_SCHEMA,
++        output_path=relative_response)
++    body = dict(version=VERSION, request_id=request_id, gate=gate, input_identity=binding_hash,
++        packet=packet, response_path=relative_response, cpu_report_source=cpu_report_source,
++        messages=[{"role": "system", "content": prompt},
++                  {"role": "user", "content": json.dumps(user_packet, ensure_ascii=False, sort_keys=True)}])
++    body["request_hash"] = canonical_hash(body)
++    existing=run/relative_request
++    if existing.is_file():
++        if not validate_request(existing,packet):
++            raise ValueError("timeout-review request already exists but its contents are invalid: "+str(existing))
++        return existing
++    return _write_once(run / relative_request, body)
++
++
++def validate_request(request_path, current_packet):
++    try:
++        request = json.loads(Path(request_path).read_text(encoding="utf-8"))
++        request_hash = request.pop("request_hash")
++        return (request.get("version") == VERSION and request.get("packet") == current_packet and
++            request.get("input_identity") == canonical_hash(current_packet) and
++            request.get("request_id") == "atr_" + request["input_identity"][:24] and
++            request_hash == canonical_hash(request))
++    except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
++        return False
++
++
++def validate_response(request, response):
++    try:
++        if not isinstance(response, dict) or set(response) != set(RESPONSE_SCHEMA["required"]):
++            return False
++        if response["request_id"] != request["request_id"] or response["verdict"] not in {"PASS", "REPAIR_REQUIRED", "UNKNOWN"}:
++            return False
++        if not isinstance(response["rationale"], str) or not response["rationale"].strip():
++            return False
++        if type(response["requires_new_chain"]) is not bool:
++            return False
++        if any(not isinstance(response[key], list) or any(not isinstance(item, str) for item in response[key])
++               for key in ("advisories", "unchecked_properties")):
++            return False
++        findings = response["blocking_findings"]
++        if not isinstance(findings, list):
++            return False
++        fields = {"code", "pointer", "evidence", "correction"}
++        if any(not isinstance(row, dict) or set(row) != fields or
++               any(not isinstance(row[k], str) or not row[k].strip() for k in fields) for row in findings):
++            return False
++        if response["verdict"] == "PASS" and (findings or response["requires_new_chain"]):
++            return False
++        if response["verdict"] == "REPAIR_REQUIRED" and not findings:
++            return False
++        if response["verdict"] != "REPAIR_REQUIRED" and response["requires_new_chain"]:
++            return False
++        return True
++    except (KeyError, TypeError):
++        return False
++
++
++def write_receipt(run, request, response):
++    response_hash = canonical_hash(response)
++    receipt = dict(version=VERSION, request_id=request["request_id"], gate=request["gate"],
++        input_identity=request["input_identity"], request_hash=request["request_hash"],
++        review_model="gpt-6.2-astra",
++        response_hash=response_hash, verdict=response["verdict"], requires_new_chain=response["requires_new_chain"],
++        response=response)
++    path = Path(run) / "timeout_reviews" / (request["request_id"] + ".receipt.json")
++    return _write_once(path, receipt)
++
++
++def receipt_current(receipt, packet):
++    return (isinstance(receipt, dict) and receipt.get("version") == VERSION and
++        receipt.get("input_identity") == canonical_hash(packet) and
++        receipt.get("response_hash") == canonical_hash(receipt.get("response")) and
++        validate_response({"request_id": receipt.get("request_id")}, receipt.get("response", {})) and
++        receipt.get("verdict") == receipt["response"].get("verdict"))
+--- /dev/null
++++ b/research/world_synthesis_prototype/test_timeout_review.py
+@@ -0,0 +1,274 @@
++"""Fail-closed timeout-review receipts for the staged generator."""
++import json
++from pathlib import Path
++import tempfile
++import unittest
++
++from .timeout_review import (
++    make_request, reviewable, validate_request, validate_response, write_receipt,
++)
++
++
++class TimeoutReviewTests(unittest.TestCase):
++    def test_only_positive_timeout_markers_are_reviewable(self):
++        timed_out = {"status": "UNKNOWN", "issues": [], "unknown_reasons": [
++            "global_CPU_budget_expired_before_completion"]}
++        self.assertTrue(reviewable("final_physics", timed_out))
++        self.assertFalse(reviewable("final_physics", {"status": "UNKNOWN", "issues": [],
++            "unknown_reasons": ["incomplete_physics_or_previous_analysis"]}))
++        self.assertFalse(reviewable("final_physics", {"status": "REPAIR_REQUIRED", "issues": [],
++            "unknown_reasons": ["global_CPU_budget_expired_before_completion"]}))
++
++    def test_base_cpu_timeout_requires_exact_budget_evidence_and_no_other_issue(self):
++        report = {"status": "UNKNOWN", "issues": [{"code": "CPU_SEARCH_UNKNOWN",
++            "observed": {"reason": "admission_CPU_budget"}}],
++            "admission": {"status": "unknown", "evidence": {"central_reachability": [
++                {"reason": "admission_CPU_budget"}]}}}
++        self.assertTrue(reviewable("base_cpu", report))
++        report["issues"].append({"code": "STATIC_CONTRACT"})
++        self.assertFalse(reviewable("base_cpu", report))
++        report["issues"] = [{"code": "HIDDEN_ENSEMBLE_TOO_LARGE"}]
++        self.assertFalse(reviewable("base_cpu", report))
++
++    def test_subject_unknown_needs_an_explicit_solver_timeout_reason(self):
++        report = {"status": "UNKNOWN", "issues": [],
++            "unknown_reasons": ["subject_property:late_readout"]}
++        self.assertFalse(reviewable("final_subject", report))
++        report["checks"] = [{"id": "late_readout", "violation": "unknown",
++            "violation_solver_reason": "timeout"}]
++        self.assertTrue(reviewable("final_subject", report))
++        report["unknown_reasons"].append("other_requirement_unknown")
++        self.assertFalse(reviewable("final_subject", report))
++
++    def test_behavior_timeout_does_not_cover_a_separate_unresolved_readout(self):
++        report = {"status": "UNKNOWN", "issues": [], "unknown_reasons": [
++            "behavior_CPU_time_limit", "functional_readout_unproven:stage2"],
++            "checks": [{"stage_id": "stage2", "readout_contexts": [
++                {"outcome": "sat"}, {"outcome": "unknown", "reason": "incomplete_axis_domain"}]}]}
++        self.assertFalse(reviewable("final_behavior", report))
++        report["checks"][0]["readout_contexts"][1].update(reason="solver_unknown", solver_reason="timeout")
++        self.assertTrue(reviewable("final_behavior", report))
++        report["checks"][0]["readout_contexts"][1].update(reason="behavior_CPU_time_limit", solver_reason=None)
++        self.assertTrue(reviewable("final_behavior", report))
++
++    def test_communication_solver_timeout_is_explicitly_reviewable(self):
++        report = {"status": "UNKNOWN", "issues": [], "chat_search": {
++            "outcome": "unknown", "reason": "solver_unknown", "solver_reason": "timeout"}}
++        self.assertTrue(reviewable("final_communication", report))
++
++    def test_request_reuses_exact_packet_and_rejects_stale_binding_or_edit(self):
++        packet = {"gate": "final_physics", "candidate": {"world": {"x": 1}},
++                  "cpu_report": {"status": "UNKNOWN", "unknown_reasons": [
++                      "global_CPU_budget_expired_before_completion"]},
++                  "requirements": {"contract_hash": "frozen"}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            first = make_request(run, packet, "critic prompt", "final_physics")
++            again = make_request(run, packet, "critic prompt", "final_physics")
++            self.assertEqual(first, again)
++            self.assertTrue(validate_request(first, packet))
++            self.assertFalse(validate_request(first, {**packet, "candidate": {"world": {"x": 2}}}))
++            edited = json.loads(first.read_text(encoding="utf-8"))
++            edited["packet"]["candidate"]["world"]["x"] = 9
++            first.write_text(json.dumps(edited), encoding="utf-8")
++            self.assertFalse(validate_request(first, packet))
++
++    def test_response_schema_and_receipt_are_bound_to_one_request(self):
++        packet = {"gate": "base_cpu", "candidate": {"answer_hash": "abc"},
++                  "cpu_report": {"status": "UNKNOWN", "admission": {
++                      "evidence": {"central_reachability": [{"reason": "admission_CPU_budget"}]}}}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            path = make_request(run, packet, "critic prompt", "base_cpu")
++            request = json.loads(path.read_text(encoding="utf-8"))
++            response = {"request_id": request["request_id"], "verdict": "PASS",
++                "rationale": "No concrete blocker in the checked rules.", "blocking_findings": [],
++                "requires_new_chain": False, "advisories": [], "unchecked_properties": [
++                    "Exhaustive CPU search remains incomplete."]}
++            self.assertTrue(validate_response(request, response))
++            receipt = write_receipt(run, request, response)
++            self.assertTrue(receipt.is_file())
++            self.assertTrue(write_receipt(run, request, response).is_file())
++            wrong = {**response, "request_id": "another-request"}
++            self.assertFalse(validate_response(request, wrong))
++            malformed = {**response, "verdict": "REPAIR_REQUIRED"}
++            self.assertFalse(validate_response(request, malformed))
++
++    def test_frozen_upstream_repair_requires_new_chain(self):
++        packet = {"gate": "final_physics", "candidate": {}, "cpu_report": {"status": "UNKNOWN",
++            "unknown_reasons": ["global_CPU_budget_expired_before_completion"]}}
++        with tempfile.TemporaryDirectory() as directory:
++            request = json.loads(make_request(Path(directory), packet, "critic prompt", "final_physics").read_text())
++        response = {"request_id": request["request_id"], "verdict": "REPAIR_REQUIRED",
++            "rationale": "The frozen requirement conflicts with the source.",
++            "blocking_findings": [{"code": "CONTRACT_CONFLICT", "pointer": "/requirements/checks/0",
++                "evidence": "The required action is absent from the frozen contract.",
++                "correction": "Prepare a new chain with a corrected requirement."}],
++            "requires_new_chain": True, "advisories": [], "unchecked_properties": []}
++        self.assertTrue(validate_response(request, response))
++
++    def test_prior_pass_does_not_overwrite_a_later_unknown_gate(self):
++        import importlib.util
++        root = Path(__file__).resolve().parents[2]
++        script = root / "data/skills/comm-env-fast/scripts/fast_generate.py"
++        spec = importlib.util.spec_from_file_location("fast_timeout_acceptance_test", script)
++        fast = importlib.util.module_from_spec(spec); spec.loader.exec_module(fast)
++        packet = {"gate": "base_cpu", "candidate": {"answer_hash": "abc"},
++                  "cpu_report": {"status": "UNKNOWN", "admission": {
++                      "issues": [{"code": "CPU_SEARCH_UNKNOWN", "observed": {"reason": "admission_CPU_budget"}}],
++                      "evidence": {"central_reachability": [{"reason": "admission_CPU_budget"}]}}}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            request_path = make_request(run, packet, "critic prompt", "base_cpu")
++            request = json.loads(request_path.read_text(encoding="utf-8"))
++            response = {"request_id": request["request_id"], "verdict": "PASS",
++                "rationale": "No concrete blocker in the checked rules.", "blocking_findings": [],
++                "requires_new_chain": False, "advisories": [], "unchecked_properties": []}
++            receipt = write_receipt(run, request, response)
++            meta = {"timeout_review_receipts": [str(receipt.relative_to(run))]}
++            final = {"status": "UNKNOWN", "communication_status": "UNKNOWN",
++                     "full_generation_admission": False}
++            fast._apply_timeout_acceptance(run, meta, final, "UNKNOWN")
++            self.assertEqual(final["status"], "UNKNOWN")
++            self.assertEqual(final["workflow_status"], "BLOCKED_AT_LATER_CPU_GATE")
++            self.assertEqual(final["acceptance_basis"], "astra_timeout_review")
++            self.assertFalse(final["full_generation_admission"])
++
++    def test_final_communication_pass_resolves_only_the_matching_prior_block(self):
++        import importlib.util
++        root = Path(__file__).resolve().parents[2]
++        script = root / "data/skills/comm-env-fast/scripts/fast_generate.py"
++        spec = importlib.util.spec_from_file_location("fast_timeout_comm_aggregate_test", script)
++        fast = importlib.util.module_from_spec(spec); spec.loader.exec_module(fast)
++        packet = {"gate": "final_communication", "candidate": {"rules": {"x": 1}},
++            "cpu_report": {"status": "UNKNOWN", "unknown_reasons": ["time_budget_exhausted"]}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            request_path = make_request(run, packet, "critic prompt", "final_communication")
++            request = json.loads(request_path.read_text(encoding="utf-8"))
++            response = {"request_id": request["request_id"], "verdict": "PASS",
++                "rationale": "No concrete blocker in the checked communication contract.", "blocking_findings": [],
++                "requires_new_chain": False, "advisories": [], "unchecked_properties": [
++                    "CPU communication search remains UNKNOWN."]}
++            receipt = write_receipt(run, request, response)
++            meta = {"timeout_review_receipts": [str(receipt.relative_to(run))]}
++            final = {"status": "UNKNOWN", "communication_status": "UNKNOWN", "communication_cpu_status": "UNKNOWN",
++                "subject_status": "MODEL_ACCEPTED", "behavior_status": "MODEL_ACCEPTED",
++                "workflow_status": "BLOCKED_AT_LATER_CPU_GATE"}
++            fast._apply_timeout_acceptance(run, meta, final, "UNKNOWN", accepted_gate="final_communication")
++            self.assertEqual(final["status"], "LLM_PASS_SCOPED")
++            self.assertEqual(final["workflow_status"], "ACCEPTED_AFTER_TIMEOUT_REVIEW")
++
++    def test_reapplying_repair_is_idempotent_after_feedback_changes_run_metadata(self):
++        from unittest.mock import patch
++        import importlib.util
++        root = Path(__file__).resolve().parents[2]
++        script = root / "data/skills/comm-env-fast/scripts/fast_generate.py"
++        spec = importlib.util.spec_from_file_location("fast_timeout_repair_idempotency_test", script)
++        fast = importlib.util.module_from_spec(spec); spec.loader.exec_module(fast)
++        packet = {"gate": "final_physics", "candidate": {"world": {"x": 1}},
++            "cpu_report": {"status": "UNKNOWN", "unknown_reasons": ["global_CPU_budget_expired_before_completion"]}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory); (run / "timeout_reviews").mkdir()
++            request_path = make_request(run, packet, "critic prompt", "final_physics")
++            request = json.loads(request_path.read_text(encoding="utf-8"))
++            response = {"request_id": request["request_id"], "verdict": "REPAIR_REQUIRED",
++                "rationale": "A concrete correction is required.",
++                "blocking_findings": [{"code": "BAD_RULE", "pointer": "/actions/0",
++                    "evidence": "The action violates the frozen rule.", "correction": "Restore the required effect."}],
++                "requires_new_chain": False, "advisories": [], "unchecked_properties": []}
++            response_path = run / request["response_path"]
++            response_path.write_text(json.dumps(response), encoding="utf-8")
++            raw_check = run / "check.json"; raw_check.write_text(json.dumps({"status": "UNKNOWN"}), encoding="utf-8")
++            meta = {"run_id": "fixture", "repo": str(root), "stage": "executable", "request": "request.json",
++                "answer": "answer.json", "last_check": "check.json", "request_hash": "frozen",
++                "returns_used": 0, "returns_max_global": 5, "timeout_review_receipts": []}
++            (run / "run.json").write_text(json.dumps(meta), encoding="utf-8")
++            feedback_calls = []
++            def feedback(_run, current, _api):
++                feedback_calls.append(1)
++                current["returns_used"] += 1
++                current["last_check"] = "sol_feedback.json"
++                current["status"] = "AWAITING_GENERATOR"
++                fast.write(_run / "run.json", current)
++            api = {"digest": lambda value: "unused"}
++            with patch.object(fast, "timeout_review_packet", return_value=packet), patch.object(fast, "feedback", side_effect=feedback):
++                first = fast.apply_timeout_review(run, meta, request_path, response_path, api)
++                second = fast.apply_timeout_review(run, meta, request_path, response_path, api)
++            self.assertEqual(first, second)
++            self.assertEqual(len(feedback_calls), 1)
++            self.assertEqual(meta["returns_used"], 1)
++
++    def test_mode2_candidate_repair_archives_old_search_and_starts_fresh(self):
++        from unittest.mock import patch
++        import importlib.util
++        from .timeout_review import canonical_hash
++        from .kernel import digest
++        from . import reward_preserving_adaptation
++        root = Path(__file__).resolve().parents[2]
++        script = root / "data/skills/comm-env-fast/scripts/fast_generate.py"
++        spec = importlib.util.spec_from_file_location("fast_timeout_mode2_repair_test", script)
++        fast = importlib.util.module_from_spec(spec); spec.loader.exec_module(fast)
++        packet = {"gate": "candidate_subject", "candidate_id": "candidate_000", "stage": "allocation",
++            "candidate": {"rules": {"world": 1}}, "cpu_report": {"status": "UNKNOWN"}}
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory); (run / "timeout_reviews").mkdir()
++            search = run / "access_search"; (search / "candidate_000").mkdir(parents=True)
++            original_search = b'{"status":"UNKNOWN","timeout_review":{"status":"required"}}\n'
++            (search / "search.json").write_bytes(original_search)
++            request_path = make_request(run, packet, "critic prompt", "candidate_subject",
++                cpu_report_source="access_search/candidate_000/subject_report.json")
++            request = json.loads(request_path.read_text(encoding="utf-8"))
++            response = {"request_id": request["request_id"], "verdict": "REPAIR_REQUIRED",
++                "rationale": "The frozen candidate fails a mandatory property.",
++                "blocking_findings": [{"code": "BAD_CANDIDATE", "pointer": "/candidate/rules",
++                    "evidence": "The candidate omits a required mechanic.", "correction": "Restore the mechanic."}],
++                "requires_new_chain": False, "advisories": [], "unchecked_properties": []}
++            response_path = run / request["response_path"]
++            response_path.write_text(json.dumps(response), encoding="utf-8")
++            (search / "candidate_000/subject_report.json").write_text(json.dumps(packet["cpu_report"]), encoding="utf-8")
++            (search / "candidate_000/world.json").write_text(json.dumps(packet["candidate"]["rules"]), encoding="utf-8")
++            (search / "candidate_000/communication.json").write_text("{}", encoding="utf-8")
++            (run / "raw_check.json").write_text(json.dumps({"status": "UNKNOWN"}), encoding="utf-8")
++            plan = {"proposals": []}
++            base = {"actors": []}
++            settings = {"ensemble": None, "max_candidates": 1, "max_removals": 0,
++                "target_bin": None, "candidate_seconds": 1}
++            chat = {"contract": None, "seconds": 1, "max_queries": 1,
++                "verification_mode": "baseline", "action_graph": None,
++                "behavior_contract": None, "behavior_seconds": 1}
++            for name, value in (("source_card.json", {"source_id": "E000"}), ("frozen_base.json", base),
++                                ("adaptation_settings.json", settings), ("chat_settings.json", chat),
++                                ("allocation.json", plan)):
++                (run / name).write_text(json.dumps(value), encoding="utf-8")
++            meta = {"run_id": "fixture", "repo": str(root), "stage": "allocation", "adaptation_mode": 2,
++                "request": "request_allocation.json", "answer": "allocation.json", "last_check": "raw_check.json",
++                "returns_used": 0, "returns_max_global": 5, "timeout_review_receipts": [],
++                "timeout_resume_candidate": {"gate": "candidate_subject", "candidate_id": "candidate_000"},
++                "subject_contract": None, "subject_contract_hash": None, "subject_seconds": 1,
++                "source_card_hash": "source", "adaptation_settings_hash": "settings", "chat_settings_hash": "chat"}
++            (run / "run.json").write_text(json.dumps(meta), encoding="utf-8")
++            def feedback(_run, current, _api):
++                current.update(returns_used=1,request="request_allocation_r1.json",answer="allocation_r1.json",
++                    last_check=None,status="AWAITING_GENERATOR")
++            minimal_search = {"status": "UNKNOWN", "selected": None, "admission_profile": "communication_only",
++                "full_generation_admission": False, "candidates": [], "timeout_review": None}
++            seen = {}
++            def run_adapter(*args, **kwargs):
++                seen["resume"] = kwargs.get("resume")
++                return minimal_search
++            api = {"digest": digest}
++            with patch.object(fast, "timeout_review_packet", return_value=packet), \
++                 patch.object(fast, "feedback", side_effect=feedback), \
++                 patch.object(reward_preserving_adaptation, "run_adaptation", side_effect=run_adapter):
++                fast.apply_timeout_review(run, meta, request_path, response_path, api)
++                archive = run / meta["timeout_review_archived_search"]
++                self.assertEqual((archive / "search.json").read_bytes(), original_search)
++                self.assertFalse((run / "access_search").exists())
++                self.assertNotIn("timeout_resume_candidate", meta)
++                fast.finish_preserving(run, meta, api, plan)
++            self.assertIsNone(seen["resume"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/research/world_synthesis_prototype/test_timeout_strict_v2.py
+@@ -0,0 +1,101 @@
++"""Timeout continuation control flow; no models or expensive CPU searches."""
++from copy import deepcopy
++from contextlib import ExitStack
++import unittest
++from unittest.mock import Mock, patch
++
++from . import strict_validation_v2 as subject
++from .behavior_validation import identity
++from .kernel import digest
++from .timeout_review import reviewable
++
++
++class TimeoutStrictV2Tests(unittest.TestCase):
++    def test_archived_analysis_keeps_actual_time_exhaustion_eligible_only(self):
++        raw = dict(status='UNKNOWN', issues=[], unknown_reasons=['incomplete_physics_or_previous_analysis'],
++                   analysis_cpu_evidence=dict(status='UNKNOWN', reason='global_CPU_time_limit', issues=[]))
++        self.assertTrue(reviewable('final_physics', raw))
++        for reason in ('state_limit', 'graph_output_memory_limit', 'full_team_certificate_input_identity_mismatch',
++                       'full_team_policy_independent_replay_failed'):
++            mixed = deepcopy(raw)
++            mixed['unknown_reasons'].append(reason)
++            self.assertFalse(reviewable('final_physics', mixed), reason)
++        raw['analysis_cpu_evidence']['issues'] = [{'code': 'INVALID_ANALYSIS'}]
++        self.assertFalse(reviewable('final_physics', raw))
++
++    def test_subject_wrapper_recognizes_only_its_nested_behavior_timeout(self):
++        behavior = dict(status='UNKNOWN', issues=[], unknown_reasons=['behavior_CPU_time_limit'])
++        wrapped = dict(status='UNKNOWN', issues=[], unknown_reasons=behavior['unknown_reasons'],
++                       checks=[], stage_behavior=behavior)
++        self.assertTrue(reviewable('final_subject', wrapped))
++        wrapped['unknown_reasons'] = ['behavior_CPU_time_limit', 'unrelated_missing_evidence']
++        self.assertFalse(reviewable('final_subject', wrapped))
++
++    def setup_case(self, stack, numeric=False, reason='behavior_CPU_time_limit'):
++        world = {'horizon': 4, **({'terminal': 'True'} if numeric else {})}
++        proposal = {'decision_stages': [{'success_predicate': 'True'}]}
++        ensemble, requirements = [{}], {'stages': []}
++        raw = dict(status='UNKNOWN', issues=[], unknown_reasons=[reason],
++                   identity=identity(world, ensemble, requirements, 4))
++        raw['report_digest'] = digest(raw)
++        stack.enter_context(patch.object(subject, 'compile_extension', return_value=world))
++        stack.enter_context(patch.object(subject, 'expected_ensemble', return_value=ensemble))
++        stack.enter_context(patch('research.world_synthesis_prototype.behavior_validation.extension_contract', return_value=requirements))
++        evaluate = stack.enter_context(patch('research.world_synthesis_prototype.behavior_validation.validate_behavior', return_value=raw))
++        analyze = stack.enter_context(patch.object(subject.ma, 'analyze', return_value={
++            'status': 'UNKNOWN', 'reason': 'global_CPU_time_limit',
++            'witnesses_controller_only': [{'hidden': 'must not enter summary'}]}))
++        admission = stack.enter_context(patch.object(subject, 'admission', return_value={
++            'status': 'REPAIR_REQUIRED', 'issues': [{'code': 'LATER_PHYSICS_DEFECT'}]}))
++        return proposal, raw, evaluate, analyze, admission
++
++    def test_binary_behavior_approval_runs_physics_and_keeps_later_failure(self):
++        with ExitStack() as stack:
++            proposal, raw, evaluate, analyze, admission = self.setup_case(stack)
++            original = deepcopy(raw)
++            review = Mock(return_value={'gate': 'final_behavior', 'verdict': 'PASS', 'request_id': 'fixture'})
++            result = subject.validate_proposal({}, proposal, behavior_report=raw, timeout_review=review)
++            self.assertEqual(result['status'], 'REPAIR_REQUIRED')
++            self.assertEqual(result['issues'][0]['code'], 'LATER_PHYSICS_DEFECT')
++            self.assertEqual(result['behavior_report'], original)
++            self.assertEqual(raw, original)
++            self.assertEqual(result['analysis_cpu_evidence']['reason'], 'global_CPU_time_limit')
++            self.assertNotIn('witnesses_controller_only', result['analysis_cpu_evidence'])
++            evaluate.assert_not_called()
++            analyze.assert_called_once()
++            admission.assert_called_once()
++            review.assert_called_once()
++
++    def test_numeric_behavior_approval_is_only_structural_continuation(self):
++        with ExitStack() as stack:
++            proposal, raw, evaluate, analyze, admission = self.setup_case(stack, numeric=True)
++            result = subject.validate_proposal({}, proposal, behavior_report=raw,
++                timeout_review=lambda *args: {'gate': 'final_behavior', 'verdict': 'PASS'})
++            self.assertEqual(result['status'], 'STRUCTURE_PASS')
++            self.assertEqual(result['behavior_report']['status'], 'UNKNOWN')
++            self.assertEqual(result['workflow_behavior_review']['cpu_status'], 'UNKNOWN')
++            self.assertTrue(result['requires_numeric_chat_admission'])
++            self.assertFalse(result.get('full_generation_admission', False))
++            evaluate.assert_not_called()
++            admission.assert_not_called()
++
++    def test_non_timeout_unknown_never_calls_reviewer(self):
++        with ExitStack() as stack:
++            proposal, raw, evaluate, analyze, admission = self.setup_case(stack, reason='unsupported_semantics')
++            review = Mock(return_value={'gate': 'final_behavior', 'verdict': 'PASS'})
++            result = subject.validate_proposal({}, proposal, behavior_report=raw, timeout_review=review)
++            self.assertEqual(result['status'], 'UNKNOWN')
++            review.assert_not_called()
++            analyze.assert_not_called()
++
++    def test_without_approval_existing_gate_remains_blocking(self):
++        with ExitStack() as stack:
++            proposal, raw, evaluate, analyze, admission = self.setup_case(stack)
++            result = subject.validate_proposal({}, proposal, behavior_report=raw)
++            self.assertEqual(result['status'], 'UNKNOWN')
++            self.assertEqual(result['behavior_report'], raw)
++            analyze.assert_not_called()
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ b/research/world_synthesis_prototype/test_timeout_cli.py
+@@ -0,0 +1,229 @@
++"""CLI transition fixtures with real packets/receipts and mocked CPU work."""
++import importlib.util
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from .kernel import digest
++from .test_toolcall_communication import bit_world
++from .communication_contract import make_contract
++from .behavior_validation import identity
++
++ROOT = Path(__file__).resolve().parents[2]
++loader = importlib.util.spec_from_file_location('fast_timeout_cli_test', ROOT / 'data/skills/comm-env-fast/scripts/fast_generate.py')
++fast = importlib.util.module_from_spec(loader)
++loader.loader.exec_module(fast)
++
++
++class TimeoutCliTests(unittest.TestCase):
++    def provided_fixture(self, run, gate='base_subject'):
++        world = bit_world(horizon=4)
++        world['source_id'] = 'FIXTURE'
++        card = {'source_id': 'FIXTURE', 'title': 'Fixture', 'source_idea': 'Fixture'}
++        requirements = {'checks': [{'id': 'required_goal'}]}
++        meta = dict(run_id='fixture', repo=str(ROOT), source_id='FIXTURE', stage='base',
++            adaptation_mode=1, agents=3, configurations=8, accepted={}, history=[],
++            returns_used=0, returns_max_global=5, source_card_hash=digest(card),
++            subject_contract=requirements, subject_contract_hash=digest(requirements), subject_seconds=1,
++            provided_base_path='provided_base.json', provided_base_hash=digest(world),
++            last_check='provided_base_check.json', status='UNKNOWN')
++        subject = dict(status='UNKNOWN', issues=[], unknown_reasons=['subject_CPU_timeout:required_goal'],
++            checks=[dict(id='required_goal', error='behavior_CPU_time_limit')])
++        raw = dict(status='UNKNOWN', issues=[], unknown_reasons=subject['unknown_reasons'],
++            subject_report=subject, validation_sources=fast.validation_sources(meta))
++        if gate == 'base_cpu':
++            raw.update(issues=[dict(code='CPU_SEARCH_UNKNOWN', observed={'reason': 'admission_CPU_budget'})],
++                unknown_reasons=[], subject_report=dict(status='PASS_SCOPED', issues=[], unknown_reasons=[]))
++        for name, value in [('provided_base.json', world), ('source_card.json', card),
++                            ('subject_contract.json', requirements), ('provided_base_check.json', raw), ('run.json', meta)]:
++            fast.write(run / name, value)
++        return meta, world
++
++    def approve(self, run, meta, gate, api=None, candidate_id=None):
++        request_path = fast.prepare_timeout_review(run, meta, gate, 'Review this exact timeout.', candidate_id)
++        request = fast.read(request_path)
++        response_path = run / request['response_path']
++        fast.write(response_path, dict(request_id=request['request_id'], verdict='PASS',
++            rationale='The supplied rules plausibly meet the requirement.', blocking_findings=[],
++            requires_new_chain=False, advisories=[], unchecked_properties=['Exhaustive CPU proof']))
++        fast.apply_timeout_review(run, meta, request_path, response_path, api or {'digest': digest})
++        return request_path, response_path
++
++    def test_provided_subject_timeout_continues_base_check_without_overwriting_raw(self):
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, world = self.provided_fixture(run)
++            original = (run / 'provided_base_check.json').read_bytes()
++            self.approve(run, meta, 'base_subject')
++            with patch.object(fast, 'base_check', return_value=dict(status='BASE_CPU_PASS', issues=[], compiled_world=world)) as cpu:
++                checked = fast.check(run, meta, {'digest': digest})
++            cpu.assert_called_once()
++            self.assertEqual(checked['status'], 'BASE_CPU_PASS')
++            self.assertEqual(checked['subject_report']['status'], 'UNKNOWN')
++            self.assertEqual((run / 'provided_base_check.json').read_bytes(), original)
++            self.assertNotEqual(meta['last_check'], 'provided_base_check.json')
++            with patch.object(fast, 'make_request') as prepare_next:
++                fast.advance(run, meta, {'digest': digest})
++            prepare_next.assert_called_once()
++            self.assertEqual(meta['stage'], 'concept')
++            self.assertEqual(fast.read(run / 'frozen_base.json'), world)
++            self.assertEqual(meta['returns_used'], 0)
++
++    def test_provided_base_cpu_approval_does_not_repeat_timed_out_search(self):
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, world = self.provided_fixture(run, gate='base_cpu')
++            original = (run / 'provided_base_check.json').read_bytes()
++            self.approve(run, meta, 'base_cpu')
++            with patch.object(fast, 'base_check', side_effect=AssertionError('approved CPU search reran')):
++                fast.check(run, meta, {'digest': digest})
++            with patch.object(fast, 'make_request'):
++                fast.advance(run, meta, {'digest': digest})
++            self.assertEqual(meta['stage'], 'concept')
++            self.assertEqual((run / 'provided_base_check.json').read_bytes(), original)
++
++    def test_later_base_failure_blocks_after_subject_approval(self):
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, world = self.provided_fixture(run)
++            self.approve(run, meta, 'base_subject')
++            with patch.object(fast, 'base_check', return_value=dict(status='REPAIR_REQUIRED', issues=[{'code': 'KNOWN_BASE_DEFECT'}])):
++                checked = fast.check(run, meta, {'digest': digest})
++            self.assertEqual(checked['status'], 'REPAIR_REQUIRED')
++            with self.assertRaises(ValueError):
++                fast.advance(run, meta, {'digest': digest})
++            self.assertEqual(meta['stage'], 'base')
++            self.assertEqual(meta['returns_used'], 0)
++
++    def test_final_communication_receipt_uses_own_report_and_keeps_other_blockers(self):
++        for prior_status, workflow in [('UNKNOWN', None), ('UNKNOWN', 'BLOCKED_AT_LATER_CPU_GATE'),
++                                       ('REPAIR_REQUIRED', None), ('REPAIR_REQUIRED', 'BLOCKED_AT_LATER_CPU_GATE')]:
++            with self.subTest(prior_status=prior_status, workflow=workflow), tempfile.TemporaryDirectory() as directory:
++                run = Path(directory)
++                meta, world = self.provided_fixture(run)
++                meta.update(stage='executable', status='FINISHED')
++                checked = dict(status='STRUCTURE_PASS', issues=[], compiled_file='world.json',
++                    compiled_hash=digest(world), validation_sources=fast.validation_sources(meta))
++                fast.write(run / meta['last_check'], checked)
++                fast.write(run / 'world.json', world)
++                certificate = dict(status='UNKNOWN', reason='communication_CPU_time_limit')
++                fast.write(run / 'chat_certificate.json', certificate)
++                fast.write(run / 'result.json', dict(status=prior_status, subject_status='PASS_SCOPED',
++                    behavior_status='PASS_SCOPED', communication_status='UNKNOWN', full_generation_admission=False,
++                    **({'workflow_status': workflow} if workflow else {})))
++                original = (run / 'chat_certificate.json').read_bytes()
++                self.approve(run, meta, 'final_communication')
++                final = fast.read(run / 'result.json')
++                expected = 'LLM_PASS_SCOPED' if prior_status == 'UNKNOWN' else 'REPAIR_REQUIRED'
++                self.assertEqual(final['status'], expected)
++                self.assertEqual((run / 'chat_certificate.json').read_bytes(), original)
++                self.assertFalse(final['full_generation_admission'])
++
++    def test_behavior_timeout_in_check_resumes_before_generation_admission_exists(self):
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, world = self.provided_fixture(run)
++            answer = {'decision_stages': [{'success_predicate': 'True'}]}
++            request = {'messages': [{'role': 'system', 'content': 'Fixture'},
++                {'role': 'user', 'content': json.dumps({'base_world': {}})}]}
++            settings = {'contract': None}
++            meta.update(stage='executable', request='request_executable.json', answer='answer_executable.json',
++                request_hash=digest(request['messages']), communication_profile='tool_chat', chat_settings_hash=digest(settings))
++            raw_behavior = dict(status='UNKNOWN', issues=[], unknown_reasons=['behavior_CPU_time_limit'])
++            checked = dict(status='UNKNOWN', issues=[], behavior_report=raw_behavior, compiled_file='world.json',
++                compiled_hash=digest(world), validation_sources=fast.validation_sources(meta),
++                subject_report={'status': 'PASS_SCOPED'}, answer_hash=digest(answer))
++            for name, value in [(meta['answer'], answer), (meta['request'], request), ('world.json', world),
++                                (meta['last_check'], checked), ('chat_settings.json', settings)]:
++                fast.write(run / name, value)
++            original = (run / meta['last_check']).read_bytes()
++            self.assertIn('final_behavior', [row['gate'] for row in fast.timeout_review_gates(run, meta)])
++            self.approve(run, meta, 'final_behavior')
++            def validate(base, candidate, **kwargs):
++                self.assertEqual(kwargs['behavior_report'], raw_behavior)
++                self.assertEqual(kwargs['timeout_review']('final_behavior', raw_behavior, world, None)['verdict'], 'PASS')
++                return dict(status='STRUCTURE_PASS', issues=[], behavior_report=raw_behavior,
++                            compiled_world=world, requires_numeric_chat_admission=True, configurations=8)
++            api = dict(digest=digest, validate_stage_output=lambda *args, **kwargs: [],
++                       expected_ensemble=lambda *args: [{}], validate_proposal=validate)
++            def subject(result, *args, **kwargs):
++                result['subject_report'] = {'status': 'PASS_SCOPED'}
++                return result
++            with patch('research.world_synthesis_prototype.multibranch_extension.compile_extension', return_value=world), \
++                 patch.object(fast, 'apply_subject_gate', side_effect=subject):
++                result = fast.check(run, meta, api)
++            self.assertEqual(result['status'], 'STRUCTURE_PASS')
++            self.assertEqual(result['behavior_report']['status'], 'UNKNOWN')
++            self.assertEqual((run / 'provided_base_check.json').read_bytes(), original)
++            self.assertFalse((run / 'generation_admission.json').exists())
++
++    def test_post_admission_behavior_pass_runs_chat_and_keeps_raw_admission(self):
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, world = self.provided_fixture(run)
++            contract = make_contract(world)
++            ensemble, behavior_contract = [{'bit': 0}], {'stages': []}
++            behavior = dict(status='UNKNOWN', issues=[], unknown_reasons=['behavior_CPU_time_limit'],
++                identity=identity(world, ensemble, behavior_contract, contract['horizon']))
++            behavior['report_digest'] = digest(behavior)
++            settings = dict(contract=None, seconds=1, max_queries=1)
++            meta.update(stage='executable', answer='answer_executable.json', communication_profile='tool_chat',
++                        chat_settings_hash=digest(settings), status='FINISHED')
++            checked = dict(status='STRUCTURE_PASS', compiled_file='world.json', compiled_hash=digest(world),
++                           validation_sources=fast.validation_sources(meta))
++            original_admission = dict(status='UNKNOWN', behavior=behavior, communication_certificate=None,
++                                      communication_status='NOT_RUN', eligible_for_generation_admission=False)
++            for name, value in [(meta['answer'], {}), (meta['last_check'], checked), ('world.json', world),
++                ('frozen_base.json', world), ('chat_settings.json', settings), ('behavior_contract.json', behavior_contract),
++                ('generation_admission.json', original_admission), ('result.json', dict(status='UNKNOWN',
++                    subject_status='PASS_SCOPED', behavior_status='UNKNOWN', communication_status='NOT_RUN'))]:
++                fast.write(run / name, value)
++            original = (run / 'generation_admission.json').read_bytes()
++            certificate = dict(status='CERTIFIED_SCOPED', strategy={'bin': 2})
++            with patch('research.world_synthesis_prototype.generation_validation.validate', return_value=certificate) as chat, \
++                 patch('research.world_synthesis_prototype.generation_validation.validate_behavior', side_effect=AssertionError('behavior search reran')):
++                self.approve(run, meta, 'final_behavior', api={'digest': digest, 'expected_ensemble': lambda *args: ensemble})
++            chat.assert_called_once()
++            self.assertEqual((run / 'generation_admission.json').read_bytes(), original)
++            final = fast.read(run / 'result.json')
++            self.assertEqual(final['status'], 'LLM_PASS_SCOPED')
++            self.assertEqual(final['behavior_cpu_status'], 'UNKNOWN')
++            self.assertFalse(final['full_generation_admission'])
++
++    def test_mode2_cli_resumes_same_candidate_and_records_scoped_admission(self):
++        from .test_adaptation_modes import source_world, access_plan
++        from .test_mode2_timeout_review import subject_timeout
++        with tempfile.TemporaryDirectory() as directory:
++            run = Path(directory)
++            meta, _ = self.provided_fixture(run)
++            world = source_world()
++            plan = access_plan(world)
++            settings = dict(mode=2, ensemble=[{'bit': 0}], max_candidates=1, max_removals=0, target_bin=2, candidate_seconds=10)
++            chat_settings = dict(contract=None, seconds=20, max_queries=1)
++            meta.update(stage='allocation', adaptation_mode=2, answer='answer_allocation.json',
++                adaptation_settings_hash=digest(settings), chat_settings_hash=digest(chat_settings),
++                communication_profile='tool_chat', provided_base_hash=digest(world))
++            for name, value in [('provided_base.json', world), ('frozen_base.json', world),
++                (meta['answer'], plan), ('adaptation_settings.json', settings), ('chat_settings.json', chat_settings),
++                (meta['last_check'], dict(status='STRUCTURE_PASS', validation_sources=fast.validation_sources(meta)))]:
++                fast.write(run / name, value)
++            certificate = dict(status='CERTIFIED_SCOPED', strategy={'bin': 2}, protocol='tool_chat')
++            with patch('research.world_synthesis_prototype.subject_validation.validate_subject', return_value=subject_timeout()) as subject, \
++                 patch('research.world_synthesis_prototype.reward_preserving_adaptation.validate', return_value=certificate) as chat, \
++                 patch('research.world_synthesis_prototype.generation_quality.assess_chat', return_value={}):
++                fast.finish_preserving(run, meta, {'digest': digest}, plan)
++                self.assertEqual(meta['status'], 'TIMEOUT_REVIEW_REQUIRED')
++                self.approve(run, meta, 'candidate_subject', candidate_id='candidate_000')
++                fast.finish_preserving(run, meta, {'digest': digest}, plan)
++            subject.assert_called_once()
++            chat.assert_called_once()
++            final = fast.read(run / 'result.json')
++            self.assertEqual(final['status'], 'LLM_PASS_SCOPED')
++            self.assertEqual(final['cpu_status'], 'UNKNOWN')
++            self.assertFalse(final['full_generation_admission'])
++
++
++if __name__ == '__main__':
++    unittest.main()
+--- /dev/null
++++ b/research/world_synthesis_prototype/test_generation_timeout_review.py
+@@ -0,0 +1,95 @@
++import unittest
++from unittest.mock import Mock, patch
++
++from .behavior_validation import extension_contract
++from .communication_contract import make_contract
++from .generation_validation import validate_generation
++from .test_behavior_validation import numeric_fixture
++
++
++class GenerationTimeoutReviewTests(unittest.TestCase):
++    def setUp(self):
++        _, proposal, self.world, self.ensemble = numeric_fixture()
++        self.communication = make_contract(self.world, payloads=["0", "1"])
++        self.behavior_contract = extension_contract(proposal)
++
++    def test_behavior_timeout_pass_still_blocks_on_later_communication_failure(self):
++        behavior = {"status": "UNKNOWN", "issues": [],
++                    "unknown_reasons": ["behavior_CPU_time_limit"]}
++        communication = {"status": "REPAIR_REQUIRED", "issues": ["counterexample"],
++                         "unknown_reasons": []}
++        receipt = {"gate": "final_behavior", "verdict": "PASS"}
++        review = Mock(return_value=receipt)
++        with patch("research.world_synthesis_prototype.generation_validation.report_current", return_value=True), \
++             patch("research.world_synthesis_prototype.generation_validation.validate") as chat, \
++             patch("research.world_synthesis_prototype.generation_validation.validate_behavior") as behavior_check:
++            chat.return_value = communication
++            result = validate_generation(self.world, self.communication, self.ensemble, self.behavior_contract,
++                behavior_report=behavior, behavior_seconds=0, timeout_review=review, max_seconds=1)
++
++        self.assertEqual(review.call_args.args[0], "final_behavior")
++        self.assertEqual(review.call_args.args[1], behavior)
++        behavior_check.assert_not_called()
++        self.assertEqual(result["behavior"], behavior)
++        self.assertEqual(result["communication_certificate"], communication)
++        self.assertEqual(result["status"], "REPAIR_REQUIRED")
++        self.assertEqual(result["workflow_status"], "REPAIR_REQUIRED")
++        self.assertFalse(result["eligible_for_generation_admission"])
++
++    def test_final_communication_resume_reuses_raw_unknown_report_and_keeps_raw_status(self):
++        behavior = {"status": "PASS_SCOPED", "issues": [], "unknown_reasons": []}
++        communication = {"status": "UNKNOWN", "issues": [],
++                         "unknown_reasons": ["time_budget_exhausted"]}
++        receipt = {"gate": "final_communication", "verdict": "PASS"}
++        review = Mock(return_value=receipt)
++        with patch("research.world_synthesis_prototype.generation_validation.report_current", return_value=True), \
++             patch("research.world_synthesis_prototype.generation_validation.certificate_current", return_value=True), \
++             patch("research.world_synthesis_prototype.generation_validation.validate") as chat, \
++             patch("research.world_synthesis_prototype.generation_validation.validate_behavior") as behavior_check:
++            result = validate_generation(self.world, self.communication, self.ensemble, self.behavior_contract,
++                behavior_report=behavior, communication_report=communication,
++                timeout_review=review, max_seconds=1)
++
++        chat.assert_not_called()
++        behavior_check.assert_not_called()
++        self.assertEqual(review.call_args.args[0], "final_communication")
++        self.assertEqual(review.call_args.args[1], communication)
++        self.assertEqual(result["communication_certificate"], communication)
++        self.assertEqual(result["communication_status"], "UNKNOWN")
++        self.assertEqual(result["status"], "UNKNOWN")
++        self.assertEqual(result["workflow_status"], "PASS")
++        self.assertFalse(result["eligible_for_generation_admission"])
++
++    def test_behavior_timeout_review_does_not_relabel_raw_behavior_as_certified(self):
++        behavior = {"status": "UNKNOWN", "issues": [],
++                    "unknown_reasons": ["behavior_CPU_time_limit"]}
++        communication = {"status": "CERTIFIED_SCOPED", "strategy": {"bin": 2}}
++        review = Mock(return_value={"gate": "final_behavior", "verdict": "PASS"})
++        with patch("research.world_synthesis_prototype.generation_validation.report_current", return_value=True), \
++             patch("research.world_synthesis_prototype.generation_validation.validate", return_value=communication):
++            result = validate_generation(self.world, self.communication, self.ensemble, self.behavior_contract,
++                behavior_report=behavior, timeout_review=review, max_seconds=1)
++
++        self.assertEqual(result["behavior"], behavior)
++        self.assertEqual(result["status"], "UNKNOWN")
++        self.assertEqual(result["communication_status"], "CERTIFIED_SCOPED")
++        self.assertEqual(result["workflow_status"], "PASS")
++        self.assertFalse(result["eligible_for_generation_admission"])
++
++    def test_normal_certified_flow_does_not_use_timeout_review(self):
++        behavior = {"status": "PASS_SCOPED", "issues": [], "unknown_reasons": []}
++        communication = {"status": "CERTIFIED_SCOPED", "strategy": {"bin": 2}}
++        review = Mock(side_effect=AssertionError("normal flow must not call timeout review"))
++        with patch("research.world_synthesis_prototype.generation_validation.validate_behavior", return_value=behavior), \
++             patch("research.world_synthesis_prototype.generation_validation.validate", return_value=communication):
++            result = validate_generation(self.world, self.communication, self.ensemble, self.behavior_contract,
++                timeout_review=review, max_seconds=1)
++
++        review.assert_not_called()
++        self.assertEqual(result["status"], "CERTIFIED_SCOPED")
++        self.assertEqual(result["workflow_status"], "NOT_REQUIRED")
++        self.assertTrue(result["eligible_for_generation_admission"])
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/research/world_synthesis_prototype/test_mode2_timeout_review.py
+@@ -0,0 +1,208 @@
++"""Mode-2 CPU timeout reviews resume only the same frozen candidate and gate."""
++from copy import deepcopy
++import json
++from pathlib import Path
++import tempfile
++import unittest
++from unittest.mock import patch
++
++from .reward_preserving_adaptation import run_adaptation
++from .test_adaptation_modes import access_plan, source_world
++
++
++def subject_timeout():
++    return {"status": "UNKNOWN", "unknown_reasons": ["subject_CPU_timeout:readout"],
++            "checks": [{"id": "readout", "coverage": [{"outcome": "unknown", "solver_reason": "timeout"}]}]}
++
++
++def behavior_timeout():
++    return {"status": "UNKNOWN", "unknown_reasons": ["behavior_CPU_time_limit"],
++            "checks": [{"stage_id": "readout", "status": "UNKNOWN"}]}
++
++
++def communication_timeout():
++    return {"status": "UNKNOWN", "unknown_reasons": ["communication_CPU_time_limit"], "issues": [],
++            "strategy": {"bin": None}}
++
++
++def subject_contract():
++    return {"version": "test-subject", "checks": [{"id": "readout"}]}
++
++
++def behavior_contract():
++    return {"version": "test-behavior", "stages": [{"id": "readout"}]}
++
++
++class Mode2TimeoutReviewTests(unittest.TestCase):
++    def test_approved_subject_timeout_keeps_overall_llm_status_after_cpu_chat_pass(self):
++        world = source_world(); plan = access_plan(world); report = subject_timeout()
++        certificate = {"status": "CERTIFIED_SCOPED", "strategy": {"bin": 2}, "protocol": "tool_chat"}
++        receipts = {}
++
++        def review(gate, candidate_id, cpu_report, candidate, candidate_communication):
++            return receipts.get(gate)
++
++        admission = {"status": "CERTIFIED_SCOPED", "behavior": {"status": "PASS_SCOPED"},
++            "communication_status": "CERTIFIED_SCOPED", "communication_certificate": certificate,
++            "eligible_for_generation_admission": True, "issues": [], "unknown_reasons": []}
++        with tempfile.TemporaryDirectory() as directory, \
++             patch("research.world_synthesis_prototype.subject_validation.validate_subject", return_value=report), \
++             patch("research.world_synthesis_prototype.generation_validation.validate_generation",
++                   return_value=admission):
++            output = Path(directory) / "search"
++            common = dict(ensemble=[{"bit": 0}], max_candidates=1, max_removals=0,
++                max_seconds=20, per_candidate_seconds=10, subject_contract=subject_contract(),
++                behavior_contract=behavior_contract(), timeout_review=review, target_bin=2)
++            first = run_adaptation(world, plan, output, **common)
++            receipts["candidate_subject"] = {"gate": "candidate_subject", "verdict": "PASS", "request_id": "atr_subject"}
++            final = run_adaptation(world, plan, output,
++                resume={"candidate_id": "candidate_000", "gate": "candidate_subject", "cpu_report": report},
++                **common)
++            raw_certificate = json.loads((output / "candidate_000/certificate.json").read_text())
++
++        self.assertEqual(first["timeout_review"]["gate"], "candidate_subject")
++        self.assertEqual(final["status"], "LLM_PASS_SCOPED")
++        self.assertEqual(final["selected"], "candidate_000")
++        self.assertEqual(final["cpu_status"], "UNKNOWN")
++        self.assertEqual(final["communication_cpu_status"], "CERTIFIED_SCOPED")
++        self.assertEqual(final["acceptance_basis"], "astra_timeout_review")
++        self.assertFalse(final["eligible_for_model_eval"])
++        self.assertFalse(final["full_generation_admission"])
++        self.assertEqual(final["candidates"][0]["status"], "LLM_PASS_SCOPED")
++        self.assertEqual(final["candidates"][0]["communication_cpu_status"], "CERTIFIED_SCOPED")
++        self.assertEqual(raw_certificate["status"], "CERTIFIED_SCOPED")
++
++    def test_sequential_timeouts_reuse_original_reports_and_same_candidate(self):
++        world = source_world(); plan = access_plan(world)
++        communication = None
++        subject_report = subject_timeout(); behavior_report = behavior_timeout(); chat_report = communication_timeout()
++        receipts = {}
++        callback_calls = []
++
++        def review(gate, candidate_id, cpu_report, candidate, candidate_communication):
++            callback_calls.append((gate, candidate_id, deepcopy(cpu_report)))
++            self.assertEqual(candidate_id, "candidate_000")
++            return receipts.get(gate)
++
++        with tempfile.TemporaryDirectory() as directory, \
++             patch("research.world_synthesis_prototype.subject_validation.validate_subject",
++                   return_value=subject_report) as subject, \
++             patch("research.world_synthesis_prototype.generation_validation.validate_generation",
++                   return_value={"status": "UNKNOWN", "behavior": behavior_report,
++                       "communication_certificate": None, "communication_status": "NOT_RUN",
++                       "issues": [], "unknown_reasons": behavior_report["unknown_reasons"]}) as generation, \
++             patch("research.world_synthesis_prototype.reward_preserving_adaptation.validate",
++                   return_value=chat_report) as chat:
++            output = Path(directory) / "search"
++            common = dict(ensemble=[{"bit": 0}], contract=communication, max_candidates=1,
++                max_removals=0, max_seconds=20, per_candidate_seconds=10,
++                subject_contract=subject_contract(), behavior_contract=behavior_contract(),
++                timeout_review=review, target_bin=2)
++            first = run_adaptation(world, plan, output, **common)
++            self.assertEqual(first["status"], "UNKNOWN")
++            self.assertEqual(first["timeout_review"]["candidate_id"], "candidate_000")
++            self.assertEqual(first["timeout_review"]["gate"], "candidate_subject")
++
++            receipts["candidate_subject"] = {"gate": "candidate_subject", "verdict": "PASS"}
++            resume = {"candidate_id": "candidate_000", "gate": "candidate_subject", "cpu_report": subject_report}
++            second = run_adaptation(world, plan, output, resume=resume, **common)
++            self.assertEqual(second["timeout_review"]["gate"], "candidate_behavior")
++
++            receipts["candidate_behavior"] = {"gate": "candidate_behavior", "verdict": "PASS"}
++            resume = {"candidate_id": "candidate_000", "gate": "candidate_behavior", "cpu_report": behavior_report}
++            third = run_adaptation(world, plan, output, resume=resume, **common)
++            self.assertEqual(third["timeout_review"]["gate"], "candidate_communication")
++
++            receipts["candidate_communication"] = {"gate": "candidate_communication", "verdict": "PASS"}
++            resume = {"candidate_id": "candidate_000", "gate": "candidate_communication", "cpu_report": chat_report}
++            final = run_adaptation(world, plan, output, resume=resume, **common)
++            search = json.loads((output / "search.json").read_text())
++            saved_reports = {name: json.loads((output / "candidate_000" / name).read_text())
++                for name in ("subject_report.json", "behavior_report.json", "certificate.json")}
++            saved_admission = json.loads((output / "candidate_000/admission.json").read_text())
++            continuation_admission = json.loads((output / "candidate_000/continuation_admission.json").read_text())
++
++        self.assertEqual(final["selected"], "candidate_000")
++        self.assertEqual(final["status"], "LLM_PASS_SCOPED")
++        self.assertEqual(final["cpu_status"], "UNKNOWN")
++        self.assertEqual(final["acceptance_basis"], "astra_timeout_review")
++        self.assertFalse(final["eligible_for_model_eval"])
++        self.assertFalse(final["full_generation_admission"])
++        self.assertEqual(final["candidates"][0]["cpu_status"], "UNKNOWN")
++        self.assertIsNone(final["candidates"][0]["strategy_bin"])
++        self.assertEqual(final["candidates"][0]["required_target_bin"], 2)
++        self.assertEqual(subject.call_count, 1)
++        self.assertEqual(generation.call_count, 1)
++        self.assertEqual(chat.call_count, 1)
++        for gate, expected in (("candidate_subject", subject_report),
++                               ("candidate_behavior", behavior_report),
++                               ("candidate_communication", chat_report)):
++            seen = [report for name, _, report in callback_calls if name == gate]
++            self.assertTrue(seen)
++            self.assertTrue(all(report == expected for report in seen))
++        self.assertEqual(search["candidates"][0]["timeout_review_acceptances"],
++                         ["candidate_subject", "candidate_behavior", "candidate_communication"])
++        communication_acceptance = next(row for row in final["timeout_review_acceptances"]
++            if row["gate"] == "candidate_communication")
++        self.assertEqual(communication_acceptance["required_target_bin"], 2)
++        self.assertIsNone(search["timeout_review"])
++        self.assertEqual(saved_reports["subject_report.json"], subject_report)
++        self.assertEqual(saved_reports["behavior_report.json"], behavior_report)
++        self.assertEqual(saved_reports["certificate.json"], chat_report)
++        self.assertIsNone(saved_admission["communication_certificate"])
++        self.assertEqual(continuation_admission["communication_certificate"], chat_report)
++        self.assertFalse(continuation_admission["eligible_for_generation_admission"])
++        self.assertEqual(search["limits"]["target_bin"], 2)
++
++    def test_non_timeout_unknown_after_approved_timeout_is_not_reviewed_or_selected(self):
++        world = source_world(); plan = access_plan(world)
++        communication = None
++        timed_out = subject_timeout()
++        non_timeout_unknown = {"status": "UNKNOWN", "unknown_reasons": ["dependency_missing"],
++            "behavior": {"status": "UNKNOWN", "unknown_reasons": ["dependency_missing"]},
++            "communication_certificate": None, "communication_status": "NOT_RUN"}
++        receipts = {}
++        calls = []
++
++        def review(gate, candidate_id, cpu_report, candidate, candidate_communication):
++            calls.append(gate)
++            return receipts.get(gate)
++
++        with tempfile.TemporaryDirectory() as directory, \
++             patch("research.world_synthesis_prototype.subject_validation.validate_subject", return_value=timed_out), \
++             patch("research.world_synthesis_prototype.generation_validation.validate_generation", return_value=non_timeout_unknown):
++            output = Path(directory) / "search"
++            common = dict(ensemble=[{"bit": 0}], contract=communication, max_candidates=1,
++                max_removals=0, max_seconds=20, per_candidate_seconds=10,
++                subject_contract=subject_contract(), behavior_contract=behavior_contract(), timeout_review=review)
++            first = run_adaptation(world, plan, output, **common)
++            receipts["candidate_subject"] = {"gate": "candidate_subject", "verdict": "PASS"}
++            final = run_adaptation(world, plan, output,
++                resume={"candidate_id": "candidate_000", "gate": "candidate_subject", "cpu_report": timed_out},
++                **common)
++
++        self.assertIsNone(final["selected"])
++        self.assertFalse(final["full_generation_admission"])
++        self.assertEqual(final["status"], "UNKNOWN")
++        self.assertEqual(calls, ["candidate_subject", "candidate_subject"])
++        self.assertIsNone(final.get("timeout_review"))
++        self.assertEqual(final["candidates"][0]["behavior_status"], "UNKNOWN")
++
++    def test_resume_rejects_changed_raw_timeout_report(self):
++        world = source_world(); plan = access_plan(world); report = subject_timeout()
++        with tempfile.TemporaryDirectory() as directory, \
++             patch("research.world_synthesis_prototype.subject_validation.validate_subject", return_value=report):
++            output = Path(directory) / "search"
++            common = dict(ensemble=[{"bit": 0}], max_candidates=1, max_removals=0,
++                max_seconds=20, per_candidate_seconds=10, subject_contract=subject_contract(),
++                timeout_review=lambda *args: None)
++            run_adaptation(world, plan, output, **common)
++            altered = deepcopy(report); altered["unknown_reasons"].append("edited")
++            with self.assertRaisesRegex(ValueError, "report|resume|timeout"):
++                run_adaptation(world, plan, output,
++                    resume={"candidate_id": "candidate_000", "gate": "candidate_subject", "cpu_report": altered},
++                    **common)
++
++
++if __name__ == "__main__":
++    unittest.main()
