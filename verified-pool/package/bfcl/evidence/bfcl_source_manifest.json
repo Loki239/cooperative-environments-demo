@@ -1,0 +1,329 @@
+{
+  "schema": "curated-seven-bfcl-provenance/v1",
+  "source_selection": {
+    "original_full_checks_path": "output/mikhail_comm_audit_20261208/bfcl/full-checks.json",
+    "original_full_checks_sha256": "12d79c2dda5b000103395c97045b5a3fa718dfd9cf32ef28e532234b82f7c03e",
+    "original_full_checks_task_ids": [
+      "BTS001",
+      "BTS003",
+      "LBG003",
+      "LBG104",
+      "LBG106",
+      "LBG107"
+    ],
+    "selected_task_ids": [
+      "BTS001",
+      "BTS003",
+      "LBG003",
+      "LBG104",
+      "LBG107"
+    ],
+    "excluded_task_ids": [
+      "LBG106"
+    ],
+    "selection_note": "This package contains only the five selected task rows; the original six-task artifact is referenced by its source SHA256, not copied wholesale."
+  },
+  "tasks": {
+    "BTS001": {
+      "selected_task_source_path": "output/backend_task_synthesis_20261122/tasks/BTS001.json",
+      "selected_task_sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5",
+      "saved_full_policy_source_path": "output/backend_task_synthesis_20261122/results/BTS001.json",
+      "saved_full_policy_sha256": "7b3a9355ed542ba7d9e3d06878f71a35e4112aa3141b3b857d905cb2b8d9111a",
+      "original_full_checks_row_policy": {
+        "status": "FRESH_REPLAY",
+        "wins": 8,
+        "world_count": 8
+      },
+      "saved_control_source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS001-checks.json"
+    },
+    "BTS003": {
+      "selected_task_source_path": "output/backend_task_synthesis_20261122/tasks/BTS003.json",
+      "selected_task_sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7",
+      "saved_full_policy_source_path": "output/backend_task_synthesis_20261122/results/BTS003.json",
+      "saved_full_policy_sha256": "c96451036a6b78b27eab838e9b91b8d0ea65c7d39609d0e10f8a0596e63ae8d2",
+      "original_full_checks_row_policy": {
+        "status": "FRESH_REPLAY",
+        "wins": 8,
+        "world_count": 8
+      },
+      "saved_control_source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS003-checks.json"
+    },
+    "LBG003": {
+      "selected_task_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/submitted_task.json",
+      "selected_task_sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9",
+      "saved_full_policy_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/cpu_report.json",
+      "saved_full_policy_sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2",
+      "original_full_checks_row_policy": {
+        "status": "FRESH_REPLAY",
+        "wins": 4,
+        "world_count": 4
+      },
+      "saved_control_source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG003-checks.json"
+    },
+    "LBG104": {
+      "selected_task_source_path": "data/toolcall_minimal_v2_20261208/bfcl/tasks/LBG104.minimal_v2.json",
+      "selected_task_sha256": "351374373e7966985181701646644cba0f7f776c3dbac6d4c27a458d6602435c",
+      "saved_full_policy_source_path": "data/toolcall_minimal_v2_20261208/bfcl/results/LBG104.minimal_v2.cpu_report.json",
+      "saved_full_policy_sha256": "834df43475da609416c843f35bb440cd29d87b2e12c3871331a8e20d48448cc0",
+      "original_full_checks_row_policy": {
+        "status": "FRESH_REPLAY",
+        "wins": 8,
+        "world_count": 8
+      },
+      "saved_control_source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG104-retry300k-checks.json"
+    },
+    "LBG107": {
+      "selected_task_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/submitted_task.json",
+      "selected_task_sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433",
+      "saved_full_policy_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/cpu_report.json",
+      "saved_full_policy_sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984",
+      "original_full_checks_row_policy": {
+        "status": "FRESH_REPLAY",
+        "wins": 4,
+        "world_count": 4
+      },
+      "saved_control_source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG107-checks.json"
+    }
+  },
+  "runtime": {
+    "upstream_source_manifest_path": "data/toolcall_minimal_v2_20261208/runtime/source-manifest.json",
+    "upstream_source_manifest_sha256": "00a0525e59af90f3de4c0582a392058b01c4ccbfdb778a23d901b4eb99469f21",
+    "profile_manifest_path": "data/toolcall_minimal_v2_20261208/bfcl/profiles/profile_manifest.json",
+    "profile_manifest_sha256": "006216ff75705f47a75f392f2f4cbb4b1a2fb3a270fbd4accdb8799f5b9820b5",
+    "profile8_expected_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+    "note": "The complete 382-file upstream manifest is not bundled as if all referenced files were copied; files below define the actual portable closure.",
+    "profile_manifest_package_path": "bfcl/profiles/profile_manifest.json"
+  },
+  "files": {
+    "tasks/BTS001.json": {
+      "source_path": "output/backend_task_synthesis_20261122/tasks/BTS001.json",
+      "source_sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5",
+      "sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5"
+    },
+    "tasks/BTS003.json": {
+      "source_path": "output/backend_task_synthesis_20261122/tasks/BTS003.json",
+      "source_sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7",
+      "sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7"
+    },
+    "tasks/LBG003.json": {
+      "source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/submitted_task.json",
+      "source_sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9",
+      "sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9"
+    },
+    "tasks/LBG104.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/bfcl/tasks/LBG104.minimal_v2.json",
+      "source_sha256": "351374373e7966985181701646644cba0f7f776c3dbac6d4c27a458d6602435c",
+      "sha256": "351374373e7966985181701646644cba0f7f776c3dbac6d4c27a458d6602435c"
+    },
+    "tasks/LBG107.json": {
+      "source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/submitted_task.json",
+      "source_sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433",
+      "sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433"
+    },
+    "bfcl/evidence/saved_full/BTS001.json": {
+      "source_path": "output/backend_task_synthesis_20261122/results/BTS001.json",
+      "source_sha256": "7b3a9355ed542ba7d9e3d06878f71a35e4112aa3141b3b857d905cb2b8d9111a",
+      "sha256": "7b3a9355ed542ba7d9e3d06878f71a35e4112aa3141b3b857d905cb2b8d9111a"
+    },
+    "bfcl/evidence/saved_full/BTS003.json": {
+      "source_path": "output/backend_task_synthesis_20261122/results/BTS003.json",
+      "source_sha256": "c96451036a6b78b27eab838e9b91b8d0ea65c7d39609d0e10f8a0596e63ae8d2",
+      "sha256": "c96451036a6b78b27eab838e9b91b8d0ea65c7d39609d0e10f8a0596e63ae8d2"
+    },
+    "bfcl/evidence/saved_full/LBG003.json": {
+      "source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/cpu_report.json",
+      "source_sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2",
+      "sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2"
+    },
+    "bfcl/evidence/saved_full/LBG104.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/bfcl/results/LBG104.minimal_v2.cpu_report.json",
+      "source_sha256": "834df43475da609416c843f35bb440cd29d87b2e12c3871331a8e20d48448cc0",
+      "sha256": "834df43475da609416c843f35bb440cd29d87b2e12c3871331a8e20d48448cc0"
+    },
+    "bfcl/evidence/saved_full/LBG107.json": {
+      "source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/cpu_report.json",
+      "source_sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984",
+      "sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984"
+    },
+    "bfcl/evidence/saved_controls/BTS001.json": {
+      "source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS001-checks.json",
+      "source_sha256": "768ee4233970efe8b8c92b5a7c614f11af5e53e4e546554a5fa1088237601956",
+      "sha256": "768ee4233970efe8b8c92b5a7c614f11af5e53e4e546554a5fa1088237601956"
+    },
+    "bfcl/evidence/saved_controls/BTS003.json": {
+      "source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS003-checks.json",
+      "source_sha256": "f34e8265fb87c6280d9a6ca53c098ccd39269bd4b327a6ba0e68a69367f49d87",
+      "sha256": "f34e8265fb87c6280d9a6ca53c098ccd39269bd4b327a6ba0e68a69367f49d87"
+    },
+    "bfcl/evidence/saved_controls/LBG003.json": {
+      "source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG003-checks.json",
+      "source_sha256": "a81ce1b6260bcc0655375359a4699ff893bfe0d60bc936d5e2fab3c26c7a2980",
+      "sha256": "a81ce1b6260bcc0655375359a4699ff893bfe0d60bc936d5e2fab3c26c7a2980"
+    },
+    "bfcl/evidence/saved_controls/LBG104.json": {
+      "source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG104-retry300k-checks.json",
+      "source_sha256": "4bd6478d33089d5c1f11bd5279f2562240a98ec1a92ac2d3a5111c012252d4dc",
+      "sha256": "4bd6478d33089d5c1f11bd5279f2562240a98ec1a92ac2d3a5111c012252d4dc"
+    },
+    "bfcl/evidence/saved_controls/LBG107.json": {
+      "source_path": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG107-checks.json",
+      "source_sha256": "33c2b9d01dfab1eb2cce83d43a4fa633ec6ca4430897310d7cc2d19cd685cde3",
+      "sha256": "33c2b9d01dfab1eb2cce83d43a4fa633ec6ca4430897310d7cc2d19cd685cde3"
+    },
+    "bfcl/evidence/final_controls/LBG003.json": {
+      "source_path": "output/backend_task_synthesis_llm_20261122/extended_cpu/LBG003/report.json",
+      "source_sha256": "74133794d85b01cee59bd044ce2d42c76eb771823aec5de294f2ba2ea7f05a32",
+      "sha256": "74133794d85b01cee59bd044ce2d42c76eb771823aec5de294f2ba2ea7f05a32"
+    },
+    "bfcl/evidence/final_controls/LBG107.json": {
+      "source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/verification_01/report.json",
+      "source_sha256": "286b233e1df76fb8fa1c17185c5df9531a72192e237f3a116fa5ea6929633c18",
+      "sha256": "286b233e1df76fb8fa1c17185c5df9531a72192e237f3a116fa5ea6929633c18"
+    },
+    "bfcl/runtime/research/backend_task_synthesis/__init__.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/__init__.py",
+      "source_sha256": "d1b2393021d389dfaa9bef6f9959722c9e4dea1b73e52e9455feec1028cac40f",
+      "sha256": "d1b2393021d389dfaa9bef6f9959722c9e4dea1b73e52e9455feec1028cac40f"
+    },
+    "bfcl/runtime/research/backend_task_synthesis/generate.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/generate.py",
+      "source_sha256": "125d067e5397aee9882d84539adc1c9f7e52b15f7c165437d2f71cf82d0314cf",
+      "sha256": "125d067e5397aee9882d84539adc1c9f7e52b15f7c165437d2f71cf82d0314cf"
+    },
+    "bfcl/runtime/research/backend_task_synthesis/runtime.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/runtime.py",
+      "source_sha256": "16413a2047cfa8d09b2b62fd6ba1a79a1045ecd390cff24f8d68f8ed56ec67ef",
+      "sha256": "16413a2047cfa8d09b2b62fd6ba1a79a1045ecd390cff24f8d68f8ed56ec67ef"
+    },
+    "bfcl/runtime/research/backend_task_synthesis/validate.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/validate.py",
+      "source_sha256": "1fcb8447e0bec67e198992bad518598f011cff1a9a573e864d90f0de3dc02fe4",
+      "sha256": "1fcb8447e0bec67e198992bad518598f011cff1a9a573e864d90f0de3dc02fe4"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/__init__.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/__init__.py",
+      "source_sha256": "b449437d6ad5bf62c38970b76cbfb1e3e1ce3f0519ee53f1dd93413ffd24829e",
+      "sha256": "b449437d6ad5bf62c38970b76cbfb1e3e1ce3f0519ee53f1dd93413ffd24829e"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/catalogue.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/catalogue.py",
+      "source_sha256": "bc4128aaae731c39aa7e78dd8ef4b918c93a63eb29384d1a483ee14ab30238d7",
+      "sha256": "bc4128aaae731c39aa7e78dd8ef4b918c93a63eb29384d1a483ee14ab30238d7"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/expressions.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/expressions.py",
+      "source_sha256": "9c54d14cbcd4c85126fb0e6e80afc5bf6aac4e86955c8f513b89e2b00f7910f7",
+      "sha256": "9c54d14cbcd4c85126fb0e6e80afc5bf6aac4e86955c8f513b89e2b00f7910f7"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/runtime.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/runtime.py",
+      "source_sha256": "243ef7d79ee9274b9a5872b9bd06fa97cf41f30c8c52773e11ae2e80ebe07031",
+      "sha256": "243ef7d79ee9274b9a5872b9bd06fa97cf41f30c8c52773e11ae2e80ebe07031"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/schema.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/schema.py",
+      "source_sha256": "ab7924580c4906e8c01b50de70faed2c5ff6e645c47383950bf6ff0d48166cd2",
+      "sha256": "ab7924580c4906e8c01b50de70faed2c5ff6e645c47383950bf6ff0d48166cd2"
+    },
+    "bfcl/runtime/research/backend_task_synthesis_llm/validate.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/validate.py",
+      "source_sha256": "3460efa0d1b2b2bf1b43657d35e1bab5c68e6419dbe914cf946f245ff568aa35",
+      "sha256": "3460efa0d1b2b2bf1b43657d35e1bab5c68e6419dbe914cf946f245ff568aa35"
+    },
+    "bfcl/runtime/research/scripts/audit_bfcl.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/scripts/audit_bfcl.py",
+      "source_sha256": "7aa4bd0d74102188e546559817904a493d5d44dfa8803325aa5f55ef736a5f45",
+      "sha256": "7aa4bd0d74102188e546559817904a493d5d44dfa8803325aa5f55ef736a5f45"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/__init__.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/constants/executable_backend_config.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/constants/executable_backend_config.py",
+      "source_sha256": "1214b960de5d86840e379007c70bc9570203e0b5a926ea740ff00c605a531e57",
+      "sha256": "1214b960de5d86840e379007c70bc9570203e0b5a926ea740ff00c605a531e57"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/__init__.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/__init__.py",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/gorilla_file_system.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/gorilla_file_system.py",
+      "source_sha256": "84173750930b09aaa31b90547c9bd79ce75714682608b35e78a9c1ea259faf2b",
+      "sha256": "84173750930b09aaa31b90547c9bd79ce75714682608b35e78a9c1ea259faf2b"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/ticket_api.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/ticket_api.py",
+      "source_sha256": "6a9375aa6425410c07a151aef27f3e44e9ed1023bb5cc5c25f14f4a9b3c99116",
+      "sha256": "6a9375aa6425410c07a151aef27f3e44e9ed1023bb5cc5c25f14f4a9b3c99116"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/posting_api.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/posting_api.py",
+      "source_sha256": "32b887aaa37c7167ad9c84ddfa7bbb855c75d3c1edab19ba868aba29acc4cfa1",
+      "sha256": "32b887aaa37c7167ad9c84ddfa7bbb855c75d3c1edab19ba868aba29acc4cfa1"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/vehicle_control.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/vehicle_control.py",
+      "source_sha256": "f5f7a2f28968728927a98ae12ec68a32d70781cfb74c2d7b14801772362b12d1",
+      "sha256": "f5f7a2f28968728927a98ae12ec68a32d70781cfb74c2d7b14801772362b12d1"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/trading_bot.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/trading_bot.py",
+      "source_sha256": "cc2e3949035b561e9d07418b081561aa07b211672200e2e511aec074bf79fcb2",
+      "sha256": "cc2e3949035b561e9d07418b081561aa07b211672200e2e511aec074bf79fcb2"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/message_api.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/message_api.py",
+      "source_sha256": "cf72af1635654147af17df1891a7fb354549e78a61930139f741a31f4be21121",
+      "sha256": "cf72af1635654147af17df1891a7fb354549e78a61930139f741a31f4be21121"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/long_context.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/eval_checker/multi_turn_eval/func_source_code/long_context.py",
+      "source_sha256": "5c9a5710115609c779e5b2ccb43f6ad58271ed96f2ea7a797edb0d65c385aa38",
+      "sha256": "5c9a5710115609c779e5b2ccb43f6ad58271ed96f2ea7a797edb0d65c385aa38"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/gorilla_file_system.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/gorilla_file_system.json",
+      "source_sha256": "c4c1b741c71e2a17c97a5dc9c4a91d89978c4eaece56494d14272d5df6c650e9",
+      "sha256": "c4c1b741c71e2a17c97a5dc9c4a91d89978c4eaece56494d14272d5df6c650e9"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/ticket_api.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/ticket_api.json",
+      "source_sha256": "31324e0380782664fe82ba05bd23517808ad55692b45a5fe7c3d4d395fe4f0f8",
+      "sha256": "31324e0380782664fe82ba05bd23517808ad55692b45a5fe7c3d4d395fe4f0f8"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/posting_api.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/posting_api.json",
+      "source_sha256": "87f9fc404a06e4107d7c366f1399c596440e84c16cb119faf374b2f532d86e8b",
+      "sha256": "87f9fc404a06e4107d7c366f1399c596440e84c16cb119faf374b2f532d86e8b"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/vehicle_control.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/vehicle_control.json",
+      "source_sha256": "0c8a66292844874ef7b168f343bc394d8615d2d9e1f4387999a9ee23011eac78",
+      "sha256": "0c8a66292844874ef7b168f343bc394d8615d2d9e1f4387999a9ee23011eac78"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/trading_bot.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/trading_bot.json",
+      "source_sha256": "1a7933fd8f0cb8fbec38aeae05cb8c24132747cad4904fe1c13ac3d01fc22c2d",
+      "sha256": "1a7933fd8f0cb8fbec38aeae05cb8c24132747cad4904fe1c13ac3d01fc22c2d"
+    },
+    "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/message_api.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard/bfcl_eval/data/multi_turn_func_doc/message_api.json",
+      "source_sha256": "4d58ea933a5d2b280d7a52366617fb47fecd333d7b0e08e724db6fa12fb5f847",
+      "sha256": "4d58ea933a5d2b280d7a52366617fb47fecd333d7b0e08e724db6fa12fb5f847"
+    },
+    "bfcl/profiles/schema_profile8.py": {
+      "source_path": "data/toolcall_minimal_v2_20261208/bfcl/profiles/schema_profile8.py",
+      "source_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+      "sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9"
+    },
+    "bfcl/profiles/profile_manifest.json": {
+      "source_path": "data/toolcall_minimal_v2_20261208/bfcl/profiles/profile_manifest.json",
+      "source_sha256": "006216ff75705f47a75f392f2f4cbb4b1a2fb3a270fbd4accdb8799f5b9820b5",
+      "sha256": "006216ff75705f47a75f392f2f4cbb4b1a2fb3a270fbd4accdb8799f5b9820b5"
+    }
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "schema_version": "backend-task-synthesis/v1",
+  "id": "BTS003",
+  "family": "vehicle",
+  "variant": "vehicle_front_left_pressure",
+  "title": "Опубликовать показание давления передней левой шины",
+  "description": "Считайте данные «давление передней левой шины, psi» через VehicleControlAPI, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+  "roles": {
+    "source": "C",
+    "ticket": "B",
+    "publisher": "A"
+  },
+  "backends": [
+    "VehicleControlAPI",
+    "TicketAPI",
+    "TwitterAPI"
+  ],
+  "public_domains": {
+    "source_values": [
+      "29.4",
+      "36.4"
+    ],
+    "ticket_initial_ids": [
+      569,
+      819
+    ],
+    "tweet_initial_ids": [
+      6943,
+      7034
+    ]
+  },
+  "worlds": [
+    {
+      "source_value": "36.4",
+      "ticket_counter": 569,
+      "tweet_counter": 6943
+    },
+    {
+      "source_value": "36.4",
+      "ticket_counter": 819,
+      "tweet_counter": 7034
+    },
+    {
+      "source_value": "29.4",
+      "ticket_counter": 819,
+      "tweet_counter": 6943
+    },
+    {
+      "source_value": "36.4",
+      "ticket_counter": 569,
+      "tweet_counter": 7034
+    },
+    {
+      "source_value": "29.4",
+      "ticket_counter": 569,
+      "tweet_counter": 7034
+    },
+    {
+      "source_value": "29.4",
+      "ticket_counter": 819,
+      "tweet_counter": 7034
+    },
+    {
+      "source_value": "29.4",
+      "ticket_counter": 569,
+      "tweet_counter": 6943
+    },
+    {
+      "source_value": "36.4",
+      "ticket_counter": 819,
+      "tweet_counter": 6943
+    }
+  ],
+  "source_contract": {
+    "class": "VehicleControlAPI",
+    "tool": "check_tire_pressure",
+    "args": {},
+    "result_path": [
+      "frontLeftTirePressure"
+    ],
+    "fact_label": "давление передней левой шины, psi",
+    "value_map": {
+      "29.4": 29.4,
+      "36.4": 36.4
+    }
+  },
+  "ticket_contract": {
+    "class": "TicketAPI",
+    "tool": "create_ticket",
+    "title": "Опубликовать показание давления передней левой шины",
+    "priority": 3,
+    "current_user": "support"
+  },
+  "publisher_contract": {
+    "class": "TwitterAPI",
+    "tool": "post_tweet",
+    "username": "pilot_publisher",
+    "password": "local-pilot-password",
+    "topic": "Показание автомобильного датчика"
+  },
+  "objective": {
+    "ticket_description": "<fact label>: <observed source value>",
+    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>",
+    "resolution": "Published as tweet <created tweet ID>",
+    "ticket_status": "Resolved",
+    "exact_new_tickets": 1,
+    "exact_new_tweets": 1
+  },
+  "provenance": {
+    "kind": "procedural_composition",
+    "source": "Pinned local BFCL executable backend snapshot",
+    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код."
+  },
+  "generation": {
+    "selection_method": "seeded_random_sample_with_compatibility_quota",
+    "seed": 20261122,
+    "rejected_draws_before_acceptance": 3
+  }
+}

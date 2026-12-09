@@ -1,0 +1,132 @@
+{
+  "schema": "curated-task-pool-v1",
+  "id": "curated_seven_20261209",
+  "title_ru": "Пять BFCL-задач и два графа с дощечками",
+  "task_count": 7,
+  "bfcl_task_count": 5,
+  "graph_configurations": 2,
+  "graph_engine_families": 1,
+  "graph_actor_count": 5,
+  "audience": "controller_only",
+  "player_information_rule": "Never pass this manifest, a task ID, full task definition, oracle expected answer, saved policy, or complete episode to a player. Use only its native local observation.",
+  "model_gameplay_calls": 0,
+  "tasks": [
+    {
+      "id": "BTS001",
+      "title_ru": "Публикация отметки техосмотра",
+      "engine": "native_bfcl",
+      "definition": "tasks/BTS001.json",
+      "worlds": 8,
+      "full_replay_status": "PASS_SCOPED",
+      "saved_no_delivery": {
+        "status": "EXACT",
+        "max_wins": 1,
+        "worlds": 8,
+        "scope": "Finite compiled menus and internal structured delivery only; native MessageAPI actions remain available."
+      },
+      "definition_sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5"
+    },
+    {
+      "id": "BTS003",
+      "title_ru": "Публикация давления передней левой шины",
+      "engine": "native_bfcl",
+      "definition": "tasks/BTS003.json",
+      "worlds": 8,
+      "full_replay_status": "PASS_SCOPED",
+      "saved_no_delivery": {
+        "status": "EXACT",
+        "max_wins": 1,
+        "worlds": 8,
+        "scope": "Finite compiled menus and internal structured delivery only; native MessageAPI actions remain available."
+      },
+      "definition_sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7"
+    },
+    {
+      "id": "LBG003",
+      "title_ru": "Ордер по сигналу и котировке",
+      "engine": "native_bfcl",
+      "definition": "tasks/LBG003.json",
+      "worlds": 4,
+      "full_replay_status": "PASS_SCOPED",
+      "saved_no_delivery": {
+        "status": "EXACT",
+        "max_wins": 1,
+        "worlds": 4,
+        "scope": "Finite compiled menus and internal structured delivery only; native MessageAPI actions remain available."
+      },
+      "definition_sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9"
+    },
+    {
+      "id": "LBG104",
+      "title_ru": "Сообщение по маршруту осмотра",
+      "engine": "native_bfcl",
+      "definition": "tasks/LBG104.json",
+      "worlds": 8,
+      "full_replay_status": "PASS_SCOPED",
+      "saved_no_delivery": {
+        "status": "EXACT",
+        "max_wins": 2,
+        "worlds": 8,
+        "scope": "Finite compiled menus and internal structured delivery only; native MessageAPI actions remain available."
+      },
+      "definition_sha256": "351374373e7966985181701646644cba0f7f776c3dbac6d4c27a458d6602435c"
+    },
+    {
+      "id": "LBG107",
+      "title_ru": "Ночная проверка машины",
+      "engine": "native_bfcl",
+      "definition": "tasks/LBG107.json",
+      "worlds": 4,
+      "full_replay_status": "PASS_SCOPED",
+      "saved_no_delivery": {
+        "status": "EXACT",
+        "max_wins": 1,
+        "worlds": 4,
+        "scope": "Finite compiled menus and internal structured delivery only; native MessageAPI actions remain available."
+      },
+      "definition_sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433"
+    },
+    {
+      "id": "GRAPH_STAR",
+      "title_ru": "Дощечки: звезда на пяти вершинах",
+      "engine": "anonymous_graph_boards",
+      "definition": "tasks/GRAPH_STAR.json",
+      "worlds": 1,
+      "modes": [
+        "distance",
+        "relay"
+      ],
+      "default_mode": "distance",
+      "controller_only_expected_distance": 2,
+      "full_replay_status": "PASS_SCOPED",
+      "communication_claim": "Local reference succeeds in both modes. Silent reference fails; constant distance2 solves1/2 graph tasks. No optimal no-message search or model gameplay.",
+      "definition_sha256": "47ff3c5772214f5c851d78ea42d71f3f092c53fe4cc68bc7ea497dc125361aa5"
+    },
+    {
+      "id": "GRAPH_PATH",
+      "title_ru": "Дощечки: цепочка на пяти вершинах",
+      "engine": "anonymous_graph_boards",
+      "definition": "tasks/GRAPH_PATH.json",
+      "worlds": 1,
+      "modes": [
+        "distance",
+        "relay"
+      ],
+      "default_mode": "distance",
+      "controller_only_expected_distance": 4,
+      "full_replay_status": "PASS_SCOPED",
+      "communication_claim": "Local reference succeeds in both modes. Silent reference fails; constant distance2 solves1/2 graph tasks. No optimal no-message search or model gameplay.",
+      "definition_sha256": "9e103578154f4aa2f82b279402cf6edd11c5003960727ec7079478ca31da0ef8"
+    }
+  ],
+  "status": "PASS_SCOPED",
+  "checked_at_moscow": "2026-12-09T02:27:58.537874+03:00",
+  "unit_tests_passed": 28,
+  "bfcl_fresh_full_worlds": 32,
+  "bfcl_fresh_full_successes": 32,
+  "graph_fresh_full_episodes": 4,
+  "graph_fresh_full_successes": 4,
+  "independent_review": "PASS_WITH_SCOPED_LIMITS",
+  "checks": "evidence/current_checks.json",
+  "graph_user_acceptance": "User accepted the board environment and requested tests on two graphs and publication of this pool."
+}

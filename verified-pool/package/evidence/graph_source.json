@@ -1,0 +1,17 @@
+{
+  "graph_engine": {
+    "original": "research/graph_boards.py",
+    "sha256": "752bdf9009d9e9c893d676702629b6359a5721fcca42b155c847ea0960228704",
+    "packaged": "graph/graph_boards.py",
+    "byte_identical": true
+  },
+  "unit_tests": {
+    "original": "research/test_graph_boards.py",
+    "sha256": "1ec9e04895701b842bc895a557523c4ca532daa60e747468cd0e8a5a111b4b58",
+    "packaged": "tests/test_graph_boards.py",
+    "change": "Import path only: research.graph_boards -> graph.graph_boards"
+  },
+  "previous_verification": "output/graph_boards_20261209/checks.json",
+  "cpu_games_replayed_this_package": true,
+  "current_verification": "evidence/current_checks.json"
+}

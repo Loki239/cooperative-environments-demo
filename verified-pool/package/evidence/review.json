@@ -1,0 +1,10 @@
+{
+  "observed_at_moscow": "2026-12-09T02:27:58.537874+03:00",
+  "reviewer": "Astra",
+  "status": "PASS_WITH_SCOPED_LIMITS",
+  "initial_finding": "P2: output paths could overwrite saved records",
+  "resolution": "Upfront collision checks for all outputs and exclusive file creation; 4 sentinel regressions.",
+  "independent_tests_passed": 28,
+  "remaining_material_findings": [],
+  "scope": "Packaging adapters, common local policy replay, provenance linkage, output safety and focused tests; vendor frozen sources not re-reviewed in full, no model games or new expensive search."
+}

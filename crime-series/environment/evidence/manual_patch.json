@@ -1,0 +1,26 @@
+[
+  {
+    "op": "add",
+    "path": "/actions/3/effects/-",
+    "value": {
+      "field": "archive_checked",
+      "expression": "s.archive_checked"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/actions/3/effects/-",
+    "value": {
+      "field": "witness_c_checked",
+      "expression": "s.witness_c_checked"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/actions/3/effects/-",
+    "value": {
+      "field": "witness_d_checked",
+      "expression": "s.witness_d_checked"
+    }
+  }
+]

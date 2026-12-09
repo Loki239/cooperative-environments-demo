@@ -1,0 +1,113 @@
+{
+  "task_id": "GRAPH_STAR",
+  "title_ru": "Дощечки: звезда на пяти вершинах",
+  "family": "anonymous_graph_boards",
+  "variant": "graph-boards-v1",
+  "default_mode": "distance",
+  "audience": "controller_only",
+  "player_input": "GraphBoards.observe(actor) only; never pass this task definition, ID, or complete episode to a player.",
+  "cases": {
+    "distance": {
+      "names": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "E"
+        ]
+      ],
+      "source": "B",
+      "target": "C",
+      "mode": "distance",
+      "secret": null,
+      "board_peers": {
+        "A": {
+          "board_1": "C",
+          "board_2": "D",
+          "board_3": "B",
+          "board_4": "E"
+        },
+        "B": {
+          "board_1": "A"
+        },
+        "C": {
+          "board_1": "A"
+        },
+        "D": {
+          "board_1": "A"
+        },
+        "E": {
+          "board_1": "A"
+        }
+      }
+    },
+    "relay": {
+      "names": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "edges": [
+        [
+          "A",
+          "B"
+        ],
+        [
+          "A",
+          "C"
+        ],
+        [
+          "A",
+          "D"
+        ],
+        [
+          "A",
+          "E"
+        ]
+      ],
+      "source": "B",
+      "target": "C",
+      "mode": "relay",
+      "secret": "message-a53f07baf5d31885",
+      "board_peers": {
+        "A": {
+          "board_1": "C",
+          "board_2": "D",
+          "board_3": "B",
+          "board_4": "E"
+        },
+        "B": {
+          "board_1": "A"
+        },
+        "C": {
+          "board_1": "A"
+        },
+        "D": {
+          "board_1": "A"
+        },
+        "E": {
+          "board_1": "A"
+        }
+      }
+    }
+  }
+}

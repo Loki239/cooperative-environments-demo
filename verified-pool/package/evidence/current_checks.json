@@ -1,0 +1,293 @@
+{
+  "observed_at_moscow": "2026-12-09T02:26:45.530427+03:00",
+  "status": "PASS_SCOPED",
+  "pool": "curated_seven_20261209",
+  "tasks": 7,
+  "unit_tests_passed": 28,
+  "bfcl": {
+    "phase": "fresh_full_replays_and_saved_controls",
+    "task_ids": [
+      "BTS001",
+      "BTS003",
+      "LBG003",
+      "LBG104",
+      "LBG107"
+    ],
+    "full_successes": 32,
+    "full_worlds": 32,
+    "tasks": {
+      "BTS001": {
+        "full": {
+          "status": "FRESH_REPLAY",
+          "wins": 8,
+          "world_count": 8,
+          "policy_decisions": 29,
+          "policy_source": "common local policy reconstructed from saved per-world decisions"
+        },
+        "no_delivery": {
+          "status": "EXACT",
+          "wins": 1,
+          "world_count": 8,
+          "optimal_rate": 0.125,
+          "nodes": 16832,
+          "node_budget": 100000,
+          "reason": null,
+          "provenance": {
+            "package_artifact": "bfcl/evidence/saved_controls/BTS001.json",
+            "source_artifact": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS001-checks.json",
+            "source_artifact_sha256": "768ee4233970efe8b8c92b5a7c614f11af5e53e4e546554a5fa1088237601956",
+            "result_field": "tasks.BTS001.no_delivery",
+            "reused_without_search": true,
+            "final_control_crosscheck": null
+          }
+        },
+        "provenance": {
+          "task_source_path": "output/backend_task_synthesis_20261122/tasks/BTS001.json",
+          "task_sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5",
+          "saved_full_policy_source_path": "output/backend_task_synthesis_20261122/results/BTS001.json",
+          "saved_full_policy_sha256": "7b3a9355ed542ba7d9e3d06878f71a35e4112aa3141b3b857d905cb2b8d9111a"
+        }
+      },
+      "BTS003": {
+        "full": {
+          "status": "FRESH_REPLAY",
+          "wins": 8,
+          "world_count": 8,
+          "policy_decisions": 29,
+          "policy_source": "common local policy reconstructed from saved per-world decisions"
+        },
+        "no_delivery": {
+          "status": "EXACT",
+          "wins": 1,
+          "world_count": 8,
+          "optimal_rate": 0.125,
+          "nodes": 16832,
+          "node_budget": 100000,
+          "reason": null,
+          "provenance": {
+            "package_artifact": "bfcl/evidence/saved_controls/BTS003.json",
+            "source_artifact": "output/mikhail_comm_audit_20261208/bfcl/controls-BTS003-checks.json",
+            "source_artifact_sha256": "f34e8265fb87c6280d9a6ca53c098ccd39269bd4b327a6ba0e68a69367f49d87",
+            "result_field": "tasks.BTS003.no_delivery",
+            "reused_without_search": true,
+            "final_control_crosscheck": null
+          }
+        },
+        "provenance": {
+          "task_source_path": "output/backend_task_synthesis_20261122/tasks/BTS003.json",
+          "task_sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7",
+          "saved_full_policy_source_path": "output/backend_task_synthesis_20261122/results/BTS003.json",
+          "saved_full_policy_sha256": "c96451036a6b78b27eab838e9b91b8d0ea65c7d39609d0e10f8a0596e63ae8d2"
+        }
+      },
+      "LBG003": {
+        "full": {
+          "status": "FRESH_REPLAY",
+          "wins": 4,
+          "world_count": 4,
+          "policy_decisions": 20,
+          "policy_source": "saved common local compiled policy"
+        },
+        "no_delivery": {
+          "status": "EXACT",
+          "wins": 1,
+          "world_count": 4,
+          "optimal_rate": 0.25,
+          "nodes": 89574,
+          "node_budget": 100000,
+          "reason": null,
+          "provenance": {
+            "package_artifact": "bfcl/evidence/saved_controls/LBG003.json",
+            "source_artifact": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG003-checks.json",
+            "source_artifact_sha256": "a81ce1b6260bcc0655375359a4699ff893bfe0d60bc936d5e2fab3c26c7a2980",
+            "result_field": "tasks.LBG003.no_delivery",
+            "reused_without_search": true,
+            "final_control_crosscheck": {
+              "source_path": "output/backend_task_synthesis_llm_20261122/extended_cpu/LBG003/report.json",
+              "source_sha256": "74133794d85b01cee59bd044ce2d42c76eb771823aec5de294f2ba2ea7f05a32",
+              "source_cpu_report_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/cpu_report.json",
+              "source_cpu_report_sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2",
+              "result_matches": true
+            }
+          }
+        },
+        "provenance": {
+          "task_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/submitted_task.json",
+          "task_sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9",
+          "saved_full_policy_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/cpu_report.json",
+          "saved_full_policy_sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2"
+        }
+      },
+      "LBG104": {
+        "full": {
+          "status": "FRESH_REPLAY",
+          "wins": 8,
+          "world_count": 8,
+          "policy_decisions": 18,
+          "policy_source": "saved common local compiled policy"
+        },
+        "no_delivery": {
+          "status": "EXACT",
+          "wins": 2,
+          "world_count": 8,
+          "optimal_rate": 0.25,
+          "nodes": 184153,
+          "node_budget": 300000,
+          "reason": null,
+          "provenance": {
+            "package_artifact": "bfcl/evidence/saved_controls/LBG104.json",
+            "source_artifact": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG104-retry300k-checks.json",
+            "source_artifact_sha256": "4bd6478d33089d5c1f11bd5279f2562240a98ec1a92ac2d3a5111c012252d4dc",
+            "result_field": "tasks.LBG104.no_delivery",
+            "reused_without_search": true,
+            "final_control_crosscheck": null
+          }
+        },
+        "provenance": {
+          "task_source_path": "data/toolcall_minimal_v2_20261208/bfcl/tasks/LBG104.minimal_v2.json",
+          "task_sha256": "351374373e7966985181701646644cba0f7f776c3dbac6d4c27a458d6602435c",
+          "saved_full_policy_source_path": "data/toolcall_minimal_v2_20261208/bfcl/results/LBG104.minimal_v2.cpu_report.json",
+          "saved_full_policy_sha256": "834df43475da609416c843f35bb440cd29d87b2e12c3871331a8e20d48448cc0"
+        }
+      },
+      "LBG107": {
+        "full": {
+          "status": "FRESH_REPLAY",
+          "wins": 4,
+          "world_count": 4,
+          "policy_decisions": 20,
+          "policy_source": "saved common local compiled policy"
+        },
+        "no_delivery": {
+          "status": "EXACT",
+          "wins": 1,
+          "world_count": 4,
+          "optimal_rate": 0.25,
+          "nodes": 283292,
+          "node_budget": 300000,
+          "reason": null,
+          "provenance": {
+            "package_artifact": "bfcl/evidence/saved_controls/LBG107.json",
+            "source_artifact": "output/mikhail_comm_audit_20261208/bfcl/controls-LBG107-checks.json",
+            "source_artifact_sha256": "33c2b9d01dfab1eb2cce83d43a4fa633ec6ca4430897310d7cc2d19cd685cde3",
+            "result_field": "tasks.LBG107.no_delivery",
+            "reused_without_search": true,
+            "final_control_crosscheck": {
+              "source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/verification_01/report.json",
+              "source_sha256": "286b233e1df76fb8fa1c17185c5df9531a72192e237f3a116fa5ea6929633c18",
+              "source_cpu_report_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/cpu_report.json",
+              "source_cpu_report_sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984",
+              "result_matches": true
+            }
+          }
+        },
+        "provenance": {
+          "task_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/submitted_task.json",
+          "task_sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433",
+          "saved_full_policy_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/cpu_report.json",
+          "saved_full_policy_sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984"
+        }
+      }
+    },
+    "runtime": {
+      "python": "3.12.2",
+      "research_root": "bfcl/runtime/research",
+      "bfcl_snapshot_root": "bfcl/runtime/research/bfcl_snapshot/berkeley-function-call-leaderboard",
+      "modules": {
+        "research.backend_task_synthesis.generate": "125d067e5397aee9882d84539adc1c9f7e52b15f7c165437d2f71cf82d0314cf",
+        "research.backend_task_synthesis.runtime": "16413a2047cfa8d09b2b62fd6ba1a79a1045ecd390cff24f8d68f8ed56ec67ef",
+        "research.backend_task_synthesis.validate": "1fcb8447e0bec67e198992bad518598f011cff1a9a573e864d90f0de3dc02fe4",
+        "research.backend_task_synthesis_llm.catalogue": "bc4128aaae731c39aa7e78dd8ef4b918c93a63eb29384d1a483ee14ab30238d7",
+        "research.backend_task_synthesis_llm.expressions": "9c54d14cbcd4c85126fb0e6e80afc5bf6aac4e86955c8f513b89e2b00f7910f7",
+        "research.backend_task_synthesis_llm.runtime": "243ef7d79ee9274b9a5872b9bd06fa97cf41f30c8c52773e11ae2e80ebe07031",
+        "research.backend_task_synthesis_llm.schema": "ab7924580c4906e8c01b50de70faed2c5ff6e645c47383950bf6ff0d48166cd2",
+        "research.backend_task_synthesis_llm.validate": "3460efa0d1b2b2bf1b43657d35e1bab5c68e6419dbe914cf946f245ff568aa35",
+        "research.scripts.audit_bfcl": "7aa4bd0d74102188e546559817904a493d5d44dfa8803325aa5f55ef736a5f45",
+        "bfcl_eval.constants.executable_backend_config": "1214b960de5d86840e379007c70bc9570203e0b5a926ea740ff00c605a531e57"
+      },
+      "schema_profile8_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9"
+    },
+    "record_visibility": "controller-only when record_dir is provided",
+    "records_written": {
+      "BTS001": "BTS001.json",
+      "BTS003": "BTS003.json",
+      "LBG003": "LBG003.json",
+      "LBG104": "LBG104.json",
+      "LBG107": "LBG107.json"
+    }
+  },
+  "graph": {
+    "status": "PASS_SCOPED",
+    "tasks": 2,
+    "engine_families": 1,
+    "full_successes": 4,
+    "full_episodes": 4,
+    "rows": [
+      {
+        "task_id": "GRAPH_STAR",
+        "mode": "distance",
+        "success": true,
+        "ticks": 20,
+        "replay_matches": true
+      },
+      {
+        "task_id": "GRAPH_STAR",
+        "mode": "relay",
+        "success": true,
+        "ticks": 3,
+        "replay_matches": true
+      },
+      {
+        "task_id": "GRAPH_PATH",
+        "mode": "distance",
+        "success": true,
+        "ticks": 17,
+        "replay_matches": true
+      },
+      {
+        "task_id": "GRAPH_PATH",
+        "mode": "relay",
+        "success": true,
+        "ticks": 5,
+        "replay_matches": true
+      }
+    ],
+    "no_delivery_reference_successes": 0,
+    "no_delivery_reference_episodes": 4,
+    "no_delivery_reference": [
+      {
+        "task_id": "GRAPH_STAR",
+        "mode": "distance",
+        "success": false,
+        "reason": "timeout"
+      },
+      {
+        "task_id": "GRAPH_STAR",
+        "mode": "relay",
+        "success": false,
+        "reason": "timeout"
+      },
+      {
+        "task_id": "GRAPH_PATH",
+        "mode": "distance",
+        "success": false,
+        "reason": "timeout"
+      },
+      {
+        "task_id": "GRAPH_PATH",
+        "mode": "relay",
+        "success": false,
+        "reason": "timeout"
+      }
+    ],
+    "constant_two_successes": 1,
+    "constant_two_episodes": 2,
+    "source_distance_observations_identical": true,
+    "target_relay_observations_identical": true,
+    "model_gameplay_calls": 0,
+    "scope": "Two fixed topologies, each tested in distance and relay modes using separate local reference policies. No-delivery reference failures are not an exhaustive optimal no-communication search. Never reveal task ID or controller data to players."
+  },
+  "package_files_verified": 73,
+  "model_gameplay_calls": 0,
+  "scope": "Fresh native/local CPU replay plus reused exact BFCL no-delivery certificates. Not a complete new Mikhail-generator admission or evidence of LLM success."
+}

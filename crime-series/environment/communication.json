@@ -1,0 +1,72 @@
+{
+  "version": "tool-chat-v1",
+  "scheduler": "joint_tool_tick",
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "edges": [
+    {
+      "members": [
+        "A",
+        "B"
+      ],
+      "confidential": false
+    },
+    {
+      "members": [
+        "A",
+        "C"
+      ],
+      "confidential": false
+    },
+    {
+      "members": [
+        "A",
+        "D"
+      ],
+      "confidential": false
+    },
+    {
+      "members": [
+        "B",
+        "C"
+      ],
+      "confidential": false
+    },
+    {
+      "members": [
+        "B",
+        "D"
+      ],
+      "confidential": false
+    },
+    {
+      "members": [
+        "C",
+        "D"
+      ],
+      "confidential": false
+    }
+  ],
+  "channels": [
+    {
+      "id": "chat_0",
+      "members": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "anonymous": false
+    }
+  ],
+  "payloads": null,
+  "horizon": 6,
+  "delay": 1,
+  "max_chars": 1600,
+  "max_messages": 6,
+  "max_recipient_copies": 18
+}

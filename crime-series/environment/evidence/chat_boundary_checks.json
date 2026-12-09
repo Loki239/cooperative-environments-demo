@@ -1,0 +1,122 @@
+[
+  {
+    "instance": {
+      "target_case": "C1"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C1"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C2"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C2"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C3"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C3"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C4"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C4"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C5"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C5"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C6"
+    },
+    "mode": "early",
+    "terminal": true,
+    "legal": true,
+    "reward": 0,
+    "passed": true
+  },
+  {
+    "instance": {
+      "target_case": "C6"
+    },
+    "mode": "concurrent",
+    "terminal": true,
+    "legal": false,
+    "reward": 0,
+    "passed": true
+  }
+]

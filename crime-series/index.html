@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Серия или совпадение? — четыре агента расследуют одно дело</title>
+<meta name="description" content="Шесть реальных эпизодов, четыре агента одной команды и проверка на CPU. GIF, записанные прохождения и исполнимый пакет среды.">
+<link rel="stylesheet" href="gallery.css"></head><body><main>
+<a class="back" href="../">← Все среды</a>
+<header><p class="eyebrow">CRIME001 (серия или совпадение)</p><h1>Серия или совпадение?</h1>
+<p class="lead">Два свидетеля открывают разные материалы одного эпизода. Архивный аналитик передаёт каталог шести дел, а руководитель выбирает эпизод и группу связанных преступлений.</p>
+<div class="context"><strong>Четыре агента — одна команда.</strong> Общая награда, правдивые учебные пакеты свидетелей, все инструменты и проверка на CPU. В GIF показано сохранённое CPU-прохождение; это не игра моделей и не подлинный допрос.</div></header>
+<section aria-labelledby="demo-title"><div class="heading"><h2 id="demo-title">От закрытых папок к заключению</h2><a class="button" href="player/">Открыть проигрыватель</a></div>
+<figure><picture><source media="(prefers-reduced-motion: reduce)" srcset="poster.png"><img src="episode.gif" width="1280" height="900" fetchpriority="high" alt="Четыре контурных человечка обмениваются сообщениями; справа открываются архив и папки свидетелей, затем подаётся общее заключение"></picture><figcaption>Широкая предметная сцена · <a href="episode.gif" download>Скачать GIF</a> · <a href="player/">Повтор с управлением и исходными сообщениями</a></figcaption></figure>
+<p>В примере команда распознаёт эпизод Anthony Walgate и связывает его с тремя другими эпизодами из процесса Stephen Port. Папки открываются одновременно. Сообщения доставляются до окончательного выбора; подача заключения идёт отдельным тактом.</p>
+<details open><summary>Что знает и делает каждый</summary><table><thead><tr><th>Участник</th><th>Частные сведения и действие</th></tr></thead><tbody>
+<tr><td>A · Руководитель</td><td>Видит общий прогресс и доставленные сообщения. Один раз выбирает дело и группу.</td></tr>
+<tr><td>B · Архивный аналитик</td><td>Открывает каталог шести эпизодов и их исторических связей; текущий скрытый эпизод ему не выдан.</td></tr>
+<tr><td>C · Свидетель событий</td><td>Читает первый фактический отрывок и передаёт его команде.</td></tr>
+<tr><td>D · Свидетель по материалам</td><td>Читает другой отрывок того же эпизода и сообщает дополнительные сведения.</td></tr>
+</tbody></table><p>Четыре предметных действия, 11 полей состояния, максимум шесть тактов. Свидетели могут сразу сообщить всё, что знают. Ранний или неверный ответ заканчивает игру с нулём; верная пара после всех трёх чтений даёт общую награду 1.</p></details></section>
+<section class="evidence" aria-labelledby="proof-title"><h2 id="proof-title">Что проверено</h2>
+<p><strong>С доставкой сообщений: 6 из 6.</strong> Без доставки точный максимум — <strong>1/6</strong> при равных шансах выбора шести случаев и горизонте шесть тактов. Это CPU-сертификат для указанной конечной задачи, а не оценка качества LLM или доказательство необходимости каждого отдельного сообщения.</p>
+<p>Все восемь предметных требований прошли проверку на базе и финале. Дополнительно выполнены 114 проверок конфликта одновременных действий, 18 проверок награды и 12 проверок игровой оболочки. Ручная правка принята отдельно; история генератора и счётчик ремонтов 6/6 сохранены.</p>
+<p><a href="environment/evidence/certificate.json">Сертификат общения</a> · <a href="environment/evidence/subject_report.json">Предметная проверка</a> · <a href="environment/README.md">Правила и запуск</a></p></section>
+<section aria-labelledby="sources-title"><h2 id="sources-title">Шесть эпизодов, три процесса</h2>
+<p>Anthony Walgate, Gabriel Kovari, Daniel Whitworth и Jack Taylor — четыре эпизода из процесса Stephen Port. Отдельно представлены Una Crown и Wayne Woodgate. Группы отражают сведения источников на момент публикации; игра не выносит новый приговор и не принимает процессуальное решение об объединении дел.</p>
+<p><a href="https://www.judiciary.uk/wp-content/uploads/2016/11/sentencing-remarks-r-v-stephen-port.pdf">Судебный источник по Port, 2016</a> · <a href="https://www.cps.gov.uk/east-england/news/man-convicted-murdering-retired-postmistress-2013">CPS: Una Crown, 2025</a> · <a href="https://www.cps.gov.uk/south-east/news/murder-conviction-over-long-standing-grudge">CPS: Wayne Woodgate, 2025</a></p></section>
+<nav aria-label="Скачать материалы"><a href="crime-series-environment.zip" download>Среда и проверки — ZIP</a><a href="crime-series-renderer.zip" download>Переносимый проигрыватель — ZIP</a><a href="environment/world.json">Правила мира — JSON</a><a href="../verified-pool/">Ещё семь проверенных задач</a></nav>
+<footer><span>CPU-повтор · без новых генераций и игр моделей</span><a href="../">Главная</a></footer>
+</main></body></html>

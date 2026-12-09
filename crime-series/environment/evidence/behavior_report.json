@@ -1,0 +1,26 @@
+{
+  "version": "physical-readout-order-v1",
+  "world_hash": "1f132f9883d584d3db750f9e98356ff6a7c248f2718d97473547d833aea93ea0",
+  "ensemble_hash": "23ce724c83a895788116236f6c18808a7a421a67eb50b7c157c3cf159f542d77",
+  "contract_hash": "d59629f7a9dd563cfe78a5977e0547c88ce744fca04014b7670a14a7496c9e79",
+  "horizon": 6,
+  "source_sha256": {
+    "behavior_validation.py": "551c6c981ef841af2aca6c40a81b9102e55e73e1f8c735acc8368bb8c86dd41e",
+    "kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+    "symbolic_search.py": "5a794de79d44f382d78d4bdc1710aeb4fd35410bcc26af0ce69d7ee754d41dd1",
+    "rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db",
+    "communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+    "communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af"
+  },
+  "identity": "688a5465efc2a2dadebe369b26be79c11a6318de515cf3e21376097c31d17e2c",
+  "checks": [],
+  "issues": [],
+  "unknown_reasons": [],
+  "action_graph_generated": false,
+  "model_calls": 0,
+  "scope": "Explicit empty declaration: no readout or ordering properties claimed.",
+  "declared_checks": 0,
+  "status": "PASS_SCOPED",
+  "elapsed_seconds": 0.004152,
+  "report_digest": "6b40fc734c8087b02e39b986b25bbe0e78d9286f22cf4a612227062c7326f5d7"
+}

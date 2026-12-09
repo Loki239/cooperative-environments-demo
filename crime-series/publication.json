@@ -1,0 +1,32 @@
+{
+  "status": "LOCALLY_VERIFIED",
+  "recorded_at_moscow": "2026-12-09T03:08:17+03:00",
+  "environment": "CRIME001",
+  "title": "A Series or a Coincidence?",
+  "source_repository": "nortem/multi-agent-communication-envs",
+  "source_branch": "atovmian-dev",
+  "source_commit": "207f6b562444b533c2240b4b852b249c18b5e3a2",
+  "neighbor_source_commit": "c22ded740d7e5833b9fee27334843521435eee18",
+  "generator_repairs_used": 6,
+  "generator_repairs_limit": 6,
+  "new_generator_calls": 0,
+  "model_games": 0,
+  "validation": {
+    "portable_crime_replay": "6/6",
+    "boundary_checks": "12/12",
+    "clean_git_archive": "PASS",
+    "neighbor_tests": 28,
+    "neighbor_bfcl_replay": "32/32",
+    "neighbor_graph_replay": "4/4",
+    "gif_review": "PASS_WITH_LIMITATIONS",
+    "desktop_mobile": "PASS",
+    "checked_links": 29
+  },
+  "visual_limit": "Small supporting copy text needs the full-size player; full messages are available below it.",
+  "assets_sha256": {
+    "episode.gif": "aeb56a540b0b43327a90dc8efdd5e064281d4a7240ceba746e1d71bbc6eadb54",
+    "poster.png": "f316e7f7db91ebef8b4e2f213d1514e9eb232e7960ce40f20fe3a662a6ba0c54",
+    "crime-series-environment.zip": "0559bfbe83875d66653d20d5b1379ad89cd9fab47ce71903fc65bd87b39cf7f8",
+    "crime-series-renderer.zip": "3a6fa6da6fdb1490a1a2dbebf5a7cacdda9e93f73822daa6fcd21433573d8a7b"
+  }
+}

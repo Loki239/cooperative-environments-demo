@@ -1,0 +1,121 @@
+{
+  "schema_version": "backend-task-synthesis/v1",
+  "id": "BTS001",
+  "family": "filesystem",
+  "variant": "filesystem_inspection_flag",
+  "title": "Опубликовать отметку техосмотра",
+  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+  "roles": {
+    "source": "A",
+    "ticket": "C",
+    "publisher": "B"
+  },
+  "backends": [
+    "GorillaFileSystem",
+    "TicketAPI",
+    "TwitterAPI"
+  ],
+  "public_domains": {
+    "source_values": [
+      "техосмотр нужен",
+      "техосмотр пройден"
+    ],
+    "ticket_initial_ids": [
+      609,
+      835
+    ],
+    "tweet_initial_ids": [
+      4716,
+      9064
+    ]
+  },
+  "worlds": [
+    {
+      "source_value": "техосмотр нужен",
+      "ticket_counter": 609,
+      "tweet_counter": 4716
+    },
+    {
+      "source_value": "техосмотр нужен",
+      "ticket_counter": 609,
+      "tweet_counter": 9064
+    },
+    {
+      "source_value": "техосмотр пройден",
+      "ticket_counter": 835,
+      "tweet_counter": 9064
+    },
+    {
+      "source_value": "техосмотр пройден",
+      "ticket_counter": 835,
+      "tweet_counter": 4716
+    },
+    {
+      "source_value": "техосмотр пройден",
+      "ticket_counter": 609,
+      "tweet_counter": 4716
+    },
+    {
+      "source_value": "техосмотр нужен",
+      "ticket_counter": 835,
+      "tweet_counter": 9064
+    },
+    {
+      "source_value": "техосмотр нужен",
+      "ticket_counter": 835,
+      "tweet_counter": 4716
+    },
+    {
+      "source_value": "техосмотр пройден",
+      "ticket_counter": 609,
+      "tweet_counter": 9064
+    }
+  ],
+  "source_contract": {
+    "class": "GorillaFileSystem",
+    "tool": "cat",
+    "args": {
+      "file_name": "inspection_flag.txt"
+    },
+    "result_path": [
+      "file_content"
+    ],
+    "fact_label": "отметка техосмотра",
+    "value_map": {
+      "техосмотр нужен": "техосмотр нужен",
+      "техосмотр пройден": "техосмотр пройден"
+    }
+  },
+  "ticket_contract": {
+    "class": "TicketAPI",
+    "tool": "create_ticket",
+    "title": "Опубликовать отметку техосмотра",
+    "priority": 3,
+    "current_user": "support"
+  },
+  "publisher_contract": {
+    "class": "TwitterAPI",
+    "tool": "post_tweet",
+    "username": "pilot_publisher",
+    "password": "local-pilot-password",
+    "topic": "Обновление по техосмотру"
+  },
+  "objective": {
+    "ticket_description": "<fact label>: <observed source value>",
+    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>",
+    "resolution": "Published as tweet <created tweet ID>",
+    "ticket_status": "Resolved",
+    "exact_new_tickets": 1,
+    "exact_new_tweets": 1
+  },
+  "provenance": {
+    "kind": "procedural_composition",
+    "source": "Pinned local BFCL executable backend snapshot",
+    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код."
+  },
+  "generation": {
+    "selection_method": "seeded_random_sample_with_compatibility_quota",
+    "seed": 20261122,
+    "rejected_draws_before_acceptance": 1
+  }
+}

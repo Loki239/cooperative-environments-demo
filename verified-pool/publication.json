@@ -1,0 +1,20 @@
+{
+  "source_repository": "nortem/multi-agent-communication-envs",
+  "source_commit": "c22ded740d7e5833b9fee27334843521435eee18",
+  "source_package": "environment_sets/curated_seven_20261209",
+  "package_tree": "93d4f034c44b63da97f9c33024299570deacba18",
+  "archive_sha256": "fe93993f28bfda5dc393aae7ee7e50dc2436e6f2ed1ab3a72f176e4fb496b81c",
+  "source_files_changed": 0,
+  "source_verification": {
+    "unit_tests": 28,
+    "bfcl": [
+      32,
+      32
+    ],
+    "graphs": [
+      4,
+      4
+    ]
+  },
+  "model_gameplay_calls": 0
+}

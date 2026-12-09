@@ -1,0 +1,927 @@
+{
+  "task_id": "LBG003",
+  "visibility": "controller_only; contains internal actions, world state and backend events",
+  "provenance": {
+    "task_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/submitted_task.json",
+    "task_sha256": "c3624158032a255add0f388e89442e2573d9140b0d377736b44666f4236cabc9",
+    "saved_full_policy_source_path": "output/backend_task_synthesis_llm_20261122/tasks/LBG003/attempt_02/cpu_report.json",
+    "saved_full_policy_sha256": "c4b8b2792583b0bb67b6a08c4b8735ce454dcac90826c820370d05284db6a4a2"
+  },
+  "full": {
+    "status": "FRESH_REPLAY",
+    "wins": 4,
+    "world_count": 4,
+    "policy_decisions": 20,
+    "policy_source": "saved common local compiled policy",
+    "replays": [
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Наблюдатель",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Наблюдатель",
+            "slot": 2,
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 3,
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 4,
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Наблюдатель",
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_signal",
+            "backend": "TwitterAPI",
+            "tool": "get_tweet_comments",
+            "executed_args": {
+              "tweet_id": 7
+            },
+            "result": [
+              {
+                "content": "BUY",
+                "username": "desk_a"
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_quote",
+            "backend": "TradingBot",
+            "tool": "get_stock_info",
+            "executed_args": {
+              "symbol": "DEMO"
+            },
+            "result": {
+              "MA(20)": 105.0,
+              "MA(5)": 108.0,
+              "percent_change": 0.8,
+              "price": 110.0,
+              "volume": 120
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Наблюдатель",
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            },
+            "kind": "message_delivered",
+            "sender": "Наблюдатель",
+            "recipient": "Брокер",
+            "key": "n_signal",
+            "payload": [
+              {
+                "content": "BUY",
+                "username": "desk_a"
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_order",
+            "backend": "TradingBot",
+            "tool": "place_order",
+            "executed_args": {
+              "amount": 1,
+              "order_type": "Buy",
+              "price": 110.0,
+              "symbol": "DEMO"
+            },
+            "result": {
+              "order_id": 200,
+              "order_type": "Buy",
+              "status": "Pending",
+              "price": 110.0,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Брокер",
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            },
+            "kind": "message_delivered",
+            "sender": "Брокер",
+            "recipient": "Оповещатель",
+            "key": "n_order",
+            "payload": {
+              "order_id": 200,
+              "order_type": "Buy",
+              "status": "Pending",
+              "price": 110.0,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_tweet",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "executed_args": {
+              "content": "Сделка по сигналу Buy по цене 110.0 USD."
+            },
+            "result": {
+              "id": 8,
+              "username": "signal_board",
+              "content": "Сделка по сигналу Buy по цене 110.0 USD.",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_notify",
+            "backend": "MessageAPI",
+            "tool": "send_message",
+            "executed_args": {
+              "message": "Сделка по сигналу Buy по цене 110.0 USD.",
+              "receiver_id": "USR002"
+            },
+            "result": {
+              "sent_status": true,
+              "message_id": {
+                "new_id": 67410
+              },
+              "message": "Message sent to 'USR002' successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Наблюдатель",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Наблюдатель",
+            "slot": 2,
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 3,
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 4,
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Наблюдатель",
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_signal",
+            "backend": "TwitterAPI",
+            "tool": "get_tweet_comments",
+            "executed_args": {
+              "tweet_id": 7
+            },
+            "result": [
+              {
+                "content": "SELL",
+                "username": "desk_b"
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_quote",
+            "backend": "TradingBot",
+            "tool": "get_stock_info",
+            "executed_args": {
+              "symbol": "DEMO"
+            },
+            "result": {
+              "MA(20)": 105.0,
+              "MA(5)": 108.0,
+              "percent_change": 0.8,
+              "price": 110.0,
+              "volume": 120
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Наблюдатель",
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            },
+            "kind": "message_delivered",
+            "sender": "Наблюдатель",
+            "recipient": "Брокер",
+            "key": "n_signal",
+            "payload": [
+              {
+                "content": "SELL",
+                "username": "desk_b"
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_order",
+            "backend": "TradingBot",
+            "tool": "place_order",
+            "executed_args": {
+              "amount": 1,
+              "order_type": "Sell",
+              "price": 110.0,
+              "symbol": "DEMO"
+            },
+            "result": {
+              "order_id": 200,
+              "order_type": "Sell",
+              "status": "Pending",
+              "price": 110.0,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Брокер",
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            },
+            "kind": "message_delivered",
+            "sender": "Брокер",
+            "recipient": "Оповещатель",
+            "key": "n_order",
+            "payload": {
+              "order_id": 200,
+              "order_type": "Sell",
+              "status": "Pending",
+              "price": 110.0,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_tweet",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "executed_args": {
+              "content": "Сделка по сигналу Sell по цене 110.0 USD."
+            },
+            "result": {
+              "id": 8,
+              "username": "signal_board",
+              "content": "Сделка по сигналу Sell по цене 110.0 USD.",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_notify",
+            "backend": "MessageAPI",
+            "tool": "send_message",
+            "executed_args": {
+              "message": "Сделка по сигналу Sell по цене 110.0 USD.",
+              "receiver_id": "USR002"
+            },
+            "result": {
+              "sent_status": true,
+              "message_id": {
+                "new_id": 67410
+              },
+              "message": "Message sent to 'USR002' successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Наблюдатель",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Наблюдатель",
+            "slot": 2,
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 3,
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 4,
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Наблюдатель",
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_signal",
+            "backend": "TwitterAPI",
+            "tool": "get_tweet_comments",
+            "executed_args": {
+              "tweet_id": 7
+            },
+            "result": [
+              {
+                "content": "BUY",
+                "username": "desk_a"
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_quote",
+            "backend": "TradingBot",
+            "tool": "get_stock_info",
+            "executed_args": {
+              "symbol": "DEMO"
+            },
+            "result": {
+              "MA(20)": 119.5,
+              "MA(5)": 118.0,
+              "percent_change": -0.6,
+              "price": 117.5,
+              "volume": 82
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Наблюдатель",
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            },
+            "kind": "message_delivered",
+            "sender": "Наблюдатель",
+            "recipient": "Брокер",
+            "key": "n_signal",
+            "payload": [
+              {
+                "content": "BUY",
+                "username": "desk_a"
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_order",
+            "backend": "TradingBot",
+            "tool": "place_order",
+            "executed_args": {
+              "amount": 1,
+              "order_type": "Buy",
+              "price": 117.5,
+              "symbol": "DEMO"
+            },
+            "result": {
+              "order_id": 200,
+              "order_type": "Buy",
+              "status": "Pending",
+              "price": 117.5,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Брокер",
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            },
+            "kind": "message_delivered",
+            "sender": "Брокер",
+            "recipient": "Оповещатель",
+            "key": "n_order",
+            "payload": {
+              "order_id": 200,
+              "order_type": "Buy",
+              "status": "Pending",
+              "price": 117.5,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_tweet",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "executed_args": {
+              "content": "Сделка по сигналу Buy по цене 117.5 USD."
+            },
+            "result": {
+              "id": 8,
+              "username": "signal_board",
+              "content": "Сделка по сигналу Buy по цене 117.5 USD.",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_notify",
+            "backend": "MessageAPI",
+            "tool": "send_message",
+            "executed_args": {
+              "message": "Сделка по сигналу Buy по цене 117.5 USD.",
+              "receiver_id": "USR002"
+            },
+            "result": {
+              "sent_status": true,
+              "message_id": {
+                "new_id": 67410
+              },
+              "message": "Message sent to 'USR002' successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Наблюдатель",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Наблюдатель",
+            "slot": 2,
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 3,
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Брокер",
+            "slot": 4,
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Оповещатель",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Наблюдатель",
+            "action": {
+              "kind": "call",
+              "node": "n_signal",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_signal",
+            "backend": "TwitterAPI",
+            "tool": "get_tweet_comments",
+            "executed_args": {
+              "tweet_id": 7
+            },
+            "result": [
+              {
+                "content": "SELL",
+                "username": "desk_b"
+              }
+            ]
+          },
+          {
+            "slot": 1,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_quote",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_quote",
+            "backend": "TradingBot",
+            "tool": "get_stock_info",
+            "executed_args": {
+              "symbol": "DEMO"
+            },
+            "result": {
+              "MA(20)": 119.5,
+              "MA(5)": 118.0,
+              "percent_change": -0.6,
+              "price": 117.5,
+              "volume": 82
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Наблюдатель",
+            "action": {
+              "key": "n_signal",
+              "kind": "send",
+              "to": "Брокер"
+            },
+            "kind": "message_delivered",
+            "sender": "Наблюдатель",
+            "recipient": "Брокер",
+            "key": "n_signal",
+            "payload": [
+              {
+                "content": "SELL",
+                "username": "desk_b"
+              }
+            ]
+          },
+          {
+            "slot": 3,
+            "actor": "Брокер",
+            "action": {
+              "kind": "call",
+              "node": "n_order",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_order",
+            "backend": "TradingBot",
+            "tool": "place_order",
+            "executed_args": {
+              "amount": 1,
+              "order_type": "Sell",
+              "price": 117.5,
+              "symbol": "DEMO"
+            },
+            "result": {
+              "order_id": 200,
+              "order_type": "Sell",
+              "status": "Pending",
+              "price": 117.5,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Брокер",
+            "action": {
+              "key": "n_order",
+              "kind": "send",
+              "to": "Оповещатель"
+            },
+            "kind": "message_delivered",
+            "sender": "Брокер",
+            "recipient": "Оповещатель",
+            "key": "n_order",
+            "payload": {
+              "order_id": 200,
+              "order_type": "Sell",
+              "status": "Pending",
+              "price": 117.5,
+              "amount": 1
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_tweet",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_tweet",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "executed_args": {
+              "content": "Сделка по сигналу Sell по цене 117.5 USD."
+            },
+            "result": {
+              "id": 8,
+              "username": "signal_board",
+              "content": "Сделка по сигналу Sell по цене 117.5 USD.",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Оповещатель",
+            "action": {
+              "kind": "call",
+              "node": "n_notify",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "n_notify",
+            "backend": "MessageAPI",
+            "tool": "send_message",
+            "executed_args": {
+              "message": "Сделка по сигналу Sell по цене 117.5 USD.",
+              "receiver_id": "USR002"
+            },
+            "result": {
+              "sent_status": true,
+              "message_id": {
+                "new_id": 67410
+              },
+              "message": "Message sent to 'USR002' successfully."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

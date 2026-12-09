@@ -1,0 +1,2003 @@
+{
+  "task_id": "BTS003",
+  "visibility": "controller_only; contains internal actions, world state and backend events",
+  "provenance": {
+    "task_source_path": "output/backend_task_synthesis_20261122/tasks/BTS003.json",
+    "task_sha256": "05820657450c826a7d81e093484cc350b8012b2d274b6862f97001b7a4e62cc7",
+    "saved_full_policy_source_path": "output/backend_task_synthesis_20261122/results/BTS003.json",
+    "saved_full_policy_sha256": "c96451036a6b78b27eab838e9b91b8d0ea65c7d39609d0e10f8a0596e63ae8d2"
+  },
+  "full": {
+    "status": "FRESH_REPLAY",
+    "wins": 8,
+    "world_count": 8,
+    "policy_decisions": 29,
+    "policy_source": "common local policy reconstructed from saved per-world decisions",
+    "replays": [
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 6943"
+            },
+            "executed_args": {
+              "ticket_id": 569,
+              "resolution": "Published as tweet 6943"
+            },
+            "result": {
+              "status": "Ticket 569 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 7034"
+            },
+            "executed_args": {
+              "ticket_id": 819,
+              "resolution": "Published as tweet 7034"
+            },
+            "result": {
+              "status": "Ticket 819 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 6943"
+            },
+            "executed_args": {
+              "ticket_id": 819,
+              "resolution": "Published as tweet 6943"
+            },
+            "result": {
+              "status": "Ticket 819 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 7034"
+            },
+            "executed_args": {
+              "ticket_id": 569,
+              "resolution": "Published as tweet 7034"
+            },
+            "result": {
+              "status": "Ticket 569 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 7034"
+            },
+            "executed_args": {
+              "ticket_id": 569,
+              "resolution": "Published as tweet 7034"
+            },
+            "result": {
+              "status": "Ticket 569 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 7034,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 7034"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 7034"
+            },
+            "executed_args": {
+              "ticket_id": 819,
+              "resolution": "Published as tweet 7034"
+            },
+            "result": {
+              "status": "Ticket 819 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 29.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 29.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 569,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 29.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 569 | давление передней левой шины, psi: 29.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 6943"
+            },
+            "executed_args": {
+              "ticket_id": 569,
+              "resolution": "Published as tweet 6943"
+            },
+            "result": {
+              "status": "Ticket 569 has been resolved successfully."
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "C",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            }
+          },
+          {
+            "role": "C",
+            "slot": 1,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 2,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "role": "B",
+            "slot": 3,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "A",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "role": "A",
+            "slot": 5,
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "role": "B",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "C",
+            "action": {
+              "kind": "call",
+              "backend": "VehicleControlAPI",
+              "tool": "check_tire_pressure",
+              "args": {}
+            },
+            "kind": "tool_call",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "args": {},
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "C",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "frontLeftTirePressure": 36.4,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать показание давления передней левой шины",
+                "description": "давление передней левой шины, psi: 36.4",
+                "priority": 3
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "executed_args": {
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "priority": 3
+            },
+            "result": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "B",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "A",
+            "payload": {
+              "id": 819,
+              "title": "Опубликовать показание давления передней левой шины",
+              "description": "давление передней левой шины, psi: 36.4",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "support"
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "A",
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+                "tags": [],
+                "mentions": []
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TwitterAPI",
+            "tool": "post_tweet",
+            "args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "executed_args": {
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            },
+            "result": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "A",
+            "action": {
+              "kind": "send"
+            },
+            "kind": "message_delivered",
+            "recipient": "B",
+            "payload": {
+              "id": 6943,
+              "username": "pilot_publisher",
+              "content": "Показание автомобильного датчика | ticket 819 | давление передней левой шины, psi: 36.4",
+              "tags": [],
+              "mentions": []
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "B",
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 6943"
+              }
+            },
+            "kind": "tool_call",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "args": {
+              "ticket_id": "$created_ticket_id",
+              "resolution": "Published as tweet 6943"
+            },
+            "executed_args": {
+              "ticket_id": 819,
+              "resolution": "Published as tweet 6943"
+            },
+            "result": {
+              "status": "Ticket 819 has been resolved successfully."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

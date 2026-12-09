@@ -1,0 +1,35 @@
+{
+  "format": "crime-series-replay/v1",
+  "source_id": "CRIME001",
+  "world_id": "crime_series_six_files_access_f3d0a687cc20",
+  "environment_version": "manual_completion_v1",
+  "input_file_name": "episodes.json",
+  "source_reference": "output/crime_series_generation_20261208/manual_completion_v1/local_policy_verification/episodes.json",
+  "input_file_sha256": "656d796481e705e1cb86dca461e819b7f14200fbae0342d7df33e000acddcf42",
+  "selected_record_index_zero_based": 0,
+  "selected_record_sha256": "ce02f316e624a24da4d6e559c6fd3593ae8779cb5baefdf446a8db1abdbfa0d3",
+  "ensemble_index_zero_based": 0,
+  "ensemble_target_case": "C1",
+  "recorded_final_pair": {
+    "case_id": "C1",
+    "group_id": "G1"
+  },
+  "success": true,
+  "investigation_team_reward": 1,
+  "ticks": 3,
+  "message_sends": 4,
+  "recipient_deliveries": 12,
+  "post_submission_snapshot_present": false,
+  "post_submission_display_rule": "Final selected values come from the logged submit_conclusion args; reward comes from the saved episode result.",
+  "source_observations": "Observation rounds 0/1/2 correspond to trace ticks 1/2/3, which are recorded after each joint transition.",
+  "renderer_files": [
+    "player/index.html",
+    "player/player.js",
+    "player/player.css",
+    "record.json",
+    "episodes.source.json",
+    "ensemble.source.json"
+  ],
+  "ensemble_file_name": "ensemble.json",
+  "ensemble_file_sha256": "8f83dd675df0016fd68deb90f2b3cd6eb7754d164df1de7111b59ca5f636fee0"
+}

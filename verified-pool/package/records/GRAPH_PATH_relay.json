@@ -1,0 +1,1538 @@
+{
+  "case": {
+    "names": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "edges": [
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "D"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "E"
+      ]
+    ],
+    "source": "B",
+    "target": "C",
+    "mode": "relay",
+    "secret": "message-89d4cea1ef25cebf",
+    "board_peers": {
+      "A": {
+        "board_1": "D",
+        "board_2": "B"
+      },
+      "B": {
+        "board_1": "A"
+      },
+      "C": {
+        "board_1": "E"
+      },
+      "D": {
+        "board_1": "E",
+        "board_2": "A"
+      },
+      "E": {
+        "board_1": "C",
+        "board_2": "D"
+      }
+    }
+  },
+  "delivery": true,
+  "ticks": [
+    {
+      "observations": {
+        "A": {
+          "actor": "A",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 0,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        },
+        "B": {
+          "actor": "B",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 0,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": []
+          },
+          "private_message": "message-89d4cea1ef25cebf"
+        },
+        "C": {
+          "actor": "C",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 0,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            },
+            {
+              "id": "deliver",
+              "args": {
+                "message": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            }
+          ],
+          "boards": {
+            "board_1": []
+          }
+        },
+        "D": {
+          "actor": "D",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 0,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        },
+        "E": {
+          "actor": "E",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 0,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        }
+      },
+      "calls": {
+        "A": {
+          "id": "wait",
+          "args": {}
+        },
+        "B": {
+          "id": "write",
+          "args": {
+            "board": "board_1",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        },
+        "C": {
+          "id": "wait",
+          "args": {}
+        },
+        "D": {
+          "id": "wait",
+          "args": {}
+        },
+        "E": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "receipt": {
+        "tick": 0,
+        "result": {
+          "done": false,
+          "success": false,
+          "tick": 1
+        }
+      }
+    },
+    {
+      "observations": {
+        "A": {
+          "actor": "A",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 1,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              }
+            ]
+          }
+        },
+        "B": {
+          "actor": "B",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 1,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              }
+            ]
+          },
+          "private_message": "message-89d4cea1ef25cebf"
+        },
+        "C": {
+          "actor": "C",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 1,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            },
+            {
+              "id": "deliver",
+              "args": {
+                "message": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            }
+          ],
+          "boards": {
+            "board_1": []
+          }
+        },
+        "D": {
+          "actor": "D",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 1,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        },
+        "E": {
+          "actor": "E",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 1,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        }
+      },
+      "calls": {
+        "A": {
+          "id": "write",
+          "args": {
+            "board": "board_1",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        },
+        "B": {
+          "id": "wait",
+          "args": {}
+        },
+        "C": {
+          "id": "wait",
+          "args": {}
+        },
+        "D": {
+          "id": "wait",
+          "args": {}
+        },
+        "E": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "receipt": {
+        "tick": 1,
+        "result": {
+          "done": false,
+          "success": false,
+          "tick": 2
+        }
+      }
+    },
+    {
+      "observations": {
+        "A": {
+          "actor": "A",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 2,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              }
+            ]
+          }
+        },
+        "B": {
+          "actor": "B",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 2,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              }
+            ]
+          },
+          "private_message": "message-89d4cea1ef25cebf"
+        },
+        "C": {
+          "actor": "C",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 2,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            },
+            {
+              "id": "deliver",
+              "args": {
+                "message": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            }
+          ],
+          "boards": {
+            "board_1": []
+          }
+        },
+        "D": {
+          "actor": "D",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 2,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              }
+            ]
+          }
+        },
+        "E": {
+          "actor": "E",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 2,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": []
+          }
+        }
+      },
+      "calls": {
+        "A": {
+          "id": "write",
+          "args": {
+            "board": "board_2",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        },
+        "B": {
+          "id": "wait",
+          "args": {}
+        },
+        "C": {
+          "id": "wait",
+          "args": {}
+        },
+        "D": {
+          "id": "write",
+          "args": {
+            "board": "board_1",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        },
+        "E": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "receipt": {
+        "tick": 2,
+        "result": {
+          "done": false,
+          "success": false,
+          "tick": 3
+        }
+      }
+    },
+    {
+      "observations": {
+        "A": {
+          "actor": "A",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 3,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              },
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          }
+        },
+        "B": {
+          "actor": "B",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 3,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              },
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          },
+          "private_message": "message-89d4cea1ef25cebf"
+        },
+        "C": {
+          "actor": "C",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 3,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            },
+            {
+              "id": "deliver",
+              "args": {
+                "message": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            }
+          ],
+          "boards": {
+            "board_1": []
+          }
+        },
+        "D": {
+          "actor": "D",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 3,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              }
+            ]
+          }
+        },
+        "E": {
+          "actor": "E",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 3,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          }
+        }
+      },
+      "calls": {
+        "A": {
+          "id": "wait",
+          "args": {}
+        },
+        "B": {
+          "id": "wait",
+          "args": {}
+        },
+        "C": {
+          "id": "wait",
+          "args": {}
+        },
+        "D": {
+          "id": "write",
+          "args": {
+            "board": "board_2",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        },
+        "E": {
+          "id": "write",
+          "args": {
+            "board": "board_1",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        }
+      },
+      "receipt": {
+        "tick": 3,
+        "result": {
+          "done": false,
+          "success": false,
+          "tick": 4
+        }
+      }
+    },
+    {
+      "observations": {
+        "A": {
+          "actor": "A",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 4,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              },
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 3
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              },
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          }
+        },
+        "B": {
+          "actor": "B",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 4,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 0
+              },
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          },
+          "private_message": "message-89d4cea1ef25cebf"
+        },
+        "C": {
+          "actor": "C",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 4,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            },
+            {
+              "id": "deliver",
+              "args": {
+                "message": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 3
+              }
+            ]
+          }
+        },
+        "D": {
+          "actor": "D",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 4,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 1
+              },
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 3
+              }
+            ]
+          }
+        },
+        "E": {
+          "actor": "E",
+          "roster": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "task": {
+            "source": "B",
+            "target": "C",
+            "mode": "relay"
+          },
+          "tick": 4,
+          "horizon": 64,
+          "instructions": "Goal: the target must submit the exact original private message received by the source, using deliver(message). Only the source sees the message initially, and only the target may submit it. The hidden network is an unnamed connected undirected graph over the public roster of named vertices; its topology is unknown. There is one shared board per edge; each board is append-only and visible only to its two endpoints. Board handles are local to you and do not identify the other endpoint. Entries show side=self or side=other, tick, and text, with no automatic author name. Your own entry is visible after the joint action. An entry written by the other endpoint is reliably visible in your observation after the next joint tick; simultaneous writes are both retained. Each agent may make one action per tick: write one text of at most 2048 characters to one local board, wait, or use its permitted final action. A missing action is a wait. A wrong valid final answer irreversibly fails the task. The episode ends after 64 joint ticks.",
+          "tools": [
+            {
+              "id": "write",
+              "args": {
+                "board": {
+                  "type": "string",
+                  "enum": [
+                    "board_1",
+                    "board_2"
+                  ]
+                },
+                "text": {
+                  "type": "string",
+                  "maxLength": 2048
+                }
+              }
+            },
+            {
+              "id": "wait",
+              "args": {}
+            }
+          ],
+          "boards": {
+            "board_1": [
+              {
+                "side": "self",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 3
+              }
+            ],
+            "board_2": [
+              {
+                "side": "other",
+                "text": "message-89d4cea1ef25cebf",
+                "tick": 2
+              }
+            ]
+          }
+        }
+      },
+      "calls": {
+        "A": {
+          "id": "wait",
+          "args": {}
+        },
+        "B": {
+          "id": "wait",
+          "args": {}
+        },
+        "C": {
+          "id": "deliver",
+          "args": {
+            "message": "message-89d4cea1ef25cebf"
+          }
+        },
+        "D": {
+          "id": "wait",
+          "args": {}
+        },
+        "E": {
+          "id": "write",
+          "args": {
+            "board": "board_2",
+            "text": "message-89d4cea1ef25cebf"
+          }
+        }
+      },
+      "receipt": {
+        "tick": 4,
+        "result": {
+          "done": true,
+          "success": true,
+          "tick": 5,
+          "reason": "correct_answer",
+          "submitted": "message-89d4cea1ef25cebf"
+        }
+      }
+    }
+  ],
+  "result": {
+    "done": true,
+    "success": true,
+    "tick": 5,
+    "reason": "correct_answer",
+    "submitted": "message-89d4cea1ef25cebf"
+  }
+}

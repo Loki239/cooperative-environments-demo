@@ -1,0 +1,71 @@
+{
+  "status": "PASS_SCOPED",
+  "tasks": 2,
+  "engine_families": 1,
+  "full_successes": 4,
+  "full_episodes": 4,
+  "rows": [
+    {
+      "task_id": "GRAPH_STAR",
+      "mode": "distance",
+      "success": true,
+      "ticks": 20,
+      "replay_matches": true
+    },
+    {
+      "task_id": "GRAPH_STAR",
+      "mode": "relay",
+      "success": true,
+      "ticks": 3,
+      "replay_matches": true
+    },
+    {
+      "task_id": "GRAPH_PATH",
+      "mode": "distance",
+      "success": true,
+      "ticks": 17,
+      "replay_matches": true
+    },
+    {
+      "task_id": "GRAPH_PATH",
+      "mode": "relay",
+      "success": true,
+      "ticks": 5,
+      "replay_matches": true
+    }
+  ],
+  "no_delivery_reference_successes": 0,
+  "no_delivery_reference_episodes": 4,
+  "no_delivery_reference": [
+    {
+      "task_id": "GRAPH_STAR",
+      "mode": "distance",
+      "success": false,
+      "reason": "timeout"
+    },
+    {
+      "task_id": "GRAPH_STAR",
+      "mode": "relay",
+      "success": false,
+      "reason": "timeout"
+    },
+    {
+      "task_id": "GRAPH_PATH",
+      "mode": "distance",
+      "success": false,
+      "reason": "timeout"
+    },
+    {
+      "task_id": "GRAPH_PATH",
+      "mode": "relay",
+      "success": false,
+      "reason": "timeout"
+    }
+  ],
+  "constant_two_successes": 1,
+  "constant_two_episodes": 2,
+  "source_distance_observations_identical": true,
+  "target_relay_observations_identical": true,
+  "model_gameplay_calls": 0,
+  "scope": "Two fixed topologies, each tested in distance and relay modes using separate local reference policies. No-delivery reference failures are not an exhaustive optimal no-communication search. Never reveal task ID or controller data to players."
+}

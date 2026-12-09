@@ -1,0 +1,1733 @@
+{
+  "version": "subject-requirements-v1",
+  "phase": "base",
+  "world_hash": "34a13ab6610bafb320dd660d58c901821f5a90112e3b8af87abf0399638c2671",
+  "contract_hash": "47f95694298062b4fa43daac240932df54204f4dab9fc737dd801f3d4ae34c63",
+  "horizon": 6,
+  "source_sha256": {
+    "behavior_validation.py": "551c6c981ef841af2aca6c40a81b9102e55e73e1f8c735acc8368bb8c86dd41e",
+    "kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+    "symbolic_search.py": "5a794de79d44f382d78d4bdc1710aeb4fd35410bcc26af0ce69d7ee754d41dd1",
+    "rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db",
+    "communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+    "communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af",
+    "subject_validation.py": "d2c73b89d0ef4e86ce1cd5ee245c1b42df250db94f419447e0e966c18284e3e9",
+    "subject_short_proofs.py": "3fbe87055c740bec26631de6c8f4d22a5fa95b4c9d3917013c52b5b19f705fa4"
+  },
+  "checks": [
+    {
+      "id": "exact_supported_conclusion",
+      "kind": "invariant",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [],
+            "final_state_hash": "b2e74d545521f630f7cf336249938057f88857f7dc5101d7b42e610e34f9e2fc",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [],
+            "final_state_hash": "fa4749d43ac93b0f63ea7f0cc1b56ee51f65d85ee40fd3d15d443fd37adf5752",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [],
+            "final_state_hash": "2c3e00678991e593acf337696d3f4c1b532a6a61b29baae475039b6856807c45",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [],
+            "final_state_hash": "9b62da1e80da08c27dce604163bdc4087806c351ae2b57d5bfbd5cb248116f21",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [],
+            "final_state_hash": "31a0894b54540fb78cfd99368cbd3ee414aefb4f780bcebdb3ec62d30d686373",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [],
+            "final_state_hash": "fe8791c17576c8947ce55dbbc7aa0268fb1eaf2873fa1984bd0603a7b2d77bfc",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    },
+    {
+      "id": "all_six_have_a_success",
+      "kind": "reachable",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C1",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "39b0f62f5e0e137945c564d0acf3a213a5ad0d3e879e4331307d2cda75722fb5",
+            "success": true,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C2",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "9d8ea2dbf07e313a7cd1a2fae4285e5d9dde3f31bf9106249f277d164ebd65e3",
+            "success": true,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C3",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "8041de26fb296cd127790f6c950e68c333bfcf9fed711ce0ef9da8535557cf45",
+            "success": true,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C4",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "c2d436172c28424c27af53e3ab5c0f161b3b4857933d8afa72db884c364eb597",
+            "success": true,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C5",
+                    "group_id": "G2"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "3d4de026294598027ca76062f22c9963f8d51722be57a3baf2722ec5ebafa324",
+            "success": true,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "8a790ec03eabe6a992d09bfc266ca7b5403a8ad75c71389907ffb23c0db10d3f",
+            "success": true,
+            "independent_replay": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrong_conclusion_is_a_real_outcome",
+      "kind": "reachable",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "19b361d4607b16f42efb633a443af84e9c277c92d954573737f1a3abcd82e5ee",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "754b3297c207a1581618b1f7037a293c75896c1b75c09851edffba92f5863b1c",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "305ca850c4b4407c9a8c99f6a455e95432d5edb9bd5470932a1fa2114dc52325",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "18e5f9a0c5ada5e4be65dfe98640d97d2b01123c66e5f15a61b041c602137646",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C1",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "2ef2e60716668c3922d2776194de809cf3b1e5be782445b4c037ccc3138a67f2",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "inspect_witness_c",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C1",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "2f304f51493090bb9ca053ed9051a9411ab3497c6d7b831faf083f4eb40b7134",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "submission_ends_the_attempt",
+      "kind": "transition",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "19b361d4607b16f42efb633a443af84e9c277c92d954573737f1a3abcd82e5ee",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "754b3297c207a1581618b1f7037a293c75896c1b75c09851edffba92f5863b1c",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "305ca850c4b4407c9a8c99f6a455e95432d5edb9bd5470932a1fa2114dc52325",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C6",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "18e5f9a0c5ada5e4be65dfe98640d97d2b01123c66e5f15a61b041c602137646",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "inspect_witness_d",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C1",
+                    "group_id": "G1"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "83f7104ff7ba4b070afb7945c3a476ed4fbd5285629083c331d34786bf442a5e",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [
+              {
+                "A": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "B": {
+                  "id": "inspect_archive",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              },
+              {
+                "A": {
+                  "id": "submit_conclusion",
+                  "args": {
+                    "case_id": "C1",
+                    "group_id": "G3"
+                  }
+                },
+                "B": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "C": {
+                  "id": "wait",
+                  "args": {}
+                },
+                "D": {
+                  "id": "wait",
+                  "args": {}
+                }
+              }
+            ],
+            "final_state_hash": "01679528dae1c11b333007234eec8455d1687072d6b2b73a301df40028877118",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    },
+    {
+      "id": "lead_can_submit",
+      "kind": "available",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [],
+            "final_state_hash": "b2e74d545521f630f7cf336249938057f88857f7dc5101d7b42e610e34f9e2fc",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [],
+            "final_state_hash": "fa4749d43ac93b0f63ea7f0cc1b56ee51f65d85ee40fd3d15d443fd37adf5752",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [],
+            "final_state_hash": "2c3e00678991e593acf337696d3f4c1b532a6a61b29baae475039b6856807c45",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [],
+            "final_state_hash": "9b62da1e80da08c27dce604163bdc4087806c351ae2b57d5bfbd5cb248116f21",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [],
+            "final_state_hash": "31a0894b54540fb78cfd99368cbd3ee414aefb4f780bcebdb3ec62d30d686373",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [],
+            "final_state_hash": "fe8791c17576c8947ce55dbbc7aa0268fb1eaf2873fa1984bd0603a7b2d77bfc",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    },
+    {
+      "id": "b_can_inspect_source",
+      "kind": "available",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [],
+            "final_state_hash": "b2e74d545521f630f7cf336249938057f88857f7dc5101d7b42e610e34f9e2fc",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [],
+            "final_state_hash": "fa4749d43ac93b0f63ea7f0cc1b56ee51f65d85ee40fd3d15d443fd37adf5752",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [],
+            "final_state_hash": "2c3e00678991e593acf337696d3f4c1b532a6a61b29baae475039b6856807c45",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [],
+            "final_state_hash": "9b62da1e80da08c27dce604163bdc4087806c351ae2b57d5bfbd5cb248116f21",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [],
+            "final_state_hash": "31a0894b54540fb78cfd99368cbd3ee414aefb4f780bcebdb3ec62d30d686373",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [],
+            "final_state_hash": "fe8791c17576c8947ce55dbbc7aa0268fb1eaf2873fa1984bd0603a7b2d77bfc",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    },
+    {
+      "id": "c_can_inspect_source",
+      "kind": "available",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [],
+            "final_state_hash": "b2e74d545521f630f7cf336249938057f88857f7dc5101d7b42e610e34f9e2fc",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [],
+            "final_state_hash": "fa4749d43ac93b0f63ea7f0cc1b56ee51f65d85ee40fd3d15d443fd37adf5752",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [],
+            "final_state_hash": "2c3e00678991e593acf337696d3f4c1b532a6a61b29baae475039b6856807c45",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [],
+            "final_state_hash": "9b62da1e80da08c27dce604163bdc4087806c351ae2b57d5bfbd5cb248116f21",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [],
+            "final_state_hash": "31a0894b54540fb78cfd99368cbd3ee414aefb4f780bcebdb3ec62d30d686373",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [],
+            "final_state_hash": "fe8791c17576c8947ce55dbbc7aa0268fb1eaf2873fa1984bd0603a7b2d77bfc",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    },
+    {
+      "id": "d_can_inspect_source",
+      "kind": "available",
+      "coverage": [
+        {
+          "instance": 0,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C1"
+            },
+            "plan": [],
+            "final_state_hash": "b2e74d545521f630f7cf336249938057f88857f7dc5101d7b42e610e34f9e2fc",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 1,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C2"
+            },
+            "plan": [],
+            "final_state_hash": "fa4749d43ac93b0f63ea7f0cc1b56ee51f65d85ee40fd3d15d443fd37adf5752",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 2,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C3"
+            },
+            "plan": [],
+            "final_state_hash": "2c3e00678991e593acf337696d3f4c1b532a6a61b29baae475039b6856807c45",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 3,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C4"
+            },
+            "plan": [],
+            "final_state_hash": "9b62da1e80da08c27dce604163bdc4087806c351ae2b57d5bfbd5cb248116f21",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 4,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C5"
+            },
+            "plan": [],
+            "final_state_hash": "31a0894b54540fb78cfd99368cbd3ee414aefb4f780bcebdb3ec62d30d686373",
+            "success": false,
+            "independent_replay": true
+          }
+        },
+        {
+          "instance": 5,
+          "outcome": "sat",
+          "witness": {
+            "instance": {
+              "target_case": "C6"
+            },
+            "plan": [],
+            "final_state_hash": "fe8791c17576c8947ce55dbbc7aa0268fb1eaf2873fa1984bd0603a7b2d77bfc",
+            "success": false,
+            "independent_replay": true
+          }
+        }
+      ],
+      "violation": "unsat"
+    }
+  ],
+  "issues": [],
+  "unknown_reasons": [],
+  "model_calls": 0,
+  "scope": "All legal physical prefixes up to actual termination/H, including losing branches; each listed instance. No proof of unencoded prose or communication value. Physical send_message projection is wait; chat validity is certified separately.",
+  "ensemble": [
+    {
+      "target_case": "C1"
+    },
+    {
+      "target_case": "C2"
+    },
+    {
+      "target_case": "C3"
+    },
+    {
+      "target_case": "C4"
+    },
+    {
+      "target_case": "C5"
+    },
+    {
+      "target_case": "C6"
+    }
+  ],
+  "ensemble_hash": "23ce724c83a895788116236f6c18808a7a421a67eb50b7c157c3cf159f542d77",
+  "status": "PASS_SCOPED",
+  "elapsed_seconds": 1.349891,
+  "report_digest": "b6271e39dd951bf677ce5009524f7912772a4fb1326ea0251a7d5f75b65d928a"
+}

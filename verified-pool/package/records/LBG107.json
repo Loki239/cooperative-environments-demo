@@ -1,0 +1,1083 @@
+{
+  "task_id": "LBG107",
+  "visibility": "controller_only; contains internal actions, world state and backend events",
+  "provenance": {
+    "task_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/submitted_task.json",
+    "task_sha256": "31b82527747df76350a658915e759a86672b7d2c30b3b22d0840b6fe04368433",
+    "saved_full_policy_source_path": "output/backend_task_synthesis_llm10_20261122/part04/tasks/LBG107/attempt_01/cpu_report.json",
+    "saved_full_policy_sha256": "d5afa091fb65bcc24e64dd29556857490e24fb6257557bddde9d5af8af2a3984"
+  },
+  "full": {
+    "status": "FRESH_REPLAY",
+    "wins": 4,
+    "world_count": 4,
+    "policy_decisions": 20,
+    "policy_source": "saved common local compiled policy",
+    "replays": [
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Архивариус",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 2,
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 3,
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 7,
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 8,
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "bulletin_read",
+            "backend": "GorillaFileSystem",
+            "tool": "cat",
+            "executed_args": {
+              "file_name": "work-order.txt"
+            },
+            "result": {
+              "file_content": "СЕВЕР"
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "pressure_check",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 34.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Архивариус",
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Архивариус",
+            "recipient": "Диспетчер",
+            "key": "bulletin_read",
+            "payload": {
+              "file_content": "СЕВЕР"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "Техник",
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Техник",
+            "recipient": "Диспетчер",
+            "key": "pressure_check",
+            "payload": {
+              "frontLeftTirePressure": 34.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "headlights_on",
+            "backend": "VehicleControlAPI",
+            "tool": "setHeadlights",
+            "executed_args": {
+              "mode": "on"
+            },
+            "result": {
+              "headlightStatus": "on"
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "ticket_create",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "executed_args": {
+              "description": "Сектор СЕВЕР; переднее левое колесо: 34 psi",
+              "priority": 3,
+              "title": "Проверка выездной машины"
+            },
+            "result": {
+              "id": 100,
+              "title": "Проверка выездной машины",
+              "description": "Сектор СЕВЕР; переднее левое колесо: 34 psi",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "agent"
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "ticket_resolve",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "executed_args": {
+              "resolution": "Показание записано, фары включены",
+              "ticket_id": 100
+            },
+            "result": {
+              "status": "Ticket 100 has been resolved successfully."
+            }
+          },
+          {
+            "slot": 7,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_create",
+            "backend": "GorillaFileSystem",
+            "tool": "touch",
+            "executed_args": {
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          },
+          {
+            "slot": 8,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_write",
+            "backend": "GorillaFileSystem",
+            "tool": "echo",
+            "executed_args": {
+              "content": "Смена приняла заявку на проверку машины",
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Архивариус",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 2,
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 3,
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 1
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 7,
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 8,
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "bulletin_read",
+            "backend": "GorillaFileSystem",
+            "tool": "cat",
+            "executed_args": {
+              "file_name": "work-order.txt"
+            },
+            "result": {
+              "file_content": "СЕВЕР"
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "pressure_check",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 10.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": false,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Архивариус",
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Архивариус",
+            "recipient": "Диспетчер",
+            "key": "bulletin_read",
+            "payload": {
+              "file_content": "СЕВЕР"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "Техник",
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Техник",
+            "recipient": "Диспетчер",
+            "key": "pressure_check",
+            "payload": {
+              "frontLeftTirePressure": 10.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": false,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "headlights_on",
+            "backend": "VehicleControlAPI",
+            "tool": "setHeadlights",
+            "executed_args": {
+              "mode": "on"
+            },
+            "result": {
+              "headlightStatus": "on"
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 1
+            },
+            "kind": "tool_call",
+            "node": "ticket_create",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "executed_args": {
+              "description": "Сектор СЕВЕР; переднее левое колесо: 10 psi",
+              "priority": 3,
+              "title": "Проверка выездной машины"
+            },
+            "result": {
+              "id": 100,
+              "title": "Проверка выездной машины",
+              "description": "Сектор СЕВЕР; переднее левое колесо: 10 psi",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "agent"
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "ticket_resolve",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "executed_args": {
+              "resolution": "Показание записано, фары включены",
+              "ticket_id": 100
+            },
+            "result": {
+              "status": "Ticket 100 has been resolved successfully."
+            }
+          },
+          {
+            "slot": 7,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_create",
+            "backend": "GorillaFileSystem",
+            "tool": "touch",
+            "executed_args": {
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          },
+          {
+            "slot": 8,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_write",
+            "backend": "GorillaFileSystem",
+            "tool": "echo",
+            "executed_args": {
+              "content": "Смена приняла заявку на проверку машины",
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Архивариус",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 2,
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 3,
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 2
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 7,
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 8,
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "bulletin_read",
+            "backend": "GorillaFileSystem",
+            "tool": "cat",
+            "executed_args": {
+              "file_name": "work-order.txt"
+            },
+            "result": {
+              "file_content": "ЮГ"
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "pressure_check",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 34.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Архивариус",
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Архивариус",
+            "recipient": "Диспетчер",
+            "key": "bulletin_read",
+            "payload": {
+              "file_content": "ЮГ"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "Техник",
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Техник",
+            "recipient": "Диспетчер",
+            "key": "pressure_check",
+            "payload": {
+              "frontLeftTirePressure": 34.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": true,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "headlights_on",
+            "backend": "VehicleControlAPI",
+            "tool": "setHeadlights",
+            "executed_args": {
+              "mode": "on"
+            },
+            "result": {
+              "headlightStatus": "on"
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 2
+            },
+            "kind": "tool_call",
+            "node": "ticket_create",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "executed_args": {
+              "description": "Сектор ЮГ; переднее левое колесо: 34 psi",
+              "priority": 3,
+              "title": "Проверка выездной машины"
+            },
+            "result": {
+              "id": 100,
+              "title": "Проверка выездной машины",
+              "description": "Сектор ЮГ; переднее левое колесо: 34 psi",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "agent"
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "ticket_resolve",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "executed_args": {
+              "resolution": "Показание записано, фары включены",
+              "ticket_id": 100
+            },
+            "result": {
+              "status": "Ticket 100 has been resolved successfully."
+            }
+          },
+          {
+            "slot": 7,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_create",
+            "backend": "GorillaFileSystem",
+            "tool": "touch",
+            "executed_args": {
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          },
+          {
+            "slot": 8,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_write",
+            "backend": "GorillaFileSystem",
+            "tool": "echo",
+            "executed_args": {
+              "content": "Смена приняла заявку на проверку машины",
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          }
+        ]
+      },
+      {
+        "success": true,
+        "decisions": [
+          {
+            "role": "Архивариус",
+            "slot": 0,
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 1,
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 2,
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 3,
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            }
+          },
+          {
+            "role": "Техник",
+            "slot": 4,
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 5,
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 3
+            }
+          },
+          {
+            "role": "Диспетчер",
+            "slot": 6,
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 7,
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            }
+          },
+          {
+            "role": "Архивариус",
+            "slot": 8,
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            }
+          }
+        ],
+        "events": [
+          {
+            "slot": 0,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "bulletin_read",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "bulletin_read",
+            "backend": "GorillaFileSystem",
+            "tool": "cat",
+            "executed_args": {
+              "file_name": "work-order.txt"
+            },
+            "result": {
+              "file_content": "ЮГ"
+            }
+          },
+          {
+            "slot": 1,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "pressure_check",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "pressure_check",
+            "backend": "VehicleControlAPI",
+            "tool": "check_tire_pressure",
+            "executed_args": {},
+            "result": {
+              "frontLeftTirePressure": 10.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": false,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 2,
+            "actor": "Архивариус",
+            "action": {
+              "key": "bulletin_read",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Архивариус",
+            "recipient": "Диспетчер",
+            "key": "bulletin_read",
+            "payload": {
+              "file_content": "ЮГ"
+            }
+          },
+          {
+            "slot": 3,
+            "actor": "Техник",
+            "action": {
+              "key": "pressure_check",
+              "kind": "send",
+              "to": "Диспетчер"
+            },
+            "kind": "message_delivered",
+            "sender": "Техник",
+            "recipient": "Диспетчер",
+            "key": "pressure_check",
+            "payload": {
+              "frontLeftTirePressure": 10.0,
+              "frontRightTirePressure": 32.0,
+              "rearLeftTirePressure": 30.0,
+              "rearRightTirePressure": 30.0,
+              "healthy_tire_pressure": false,
+              "car_info": {}
+            }
+          },
+          {
+            "slot": 4,
+            "actor": "Техник",
+            "action": {
+              "kind": "call",
+              "node": "headlights_on",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "headlights_on",
+            "backend": "VehicleControlAPI",
+            "tool": "setHeadlights",
+            "executed_args": {
+              "mode": "on"
+            },
+            "result": {
+              "headlightStatus": "on"
+            }
+          },
+          {
+            "slot": 5,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_create",
+              "variant": 3
+            },
+            "kind": "tool_call",
+            "node": "ticket_create",
+            "backend": "TicketAPI",
+            "tool": "create_ticket",
+            "executed_args": {
+              "description": "Сектор ЮГ; переднее левое колесо: 10 psi",
+              "priority": 3,
+              "title": "Проверка выездной машины"
+            },
+            "result": {
+              "id": 100,
+              "title": "Проверка выездной машины",
+              "description": "Сектор ЮГ; переднее левое колесо: 10 psi",
+              "status": "Open",
+              "priority": 3,
+              "created_by": "agent"
+            }
+          },
+          {
+            "slot": 6,
+            "actor": "Диспетчер",
+            "action": {
+              "kind": "call",
+              "node": "ticket_resolve",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "ticket_resolve",
+            "backend": "TicketAPI",
+            "tool": "resolve_ticket",
+            "executed_args": {
+              "resolution": "Показание записано, фары включены",
+              "ticket_id": 100
+            },
+            "result": {
+              "status": "Ticket 100 has been resolved successfully."
+            }
+          },
+          {
+            "slot": 7,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_create",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_create",
+            "backend": "GorillaFileSystem",
+            "tool": "touch",
+            "executed_args": {
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          },
+          {
+            "slot": 8,
+            "actor": "Архивариус",
+            "action": {
+              "kind": "call",
+              "node": "log_write",
+              "variant": 0
+            },
+            "kind": "tool_call",
+            "node": "log_write",
+            "backend": "GorillaFileSystem",
+            "tool": "echo",
+            "executed_args": {
+              "content": "Смена приняла заявку на проверку машины",
+              "file_name": "dispatch-log.txt"
+            },
+            "result": null
+          }
+        ]
+      }
+    ]
+  }
+}

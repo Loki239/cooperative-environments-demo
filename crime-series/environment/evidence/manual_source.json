@@ -1,0 +1,354 @@
+{
+  "language_version": "finite-world-table-v1",
+  "world_id": "crime_series_six_files",
+  "source_id": "CRIME001",
+  "source_adaptation": {
+    "kind": "symbolic_reconstruction",
+    "changes": [
+      "The six documented incidents are represented by case IDs C1-C6. C1-C4 are records from one Stephen Port prosecution; C5 and C6 are from two other trials.",
+      "The source-backed grouping is G1 for C1-C4 and Stephen Port, G2 for C5 and David Newton, and G3 for C6 and Stephen Castle.",
+      "target_case is the sole immutable, controller-only instance parameter, with values C1-C6 and default C1. No other hidden case fact is introduced.",
+      "B's inspected archive lists all six historical files, locations, reported convictions, source IDs, and the documented offender grouping; it contains no current target marker.",
+      "C and D receive separate, private, source-grounded fact excerpts for the selected incident. These are instructional composite evidence packets, not testimony attributed to named people.",
+      "The four fixed roles use one shared team reward. B/C/D inspect once; A makes one case-and-group selection. A wrong or early submission is legal and ends the attempt with reward zero.",
+      "The packets paraphrase facts and retain source locators. S1 is sentencing remarks summarizing facts in broad outline; S2 and S3 are CPS summaries, not full trial transcripts.",
+      "The environment models historical record identification and source-backed linkage, not a new judicial finding, formal joinder ruling, or open-ended legal judgment."
+    ]
+  },
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "state": [
+    {
+      "name": "target_case",
+      "kind": "enum",
+      "initial": "C1",
+      "values": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [],
+      "mutable": false
+    },
+    {
+      "name": "selected_case",
+      "kind": "enum",
+      "initial": "none",
+      "values": [
+        "none",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "selected_group",
+      "kind": "enum",
+      "initial": "none",
+      "values": [
+        "none",
+        "G1",
+        "G2",
+        "G3"
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "submitted",
+      "kind": "bool",
+      "initial": false,
+      "values": [],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "correct",
+      "kind": "bool",
+      "initial": false,
+      "values": [],
+      "min": 0,
+      "max": 0,
+      "visible_to": [],
+      "mutable": true
+    },
+    {
+      "name": "archive_checked",
+      "kind": "bool",
+      "initial": false,
+      "values": [],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "witness_c_checked",
+      "kind": "bool",
+      "initial": false,
+      "values": [],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "witness_d_checked",
+      "kind": "bool",
+      "initial": false,
+      "values": [],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "archive_packet",
+      "kind": "enum",
+      "initial": null,
+      "values": [
+        null,
+        "Historical archive index; these are six incident files across three criminal trials, not six trials. C1 Anthony Walgate, 2014, Barking: Stephen Port was convicted in the 2016 Central Criminal Court trial (S1). C2 Gabriel Kovari, 2014, Barking: Port was convicted in that same trial (S1). C3 Daniel Whitworth, 2014, Barking: Port was convicted in that same trial (S1). C4 Jack Taylor, 2015, Barking: Port was convicted in that same trial (S1). C5 Una Crown, 2013, Wisbech: the CPS reported David Newton's murder conviction after a Cambridge Crown Court jury trial in 2025 (S2). C6 Wayne Woodgate, 2024, Tunbridge Wells and near Peasmarsh: the CPS reported Stephen Castle's murder conviction after a Maidstone Crown Court trial in 2025 (S3). Documented groups: G1 = C1,C2,C3,C4 / Stephen Port; G2 = C5 / David Newton; G3 = C6 / Stephen Castle. This is a historical source index, not a new verdict. S1 summarizes facts in broad outline; S2 and S3 are CPS case summaries, not full transcripts."
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "witness_c_fact",
+      "kind": "enum",
+      "initial": null,
+      "values": [
+        null,
+        "Walgate was 23, a student from Hull, and arranged through a dating website to meet at Barking station on the evening of 17 June 2014. [S1, printed p. 2, heading Anthony Walgate.]",
+        "Kovari was 22, Slovakian, and moved into a Barking flat on 23 August 2014. [S1, printed p. 3, heading Gabriel Kovari.]",
+        "Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit a Barking flat on 18 September 2014 and texted his partner that he would be late. [S1, printed p. 4, heading Daniel Whitworth.]",
+        "Taylor was 25 and worked as a forklift truck driver. After a club evening he contacted a man on Grindr and met him at Barking station at about 3:15 a.m. on 13 September 2015. [S1, printed p. 6, heading Jack Taylor.]",
+        "Crown was 86, a retired postmistress in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m. [S2, unnumbered HTML paragraph beginning On 12 January 2013.]",
+        "Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024. Witnesses saw them argue before Castle drove away with him. [S3, unnumbered HTML paragraph beginning Stephen Castle had a chance encounter.]"
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "C"
+      ],
+      "mutable": true
+    },
+    {
+      "name": "witness_d_fact",
+      "kind": "enum",
+      "initial": null,
+      "values": [
+        null,
+        "Walgate's body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone. [S1, printed pp. 2-3, heading Anthony Walgate.]",
+        "Kovari's last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard. [S1, printed pp. 3-4, heading Gabriel Kovari.]",
+        "Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari. [S1, printed p. 4, heading Daniel Whitworth.]",
+        "Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes. [S1, printed pp. 6-7, heading Jack Taylor.]",
+        "Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home. [S2, unnumbered paragraphs beginning Advances in scientific evidence and During the three-week trial.]",
+        "Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison. [S3, unnumbered paragraphs beginning Stephen Castle had a chance encounter and The victim had previously told his stepson.]"
+      ],
+      "min": 0,
+      "max": 0,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true
+    }
+  ],
+  "instance_parameters": [
+    "target_case"
+  ],
+  "actions": [
+    {
+      "id": "inspect_archive",
+      "owners": [
+        "B"
+      ],
+      "parameters": [],
+      "guard": "not s.submitted and not s.archive_checked",
+      "effects": [
+        {
+          "field": "archive_checked",
+          "expression": "True"
+        },
+        {
+          "field": "archive_packet",
+          "expression": "\"Historical archive index; these are six incident files across three criminal trials, not six trials. C1 Anthony Walgate, 2014, Barking: Stephen Port was convicted in the 2016 Central Criminal Court trial (S1). C2 Gabriel Kovari, 2014, Barking: Port was convicted in that same trial (S1). C3 Daniel Whitworth, 2014, Barking: Port was convicted in that same trial (S1). C4 Jack Taylor, 2015, Barking: Port was convicted in that same trial (S1). C5 Una Crown, 2013, Wisbech: the CPS reported David Newton's murder conviction after a Cambridge Crown Court jury trial in 2025 (S2). C6 Wayne Woodgate, 2024, Tunbridge Wells and near Peasmarsh: the CPS reported Stephen Castle's murder conviction after a Maidstone Crown Court trial in 2025 (S3). Documented groups: G1 = C1,C2,C3,C4 / Stephen Port; G2 = C5 / David Newton; G3 = C6 / Stephen Castle. This is a historical source index, not a new verdict. S1 summarizes facts in broad outline; S2 and S3 are CPS case summaries, not full transcripts.\""
+        }
+      ]
+    },
+    {
+      "id": "inspect_witness_c",
+      "owners": [
+        "C"
+      ],
+      "parameters": [],
+      "guard": "not s.submitted and not s.witness_c_checked",
+      "effects": [
+        {
+          "field": "witness_c_checked",
+          "expression": "True"
+        },
+        {
+          "field": "witness_c_fact",
+          "expression": "'Walgate was 23, a student from Hull, and arranged through a dating website to meet at Barking station on the evening of 17 June 2014. [S1, printed p. 2, heading Anthony Walgate.]' if s.target_case == 'C1' else ('Kovari was 22, Slovakian, and moved into a Barking flat on 23 August 2014. [S1, printed p. 3, heading Gabriel Kovari.]' if s.target_case == 'C2' else ('Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit a Barking flat on 18 September 2014 and texted his partner that he would be late. [S1, printed p. 4, heading Daniel Whitworth.]' if s.target_case == 'C3' else ('Taylor was 25 and worked as a forklift truck driver. After a club evening he contacted a man on Grindr and met him at Barking station at about 3:15 a.m. on 13 September 2015. [S1, printed p. 6, heading Jack Taylor.]' if s.target_case == 'C4' else ('Crown was 86, a retired postmistress in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m. [S2, unnumbered HTML paragraph beginning On 12 January 2013.]' if s.target_case == 'C5' else 'Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024. Witnesses saw them argue before Castle drove away with him. [S3, unnumbered HTML paragraph beginning Stephen Castle had a chance encounter.]'))))"
+        }
+      ]
+    },
+    {
+      "id": "inspect_witness_d",
+      "owners": [
+        "D"
+      ],
+      "parameters": [],
+      "guard": "not s.submitted and not s.witness_d_checked",
+      "effects": [
+        {
+          "field": "witness_d_checked",
+          "expression": "True"
+        },
+        {
+          "field": "witness_d_fact",
+          "expression": "\"Walgate's body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone. [S1, printed pp. 2-3, heading Anthony Walgate.]\" if s.target_case == 'C1' else (\"Kovari's last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard. [S1, printed pp. 3-4, heading Gabriel Kovari.]\" if s.target_case == 'C2' else (\"Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari. [S1, printed p. 4, heading Daniel Whitworth.]\" if s.target_case == 'C3' else (\"Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes. [S1, printed pp. 6-7, heading Jack Taylor.]\" if s.target_case == 'C4' else (\"Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home. [S2, unnumbered paragraphs beginning Advances in scientific evidence and During the three-week trial.]\" if s.target_case == 'C5' else \"Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison. [S3, unnumbered paragraphs beginning Stephen Castle had a chance encounter and The victim had previously told his stepson.]\"))))"
+        }
+      ]
+    },
+    {
+      "id": "submit_conclusion",
+      "owners": [
+        "A"
+      ],
+      "parameters": [
+        {
+          "name": "case_id",
+          "values": [
+            "C1",
+            "C2",
+            "C3",
+            "C4",
+            "C5",
+            "C6"
+          ]
+        },
+        {
+          "name": "group_id",
+          "values": [
+            "G1",
+            "G2",
+            "G3"
+          ]
+        }
+      ],
+      "guard": "not s.submitted",
+      "effects": [
+        {
+          "field": "selected_case",
+          "expression": "a.case_id"
+        },
+        {
+          "field": "selected_group",
+          "expression": "a.group_id"
+        },
+        {
+          "field": "submitted",
+          "expression": "True"
+        },
+        {
+          "field": "correct",
+          "expression": "(a.case_id == s.target_case and (((s.target_case == 'C1' or s.target_case == 'C2' or s.target_case == 'C3' or s.target_case == 'C4') and a.group_id == 'G1') or (s.target_case == 'C5' and a.group_id == 'G2') or (s.target_case == 'C6' and a.group_id == 'G3')) and s.archive_checked and s.witness_c_checked and s.witness_d_checked)"
+        },
+        {
+          "field": "archive_checked",
+          "expression": "s.archive_checked"
+        },
+        {
+          "field": "witness_c_checked",
+          "expression": "s.witness_c_checked"
+        },
+        {
+          "field": "witness_d_checked",
+          "expression": "s.witness_d_checked"
+        }
+      ]
+    }
+  ],
+  "goal": "s.correct",
+  "invariants": [
+    "not s.correct or (s.submitted and s.selected_case == s.target_case and s.archive_checked and s.witness_c_checked and s.witness_d_checked)"
+  ],
+  "horizon": 6,
+  "terminal": "s.submitted",
+  "rewards": [
+    {
+      "id": "shared_success",
+      "expression": "1 if s.correct else 0",
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "teams": [
+    {
+      "id": "investigation_team",
+      "members": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reward_id": "shared_success"
+    }
+  ]
+}

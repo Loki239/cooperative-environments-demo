@@ -1,0 +1,1504 @@
+{
+  "concurrent_checks": 114,
+  "rejected": 114,
+  "terminal_checks": 18,
+  "terminal_passed": 18,
+  "collisions": [
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 1,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 2,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 3,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 4,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 5,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [],
+      "concurrent_readers": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "D"
+      ],
+      "concurrent_readers": [
+        "B",
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "C"
+      ],
+      "concurrent_readers": [
+        "B",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "C",
+        "D"
+      ],
+      "concurrent_readers": [
+        "B"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "B"
+      ],
+      "concurrent_readers": [
+        "C",
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "B",
+        "D"
+      ],
+      "concurrent_readers": [
+        "C"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    },
+    {
+      "case": 6,
+      "already_read": [
+        "B",
+        "C"
+      ],
+      "concurrent_readers": [
+        "D"
+      ],
+      "rejected": true,
+      "state_unchanged": true,
+      "error": "joint_write_conflict"
+    }
+  ],
+  "terminals": [
+    {
+      "case": 1,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 1,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 1,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 2,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 2,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 2,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 3,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 3,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 3,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 4,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 4,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 4,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 5,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 5,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 5,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 6,
+      "mode": "early",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    },
+    {
+      "case": 6,
+      "mode": "correct",
+      "valid": true,
+      "terminal": true,
+      "reward": 1,
+      "passed": true
+    },
+    {
+      "case": 6,
+      "mode": "wrong",
+      "valid": true,
+      "terminal": true,
+      "reward": 0,
+      "passed": true
+    }
+  ]
+}

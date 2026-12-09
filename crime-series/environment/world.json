@@ -1,0 +1,623 @@
+{
+  "language_version": "finite-world-expressions-v0",
+  "world_id": "crime_series_six_files_access_f3d0a687cc20",
+  "source_id": "CRIME001",
+  "source_adaptation": {
+    "kind": "preserving_wrapper",
+    "changes": [
+      "Role/access allocation: retain_four_cooperative_roles",
+      "World-independent authorized removals: []; semantic review required."
+    ]
+  },
+  "actors": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "state": {
+    "target_case": {
+      "kind": "enum",
+      "initial": "C1",
+      "visible_to": [],
+      "mutable": false,
+      "values": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    "selected_case": {
+      "kind": "enum",
+      "initial": "none",
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true,
+      "values": [
+        "none",
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    "selected_group": {
+      "kind": "enum",
+      "initial": "none",
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true,
+      "values": [
+        "none",
+        "G1",
+        "G2",
+        "G3"
+      ]
+    },
+    "submitted": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    "correct": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [],
+      "mutable": true
+    },
+    "archive_checked": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    "witness_c_checked": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    "witness_d_checked": {
+      "kind": "bool",
+      "initial": false,
+      "visible_to": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "mutable": true
+    },
+    "archive_packet": {
+      "kind": "enum",
+      "initial": null,
+      "visible_to": [
+        "B"
+      ],
+      "mutable": true,
+      "values": [
+        null,
+        "Historical archive index; these are six incident files across three criminal trials, not six trials. C1 Anthony Walgate, 2014, Barking: Stephen Port was convicted in the 2016 Central Criminal Court trial (S1). C2 Gabriel Kovari, 2014, Barking: Port was convicted in that same trial (S1). C3 Daniel Whitworth, 2014, Barking: Port was convicted in that same trial (S1). C4 Jack Taylor, 2015, Barking: Port was convicted in that same trial (S1). C5 Una Crown, 2013, Wisbech: the CPS reported David Newton's murder conviction after a Cambridge Crown Court jury trial in 2025 (S2). C6 Wayne Woodgate, 2024, Tunbridge Wells and near Peasmarsh: the CPS reported Stephen Castle's murder conviction after a Maidstone Crown Court trial in 2025 (S3). Documented groups: G1 = C1,C2,C3,C4 / Stephen Port; G2 = C5 / David Newton; G3 = C6 / Stephen Castle. This is a historical source index, not a new verdict. S1 summarizes facts in broad outline; S2 and S3 are CPS case summaries, not full transcripts."
+      ]
+    },
+    "witness_c_fact": {
+      "kind": "enum",
+      "initial": null,
+      "visible_to": [
+        "C"
+      ],
+      "mutable": true,
+      "values": [
+        null,
+        "Walgate was 23, a student from Hull, and arranged through a dating website to meet at Barking station on the evening of 17 June 2014. [S1, printed p. 2, heading Anthony Walgate.]",
+        "Kovari was 22, Slovakian, and moved into a Barking flat on 23 August 2014. [S1, printed p. 3, heading Gabriel Kovari.]",
+        "Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit a Barking flat on 18 September 2014 and texted his partner that he would be late. [S1, printed p. 4, heading Daniel Whitworth.]",
+        "Taylor was 25 and worked as a forklift truck driver. After a club evening he contacted a man on Grindr and met him at Barking station at about 3:15 a.m. on 13 September 2015. [S1, printed p. 6, heading Jack Taylor.]",
+        "Crown was 86, a retired postmistress in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m. [S2, unnumbered HTML paragraph beginning On 12 January 2013.]",
+        "Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024. Witnesses saw them argue before Castle drove away with him. [S3, unnumbered HTML paragraph beginning Stephen Castle had a chance encounter.]"
+      ]
+    },
+    "witness_d_fact": {
+      "kind": "enum",
+      "initial": null,
+      "visible_to": [
+        "D"
+      ],
+      "mutable": true,
+      "values": [
+        null,
+        "Walgate's body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone. [S1, printed pp. 2-3, heading Anthony Walgate.]",
+        "Kovari's last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard. [S1, printed pp. 3-4, heading Gabriel Kovari.]",
+        "Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari. [S1, printed p. 4, heading Daniel Whitworth.]",
+        "Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes. [S1, printed pp. 6-7, heading Jack Taylor.]",
+        "Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home. [S2, unnumbered paragraphs beginning Advances in scientific evidence and During the three-week trial.]",
+        "Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison. [S3, unnumbered paragraphs beginning Stephen Castle had a chance encounter and The victim had previously told his stepson.]"
+      ]
+    }
+  },
+  "instance_parameters": [
+    "target_case"
+  ],
+  "actions": [
+    {
+      "id": "inspect_archive",
+      "owners": [
+        "B"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "archive_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "archive_checked": true,
+        "archive_packet": "Historical archive index; these are six incident files across three criminal trials, not six trials. C1 Anthony Walgate, 2014, Barking: Stephen Port was convicted in the 2016 Central Criminal Court trial (S1). C2 Gabriel Kovari, 2014, Barking: Port was convicted in that same trial (S1). C3 Daniel Whitworth, 2014, Barking: Port was convicted in that same trial (S1). C4 Jack Taylor, 2015, Barking: Port was convicted in that same trial (S1). C5 Una Crown, 2013, Wisbech: the CPS reported David Newton's murder conviction after a Cambridge Crown Court jury trial in 2025 (S2). C6 Wayne Woodgate, 2024, Tunbridge Wells and near Peasmarsh: the CPS reported Stephen Castle's murder conviction after a Maidstone Crown Court trial in 2025 (S3). Documented groups: G1 = C1,C2,C3,C4 / Stephen Port; G2 = C5 / David Newton; G3 = C6 / Stephen Castle. This is a historical source index, not a new verdict. S1 summarizes facts in broad outline; S2 and S3 are CPS case summaries, not full transcripts."
+      }
+    },
+    {
+      "id": "inspect_witness_c",
+      "owners": [
+        "C"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "witness_c_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "witness_c_checked": true,
+        "witness_c_fact": {
+          "if": [
+            {
+              "eq": [
+                {
+                  "var": "target_case"
+                },
+                "C1"
+              ]
+            },
+            "Walgate was 23, a student from Hull, and arranged through a dating website to meet at Barking station on the evening of 17 June 2014. [S1, printed p. 2, heading Anthony Walgate.]",
+            {
+              "if": [
+                {
+                  "eq": [
+                    {
+                      "var": "target_case"
+                    },
+                    "C2"
+                  ]
+                },
+                "Kovari was 22, Slovakian, and moved into a Barking flat on 23 August 2014. [S1, printed p. 3, heading Gabriel Kovari.]",
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "var": "target_case"
+                        },
+                        "C3"
+                      ]
+                    },
+                    "Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit a Barking flat on 18 September 2014 and texted his partner that he would be late. [S1, printed p. 4, heading Daniel Whitworth.]",
+                    {
+                      "if": [
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C4"
+                          ]
+                        },
+                        "Taylor was 25 and worked as a forklift truck driver. After a club evening he contacted a man on Grindr and met him at Barking station at about 3:15 a.m. on 13 September 2015. [S1, printed p. 6, heading Jack Taylor.]",
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "var": "target_case"
+                                },
+                                "C5"
+                              ]
+                            },
+                            "Crown was 86, a retired postmistress in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m. [S2, unnumbered HTML paragraph beginning On 12 January 2013.]",
+                            "Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024. Witnesses saw them argue before Castle drove away with him. [S3, unnumbered HTML paragraph beginning Stephen Castle had a chance encounter.]"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "inspect_witness_d",
+      "owners": [
+        "D"
+      ],
+      "parameters": {},
+      "guard": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "witness_d_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "effects": {
+        "witness_d_checked": true,
+        "witness_d_fact": {
+          "if": [
+            {
+              "eq": [
+                {
+                  "var": "target_case"
+                },
+                "C1"
+              ]
+            },
+            "Walgate's body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone. [S1, printed pp. 2-3, heading Anthony Walgate.]",
+            {
+              "if": [
+                {
+                  "eq": [
+                    {
+                      "var": "target_case"
+                    },
+                    "C2"
+                  ]
+                },
+                "Kovari's last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard. [S1, printed pp. 3-4, heading Gabriel Kovari.]",
+                {
+                  "if": [
+                    {
+                      "eq": [
+                        {
+                          "var": "target_case"
+                        },
+                        "C3"
+                      ]
+                    },
+                    "Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari. [S1, printed p. 4, heading Daniel Whitworth.]",
+                    {
+                      "if": [
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C4"
+                          ]
+                        },
+                        "Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes. [S1, printed pp. 6-7, heading Jack Taylor.]",
+                        {
+                          "if": [
+                            {
+                              "eq": [
+                                {
+                                  "var": "target_case"
+                                },
+                                "C5"
+                              ]
+                            },
+                            "Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home. [S2, unnumbered paragraphs beginning Advances in scientific evidence and During the three-week trial.]",
+                            "Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison. [S3, unnumbered paragraphs beginning Stephen Castle had a chance encounter and The victim had previously told his stepson.]"
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "submit_conclusion",
+      "owners": [
+        "A"
+      ],
+      "parameters": {
+        "case_id": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        "group_id": [
+          "G1",
+          "G2",
+          "G3"
+        ]
+      },
+      "guard": {
+        "not": [
+          {
+            "var": "submitted"
+          }
+        ]
+      },
+      "effects": {
+        "selected_case": {
+          "arg": "case_id"
+        },
+        "selected_group": {
+          "arg": "group_id"
+        },
+        "submitted": true,
+        "correct": {
+          "and": [
+            {
+              "eq": [
+                {
+                  "arg": "case_id"
+                },
+                {
+                  "var": "target_case"
+                }
+              ]
+            },
+            {
+              "or": [
+                {
+                  "and": [
+                    {
+                      "or": [
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C1"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C2"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C3"
+                          ]
+                        },
+                        {
+                          "eq": [
+                            {
+                              "var": "target_case"
+                            },
+                            "C4"
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "arg": "group_id"
+                        },
+                        "G1"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "eq": [
+                        {
+                          "var": "target_case"
+                        },
+                        "C5"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "arg": "group_id"
+                        },
+                        "G2"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "and": [
+                    {
+                      "eq": [
+                        {
+                          "var": "target_case"
+                        },
+                        "C6"
+                      ]
+                    },
+                    {
+                      "eq": [
+                        {
+                          "arg": "group_id"
+                        },
+                        "G3"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "var": "archive_checked"
+            },
+            {
+              "var": "witness_c_checked"
+            },
+            {
+              "var": "witness_d_checked"
+            }
+          ]
+        },
+        "archive_checked": {
+          "var": "archive_checked"
+        },
+        "witness_c_checked": {
+          "var": "witness_c_checked"
+        },
+        "witness_d_checked": {
+          "var": "witness_d_checked"
+        }
+      }
+    }
+  ],
+  "goal": {
+    "var": "correct"
+  },
+  "invariants": [
+    {
+      "or": [
+        {
+          "not": [
+            {
+              "var": "correct"
+            }
+          ]
+        },
+        {
+          "and": [
+            {
+              "var": "submitted"
+            },
+            {
+              "eq": [
+                {
+                  "var": "selected_case"
+                },
+                {
+                  "var": "target_case"
+                }
+              ]
+            },
+            {
+              "var": "archive_checked"
+            },
+            {
+              "var": "witness_c_checked"
+            },
+            {
+              "var": "witness_d_checked"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "horizon": 6,
+  "rewards": {
+    "shared_success": {
+      "expression": {
+        "if": [
+          {
+            "var": "correct"
+          },
+          1,
+          0
+        ]
+      },
+      "min": 0,
+      "max": 1
+    }
+  },
+  "teams": [
+    {
+      "id": "investigation_team",
+      "members": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reward_id": "shared_success"
+    }
+  ],
+  "terminal": {
+    "var": "submitted"
+  }
+}

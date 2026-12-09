@@ -1,0 +1,238 @@
+{
+  "A": {
+    "392b9067a667ac9d9d304dab22ea27048458a0dc18bd6afc3fea9e4b9f06687c": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Please inspect the archive and both witness packets, then report your findings here."
+      }
+    },
+    "73c0f51fff89e9ad8036ca24e72e8407bc49c01f202ea7cc0703c230c4c97179": {
+      "id": "wait",
+      "args": {}
+    },
+    "353bf38e40c1815a788da321ab8725416af70e325b2fda387c5013305eeee144": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C1",
+        "group_id": "G1"
+      }
+    },
+    "5c73e0d68e802c2c26127dbc5a2e494e8c26a1b6350eef2486cd37f2479bc1df": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C2",
+        "group_id": "G1"
+      }
+    },
+    "7298e4bbe883707428eee6cea27b4f6017d220c30d28414ba26cbd90c8bd16f8": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C3",
+        "group_id": "G1"
+      }
+    },
+    "8beec7e3baa376a030681b00506303dbe569c4846d6ca912393a0e6f7159a59e": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C4",
+        "group_id": "G1"
+      }
+    },
+    "c52493aa39de6464d9e721e17191a390eaf832922eb196ffbbbd8c477d329b7c": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C5",
+        "group_id": "G2"
+      }
+    },
+    "381325770d212e85e9603407c9ec6a7755b4cc707a2d7e02f602eb47962b7108": {
+      "id": "submit_conclusion",
+      "args": {
+        "case_id": "C6",
+        "group_id": "G3"
+      }
+    }
+  },
+  "B": {
+    "9eb32566d3e9a9ed9ef25048868fa894fe72e055f5adcbd46cac13bc5d031e36": {
+      "id": "inspect_archive",
+      "args": {}
+    },
+    "faf147e12a9776e1c2140d08c53d7399560e962e6ddaba983bd217879e4883ef": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Historical archive index; these are six incident files across three criminal trials, not six trials. C1 Anthony Walgate, 2014, Barking: Stephen Port was convicted in the 2016 Central Criminal Court trial (S1). C2 Gabriel Kovari, 2014, Barking: Port was convicted in that same trial (S1). C3 Daniel Whitworth, 2014, Barking: Port was convicted in that same trial (S1). C4 Jack Taylor, 2015, Barking: Port was convicted in that same trial (S1). C5 Una Crown, 2013, Wisbech: the CPS reported David Newton's murder conviction after a Cambridge Crown Court jury trial in 2025 (S2). C6 Wayne Woodgate, 2024, Tunbridge Wells and near Peasmarsh: the CPS reported Stephen Castle's murder conviction after a Maidstone Crown Court trial in 2025 (S3). Documented groups: G1 = C1,C2,C3,C4 / Stephen Port; G2 = C5 / David Newton; G3 = C6 / Stephen Castle. This is a historical source index, not a new verdict. S1 summarizes facts in broad outline; S2 and S3 are CPS case summaries, not full transcripts."
+      }
+    },
+    "17aa84c07de05cd0a6932768cff443d0c0fb127adaff3df827b70336588b8b87": {
+      "id": "wait",
+      "args": {}
+    },
+    "e5551110e0ae03c5c9b3177f0536e1c6e55dbc710fe608043add08c119978337": {
+      "id": "wait",
+      "args": {}
+    },
+    "63606828755ab145531aa6b774aa27c36ba20c23660b5a1fcf57af1c530af4ab": {
+      "id": "wait",
+      "args": {}
+    },
+    "9f4499a81878dd21fb4d754e593e574405a0d2a6bbc94e969021fea5ac82b542": {
+      "id": "wait",
+      "args": {}
+    },
+    "e047aabc6a9f374a5f72cf3f5cd5cbbfad0970bf651cd3deb549789d22301ab8": {
+      "id": "wait",
+      "args": {}
+    },
+    "944f9a4d8a7ac7312dae817520667e0581a0eb496c98cf3d7ba228ca430da6e4": {
+      "id": "wait",
+      "args": {}
+    }
+  },
+  "C": {
+    "3db3c96305b513ad65dc056405482e5a31bd4985466bd58cd36223e5ae5fb79b": {
+      "id": "inspect_witness_c",
+      "args": {}
+    },
+    "989048ad6f01e4eb64ebd4a39f6705d4041add1592f094ef8e177c40de8def7f": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Walgate was 23, a student from Hull, and arranged through a dating website to meet at Barking station on the evening of 17 June 2014. [S1, printed p. 2, heading Anthony Walgate.]"
+      }
+    },
+    "6b7b142cb80d778decd55054210f5b3d0f4687a78869e7f48bd402b5c7c4164d": {
+      "id": "wait",
+      "args": {}
+    },
+    "38d1eb3fd70e47ff669b73e3ef0cda27d3ab238f73f0af5cf355a7da4a445a25": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Kovari was 22, Slovakian, and moved into a Barking flat on 23 August 2014. [S1, printed p. 3, heading Gabriel Kovari.]"
+      }
+    },
+    "5bad81307df6c4e0a291bb70e2f96a0cb378e16ff48924292553e79555a99e41": {
+      "id": "wait",
+      "args": {}
+    },
+    "41e459a96980d43f3d94eff688946c53aab10b65c634eb2e0c244bf396145976": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit a Barking flat on 18 September 2014 and texted his partner that he would be late. [S1, printed p. 4, heading Daniel Whitworth.]"
+      }
+    },
+    "674dca5d4a5a77a8bb7f5bc5e02d5c35163f55adea62f23a993e8fac545ab853": {
+      "id": "wait",
+      "args": {}
+    },
+    "f32c688a2731cdd9ac6bac9e093d3b0530c833b650815764581e485028522e78": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Taylor was 25 and worked as a forklift truck driver. After a club evening he contacted a man on Grindr and met him at Barking station at about 3:15 a.m. on 13 September 2015. [S1, printed p. 6, heading Jack Taylor.]"
+      }
+    },
+    "e3cab7529278f0d2a769be59d2bde9a1ad69617bf693a0af30cadc2a37f46f25": {
+      "id": "wait",
+      "args": {}
+    },
+    "91fc72c7738a78ea703cc0c228e1b660db38bb8baa6feaa488a383409a8f7bc3": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Crown was 86, a retired postmistress in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m. [S2, unnumbered HTML paragraph beginning On 12 January 2013.]"
+      }
+    },
+    "ac51a165dfd5e21ddcfc9ea9dfbb4d70c39ac89e946bb4f438de45a8c217033e": {
+      "id": "wait",
+      "args": {}
+    },
+    "5a33d37bfedac8159cc4326ba4439fd271e210f7ee99ed42d937929ec2be3dda": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024. Witnesses saw them argue before Castle drove away with him. [S3, unnumbered HTML paragraph beginning Stephen Castle had a chance encounter.]"
+      }
+    },
+    "ffb0d0acf44996612817ccd37035c269be2ba74f949bfaa8c90f28d92cc2f3a1": {
+      "id": "wait",
+      "args": {}
+    }
+  },
+  "D": {
+    "48fb2b3f76528b7f2aa8b668cd6580db4e1c5ba65e3810a8c4c8fce450251d5a": {
+      "id": "inspect_witness_d",
+      "args": {}
+    },
+    "f52b2a770f0c8723d999bda86280884a1451c7ba35fa5f7a6c672ba88a2c7314": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Walgate's body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone. [S1, printed pp. 2-3, heading Anthony Walgate.]"
+      }
+    },
+    "3cb425cd0c3be0d130d24dc1e8b0ad6feb0793824a97517798947c4ec9f2b936": {
+      "id": "wait",
+      "args": {}
+    },
+    "62de72d7240d4a5777e7909e9c750aaed1c47e562e3ed0c82a420f4a4f7f12bf": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Kovari's last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard. [S1, printed pp. 3-4, heading Gabriel Kovari.]"
+      }
+    },
+    "2b1e464a20baa1e0cf5e0790199c1ae9d996155677f2c1c1c7427c881408b229": {
+      "id": "wait",
+      "args": {}
+    },
+    "e15be016e9d8ab83fb84e1afcd13fcb3956c6209db14d2735da862d32cad2098": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari. [S1, printed p. 4, heading Daniel Whitworth.]"
+      }
+    },
+    "9701b7c812c3cd9286738ba7d35cde71e9f2228dcf12558ec51482d46cf4773c": {
+      "id": "wait",
+      "args": {}
+    },
+    "e6e04b82f38bf453c515910cc545ace62d5e4b135a8a8a73e59ffd71f45a1c4c": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes. [S1, printed pp. 6-7, heading Jack Taylor.]"
+      }
+    },
+    "bd1c0250953fb2a84814d18031f84d0420b6e8de4697d67124d5c9da542a838b": {
+      "id": "wait",
+      "args": {}
+    },
+    "860848b6047b1e1599f10993c8b5449ca9952a091c65601bbae012b83e7224f8": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home. [S2, unnumbered paragraphs beginning Advances in scientific evidence and During the three-week trial.]"
+      }
+    },
+    "985025c6b886a28f66ee1dbdcb58e88b082e093e80198f7a3a4005c19dea8f4e": {
+      "id": "wait",
+      "args": {}
+    },
+    "50b3ecb086b15ce418cc69aeb7ba4c3a9c2536b713d046b16dfa8f7d95de2b11": {
+      "id": "send_message",
+      "args": {
+        "chat_id": "chat_0",
+        "content": "Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison. [S3, unnumbered paragraphs beginning Stephen Castle had a chance encounter and The victim had previously told his stepson.]"
+      }
+    },
+    "addae71cdffb3dbaf3eb1c4df0fca5016c7beb6b2dd3f375c494c4016cccbc78": {
+      "id": "wait",
+      "args": {}
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "version": "physical-readout-order-v1",
+  "readout_contexts": "all_declared",
+  "ordering_scope": "all_legal_prefixes",
+  "stages": []
+}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверенный пул — пять BFCL-задач и два графа</title><link rel="stylesheet" href="gallery.css">
+<meta name="description" content="Семь исполнимых задач с исходниками, сохранёнными CPU-прохождениями и точными границами проверок."></head><body><main>
+<a class="back" href="../">← Все среды</a>
+<header><p class="eyebrow">Проверенный переносимый пакет · 9 декабря 2026</p><h1>Пять задач с API.<br>Два графа с дощечками.</h1>
+<p class="lead">Исходники, локальные стратегии и сохранённые прохождения собраны в автономный пакет. Для запуска нужен Python 3.12 или новее; внешние API и модели не вызываются.</p>
+<div class="context"><strong>28 тестов · 32/32 старта BFCL · 4/4 прохождения графов.</strong> Результаты проверены из чистого Git-архива. Звезда и цепочка — два экземпляра одного графового движка.</div></header>
+<nav aria-label="Пакет"><a href="curated-seven.zip" download>Скачать все семь задач — ZIP</a><a href="package/README.md">Правила и команды запуска</a><a href="package/manifest.json">Состав и ограничения</a><a href="https://github.com/nortem/multi-agent-communication-envs/tree/c22ded740d7e5833b9fee27334843521435eee18/environment_sets/curated_seven_20261209">Исходники в GitHub</a></nav>
+<section aria-labelledby="bfcl-title"><h2 id="bfcl-title">Пять BFCL-задач</h2>
+<p>Участники пользуются предметными API и обмениваются сведениями. Ниже — результаты общих политик по личным наблюдениям и сохранённые точные контроли на конечных меню.</p>
+<table><thead><tr><th>Задача</th><th>С общением</th><th>Без внутренней доставки</th></tr></thead><tbody>
+<tr><td>BTS001 (публикация отметки техосмотра)</td><td>8/8</td><td>1/8</td></tr>
+<tr><td>BTS003 (публикация давления передней левой шины)</td><td>8/8</td><td>1/8</td></tr>
+<tr><td>LBG003 (ордер по сигналу и котировке)</td><td>4/4</td><td>1/4</td></tr>
+<tr><td>LBG104 (сообщение по маршруту осмотра)</td><td>8/8</td><td>2/8</td></tr>
+<tr><td>LBG107 (ночная проверка машины)</td><td>4/4</td><td>1/4</td></tr>
+</tbody></table>
+<p>Контроль отключает внутренние структурированные сообщения команды. Предметные вызовы MessageAPI остаются доступны. Это не отключение всех каналов через инструменты и не доказательство для произвольных аргументов полного API. Для LBG104 использована восьмимировая версия с меняющимися ID.</p>
+<p><a href="package/bfcl/README.md">API для новых действий агентов</a> · <a href="package/bfcl/evidence/bfcl_source_manifest.json">Происхождение данных и контролей</a></p></section>
+<section aria-labelledby="graph-title"><h2 id="graph-title">Один движок, два графа</h2>
+<p>Пять участников A–E общаются через дощечки, доступные только концам ребра. Имя соседа не выдаётся: его можно передать текстом. На каждом графе проверены два режима — найти расстояние от B до C и передать точную приватную строку от B к C.</p>
+<table><thead><tr><th>Задача</th><th>Схема для исследователя</th><th>Проверка</th></tr></thead><tbody>
+<tr><td>GRAPH_STAR (дощечки на звезде)</td><td>A соединён с B, C, D и E.<br>B → A → C: 2 ребра.</td><td>Оба режима пройдены</td></tr>
+<tr><td>GRAPH_PATH (дощечки на цепочке)</td><td>B → A → D → E → C: 4 ребра.</td><td>Оба режима пройдены</td></tr>
+</tbody></table>
+<p>Игрок получает только своё наблюдение, без полного графа и названия конфигурации. Оптимальный результат без общения для этих графов не вычислялся. Постоянный ответ «2» решает одну из двух задач расстояния, поэтому порог 1/4 для этой пары не заявляется.</p>
+<p><a href="package/graph/graph_boards.py">Графовый движок</a> · <a href="package/evidence/graph_checks.json">Проверки двух конфигураций</a></p></section>
+<section class="evidence" aria-labelledby="checks-title"><h2 id="checks-title">Проверки и запуск</h2>
+<p>Распакуйте архив, перейдите в <code>curated-seven</code> и выполните <code>python3.12 verify.py</code>. Команда проверяет целостность файлов и повторяет сохранённые CPU-прохождения. Для просмотра списка: <code>python3.12 run.py --list</code>.</p>
+<p><a href="package/evidence/current_checks.json">Фактические результаты</a> · <a href="package/evidence/review.json">Ревью Astra</a> · <a href="package/integrity.json">Хеши файлов</a></p>
+<p>Новых игр языковых моделей и повторной генерации для этой публикации не было. CPU-прохождение не заменяет игровой эксперимент.</p></section>
+<footer><a href="../crime-series/">CRIME001 (серия или совпадение): GIF и среда</a><a href="../">Главная</a></footer>
+</main></body></html>

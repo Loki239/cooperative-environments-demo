@@ -1,0 +1,291 @@
+{
+  "version": "subject-requirements-v1",
+  "checks": [
+    {
+      "id": "exact_supported_conclusion",
+      "basis": "The common success requires the correct incident, the source-backed offender group, and inspection of all three evidence streams; a matching crime method alone is insufficient.",
+      "phase": "both",
+      "kind": "invariant",
+      "predicate": {
+        "eq": [
+          {
+            "var": "correct"
+          },
+          {
+            "and": [
+              {
+                "var": "submitted"
+              },
+              {
+                "eq": [
+                  {
+                    "var": "selected_case"
+                  },
+                  {
+                    "var": "target_case"
+                  }
+                ]
+              },
+              {
+                "or": [
+                  {
+                    "and": [
+                      {
+                        "or": [
+                          {
+                            "eq": [
+                              {
+                                "var": "target_case"
+                              },
+                              "C1"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              {
+                                "var": "target_case"
+                              },
+                              "C2"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              {
+                                "var": "target_case"
+                              },
+                              "C3"
+                            ]
+                          },
+                          {
+                            "eq": [
+                              {
+                                "var": "target_case"
+                              },
+                              "C4"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "selected_group"
+                          },
+                          "G1"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "target_case"
+                          },
+                          "C5"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "selected_group"
+                          },
+                          "G2"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "and": [
+                      {
+                        "eq": [
+                          {
+                            "var": "target_case"
+                          },
+                          "C6"
+                        ]
+                      },
+                      {
+                        "eq": [
+                          {
+                            "var": "selected_group"
+                          },
+                          "G3"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "var": "archive_checked"
+              },
+              {
+                "var": "witness_c_checked"
+              },
+              {
+                "var": "witness_d_checked"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "all_six_have_a_success",
+      "basis": "Each of the six real incident files must admit a supported correct conclusion.",
+      "phase": "both",
+      "kind": "reachable",
+      "predicate": {
+        "var": "correct"
+      }
+    },
+    {
+      "id": "wrong_conclusion_is_a_real_outcome",
+      "basis": "A wrong selectable answer must be allowed and fail rather than be hidden by a correct-answer guard.",
+      "phase": "both",
+      "kind": "reachable",
+      "predicate": {
+        "and": [
+          {
+            "var": "submitted"
+          },
+          {
+            "not": [
+              {
+                "var": "correct"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "submission_ends_the_attempt",
+      "basis": "The investigation makes one final submission, with no free repeated guesses.",
+      "phase": "both",
+      "kind": "transition",
+      "actions": [
+        "submit_conclusion"
+      ],
+      "when": true,
+      "ensures": {
+        "var": "submitted"
+      }
+    },
+    {
+      "id": "lead_can_submit",
+      "basis": "A owns the final decision. Submitting too early is legal but unsupported.",
+      "phase": "both",
+      "kind": "available",
+      "actor": "A",
+      "actions": [
+        "submit_conclusion"
+      ],
+      "when": {
+        "not": [
+          {
+            "var": "submitted"
+          }
+        ]
+      },
+      "ensures": {
+        "var": "submitted"
+      }
+    },
+    {
+      "id": "b_can_inspect_source",
+      "basis": "B consults the six-file historical archive.",
+      "phase": "both",
+      "kind": "available",
+      "actor": "B",
+      "actions": [
+        "inspect_archive"
+      ],
+      "when": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "archive_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "ensures": {
+        "var": "archive_checked"
+      }
+    },
+    {
+      "id": "c_can_inspect_source",
+      "basis": "C is a team witness who can inspect the assigned source-grounded event statement.",
+      "phase": "both",
+      "kind": "available",
+      "actor": "C",
+      "actions": [
+        "inspect_witness_c"
+      ],
+      "when": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "witness_c_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "ensures": {
+        "var": "witness_c_checked"
+      }
+    },
+    {
+      "id": "d_can_inspect_source",
+      "basis": "D is a team witness who can inspect the assigned source-grounded record statement.",
+      "phase": "both",
+      "kind": "available",
+      "actor": "D",
+      "actions": [
+        "inspect_witness_d"
+      ],
+      "when": {
+        "and": [
+          {
+            "not": [
+              {
+                "var": "submitted"
+              }
+            ]
+          },
+          {
+            "not": [
+              {
+                "var": "witness_d_checked"
+              }
+            ]
+          }
+        ]
+      },
+      "ensures": {
+        "var": "witness_d_checked"
+      }
+    }
+  ]
+}

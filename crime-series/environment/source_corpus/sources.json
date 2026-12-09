@@ -1,0 +1,194 @@
+{
+  "corpus_id": "crime_series_generation_20261208",
+  "language": "en",
+  "jurisdiction": "England and Wales",
+  "sources_accessed_on": "2026-12-08",
+  "counting": {
+    "incident_files": 6,
+    "criminal_trials": 3,
+    "convicted_perpetrators": 3,
+    "port_incidents_in_one_trial": 4,
+    "note": "C1-C4 are four victim-level incident records from Stephen Port's single Central Criminal Court prosecution. They are not four separate trials. C5 and C6 are separate trials."
+  },
+  "sources": [
+    {
+      "source_id": "S1",
+      "title": "R v Stephen Port: Sentencing Remarks of Mr Justice Openshaw",
+      "issuer": "Courts and Tribunals Judiciary (England and Wales)",
+      "document_type": "Official sentencing remarks following a jury trial",
+      "document_date": "2016-11-25",
+      "url": "https://www.judiciary.uk/wp-content/uploads/2016/11/sentencing-remarks-r-v-stephen-port.pdf",
+      "limitation": "The judge says he is summarising the facts in broad outline; this is not the full trial transcript."
+    },
+    {
+      "source_id": "S2",
+      "title": "Man convicted of murdering retired postmistress in 2013",
+      "issuer": "Crown Prosecution Service, East of England",
+      "document_type": "Official prosecution press release after conviction",
+      "document_date": "2025-02-13",
+      "url": "https://www.cps.gov.uk/east-england/news/man-convicted-murdering-retired-postmistress-2013",
+      "limitation": "This is a CPS summary of the prosecution case and verdict, not a full judgment or trial transcript. Its HTML paragraphs are unnumbered."
+    },
+    {
+      "source_id": "S3",
+      "title": "Murder conviction over ‘long-standing grudge’",
+      "issuer": "Crown Prosecution Service, South East",
+      "document_type": "Official prosecution press release after conviction",
+      "document_date": "2025-05-28",
+      "url": "https://www.cps.gov.uk/south-east/news/murder-conviction-over-long-standing-grudge",
+      "limitation": "This is a CPS summary of the prosecution case and verdict, not a full judgment or trial transcript. Its HTML paragraphs are unnumbered."
+    }
+  ],
+  "records": [
+    {
+      "case_id": "C1",
+      "victim": "Anthony Walgate",
+      "incident_date": "17-19 June 2014 (meeting on 17 June; body found on 19 June; exact time of death not stated)",
+      "location": "Barking, London, England",
+      "convicted_perpetrator": "Stephen Port",
+      "proceeding_group": "P1_PORT_2016",
+      "outcome": "As of the sentencing remarks published on 25 November 2016, Port had been convicted of Walgate's murder in the Central Criminal Court trial.",
+      "source_id": "S1",
+      "packet": "Incident: Anthony Walgate (23), a Hull student, arranged online to meet Stephen Port at Barking station on 17 June 2014. Before appointments, he shared each client's address and photo with others. His body was found on the path outside Port's home on 19 June, and his phone had been disposed of. A jury convicted Port in the 2016 trial.",
+      "facts": [
+        {
+          "fact": "Walgate was 23, a student from Hull, and arranged through a dating website to meet Port at Barking station on the evening of 17 June 2014.",
+          "locator": "S1, printed p. 2, heading ‘Anthony Walgate’."
+        },
+        {
+          "fact": "Before appointments, he shared a prospective client's address and photograph with others.",
+          "locator": "S1, printed p. 2, heading ‘Anthony Walgate’."
+        },
+        {
+          "fact": "His body was found on the path outside Port's home on 19 June; the judge records that Port disposed of Walgate's phone.",
+          "locator": "S1, printed pp. 2-3, heading ‘Anthony Walgate’."
+        }
+      ]
+    },
+    {
+      "case_id": "C2",
+      "victim": "Gabriel Kovari",
+      "incident_date": "23-28 August 2014 (moved into the flat on 23 August; last recorded message on 25 August; body found on 28 August)",
+      "location": "Barking, London, England",
+      "convicted_perpetrator": "Stephen Port",
+      "proceeding_group": "P1_PORT_2016",
+      "outcome": "As of the sentencing remarks published on 25 November 2016, Port had been convicted of Kovari's murder in the Central Criminal Court trial.",
+      "source_id": "S1",
+      "packet": "Incident: Gabriel Kovari (22), a Slovakian, moved into Stephen Port's Barking flat on 23 August 2014. His last recorded phone message was at 5 a.m. on 25 August. His body was found on 28 August, seated against a wall at Barking Abbey churchyard. Port's 2016 trial ended in a murder conviction.",
+      "facts": [
+        {
+          "fact": "Kovari was 22, Slovakian, and moved into Port's Barking flat on 23 August 2014.",
+          "locator": "S1, printed p. 3, heading ‘Gabriel Kovari’."
+        },
+        {
+          "fact": "The last recorded message from Kovari's phone was at 5 a.m. on 25 August.",
+          "locator": "S1, printed p. 3, heading ‘Gabriel Kovari’."
+        },
+        {
+          "fact": "His body was found on 28 August, seated against a wall in the ruins of Barking Abbey churchyard.",
+          "locator": "S1, printed p. 4, heading ‘Gabriel Kovari’."
+        }
+      ]
+    },
+    {
+      "case_id": "C3",
+      "victim": "Daniel Whitworth",
+      "incident_date": "18-19 September 2014 (meeting planned for 18 September; exact date of death not stated)",
+      "location": "Barking, London, England",
+      "convicted_perpetrator": "Stephen Port",
+      "proceeding_group": "P1_PORT_2016",
+      "outcome": "As of the sentencing remarks published on 25 November 2016, Port had been convicted of Whitworth's murder in the Central Criminal Court trial.",
+      "source_id": "S1",
+      "packet": "Incident: Daniel Whitworth, a 23-year-old chef, arranged via Fitlads to visit Stephen Port in Barking on 18 September 2014. Whitworth told his partner he would be late; Port deleted the account next morning. Whitworth's body was left in Barking Abbey grounds. A purported note linked him to Gabriel Kovari's death; handwriting evidence attributed it to Port, convicted in 2016.",
+      "facts": [
+        {
+          "fact": "Whitworth was described as a 23-year-old chef; he arranged through Fitlads to visit Port's Barking flat on 18 September 2014 and texted his partner that he would be late.",
+          "locator": "S1, printed p. 4, heading ‘Daniel Whitworth’."
+        },
+        {
+          "fact": "Port deleted the Fitlads account the next morning; Whitworth's body was left in Barking Abbey grounds in the position used for Kovari.",
+          "locator": "S1, printed p. 4, heading ‘Daniel Whitworth’."
+        },
+        {
+          "fact": "A purported note linked Whitworth to Kovari's death; handwriting evidence attributed it to Port.",
+          "locator": "S1, printed p. 5, heading ‘Daniel Whitworth’."
+        }
+      ]
+    },
+    {
+      "case_id": "C4",
+      "victim": "Jack Taylor",
+      "incident_date": "13 September 2015 (meeting and movement of the body described on that date)",
+      "location": "Barking, London, England",
+      "convicted_perpetrator": "Stephen Port",
+      "proceeding_group": "P1_PORT_2016",
+      "outcome": "As of the sentencing remarks published on 25 November 2016, Port had been convicted of Taylor's murder in the Central Criminal Court trial.",
+      "source_id": "S1",
+      "packet": "Incident: Jack Taylor (25) worked as a forklift driver. After a club evening, he contacted Stephen Port on Grindr and met him at Barking station around 3:15 a.m. on 13 September 2015. Port blocked Taylor's account before 7:30 a.m.; later, he moved the body to the churchyard near the earlier scenes. Port was convicted in 2016.",
+      "facts": [
+        {
+          "fact": "Taylor was 25 and worked as a forklift truck driver.",
+          "locator": "S1, printed p. 6, heading ‘Jack Taylor’."
+        },
+        {
+          "fact": "After an evening at a local club, Taylor contacted Port on Grindr and met him at Barking railway station at about 3:15 a.m. on 13 September 2015.",
+          "locator": "S1, printed p. 6, heading ‘Jack Taylor’."
+        },
+        {
+          "fact": "Port blocked Taylor's account just before 7:30 a.m., later deleted his own account, and moved the body to the churchyard near the earlier scenes.",
+          "locator": "S1, printed pp. 6-7, heading ‘Jack Taylor’."
+        }
+      ]
+    },
+    {
+      "case_id": "C5",
+      "victim": "Una Crown",
+      "incident_date": "12 January 2013",
+      "location": "Wisbech, Cambridgeshire, England",
+      "convicted_perpetrator": "David Newton",
+      "proceeding_group": "P2_NEWTON_2025",
+      "outcome": "As reported by the CPS on 13 February 2025, a Cambridge Crown Court jury found Newton guilty of murder after a three-week trial.",
+      "source_id": "S2",
+      "packet": "Incident: Una Crown (86) was a retired postmistress in Wisbech. On 12 January 2013, she spoke with a neighbour by phone at about 5 p.m. The CPS reported Newton-matching DNA on post-mortem nail clippings and small fires at her home. A Cambridge Crown Court jury convicted David Newton of murder on 13 February 2025.",
+      "facts": [
+        {
+          "fact": "Crown was 86, a retired postmistress, and lived in Wisbech; on 12 January 2013 she spoke with a neighbour by landline at about 5 p.m.",
+          "locator": "S2, unnumbered HTML paragraph beginning ‘On 12 January 2013...’."
+        },
+        {
+          "fact": "Male DNA matching Newton's profile was found on nail clippings collected during the post-mortem; the CPS says small fires were started in several places in the home.",
+          "locator": "S2, unnumbered HTML paragraphs beginning ‘Advances in scientific evidence...’ and ‘During the three-week trial...’."
+        },
+        {
+          "fact": "A Cambridge Crown Court jury found Newton guilty of murder on 13 February 2025 after a three-week trial.",
+          "locator": "S2, unnumbered HTML paragraphs beginning ‘During the three-week trial...’ and ‘Today, at Cambridge Crown Court...’; Notes to editors."
+        }
+      ]
+    },
+    {
+      "case_id": "C6",
+      "victim": "Wayne Woodgate",
+      "incident_date": "17 October 2024 (encounter date; CPS release does not state an exact date of death)",
+      "location": "Tunbridge Wells; near Peasmarsh, England",
+      "convicted_perpetrator": "Stephen Castle",
+      "proceeding_group": "P3_CASTLE_2025",
+      "outcome": "As reported by the CPS on 28 May 2025, Castle was convicted of murder following a trial at Maidstone Crown Court.",
+      "source_id": "S3",
+      "packet": "Incident: Wayne Woodgate met Stephen Castle in Tunbridge Wells on 17 October 2024; witnesses saw them argue before Castle drove off with him. Woodgate was found near Peasmarsh. He told his stepson he feared Castle blamed him for Castle's prison term. Castle admitted causing Woodgate's death but said it was unintentional; a Maidstone jury convicted him of murder in 2025.",
+      "facts": [
+        {
+          "fact": "Woodgate encountered Castle in central Tunbridge Wells on 17 October 2024; witnesses saw them argue before Castle drove away with him.",
+          "locator": "S3, unnumbered HTML paragraph beginning ‘Stephen Castle had a chance encounter...’."
+        },
+        {
+          "fact": "Woodgate's body was found in undergrowth just off a main road near Peasmarsh; he had previously told his stepson he feared Castle was after him because he believed Castle blamed him for sending Castle to prison.",
+          "locator": "S3, unnumbered HTML paragraphs beginning ‘Stephen Castle had a chance encounter...’ and ‘The victim had previously told his stepson...’."
+        },
+        {
+          "fact": "Castle admitted causing Woodgate's death but said it was unintentional; a Maidstone Crown Court jury convicted him of murder.",
+          "locator": "S3, unnumbered HTML paragraphs beginning ‘After first claiming...’; Notes to editors."
+        }
+      ]
+    }
+  ]
+}

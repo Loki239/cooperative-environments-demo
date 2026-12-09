@@ -1,0 +1,12 @@
+{
+  "profile": "manual parameter grid, maximum eight distinct finite worlds",
+  "shared_schema_path": "research/backend_task_synthesis_llm/schema.py",
+  "shared_schema_sha256": "ab7924580c4906e8c01b50de70faed2c5ff6e645c47383950bf6ff0d48166cd2",
+  "profile_path": "data/toolcall_minimal_v2_20261208/bfcl/profiles/schema_profile8.py",
+  "profile_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+  "only_change": {
+    "from": "2 <= len(worlds) <= 4, 'declare two to four finite worlds'",
+    "to": "2 <= len(worlds) <= 8, 'declare two to eight finite worlds'"
+  },
+  "other_checks": "byte-for-byte identical to the shared schema source"
+}

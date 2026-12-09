@@ -1,0 +1,80 @@
+{
+  "schema": "crime001-public-provenance-v1",
+  "derived_manifest": true,
+  "accepted_status": "ACCEPTED_MANUAL_SCOPED",
+  "completion_origin": "explicitly_authorized_manual_patch",
+  "original_generator_status": "STOPPED_REPAIR_LIMIT",
+  "generator_repairs_used": 6,
+  "generator_repairs_limit": 6,
+  "manual_revisions": 1,
+  "new_generator_calls": 0,
+  "model_game_calls": 0,
+  "source_answer_sha256": "813cc6de8daea6edb1424144e59424b8ac92a5286db75ba80cab16eb7f83ed35",
+  "manual_source_hash": "34a13ab6610bafb320dd660d58c901821f5a90112e3b8af87abf0399638c2671",
+  "scope": "Historical CPU and subject reports cover the six documented cases, uniform weights, horizon 6, and the declared tool-chat protocol. This package replays the saved observation-history policy; it does not run LLM gameplay or prove individual role necessity.",
+  "pinned_runtime": {
+    "repository": "nortem/multi-agent-communication-envs",
+    "commit": "84e5011b924a748cddb60e3eb1d4f857a515a92c",
+    "vendored_files": [
+      "vendor/native_runtime/kernel.py",
+      "vendor/native_runtime/communication_contract.py",
+      "vendor/native_runtime/communication_runtime.py",
+      "vendor/native_runtime/rewards.py"
+    ]
+  },
+  "historical_z3_patch": {
+    "package_path": "evidence/z3-finite-strings.patch",
+    "sha256": "7b843c4e7865db82443ec4e17b5c8a2ffe54be18bfa58126d213078af5d87e12",
+    "original_report": "output/crime_z3_fix_20261209/REPORT.ru.md",
+    "original_report_sha256": "93f07880ec618756902c95c3737d2040c562b3eacc435c26614fda8a1e1cddea",
+    "purpose": "Exact finite-string encoding fix used by the historical CPU certificate workflow; included as provenance, not imported by the portable replay runtime."
+  },
+  "original_records_not_copied": {
+    "generation_report": {
+      "project_relative_path": "output/crime_series_generation_20261208/REPORT.ru.md",
+      "sha256": "59bb972219c37e4d64d2d49b7890cc3ae68c6de4cebe81ff9b9b82f7bfa9abd5",
+      "included": false,
+      "reason": "The original report contains a personal absolute host path."
+    },
+    "generation_status": {
+      "project_relative_path": "output/crime_series_generation_20261208/status.json",
+      "sha256": "29bd7901b7772b7d3441b6ae4becdcd2cf2752231d211fb30f4dec53d4f0982d",
+      "included": false,
+      "reason": "The original status record contains a personal absolute host path; the source remains unchanged and public facts are recorded below."
+    },
+    "z3_fix_report": {
+      "project_relative_path": "output/crime_z3_fix_20261209/REPORT.ru.md",
+      "sha256": "93f07880ec618756902c95c3737d2040c562b3eacc435c26614fda8a1e1cddea",
+      "included": false,
+      "reason": "The original report contains personal absolute host paths."
+    }
+  },
+  "copied_original_artifact_sha256": {
+    "world.json": "e98f9b8f55c783e9e3daa9fa60ea4b2b9e08a2c210a8c45364989a90bee7f6c9",
+    "communication.json": "5e87f8f1e5ed7341ba029e1152e3299ff36f8f617e29b9d2d7086cf9db15e119",
+    "ensemble.json": "8f83dd675df0016fd68deb90f2b3cd6eb7754d164df1de7111b59ca5f636fee0",
+    "local_policy.json": "eb736533bee1243e51b6b0dd41d628937341d2f0e9cbf2745e513477f8c3ecd6",
+    "subject_contract.json": "51ded7c460b75fdb49466343971bdf069bcd97a694a8f800e23a37f3fe584aaa",
+    "behavior_contract.json": "8a03fa6650cd955ed4c39920c7324b627e1b20ea18cc9428dc52a7aad272141f",
+    "evidence/manual_patch.json": "404969d695ba051fa60b4f1f80ee02dfdfac9923a8bc957cb859edbc9d57082a",
+    "evidence/manual_source.json": "944377a43c66443eb1617ffc6975cefc34fb6f1c112c0fbe49833244202ee3eb",
+    "evidence/acceptance.json": "a3e02029a18b4ebb0037824091d919e96c990d592a054de74a97d196e8995292",
+    "evidence/certificate.json": "c9050b2799dc1f0161c91aa2a9199dfc0a3ac811c6396cb492e3b43e1129cdeb",
+    "evidence/subject_report.json": "140ad308377ca4ce103e3f41ba07fb32043f9eeae20895abdebd0887d0ee9971",
+    "evidence/base_subject_report.json": "73d5bb4c691afc18163af9b56959799596dab1d3ada070edcc2511633d4f29a4",
+    "evidence/behavior_report.json": "fb2319f93852ffcf3374afa6cb1698ebec98ccd6d98e16be9f3bf47d14e8d505",
+    "evidence/chat_boundary_checks.json": "bed3d2b6a93588ae89bb263be1db3ea4971ecd0b56da63a54a2754bf437b9b7d",
+    "evidence/regression_after.json": "4d334a33051b9a8dfd613ef18593f9bbe11562df89f97e05cf95f6bc519a1cd3",
+    "evidence/final_verification.json": "7f795e60ab54b17228339524b15e36cf0f5b797e0c215da0a009d624e297c4a9",
+    "evidence/manual_change_note.json": "cf3655d1f5e91477e2238617adec1cbbd5a5282f5dbf9bbde605468e8ee0dda7",
+    "evidence/local_policy_replay.json": "ac27d80612b49ebab5babb2b873d7476aad9b9cbd0c5c10247435325a0ea5d27",
+    "source_corpus/sources.json": "d07bfef822b7bd7203af7b1e06a769863d96c0de1eab21ee6e8ae50129dbb0df",
+    "source_corpus/source_note.md": "f64ef2ebe8b336aa4ac18274bea210f0c41f4feaf6611680105b0a759c2567d6",
+    "evidence/z3-finite-strings.patch": "7b843c4e7865db82443ec4e17b5c8a2ffe54be18bfa58126d213078af5d87e12",
+    "LICENSE": "e67c5aa0074dfcaefd3c3a1aedb94cb539234aecd15d5a972574e3200e6252fe",
+    "vendor/native_runtime/kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+    "vendor/native_runtime/communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af",
+    "vendor/native_runtime/communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+    "vendor/native_runtime/rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db"
+  }
+}

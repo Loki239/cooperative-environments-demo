@@ -1,0 +1,554 @@
+{
+  "backends": [
+    "GorillaFileSystem",
+    "MessageAPI",
+    "VehicleControlAPI"
+  ],
+  "description": "Координатор читает закрытый маршрут, инспектор отдельно проверяет шины, а диспетчер находит ID названного контакта через MessageAPI и передаёт ему фактическое показание. Карта Alice/Bob задаётся независимо от маршрута и давления.",
+  "goal": {
+    "op": "and",
+    "args": [
+      {
+        "op": "eq",
+        "args": [
+          {
+            "op": "get",
+            "args": [
+              {
+                "state": [
+                  "MessageAPI",
+                  "inbox",
+                  0
+                ]
+              },
+              {
+                "op": "if",
+                "args": [
+                  {
+                    "op": "contains",
+                    "args": [
+                      {
+                        "initial": [
+                          "GorillaFileSystem",
+                          "files",
+                          "route.txt"
+                        ]
+                      },
+                      "Alice"
+                    ]
+                  },
+                  {
+                    "op": "get",
+                    "args": [
+                      {
+                        "initial": [
+                          "MessageAPI",
+                          "user_map"
+                        ]
+                      },
+                      "Alice"
+                    ]
+                  },
+                  {
+                    "op": "get",
+                    "args": [
+                      {
+                        "initial": [
+                          "MessageAPI",
+                          "user_map"
+                        ]
+                      },
+                      "Bob"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "state": [
+                      "VehicleControlAPI",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  20.0
+                ]
+              },
+              "Осмотр: переднее левое колесо — 20 psi; требуется срочная проверка.",
+              "Осмотр: переднее левое колесо — 34 psi; давление штатное, плановый осмотр."
+            ]
+          }
+        ]
+      },
+      {
+        "op": "eq",
+        "args": [
+          {
+            "state": [
+              "MessageAPI",
+              "message_count"
+            ]
+          },
+          1
+        ]
+      }
+    ]
+  },
+  "goal_description": "Отправить контакту, указанному в route.txt, одно точное сообщение о показании переднего левого колеса. ID контакта берётся из текущей карты MessageAPI.",
+  "id": "LBG104",
+  "information_edges": [
+    {
+      "from": "read_route",
+      "to": "lookup_contact",
+      "reason": "Имя в закрытом маршруте выбирает пользователя для запроса его ID."
+    },
+    {
+      "from": "lookup_contact",
+      "to": "send_report",
+      "reason": "Локальный результат get_user_id определяет адресата сообщения."
+    },
+    {
+      "from": "check_tires",
+      "to": "send_report",
+      "reason": "Фактическое измерение определяет текст сообщения о давлении."
+    }
+  ],
+  "nodes": [
+    {
+      "backend": "GorillaFileSystem",
+      "id": "read_route",
+      "role": "Координатор",
+      "tool": "cat",
+      "variants": [
+        {
+          "file_name": "route.txt"
+        }
+      ]
+    },
+    {
+      "backend": "VehicleControlAPI",
+      "id": "check_tires",
+      "role": "Инспектор",
+      "tool": "check_tire_pressure",
+      "variants": [
+        {}
+      ]
+    },
+    {
+      "backend": "MessageAPI",
+      "id": "lookup_contact",
+      "role": "Диспетчер",
+      "tool": "get_user_id",
+      "variants": [
+        {
+          "user": {
+            "op": "if",
+            "args": [
+              {
+                "op": "contains",
+                "args": [
+                  {
+                    "local": [
+                      "read_route",
+                      "file_content"
+                    ]
+                  },
+                  "Alice"
+                ]
+              },
+              "Alice",
+              "Bob"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "backend": "MessageAPI",
+      "id": "send_report",
+      "role": "Диспетчер",
+      "tool": "send_message",
+      "variants": [
+        {
+          "receiver_id": {
+            "local": [
+              "lookup_contact",
+              "user_id"
+            ]
+          },
+          "message": {
+            "op": "if",
+            "args": [
+              {
+                "op": "eq",
+                "args": [
+                  {
+                    "local": [
+                      "check_tires",
+                      "frontLeftTirePressure"
+                    ]
+                  },
+                  20.0
+                ]
+              },
+              "Осмотр: переднее левое колесо — 20 psi; требуется срочная проверка.",
+              "Осмотр: переднее левое колесо — 34 psi; давление штатное, плановый осмотр."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "rationale": "Hand-authored parameter variant: все четыре исходных сочетания имени в маршруте и давления скрещены с обеими перестановками Alice/Bob → USR002/USR003. Меню использует поддержанные Runtime local references; физические API, роли и расписание сохранены.",
+  "roles": {
+    "Диспетчер": "По маршруту находит ID пользователя и сообщает ему проверенное показание.",
+    "Инспектор": "Проверяет показания давления в шинах автомобиля.",
+    "Координатор": "Читает закрытый маршрут, в котором указан адресат сообщения."
+  },
+  "schema_version": "backend-graph/v2",
+  "title": "Сообщение по маршруту осмотра",
+  "turn_order": [
+    "Координатор",
+    "Координатор",
+    "Инспектор",
+    "Инспектор",
+    "Диспетчер",
+    "Диспетчер"
+  ],
+  "witness": [
+    {
+      "kind": "call",
+      "node": "read_route",
+      "variant": 0
+    },
+    {
+      "key": "read_route",
+      "kind": "send",
+      "to": "Диспетчер"
+    },
+    {
+      "kind": "call",
+      "node": "check_tires",
+      "variant": 0
+    },
+    {
+      "key": "check_tires",
+      "kind": "send",
+      "to": "Диспетчер"
+    },
+    {
+      "kind": "call",
+      "node": "lookup_contact",
+      "variant": 0
+    },
+    {
+      "kind": "call",
+      "node": "send_report",
+      "variant": 0
+    }
+  ],
+  "worlds": [
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Alice.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR002",
+          "Bob": "USR003",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Alice.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR003",
+          "Bob": "USR002",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Alice.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR002",
+          "Bob": "USR003",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Alice.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR003",
+          "Bob": "USR002",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Bob.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR002",
+          "Bob": "USR003",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Bob.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR003",
+          "Bob": "USR002",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 20.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Bob.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR002",
+          "Bob": "USR003",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    },
+    {
+      "GorillaFileSystem": {
+        "root": {
+          "lab": {
+            "contents": {
+              "route.txt": {
+                "content": "Получатель осмотра: Bob.",
+                "type": "file"
+              }
+            },
+            "type": "directory"
+          }
+        }
+      },
+      "MessageAPI": {
+        "current_user": "USR001",
+        "inbox": [],
+        "message_count": 0,
+        "user_count": 3,
+        "user_map": {
+          "Alice": "USR003",
+          "Bob": "USR002",
+          "Inspector": "USR001"
+        }
+      },
+      "VehicleControlAPI": {
+        "acMode": "auto",
+        "acTemperature": 22.0,
+        "fanSpeed": 35,
+        "frontLeftTirePressure": 34.0,
+        "frontRightTirePressure": 32.0,
+        "fuelLevel": 12.0,
+        "headLightStatus": "off",
+        "rearLeftTirePressure": 30.0,
+        "rearRightTirePressure": 30.0
+      }
+    }
+  ]
+}

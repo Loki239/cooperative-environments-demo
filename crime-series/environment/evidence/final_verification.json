@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "observed_at_moscow": "2026-12-09T02:08:18.061206+03:00",
+  "protected_history_files": 30,
+  "accepted_artifact_files": 22,
+  "current_admission": true,
+  "cpu_replay_wins": 6,
+  "cpu_replay_worlds": 6,
+  "source_chain_status": "STOPPED_REPAIR_LIMIT",
+  "generator_repairs": "6/6",
+  "new_generator_calls": 0,
+  "all_report_links_resolve": true
+}

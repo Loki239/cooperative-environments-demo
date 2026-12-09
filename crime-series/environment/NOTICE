@@ -1,0 +1,12 @@
+This package includes verbatim runtime files from nortem/multi-agent-communication-envs at commit 84e5011b924a748cddb60e3eb1d4f857a515a92c:
+
+- vendor/native_runtime/kernel.py
+- vendor/native_runtime/communication_contract.py
+- vendor/native_runtime/communication_runtime.py
+- vendor/native_runtime/rewards.py
+
+The upstream repository's LICENSE is copied as LICENSE. Those four files use the upstream MIT license; this notice does not relicense source materials or historical evidence in this package.
+
+The historical CPU-certificate workflow used the finite-string Z3 patch preserved at evidence/z3-finite-strings.patch. Its original project report SHA-256 is recorded in public_provenance.json. The patch is included as provenance and is not imported by the portable replay.
+
+The source corpus contains paraphrased records with direct source links and explicit limitations in source_corpus/. No underlying source PDFs or web pages are copied here.

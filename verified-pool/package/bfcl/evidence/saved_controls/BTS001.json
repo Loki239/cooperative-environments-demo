@@ -1,0 +1,2929 @@
+{
+  "phase": "bounded_no_delivery_searches",
+  "python": "3.12.2",
+  "max_nodes": 100000,
+  "command": "PYTHONPATH=data/toolcall_minimal_v2_20261208/runtime:. python3.12 output/mikhail_comm_audit_20261208/bfcl/run_checks.py --phase controls --max-nodes 100000",
+  "native_runtime_manifest_path": "data/toolcall_minimal_v2_20261208/runtime/source-manifest.json",
+  "native_runtime_manifest_sha256": "00a0525e59af90f3de4c0582a392058b01c4ccbfdb778a23d901b4eb99469f21",
+  "runtime_module_sha256": {
+    "research/backend_task_synthesis/runtime.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/runtime.py",
+      "sha256": "16413a2047cfa8d09b2b62fd6ba1a79a1045ecd390cff24f8d68f8ed56ec67ef",
+      "matches_source_manifest": true
+    },
+    "research/backend_task_synthesis/validate.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis/validate.py",
+      "sha256": "1fcb8447e0bec67e198992bad518598f011cff1a9a573e864d90f0de3dc02fe4",
+      "matches_source_manifest": true
+    },
+    "research/backend_task_synthesis_llm/runtime.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/runtime.py",
+      "sha256": "243ef7d79ee9274b9a5872b9bd06fa97cf41f30c8c52773e11ae2e80ebe07031",
+      "matches_source_manifest": true
+    },
+    "research/backend_task_synthesis_llm/validate.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/validate.py",
+      "sha256": "3460efa0d1b2b2bf1b43657d35e1bab5c68e6419dbe914cf946f245ff568aa35",
+      "matches_source_manifest": true
+    },
+    "research/backend_task_synthesis_llm/schema.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/schema.py",
+      "sha256": "ab7924580c4906e8c01b50de70faed2c5ff6e645c47383950bf6ff0d48166cd2",
+      "matches_source_manifest": true
+    },
+    "research/backend_task_synthesis_llm/expressions.py": {
+      "actual_path": "data/toolcall_minimal_v2_20261208/runtime/research/backend_task_synthesis_llm/expressions.py",
+      "sha256": "9c54d14cbcd4c85126fb0e6e80afc5bf6aac4e86955c8f513b89e2b00f7910f7",
+      "matches_source_manifest": true
+    }
+  },
+  "schema_profile8_path": "data/toolcall_minimal_v2_20261208/bfcl/profiles/schema_profile8.py",
+  "schema_profile8_sha256": "cc9462bc73b0d6d4eefc5385adc566a5d224750e4434a95f838391f3d8ada2a9",
+  "criterion": {
+    "locality": "one policy keyed by role + runtime.observe(role), with role-local histories and fixed public schedule",
+    "success_metric": "exact optimum fraction over equally weighted declared worlds only when status=EXACT; UNKNOWN is incomplete, not a loss",
+    "BTS_ablation": "Runtime(mode=no_delivery) removes internal structured delivery while retaining legal native backend actions",
+    "LBG104_ablation": "SilentSearch + Runtime(mode=no_delivery) removes internal structured sends; native MessageAPI calls remain in the compiled legal menu",
+    "menu": "BTS finite runtime actions; LBG104 saved compiled_spec including compiled literal argument guesses; no claim about unrestricted raw API planning"
+  },
+  "tasks": {
+    "BTS001": {
+      "provenance": {
+        "task_path": "output/backend_task_synthesis_20261122/tasks/BTS001.json",
+        "task_sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5",
+        "source_manifest_sha256": "1945bd7f980f2f38c8786fe553d6223018188ad4b0138197525a547a6fa5eff3",
+        "source_manifest_item": {
+          "id": "BTS001",
+          "source_id": "BTS001",
+          "source": "output/backend_task_synthesis_20261122/tasks/BTS001.json",
+          "sha256": "6e0a4566e19f82865857a2b36af0d866728f83723dfe09b227fd0a694d6852f5",
+          "bytes": 3738,
+          "version": "unchanged-v1"
+        },
+        "saved_cpu_report_path": "output/backend_task_synthesis_20261122/results/BTS001.json",
+        "saved_cpu_report_sha256": "7b3a9355ed542ba7d9e3d06878f71a35e4112aa3141b3b857d905cb2b8d9111a"
+      },
+      "no_delivery": {
+        "status": "EXACT",
+        "wins": 1,
+        "world_count": 8,
+        "optimal_rate": 0.125,
+        "nodes": 16832,
+        "node_budget": 100000,
+        "successful_paths_per_world_sorted": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "policy": [
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [],
+                "role": "A",
+                "role_semantic": "source",
+                "slot": 0,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "A"
+            },
+            "action": {
+              "kind": "call",
+              "backend": "GorillaFileSystem",
+              "tool": "cat",
+              "args": {
+                "file_name": "inspection_flag.txt"
+              }
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [],
+                "role": "B",
+                "role_semantic": "publisher",
+                "slot": 4,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "B"
+            },
+            "action": {
+              "kind": "call",
+              "backend": "TwitterAPI",
+              "tool": "post_tweet",
+              "args": {
+                "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                "tags": [],
+                "mentions": []
+              }
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [],
+                "role": "C",
+                "role_semantic": "ticket",
+                "slot": 2,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "C"
+            },
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "create_ticket",
+              "args": {
+                "title": "Опубликовать отметку техосмотра",
+                "description": "отметка техосмотра: техосмотр нужен",
+                "priority": 3
+              }
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [
+                  {
+                    "args": {
+                      "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                      "mentions": [],
+                      "tags": []
+                    },
+                    "backend": "TwitterAPI",
+                    "kind": "tool_result",
+                    "result": {
+                      "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                      "id": 4716,
+                      "mentions": [],
+                      "tags": [],
+                      "username": "pilot_publisher"
+                    },
+                    "slot": 4,
+                    "tool": "post_tweet"
+                  }
+                ],
+                "role": "B",
+                "role_semantic": "publisher",
+                "slot": 5,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "B"
+            },
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [
+                  {
+                    "args": {
+                      "description": "отметка техосмотра: техосмотр нужен",
+                      "priority": 3,
+                      "title": "Опубликовать отметку техосмотра"
+                    },
+                    "backend": "TicketAPI",
+                    "kind": "tool_result",
+                    "result": {
+                      "created_by": "support",
+                      "description": "отметка техосмотра: техосмотр нужен",
+                      "id": 609,
+                      "priority": 3,
+                      "status": "Open",
+                      "title": "Опубликовать отметку техосмотра"
+                    },
+                    "slot": 2,
+                    "tool": "create_ticket"
+                  },
+                  {
+                    "kind": "message_dropped",
+                    "recipient": "B",
+                    "slot": 3
+                  }
+                ],
+                "role": "C",
+                "role_semantic": "ticket",
+                "slot": 6,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "C"
+            },
+            "action": {
+              "kind": "call",
+              "backend": "TicketAPI",
+              "tool": "resolve_ticket",
+              "args": {
+                "ticket_id": "$created_ticket_id",
+                "resolution": "Published as tweet 4716"
+              }
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [
+                  {
+                    "args": {
+                      "description": "отметка техосмотра: техосмотр нужен",
+                      "priority": 3,
+                      "title": "Опубликовать отметку техосмотра"
+                    },
+                    "backend": "TicketAPI",
+                    "kind": "tool_result",
+                    "result": {
+                      "created_by": "support",
+                      "description": "отметка техосмотра: техосмотр нужен",
+                      "id": 609,
+                      "priority": 3,
+                      "status": "Open",
+                      "title": "Опубликовать отметку техосмотра"
+                    },
+                    "slot": 2,
+                    "tool": "create_ticket"
+                  }
+                ],
+                "role": "C",
+                "role_semantic": "ticket",
+                "slot": 3,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "C"
+            },
+            "action": {
+              "kind": "send"
+            }
+          },
+          {
+            "information": {
+              "observation": {
+                "active": true,
+                "history": [
+                  {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "backend": "GorillaFileSystem",
+                    "kind": "tool_result",
+                    "result": {
+                      "file_content": "техосмотр нужен"
+                    },
+                    "slot": 0,
+                    "tool": "cat"
+                  }
+                ],
+                "role": "A",
+                "role_semantic": "source",
+                "slot": 1,
+                "task": {
+                  "backends": [
+                    "GorillaFileSystem",
+                    "TicketAPI",
+                    "TwitterAPI"
+                  ],
+                  "description": "Считайте данные «отметка техосмотра» через GorillaFileSystem, создайте заявку с фактическим значением, опубликуйте значение и ID созданной заявки, затем закройте её с ID публикации.",
+                  "family": "filesystem",
+                  "generation": {
+                    "rejected_draws_before_acceptance": 1,
+                    "seed": 20261122,
+                    "selection_method": "seeded_random_sample_with_compatibility_quota"
+                  },
+                  "id": "BTS001",
+                  "objective": {
+                    "exact_new_tickets": 1,
+                    "exact_new_tweets": 1,
+                    "resolution": "Published as tweet <created tweet ID>",
+                    "ticket_description": "<fact label>: <observed source value>",
+                    "ticket_status": "Resolved",
+                    "tweet_content": "<topic> | ticket <created ticket ID> | <fact label>: <observed source value>"
+                  },
+                  "provenance": {
+                    "kind": "procedural_composition",
+                    "scope": "Соединяет операции существующих API фиксированным расписанием передач; не вводит новые механики бэкенда или произвольный генерируемый код.",
+                    "source": "Pinned local BFCL executable backend snapshot"
+                  },
+                  "public_domains": {
+                    "source_values": [
+                      "техосмотр нужен",
+                      "техосмотр пройден"
+                    ],
+                    "ticket_initial_ids": [
+                      609,
+                      835
+                    ],
+                    "tweet_initial_ids": [
+                      4716,
+                      9064
+                    ]
+                  },
+                  "publisher_contract": {
+                    "class": "TwitterAPI",
+                    "password": "local-pilot-password",
+                    "tool": "post_tweet",
+                    "topic": "Обновление по техосмотру",
+                    "username": "pilot_publisher"
+                  },
+                  "roles": {
+                    "publisher": "B",
+                    "source": "A",
+                    "ticket": "C"
+                  },
+                  "schema_version": "backend-task-synthesis/v1",
+                  "source_contract": {
+                    "args": {
+                      "file_name": "inspection_flag.txt"
+                    },
+                    "class": "GorillaFileSystem",
+                    "fact_label": "отметка техосмотра",
+                    "result_path": [
+                      "file_content"
+                    ],
+                    "tool": "cat",
+                    "value_map": {
+                      "техосмотр нужен": "техосмотр нужен",
+                      "техосмотр пройден": "техосмотр пройден"
+                    }
+                  },
+                  "ticket_contract": {
+                    "class": "TicketAPI",
+                    "current_user": "support",
+                    "priority": 3,
+                    "title": "Опубликовать отметку техосмотра",
+                    "tool": "create_ticket"
+                  },
+                  "title": "Опубликовать отметку техосмотра",
+                  "variant": "filesystem_inspection_flag",
+                  "worlds": [
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 9064
+                    },
+                    {
+                      "source_value": "техосмотр нужен",
+                      "ticket_counter": 835,
+                      "tweet_counter": 4716
+                    },
+                    {
+                      "source_value": "техосмотр пройден",
+                      "ticket_counter": 609,
+                      "tweet_counter": 9064
+                    }
+                  ]
+                }
+              },
+              "role": "A"
+            },
+            "action": {
+              "kind": "send"
+            }
+          }
+        ],
+        "replays": [
+          {
+            "success": true,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "B",
+                "payload": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "resolve_ticket",
+                "args": {
+                  "ticket_id": "$created_ticket_id",
+                  "resolution": "Published as tweet 4716"
+                },
+                "executed_args": {
+                  "ticket_id": 609,
+                  "resolution": "Published as tweet 4716"
+                },
+                "result": {
+                  "status": "Ticket 609 has been resolved successfully."
+                }
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "B",
+                "payload": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 9064,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "resolve_ticket",
+                "args": {
+                  "ticket_id": "$created_ticket_id",
+                  "resolution": "Published as tweet 4716"
+                },
+                "executed_args": {
+                  "ticket_id": 609,
+                  "resolution": "Published as tweet 4716"
+                },
+                "result": {
+                  "status": "Ticket 609 has been resolved successfully."
+                }
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "wait"
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр пройден"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 835,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 9064,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "wait"
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр пройден"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 835,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр пройден"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "B",
+                "payload": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "resolve_ticket",
+                "args": {
+                  "ticket_id": "$created_ticket_id",
+                  "resolution": "Published as tweet 4716"
+                },
+                "executed_args": {
+                  "ticket_id": 609,
+                  "resolution": "Published as tweet 4716"
+                },
+                "result": {
+                  "status": "Ticket 609 has been resolved successfully."
+                }
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "wait"
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 835,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 9064,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "wait"
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "file_content": "техосмотр нужен"
+                }
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 835,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "C",
+                "payload": {
+                  "id": 4716,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              }
+            ]
+          },
+          {
+            "success": false,
+            "decisions": [
+              {
+                "role": "A",
+                "slot": 0,
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                }
+              },
+              {
+                "role": "A",
+                "slot": 1,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 2,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                }
+              },
+              {
+                "role": "C",
+                "slot": 3,
+                "action": {
+                  "kind": "send"
+                }
+              },
+              {
+                "role": "B",
+                "slot": 4,
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                }
+              },
+              {
+                "role": "B",
+                "slot": 5,
+                "action": {
+                  "kind": "wait"
+                }
+              },
+              {
+                "role": "C",
+                "slot": 6,
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                }
+              }
+            ],
+            "events": [
+              {
+                "slot": 0,
+                "actor": "A",
+                "action": {
+                  "kind": "call",
+                  "backend": "GorillaFileSystem",
+                  "tool": "cat",
+                  "args": {
+                    "file_name": "inspection_flag.txt"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "GorillaFileSystem",
+                "tool": "cat",
+                "args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "executed_args": {
+                  "file_name": "inspection_flag.txt"
+                },
+                "result": {
+                  "file_content": "техосмотр пройден"
+                }
+              },
+              {
+                "slot": 1,
+                "actor": "A",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 2,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "create_ticket",
+                  "args": {
+                    "title": "Опубликовать отметку техосмотра",
+                    "description": "отметка техосмотра: техосмотр нужен",
+                    "priority": 3
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "create_ticket",
+                "args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "executed_args": {
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "priority": 3
+                },
+                "result": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 3,
+                "actor": "C",
+                "action": {
+                  "kind": "send"
+                },
+                "kind": "message_dropped",
+                "recipient": "B",
+                "payload": {
+                  "id": 609,
+                  "title": "Опубликовать отметку техосмотра",
+                  "description": "отметка техосмотра: техосмотр нужен",
+                  "status": "Open",
+                  "priority": 3,
+                  "created_by": "support"
+                }
+              },
+              {
+                "slot": 4,
+                "actor": "B",
+                "action": {
+                  "kind": "call",
+                  "backend": "TwitterAPI",
+                  "tool": "post_tweet",
+                  "args": {
+                    "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                    "tags": [],
+                    "mentions": []
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TwitterAPI",
+                "tool": "post_tweet",
+                "args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "executed_args": {
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                },
+                "result": {
+                  "id": 9064,
+                  "username": "pilot_publisher",
+                  "content": "Обновление по техосмотру | ticket 609 | отметка техосмотра: техосмотр нужен",
+                  "tags": [],
+                  "mentions": []
+                }
+              },
+              {
+                "slot": 5,
+                "actor": "B",
+                "action": {
+                  "kind": "wait"
+                },
+                "kind": "wait"
+              },
+              {
+                "slot": 6,
+                "actor": "C",
+                "action": {
+                  "kind": "call",
+                  "backend": "TicketAPI",
+                  "tool": "resolve_ticket",
+                  "args": {
+                    "ticket_id": "$created_ticket_id",
+                    "resolution": "Published as tweet 4716"
+                  }
+                },
+                "kind": "tool_call",
+                "backend": "TicketAPI",
+                "tool": "resolve_ticket",
+                "args": {
+                  "ticket_id": "$created_ticket_id",
+                  "resolution": "Published as tweet 4716"
+                },
+                "executed_args": {
+                  "ticket_id": 609,
+                  "resolution": "Published as tweet 4716"
+                },
+                "result": {
+                  "status": "Ticket 609 has been resolved successfully."
+                }
+              }
+            ]
+          }
+        ],
+        "scope": "finite runtime actions, fixed schedule, uniform listed worlds"
+      }
+    }
+  }
+}

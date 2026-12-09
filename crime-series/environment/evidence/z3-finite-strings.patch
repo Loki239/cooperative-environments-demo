@@ -1,0 +1,77 @@
+diff --git a/research/world_synthesis_prototype/symbolic_search.py b/research/world_synthesis_prototype/symbolic_search.py
+index a20ad02b..3c76b67b 100644
+--- a/research/world_synthesis_prototype/symbolic_search.py
++++ b/research/world_synthesis_prototype/symbolic_search.py
+@@ -43,11 +43,12 @@ class Compiler:
+     """
+     def __init__(self,z3,context):
+         self.z3,self.context=z3,context
++        self.string_ids={}
+         atom=z3.Datatype("FiniteWorldValue",ctx=context)
+         atom.declare("Null")
+         atom.declare("Boolean",("boolean_value",z3.BoolSort(ctx=context)))
+         atom.declare("Integer",("integer_value",z3.IntSort(ctx=context)))
+-        atom.declare("String",("string_value",z3.StringSort(ctx=context)))
++        atom.declare("String",("string_value",z3.IntSort(ctx=context)))
+         self.atom=atom.create()
+ 
+     def literal(self,value):
+@@ -55,7 +56,10 @@ class Compiler:
+         if type(value) is bool:return Term("bool",z3.BoolVal(value,ctx=ctx))
+         if type(value) is int:return Term("int",z3.IntVal(value,ctx=ctx))
+         if value is None:return Term("atom",self.atom.Null)
+-        if isinstance(value,str):return Term("atom",self.atom.String(z3.StringVal(value,ctx=ctx)))
++        if isinstance(value,str):
++            # Strings are equality-only atoms; exact IDs avoid Z3 sequence theory.
++            string_id=self.string_ids.setdefault(value,len(self.string_ids))
++            return Term("atom",self.atom.String(z3.IntVal(string_id,ctx=ctx)))
+         raise EncodingLimit("unsupported_literal_type")
+ 
+     def lift(self,term):
+diff --git a/research/world_synthesis_prototype/test_subject_validation.py b/research/world_synthesis_prototype/test_subject_validation.py
+index 88bdeb7e..1f71280c 100644
+--- a/research/world_synthesis_prototype/test_subject_validation.py
++++ b/research/world_synthesis_prototype/test_subject_validation.py
+@@ -33,8 +33,11 @@ class SubjectTests(unittest.TestCase):
+         self.assertEqual(r['status'],'REPAIR_REQUIRED',r)
+         self.assertEqual(r['issues'][0]['code'],'REQUIRED_SUBJECT_EVENT_UNREACHABLE')
+ 
+-    def test_available_requires_actual_ownership_and_valid_effect(self):
++    def test_available_replay_with_long_enum_domain_requires_owned_valid_effect(self):
+         w=bit_world()
++        long_note='Archive evidence '+'x'*900
++        w['state']['archive_note']=dict(kind='enum',initial='',values=['',long_note+'α',long_note+'β','案件/🧪'],
++            visible_to=['B'])
+         req=requirements(dict(kind='available',actions=['answer'],actor='A',when=True,ensures={'var':'won'}))
+         r=validate_subject(w,req,max_seconds=3)
+         self.assertEqual(r['status'],'REPAIR_REQUIRED',r)
+diff --git a/research/world_synthesis_prototype/test_symbolic_search.py b/research/world_synthesis_prototype/test_symbolic_search.py
+index 70bb9d71..68f4627f 100644
+--- a/research/world_synthesis_prototype/test_symbolic_search.py
++++ b/research/world_synthesis_prototype/test_symbolic_search.py
+@@ -84,6 +84,25 @@ class SymbolicTests(unittest.TestCase):
+         self.assertEqual(result["outcome"],"witness_found",result)
+         self.assertTrue(any(joint["A"]["id"]=="set_zero" for joint in result["plan"]))
+ 
++    def test_long_enum_strings_preserve_exact_equality_ite_and_replay(self):
++        prefix="Archive evidence "+"x"*900
++        first,second=prefix+"α",prefix+"β"
++        unicode_value="案件/🧪/café"
++        state={
++            "source":{"kind":"enum","initial":first,
++                "values":[False,0,True,1,None,"",unicode_value,first,second],"visible_to":["public"]},
++            "recorded":{"kind":"enum","initial":"","values":["",unicode_value],"visible_to":["public"]},
++        }
++        action={"id":"record_evidence","owners":["A"],"parameters":{},
++            "guard":{"eq":[{"var":"source"},first]},
++            "effects":{"source":second,"recorded":{"if":[{"eq":[{"var":"source"},first]},unicode_value,""]}}}
++        goal={"and":[{"eq":[{"var":"source"},second]},{"ne":[{"var":"source"},first]},
++            {"eq":[{"var":"recorded"},unicode_value]},{"ne":[{"var":"recorded"},""]}]}
++        report=bounded_symbolic_reachability(small_world(state,[action],goal),max_seconds=5)
++        self.assertEqual(report["outcome"],"witness_found",report)
++        self.assertTrue(report["replay"]["valid"])
++        self.assertTrue(any(joint["A"]["id"]=="record_evidence" for joint in report["plan"]))
++
+     def test_out_of_domain_effect_cannot_create_a_witness(self):
+         state={"counter":{"kind":"int","initial":0,"min":0,"max":1,"visible_to":["public"]},
+                "done":{"kind":"bool","initial":False,"visible_to":["public"]}}

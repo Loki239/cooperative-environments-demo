@@ -1,0 +1,3544 @@
+{
+  "protocol": "tool-chat-v1",
+  "identity": "35f0306fa52f89a746ad3d9c98166dcf8b7a1642df7de95a553666c0641216d2",
+  "verification_mode": "baseline",
+  "action_graph_hash": null,
+  "graph_generation": "never_automatic",
+  "world_hash": "1f132f9883d584d3db750f9e98356ff6a7c248f2718d97473547d833aea93ea0",
+  "contract_hash": "661e08f07d5c71e03e73647971151528daf1fa5f352e853db279c7a3a3add085",
+  "ensemble_hash": "23ce724c83a895788116236f6c18808a7a421a67eb50b7c157c3cf159f542d77",
+  "source_sha256": {
+    "communication_contract.py": "4efc61a86a6d2dc601bec290cd0f6e2fc83005e8892ed091cc55f6c0578894af",
+    "communication_runtime.py": "8975b8fded94d1d100dc5178b535f7c9bb6c2a6d0811f342c29c44b939b2ee51",
+    "communication_search.py": "90674ed9a4ba463d35a81e7189104c62b98c0de956be179a12dc3240ca48afda",
+    "toolcall_validation.py": "48a4f238a26a4c0bffb6f9c89c50a09c54b6a3384606a2f0028443687c9c8f35",
+    "chat_reference.py": "b221af228d1a7bc663c2bb8f1e4c3cd4e87896b1ae8d07f2dcc1f0cfa4a380c1",
+    "distributed_policy_search.py": "2a797ba92e0fbc28e363faf6967f2f7930d7666e6fd23616b0a1b23ab416dc8b",
+    "kernel.py": "b0fd79434039ee69eff57139cdc0790281fc967ae78dbb054348f7a91f72fbdc",
+    "contracts.py": "abc5d67fb8400b26973235a09c77dc0c39380a9c040d342e0528b9652166cd21",
+    "symbolic_search.py": "5a794de79d44f382d78d4bdc1710aeb4fd35410bcc26af0ce69d7ee754d41dd1",
+    "rewards.py": "b8c1105d0d450a3d580b3080a4d4d8c81622785288180ad4aad2666d8261f5db",
+    "reward_validation.py": "f8233eb7cf259fd292254e3ec7b6c0aff7e9c8ef4d0d214b64fb99e7f934d808",
+    "graph_chat_search.py": "39e928e925a7ae2fbbc8969476ed6157fbf487245a72e68fefc51b252cd73167",
+    "graph_branch_validation.py": "4a0c6842d16f58e3dce88bb0340f7629e400a40bef7622dacb4fa4d80fd96383",
+    "communication_profiles/schema.py": "b6827ca50a8e2cf4e28e1c6450508f5fa81d0fcf0d76f11d79d00d45aada6937"
+  },
+  "weights": [
+    "1",
+    "1",
+    "1",
+    "1",
+    "1",
+    "1"
+  ],
+  "worlds": 6,
+  "horizon": 6,
+  "scope": "Complete six-case source parameter grid; horizon 6; uniform weights.",
+  "rewards": {
+    "shared_success": {
+      "expression": {
+        "if": [
+          {
+            "var": "correct"
+          },
+          1,
+          0
+        ]
+      },
+      "min": 0,
+      "max": 1
+    }
+  },
+  "teams": [
+    {
+      "id": "investigation_team",
+      "members": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "reward_id": "shared_success"
+    }
+  ],
+  "reward_semantics": "Expected terminal score; accumulated points/costs are ordinary state. Illegal episode receives each team reward floor.",
+  "success_is_reward": false,
+  "source_fidelity": "REVIEW_REQUIRED",
+  "ideal_team_is_certificate": false,
+  "eligible_for_strict_role_study": false,
+  "status": "CERTIFIED_SCOPED",
+  "strategy": {
+    "bin": 2
+  },
+  "reward_team": "investigation_team",
+  "chat_lower": "1",
+  "chat_upper": "1",
+  "no_delivery_lower": "1/6",
+  "no_delivery_upper": "1/6",
+  "no_delivery_exact": true,
+  "certified_gap": "5/6",
+  "common_policy": {
+    "A": {
+      "392b9067a667ac9d9d304dab22ea27048458a0dc18bd6afc3fea9e4b9f06687c": {
+        "id": "wait",
+        "args": {}
+      },
+      "e90dd60d6fb9eefebd7904b783f486fb40e092d41be2619a9afd361a2a9b4b72": {
+        "id": "wait",
+        "args": {}
+      },
+      "e269f17442a3c81520791a2efcd761c7e489b495df45e2b0f8266e06c610e36c": {
+        "id": "wait",
+        "args": {}
+      },
+      "8459f9f705700a9ef202b4a40fe422e1ab2e1a9ac93c67a5ad0a21977d98a49e": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C3"
+        }
+      },
+      "13de56190b7b045d5e7de286cdefec49d0a3a1c475b80f34c3c591f43e53d582": {
+        "id": "wait",
+        "args": {}
+      },
+      "7cb091a3b65cfd4c7946151feb6835a92dbf3ac8c2533d4604611ef63db9f95c": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C1",
+          "group_id": "G1"
+        }
+      },
+      "fcf18a80c3eb28f7419e9a278917b638cbf7608bc90b0f1ef342e55130b1b4cb": {
+        "id": "wait",
+        "args": {}
+      },
+      "ff1079ad18514d45f3f60ed0345530d596ca43b0d66472d0da4e0fb948f78da0": {
+        "id": "wait",
+        "args": {}
+      },
+      "5f040d204f7ccd233f473b6d6e653267282e2c87ec6499b41fe427ba3ee1a824": {
+        "id": "wait",
+        "args": {}
+      },
+      "a982ccc0697c5d88d3865a7d482daee0b72457540441af41f6783e462fc1606b": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C2",
+          "group_id": "G1"
+        }
+      },
+      "7cc2ac2ffe3de70b45514dba3f1bdde4b627152f20b963b63dc80e7fd9ffc4fe": {
+        "id": "wait",
+        "args": {}
+      },
+      "c6450f19966cb8f7a17df00dffeb16825df804867c10e228f8abfd7371bbe5b5": {
+        "id": "wait",
+        "args": {}
+      },
+      "fec9872e283d674eaceb3d50bf703ac91046784b5aac4b43f7e5c95e8c617754": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C3",
+          "group_id": "G1"
+        }
+      },
+      "3c5d015ce086addd4a1c8d6f59f19ae5a77e5c62adab683f765de98420288b64": {
+        "id": "wait",
+        "args": {}
+      },
+      "588f9ecb4365c6ae22f197da85ab99399c75ef74ab7cf1cdde2f7469f127c4c4": {
+        "id": "wait",
+        "args": {}
+      },
+      "a30c46134a5e42b170a7cc06951938891e6c144eefb753d7e152a1624da8ea48": {
+        "id": "wait",
+        "args": {}
+      },
+      "ce3e054f401af52b4afb7fc581d891c03fb7f48d38b0ad5fa5fafeabf5c2efbe": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C4",
+          "group_id": "G1"
+        }
+      },
+      "4db521431f2d59563ebc9f9fa5e032ff4c3ce27466fecd6b0b352f10592aebfe": {
+        "id": "wait",
+        "args": {}
+      },
+      "12e40a6071ff2e93493670a92a98312b7794b9a839c32745414728a03e710b07": {
+        "id": "wait",
+        "args": {}
+      },
+      "46a81becfef27a7401c4735fd094d667228015a6db55e8e7f5c4420b09ac9ee6": {
+        "id": "wait",
+        "args": {}
+      },
+      "f9699dc3a3fecb3f5b3a2f6621b0dd55e1641007102aee2fbf139ff1e4436231": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C5",
+          "group_id": "G2"
+        }
+      },
+      "048d5528b582cc35d065fb9ded3cb45054ab134187e9d69a836c091e1c053192": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C5"
+        }
+      },
+      "990a938765b867bf2b6da90cd5ee6fb7be8299a136cd5d9be04e2724c5b18d33": {
+        "id": "wait",
+        "args": {}
+      },
+      "64d318d7e9f7a925f982a495fdb6af06df16eb425f490306d1e32190f7622b89": {
+        "id": "submit_conclusion",
+        "args": {
+          "case_id": "C6",
+          "group_id": "G3"
+        }
+      }
+    },
+    "B": {
+      "9eb32566d3e9a9ed9ef25048868fa894fe72e055f5adcbd46cac13bc5d031e36": {
+        "id": "wait",
+        "args": {}
+      },
+      "5747d157b5cfcff283c867cf7cfa97fcf2c6ac9582aceb88b9e610dcee0b31be": {
+        "id": "wait",
+        "args": {}
+      },
+      "ea14967f6fa4d6fcdbe99075ecbc35c0bb32733fbedb7968e193f7d6fe291382": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "7426fd1a76e81b34046503fd9ced3f5be369caa9bb13eb7e8d9640c54b7db65c": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "332285ee47f991325a152de2ae3f49ceeaf8c499e6dad0aff3323f7a020f9202": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "43f596ad616be956756e0177307eb8e4ced2e41295131c35e0d355a6605ed85c": {
+        "id": "wait",
+        "args": {}
+      },
+      "bd5097948bca3293315afa49c6a8705e01a9809bad93e2ff1fb8ee104a0afd12": {
+        "id": "wait",
+        "args": {}
+      },
+      "16ace0595b43bf2f668db9fb5be34c573769dfdb2d77f6b1f7b23af9ae6c8e92": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "19843c47d04f60161bd2be7f374488f37986c40f52f9a5db2fa66611c35b1fcc": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "c62371acb237531258e525ec83b792bf1ee18b2429c6fdbc54daf3b2b702e0d8": {
+        "id": "wait",
+        "args": {}
+      },
+      "ce07f342f33beeacbc2160519dd32ec8a0c47ba0a50442d01159de275c74f75b": {
+        "id": "wait",
+        "args": {}
+      },
+      "bcb27da7b40fc4e8142e4c3b8e733f2298c7bf1986960c95bcbf24d2a27f2e98": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "56e5e53dcbd272d4d905a005ffe3278208ee75e66012213c12ed3dd845c4443a": {
+        "id": "wait",
+        "args": {}
+      },
+      "e683055d24cc3eb976556b8f2525926e0dd6f287143c75caa6d987cdeb9aabef": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "e655ed99d8f20afa180d376300d86a7d03a0cc803cdf7eaf4a035a56313be07b": {
+        "id": "wait",
+        "args": {}
+      },
+      "57d45732dc6534b36d5175ffc54feced4a33e94731f7add53f2221eaec9d7888": {
+        "id": "wait",
+        "args": {}
+      },
+      "d9b986b721fdc7c53a30c45117c563d5df5324684eaa250840cfc5e8fe4b0959": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "898b232b3a7bd9f4b9f897bbc06f2bcd319d8824687220179405e146976ff099": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "aa85c51c6eca0bbe6fcbb98bc5982acae7e748abfd4dd63951a267517206364e": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "0f0330b2322b3ee69af5c0b739674c9651c4fb9c46f0fe5ce44c7b565dfc51c2": {
+        "id": "wait",
+        "args": {}
+      },
+      "257a97df84aca515f26d6f4c7504f044c68cc99142eba8cee52a54cc0a227141": {
+        "id": "wait",
+        "args": {}
+      },
+      "da6562a0a36a44d42c577b4dfb38578c20fdaec959adb84ecd2115899587cff4": {
+        "id": "inspect_archive",
+        "args": {}
+      },
+      "90a3618c96a51f430f34e24114c7d46b1062d468e3f872cc8906dbfc5a503705": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C4"
+        }
+      },
+      "7a6af300bacdb95eb720b4e1cd6b459705fde397afe7d2919deb8414e67711b8": {
+        "id": "wait",
+        "args": {}
+      }
+    },
+    "C": {
+      "3db3c96305b513ad65dc056405482e5a31bd4985466bd58cd36223e5ae5fb79b": {
+        "id": "inspect_witness_c",
+        "args": {}
+      },
+      "b1ee8d9b528f8a039ba9137c55328ee82dfb03988fdb34212ce376a5f153e063": {
+        "id": "wait",
+        "args": {}
+      },
+      "8992477d379198c78ba8903d1ca84b63576448c9895eed5d5c37f29e1b73982e": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C3"
+        }
+      },
+      "2b18bfd60f7cf3ba61cc59b470b9496abf2c070489fc51851f915f5c4f7e7c8a": {
+        "id": "wait",
+        "args": {}
+      },
+      "505fd3855d77813627763994dd086901cecc1bf0736d705b2a843d48df946418": {
+        "id": "wait",
+        "args": {}
+      },
+      "888e78ddcac8a6bfe3074f2b2bd20ca13419c516baf92ed90454e92f841d2a39": {
+        "id": "wait",
+        "args": {}
+      },
+      "3ee002f9609a79e573cf9d11a2c0f6a381492e0e85a3de56815f5c2348b12d36": {
+        "id": "wait",
+        "args": {}
+      },
+      "6c3d6f453734b722625b749b70e95d0996e83fccba609b4a2be65bfee58056a0": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C5"
+        }
+      },
+      "49864f19e338f37d79ac72c4aaeb1cfa00a2dd0c56a8db8c7afcbb2c07cbb83a": {
+        "id": "wait",
+        "args": {}
+      },
+      "5c53acd649bc814dd1ddff19fda44ab94ccca8133a61e673b7237f49c3ebd17c": {
+        "id": "wait",
+        "args": {}
+      },
+      "7211bcb1ca270f6727e289c777a385ea80fede6ea729f948aeb940a892c91780": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "29f66e4215407b609c413bfe36a20b4f449514cd6566c8992f8256a199c3ebf1": {
+        "id": "wait",
+        "args": {}
+      },
+      "fdaf3aced17ba3cb38ab7f09be6f8411a219559e3194c03bc8af3e1c2742c7de": {
+        "id": "wait",
+        "args": {}
+      },
+      "0d60136f57ebc9214c966d2515ee0c320ab4bca050257f5df5c174467e86b214": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C3"
+        }
+      },
+      "53dbb5c993aa4a450e533e852ef6ff99e8b5ac6457213742da85214665adc640": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "563e643cc9b63b3f8e16362c4c38f7aeb7cff7621f8b4c12e3ebe42a40f9490b": {
+        "id": "wait",
+        "args": {}
+      },
+      "586e227a0aea951669f8a1854f05a9b749cade16288ae8f02d5351a1dad98787": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C1"
+        }
+      },
+      "59ea6118b86239ab2b9aed6f1b866b085e4075fc5f727260c3b9171667be356a": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "bf5242556796f242e0229783267c7b0121922a7ac455688827b44fcf8089f899": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "8bffdfe621de64db46a33086c2e679ed4b317adef6cc9f1ce0eac6c8020b7210": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "875a5089f9efdcd4be9183e5f8a72f7fdce53a9e01242adf34786be4900e4c92": {
+        "id": "wait",
+        "args": {}
+      },
+      "71453356c5785a7da24490ed5c46bfd630ae276f779b3d2b84048bef8f797cff": {
+        "id": "wait",
+        "args": {}
+      },
+      "b8ecf7d6e068a2e9721146cccf84e54dc36c62d8028b148327ad123a11b11a0e": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "150afdb7d885b9da2286beac30358c9ce4b886a7c732d7cc4c8e151e82ed7a61": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C3"
+        }
+      },
+      "ebd95b40d9e21af472fa367a1227b3ca486fbcf8853cc070af53e752cc1f880d": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "69769ad6ba80045ce72cac0f1df50c9ef1c6170fd874095222ef3cb5971766ad": {
+        "id": "wait",
+        "args": {}
+      },
+      "8fe549a5ea00ffe6e0c51e293cec3160d47329ac00fc9049499995de5a6149de": {
+        "id": "wait",
+        "args": {}
+      },
+      "bc62ccf3e0d91e8b942dbfa4ceba4c2387b49e9b2c28ff84a0a9c27f8d02e339": {
+        "id": "wait",
+        "args": {}
+      },
+      "3bf3bb0231ef33e7a66e59e247af8777a9be071ecf6322a488edec64e00173a6": {
+        "id": "wait",
+        "args": {}
+      },
+      "debf27e56a2f229ccbf6e989f4540e532439a6ac3658f121ecf5e4cf7fa59080": {
+        "id": "wait",
+        "args": {}
+      }
+    },
+    "D": {
+      "48fb2b3f76528b7f2aa8b668cd6580db4e1c5ba65e3810a8c4c8fce450251d5a": {
+        "id": "inspect_witness_d",
+        "args": {}
+      },
+      "52b4c1634c68e3967f6e84b52ef64ebbd617f362a2c395267724c1bf0e5cfa10": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "952ebf4be80c8f7544ed80f8a40d2769b1255b35ab044794117e6662a2ed87a9": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C4"
+        }
+      },
+      "40e51286a1d94792619777e83c25fc3d5f0d34b7d7187fcc3621dfe5e2bc3c4a": {
+        "id": "wait",
+        "args": {}
+      },
+      "244d637951a0cb334ea9f49788e411293cf450b84f84e9d4213fce0b3e202bb2": {
+        "id": "wait",
+        "args": {}
+      },
+      "e5fc21f3168bfabc44341c184e90fb21ef31cfb176b4008ba11609c480cc80c0": {
+        "id": "wait",
+        "args": {}
+      },
+      "6d2e18d2a38fec46add04a859e5a171e20cd8edda69317915e8b8a6f4f08cf44": {
+        "id": "wait",
+        "args": {}
+      },
+      "0524d54be13e4200d309c20b1ccbe10ffb35d49286a007a91f0923b3c43c19e9": {
+        "id": "wait",
+        "args": {}
+      },
+      "c3f8e675b9c239dcc88859c0e43b08ef949ecc9f4991f0c94f53b0cc68bb8dad": {
+        "id": "wait",
+        "args": {}
+      },
+      "93b449d0a2ca4fb791c8ca82130cde7f40929e8c5e94be3ca01c1134e4a1e362": {
+        "id": "wait",
+        "args": {}
+      },
+      "71e9a4dd3c6137531b979fe3844133e2ca7fd0e205087be837ddd015531b9aae": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "9e25061a3707aefed8a2f4f4dff84b8dc98bc5f5b3e0e3081949c7a13c574658": {
+        "id": "wait",
+        "args": {}
+      },
+      "473ce079a2bce97105429ba12804707710028ad8c3ae7eb64ac63bbc7a842116": {
+        "id": "wait",
+        "args": {}
+      },
+      "a4059ccafe0e5e83ab694292adff5a48bd7973f79c6089b9835f30e1cf7b2d59": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C5"
+        }
+      },
+      "9b7e97de076457ac8e45412f455f540f8bab9fa7361990aaeb738fa962812f0f": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C4"
+        }
+      },
+      "74797aa5db326a1467022ae748cf5db4c7c31feedeea76b9eb67d5e03f9260cf": {
+        "id": "wait",
+        "args": {}
+      },
+      "ccadd2bd815dc990dd7991904719040928317905242cd3cb54efb59869cf67e3": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C1"
+        }
+      },
+      "fe08519f7cc30ef88716940759b2fe414e2b660003127b0570036394110ef7ff": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C6"
+        }
+      },
+      "18ef718eb3b26a23c27614423359f34ac881038fcc3a0f8420d662c6fd72cb75": {
+        "id": "wait",
+        "args": {}
+      },
+      "8848cf11100f61918e25d62d3dd13e6fbc348627134eb88da75b05c769f528ac": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "2e2f7ba6b2e359f3fa0d055edd9ee4d113eab518f73c71bed698ab93d9d563d8": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C1"
+        }
+      },
+      "bbca144ad5f2008ce71e16bf0f2ff0bbe2642d655036c24af89d9d1844e0353e": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C1"
+        }
+      },
+      "be3fd585c6ac40738391eb8f2e2d68bde82f7e1f621f0a64c77d717b04af626b": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C5"
+        }
+      },
+      "1719f77207a0cb8d85a6d95519cfa19db08b9a291206e06d738052c20b90fa61": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C1"
+        }
+      },
+      "f048390884a569247021788e3e94cd2e2bbe0ae1bd614b5eb5508ec719968c15": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "8e7a62c4ad28eda97a345b370b5d32a5fad7cef50581067018c3a15796945023": {
+        "id": "wait",
+        "args": {}
+      },
+      "543f27c30f068efeb8abd2d98813719c233d1aecf9c6ac9d5d982e930d732f18": {
+        "id": "send_message",
+        "args": {
+          "chat_id": "chat_0",
+          "content": "C2"
+        }
+      },
+      "8d96b28deb8f4a77011f8f15e6278b8008e78d0a491e248ce7e00a7cdbb7d90a": {
+        "id": "wait",
+        "args": {}
+      },
+      "b8c8b9c37c6ad077da69fefe5526be1b6a6e08a24c0715e309d8adeb48bfa9d3": {
+        "id": "wait",
+        "args": {}
+      },
+      "3c2017b043089b09dc44eb6fa835a95cb1c2c0f426914b91543e5c7d365f9bfc": {
+        "id": "wait",
+        "args": {}
+      }
+    }
+  },
+  "policy_default": {
+    "id": "wait",
+    "args": {}
+  },
+  "chat_replay": {
+    "valid": true,
+    "worlds": [
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 6,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C3"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C4"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C3"
+                }
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C1",
+                  "group_id": "G1"
+                }
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 6,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C5"
+                }
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C2",
+                  "group_id": "G1"
+                }
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 6,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C3"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C5"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C4"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C3",
+                  "group_id": "G1"
+                }
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 6,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C1"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C1"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C4",
+                  "group_id": "G1"
+                }
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C1"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 6,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C1"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C6"
+                }
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C5"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C3"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C1"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C5",
+                  "group_id": "G2"
+                }
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      },
+      {
+        "success": true,
+        "rewards": {
+          "investigation_team": 1
+        },
+        "legal": true,
+        "ticks": 5,
+        "trace": [
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "inspect_witness_c",
+                "args": {}
+              },
+              "D": {
+                "id": "inspect_witness_d",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C2"
+                }
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C5"
+                }
+              },
+              "B": {
+                "id": "inspect_archive",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "wait",
+                "args": {}
+              },
+              "B": {
+                "id": "send_message",
+                "args": {
+                  "chat_id": "chat_0",
+                  "content": "C4"
+                }
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": false
+            }
+          },
+          {
+            "calls": {
+              "A": {
+                "id": "submit_conclusion",
+                "args": {
+                  "case_id": "C6",
+                  "group_id": "G3"
+                }
+              },
+              "B": {
+                "id": "wait",
+                "args": {}
+              },
+              "C": {
+                "id": "wait",
+                "args": {}
+              },
+              "D": {
+                "id": "wait",
+                "args": {}
+              }
+            },
+            "feedback": {
+              "ok": true,
+              "success": true
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "chat_search": {
+    "lower": "1",
+    "upper": "1",
+    "exact": true,
+    "policy": {
+      "A": {
+        "392b9067a667ac9d9d304dab22ea27048458a0dc18bd6afc3fea9e4b9f06687c": {
+          "id": "wait",
+          "args": {}
+        },
+        "e90dd60d6fb9eefebd7904b783f486fb40e092d41be2619a9afd361a2a9b4b72": {
+          "id": "wait",
+          "args": {}
+        },
+        "e269f17442a3c81520791a2efcd761c7e489b495df45e2b0f8266e06c610e36c": {
+          "id": "wait",
+          "args": {}
+        },
+        "8459f9f705700a9ef202b4a40fe422e1ab2e1a9ac93c67a5ad0a21977d98a49e": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C3"
+          }
+        },
+        "13de56190b7b045d5e7de286cdefec49d0a3a1c475b80f34c3c591f43e53d582": {
+          "id": "wait",
+          "args": {}
+        },
+        "7cb091a3b65cfd4c7946151feb6835a92dbf3ac8c2533d4604611ef63db9f95c": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C1",
+            "group_id": "G1"
+          }
+        },
+        "fcf18a80c3eb28f7419e9a278917b638cbf7608bc90b0f1ef342e55130b1b4cb": {
+          "id": "wait",
+          "args": {}
+        },
+        "ff1079ad18514d45f3f60ed0345530d596ca43b0d66472d0da4e0fb948f78da0": {
+          "id": "wait",
+          "args": {}
+        },
+        "5f040d204f7ccd233f473b6d6e653267282e2c87ec6499b41fe427ba3ee1a824": {
+          "id": "wait",
+          "args": {}
+        },
+        "a982ccc0697c5d88d3865a7d482daee0b72457540441af41f6783e462fc1606b": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C2",
+            "group_id": "G1"
+          }
+        },
+        "7cc2ac2ffe3de70b45514dba3f1bdde4b627152f20b963b63dc80e7fd9ffc4fe": {
+          "id": "wait",
+          "args": {}
+        },
+        "c6450f19966cb8f7a17df00dffeb16825df804867c10e228f8abfd7371bbe5b5": {
+          "id": "wait",
+          "args": {}
+        },
+        "fec9872e283d674eaceb3d50bf703ac91046784b5aac4b43f7e5c95e8c617754": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C3",
+            "group_id": "G1"
+          }
+        },
+        "3c5d015ce086addd4a1c8d6f59f19ae5a77e5c62adab683f765de98420288b64": {
+          "id": "wait",
+          "args": {}
+        },
+        "588f9ecb4365c6ae22f197da85ab99399c75ef74ab7cf1cdde2f7469f127c4c4": {
+          "id": "wait",
+          "args": {}
+        },
+        "a30c46134a5e42b170a7cc06951938891e6c144eefb753d7e152a1624da8ea48": {
+          "id": "wait",
+          "args": {}
+        },
+        "ce3e054f401af52b4afb7fc581d891c03fb7f48d38b0ad5fa5fafeabf5c2efbe": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C4",
+            "group_id": "G1"
+          }
+        },
+        "4db521431f2d59563ebc9f9fa5e032ff4c3ce27466fecd6b0b352f10592aebfe": {
+          "id": "wait",
+          "args": {}
+        },
+        "12e40a6071ff2e93493670a92a98312b7794b9a839c32745414728a03e710b07": {
+          "id": "wait",
+          "args": {}
+        },
+        "46a81becfef27a7401c4735fd094d667228015a6db55e8e7f5c4420b09ac9ee6": {
+          "id": "wait",
+          "args": {}
+        },
+        "f9699dc3a3fecb3f5b3a2f6621b0dd55e1641007102aee2fbf139ff1e4436231": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C5",
+            "group_id": "G2"
+          }
+        },
+        "048d5528b582cc35d065fb9ded3cb45054ab134187e9d69a836c091e1c053192": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C5"
+          }
+        },
+        "990a938765b867bf2b6da90cd5ee6fb7be8299a136cd5d9be04e2724c5b18d33": {
+          "id": "wait",
+          "args": {}
+        },
+        "64d318d7e9f7a925f982a495fdb6af06df16eb425f490306d1e32190f7622b89": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C6",
+            "group_id": "G3"
+          }
+        }
+      },
+      "B": {
+        "9eb32566d3e9a9ed9ef25048868fa894fe72e055f5adcbd46cac13bc5d031e36": {
+          "id": "wait",
+          "args": {}
+        },
+        "5747d157b5cfcff283c867cf7cfa97fcf2c6ac9582aceb88b9e610dcee0b31be": {
+          "id": "wait",
+          "args": {}
+        },
+        "ea14967f6fa4d6fcdbe99075ecbc35c0bb32733fbedb7968e193f7d6fe291382": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "7426fd1a76e81b34046503fd9ced3f5be369caa9bb13eb7e8d9640c54b7db65c": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "332285ee47f991325a152de2ae3f49ceeaf8c499e6dad0aff3323f7a020f9202": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "43f596ad616be956756e0177307eb8e4ced2e41295131c35e0d355a6605ed85c": {
+          "id": "wait",
+          "args": {}
+        },
+        "bd5097948bca3293315afa49c6a8705e01a9809bad93e2ff1fb8ee104a0afd12": {
+          "id": "wait",
+          "args": {}
+        },
+        "16ace0595b43bf2f668db9fb5be34c573769dfdb2d77f6b1f7b23af9ae6c8e92": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "19843c47d04f60161bd2be7f374488f37986c40f52f9a5db2fa66611c35b1fcc": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "c62371acb237531258e525ec83b792bf1ee18b2429c6fdbc54daf3b2b702e0d8": {
+          "id": "wait",
+          "args": {}
+        },
+        "ce07f342f33beeacbc2160519dd32ec8a0c47ba0a50442d01159de275c74f75b": {
+          "id": "wait",
+          "args": {}
+        },
+        "bcb27da7b40fc4e8142e4c3b8e733f2298c7bf1986960c95bcbf24d2a27f2e98": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "56e5e53dcbd272d4d905a005ffe3278208ee75e66012213c12ed3dd845c4443a": {
+          "id": "wait",
+          "args": {}
+        },
+        "e683055d24cc3eb976556b8f2525926e0dd6f287143c75caa6d987cdeb9aabef": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "e655ed99d8f20afa180d376300d86a7d03a0cc803cdf7eaf4a035a56313be07b": {
+          "id": "wait",
+          "args": {}
+        },
+        "57d45732dc6534b36d5175ffc54feced4a33e94731f7add53f2221eaec9d7888": {
+          "id": "wait",
+          "args": {}
+        },
+        "d9b986b721fdc7c53a30c45117c563d5df5324684eaa250840cfc5e8fe4b0959": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "898b232b3a7bd9f4b9f897bbc06f2bcd319d8824687220179405e146976ff099": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "aa85c51c6eca0bbe6fcbb98bc5982acae7e748abfd4dd63951a267517206364e": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "0f0330b2322b3ee69af5c0b739674c9651c4fb9c46f0fe5ce44c7b565dfc51c2": {
+          "id": "wait",
+          "args": {}
+        },
+        "257a97df84aca515f26d6f4c7504f044c68cc99142eba8cee52a54cc0a227141": {
+          "id": "wait",
+          "args": {}
+        },
+        "da6562a0a36a44d42c577b4dfb38578c20fdaec959adb84ecd2115899587cff4": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "90a3618c96a51f430f34e24114c7d46b1062d468e3f872cc8906dbfc5a503705": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C4"
+          }
+        },
+        "7a6af300bacdb95eb720b4e1cd6b459705fde397afe7d2919deb8414e67711b8": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "C": {
+        "3db3c96305b513ad65dc056405482e5a31bd4985466bd58cd36223e5ae5fb79b": {
+          "id": "inspect_witness_c",
+          "args": {}
+        },
+        "b1ee8d9b528f8a039ba9137c55328ee82dfb03988fdb34212ce376a5f153e063": {
+          "id": "wait",
+          "args": {}
+        },
+        "8992477d379198c78ba8903d1ca84b63576448c9895eed5d5c37f29e1b73982e": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C3"
+          }
+        },
+        "2b18bfd60f7cf3ba61cc59b470b9496abf2c070489fc51851f915f5c4f7e7c8a": {
+          "id": "wait",
+          "args": {}
+        },
+        "505fd3855d77813627763994dd086901cecc1bf0736d705b2a843d48df946418": {
+          "id": "wait",
+          "args": {}
+        },
+        "888e78ddcac8a6bfe3074f2b2bd20ca13419c516baf92ed90454e92f841d2a39": {
+          "id": "wait",
+          "args": {}
+        },
+        "3ee002f9609a79e573cf9d11a2c0f6a381492e0e85a3de56815f5c2348b12d36": {
+          "id": "wait",
+          "args": {}
+        },
+        "6c3d6f453734b722625b749b70e95d0996e83fccba609b4a2be65bfee58056a0": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C5"
+          }
+        },
+        "49864f19e338f37d79ac72c4aaeb1cfa00a2dd0c56a8db8c7afcbb2c07cbb83a": {
+          "id": "wait",
+          "args": {}
+        },
+        "5c53acd649bc814dd1ddff19fda44ab94ccca8133a61e673b7237f49c3ebd17c": {
+          "id": "wait",
+          "args": {}
+        },
+        "7211bcb1ca270f6727e289c777a385ea80fede6ea729f948aeb940a892c91780": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "29f66e4215407b609c413bfe36a20b4f449514cd6566c8992f8256a199c3ebf1": {
+          "id": "wait",
+          "args": {}
+        },
+        "fdaf3aced17ba3cb38ab7f09be6f8411a219559e3194c03bc8af3e1c2742c7de": {
+          "id": "wait",
+          "args": {}
+        },
+        "0d60136f57ebc9214c966d2515ee0c320ab4bca050257f5df5c174467e86b214": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C3"
+          }
+        },
+        "53dbb5c993aa4a450e533e852ef6ff99e8b5ac6457213742da85214665adc640": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "563e643cc9b63b3f8e16362c4c38f7aeb7cff7621f8b4c12e3ebe42a40f9490b": {
+          "id": "wait",
+          "args": {}
+        },
+        "586e227a0aea951669f8a1854f05a9b749cade16288ae8f02d5351a1dad98787": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C1"
+          }
+        },
+        "59ea6118b86239ab2b9aed6f1b866b085e4075fc5f727260c3b9171667be356a": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "bf5242556796f242e0229783267c7b0121922a7ac455688827b44fcf8089f899": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "8bffdfe621de64db46a33086c2e679ed4b317adef6cc9f1ce0eac6c8020b7210": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "875a5089f9efdcd4be9183e5f8a72f7fdce53a9e01242adf34786be4900e4c92": {
+          "id": "wait",
+          "args": {}
+        },
+        "71453356c5785a7da24490ed5c46bfd630ae276f779b3d2b84048bef8f797cff": {
+          "id": "wait",
+          "args": {}
+        },
+        "b8ecf7d6e068a2e9721146cccf84e54dc36c62d8028b148327ad123a11b11a0e": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "150afdb7d885b9da2286beac30358c9ce4b886a7c732d7cc4c8e151e82ed7a61": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C3"
+          }
+        },
+        "ebd95b40d9e21af472fa367a1227b3ca486fbcf8853cc070af53e752cc1f880d": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "69769ad6ba80045ce72cac0f1df50c9ef1c6170fd874095222ef3cb5971766ad": {
+          "id": "wait",
+          "args": {}
+        },
+        "8fe549a5ea00ffe6e0c51e293cec3160d47329ac00fc9049499995de5a6149de": {
+          "id": "wait",
+          "args": {}
+        },
+        "bc62ccf3e0d91e8b942dbfa4ceba4c2387b49e9b2c28ff84a0a9c27f8d02e339": {
+          "id": "wait",
+          "args": {}
+        },
+        "3bf3bb0231ef33e7a66e59e247af8777a9be071ecf6322a488edec64e00173a6": {
+          "id": "wait",
+          "args": {}
+        },
+        "debf27e56a2f229ccbf6e989f4540e532439a6ac3658f121ecf5e4cf7fa59080": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "D": {
+        "48fb2b3f76528b7f2aa8b668cd6580db4e1c5ba65e3810a8c4c8fce450251d5a": {
+          "id": "inspect_witness_d",
+          "args": {}
+        },
+        "52b4c1634c68e3967f6e84b52ef64ebbd617f362a2c395267724c1bf0e5cfa10": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "952ebf4be80c8f7544ed80f8a40d2769b1255b35ab044794117e6662a2ed87a9": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C4"
+          }
+        },
+        "40e51286a1d94792619777e83c25fc3d5f0d34b7d7187fcc3621dfe5e2bc3c4a": {
+          "id": "wait",
+          "args": {}
+        },
+        "244d637951a0cb334ea9f49788e411293cf450b84f84e9d4213fce0b3e202bb2": {
+          "id": "wait",
+          "args": {}
+        },
+        "e5fc21f3168bfabc44341c184e90fb21ef31cfb176b4008ba11609c480cc80c0": {
+          "id": "wait",
+          "args": {}
+        },
+        "6d2e18d2a38fec46add04a859e5a171e20cd8edda69317915e8b8a6f4f08cf44": {
+          "id": "wait",
+          "args": {}
+        },
+        "0524d54be13e4200d309c20b1ccbe10ffb35d49286a007a91f0923b3c43c19e9": {
+          "id": "wait",
+          "args": {}
+        },
+        "c3f8e675b9c239dcc88859c0e43b08ef949ecc9f4991f0c94f53b0cc68bb8dad": {
+          "id": "wait",
+          "args": {}
+        },
+        "93b449d0a2ca4fb791c8ca82130cde7f40929e8c5e94be3ca01c1134e4a1e362": {
+          "id": "wait",
+          "args": {}
+        },
+        "71e9a4dd3c6137531b979fe3844133e2ca7fd0e205087be837ddd015531b9aae": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "9e25061a3707aefed8a2f4f4dff84b8dc98bc5f5b3e0e3081949c7a13c574658": {
+          "id": "wait",
+          "args": {}
+        },
+        "473ce079a2bce97105429ba12804707710028ad8c3ae7eb64ac63bbc7a842116": {
+          "id": "wait",
+          "args": {}
+        },
+        "a4059ccafe0e5e83ab694292adff5a48bd7973f79c6089b9835f30e1cf7b2d59": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C5"
+          }
+        },
+        "9b7e97de076457ac8e45412f455f540f8bab9fa7361990aaeb738fa962812f0f": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C4"
+          }
+        },
+        "74797aa5db326a1467022ae748cf5db4c7c31feedeea76b9eb67d5e03f9260cf": {
+          "id": "wait",
+          "args": {}
+        },
+        "ccadd2bd815dc990dd7991904719040928317905242cd3cb54efb59869cf67e3": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C1"
+          }
+        },
+        "fe08519f7cc30ef88716940759b2fe414e2b660003127b0570036394110ef7ff": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C6"
+          }
+        },
+        "18ef718eb3b26a23c27614423359f34ac881038fcc3a0f8420d662c6fd72cb75": {
+          "id": "wait",
+          "args": {}
+        },
+        "8848cf11100f61918e25d62d3dd13e6fbc348627134eb88da75b05c769f528ac": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "2e2f7ba6b2e359f3fa0d055edd9ee4d113eab518f73c71bed698ab93d9d563d8": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C1"
+          }
+        },
+        "bbca144ad5f2008ce71e16bf0f2ff0bbe2642d655036c24af89d9d1844e0353e": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C1"
+          }
+        },
+        "be3fd585c6ac40738391eb8f2e2d68bde82f7e1f621f0a64c77d717b04af626b": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C5"
+          }
+        },
+        "1719f77207a0cb8d85a6d95519cfa19db08b9a291206e06d738052c20b90fa61": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C1"
+          }
+        },
+        "f048390884a569247021788e3e94cd2e2bbe0ae1bd614b5eb5508ec719968c15": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "8e7a62c4ad28eda97a345b370b5d32a5fad7cef50581067018c3a15796945023": {
+          "id": "wait",
+          "args": {}
+        },
+        "543f27c30f068efeb8abd2d98813719c233d1aecf9c6ac9d5d982e930d732f18": {
+          "id": "send_message",
+          "args": {
+            "chat_id": "chat_0",
+            "content": "C2"
+          }
+        },
+        "8d96b28deb8f4a77011f8f15e6278b8008e78d0a491e248ce7e00a7cdbb7d90a": {
+          "id": "wait",
+          "args": {}
+        },
+        "b8c8b9c37c6ad077da69fefe5526be1b6a6e08a24c0715e309d8adeb48bfa9d3": {
+          "id": "wait",
+          "args": {}
+        },
+        "3c2017b043089b09dc44eb6fa835a95cb1c2c0f426914b91543e5c7d365f9bfc": {
+          "id": "wait",
+          "args": {}
+        }
+      }
+    },
+    "queries": [
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "outcome": "witness_found",
+        "reason": "common_local_history_policy_replayed",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      }
+    ],
+    "reward_team": "investigation_team",
+    "reward_bounds": [
+      0,
+      1
+    ],
+    "reward_levels": [
+      0,
+      1
+    ],
+    "remaining_boxes": 0,
+    "scope": "Expected terminal integer reward on supplied weighted worlds; actual graph/chat/budgets; deterministic perfect recall. Illegal episode receives the reward floor."
+  },
+  "silent_search": {
+    "lower": "1/6",
+    "upper": "1/6",
+    "exact": true,
+    "policy": {
+      "A": {
+        "392b9067a667ac9d9d304dab22ea27048458a0dc18bd6afc3fea9e4b9f06687c": {
+          "id": "wait",
+          "args": {}
+        },
+        "d727cd331c0c84a1fb1fabf9aee429f15edb42e8409b2df934309b27c1329e33": {
+          "id": "wait",
+          "args": {}
+        },
+        "2e0dc5fde3be7c9cf40628b216c8d533dcc0031590eb746ecd00d02d779a9c41": {
+          "id": "wait",
+          "args": {}
+        },
+        "75ff58f5fe4618990e855ab9b00ca94ec2ca2917e649bc2b7347dd7e3f6535ad": {
+          "id": "wait",
+          "args": {}
+        },
+        "34409ac2e6e21948f1653833edb7f1b1dc2abc91e4e06d0fdca6d2c645f14205": {
+          "id": "wait",
+          "args": {}
+        },
+        "63ef54c8d399565baaeadab28979e39a8ea759aab8df85ac9ba98398e4e36e80": {
+          "id": "submit_conclusion",
+          "args": {
+            "case_id": "C3",
+            "group_id": "G1"
+          }
+        }
+      },
+      "B": {
+        "9eb32566d3e9a9ed9ef25048868fa894fe72e055f5adcbd46cac13bc5d031e36": {
+          "id": "wait",
+          "args": {}
+        },
+        "2fc576a25db405c8ad38a3827dcb4dd6f48ad97a3d36adf623b3f268871a4d8f": {
+          "id": "wait",
+          "args": {}
+        },
+        "e06dc29a5b93424582f96b9955c26ab9e655c9bc019dbe085f1eac92bb399c26": {
+          "id": "wait",
+          "args": {}
+        },
+        "4a2286ff4dcb161cfc5999678a6eeea4425f65309020e3ba75c3b5a985bc5b08": {
+          "id": "wait",
+          "args": {}
+        },
+        "beb2a6c024cc33ea5ad63b08d32ecc1cbf35f7c0ac1845372b5210c1679f4dc3": {
+          "id": "inspect_archive",
+          "args": {}
+        },
+        "093607450031179161eb569c6457a7a02cfdf4969bc4656f77b81bd41b4e968a": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "C": {
+        "3db3c96305b513ad65dc056405482e5a31bd4985466bd58cd36223e5ae5fb79b": {
+          "id": "wait",
+          "args": {}
+        },
+        "980234aeb034fa32c4c2b8c31e4f479f4550352a8b2a19f548c21f13e42da9a1": {
+          "id": "wait",
+          "args": {}
+        },
+        "c14d6475e692c29f3c0f6516b0b97a8ce560c1f5839b8c5608189a9d3960c995": {
+          "id": "wait",
+          "args": {}
+        },
+        "7bc224cf347780dc62fdabb0c3d1e2cdadfbfc840b58e531f44ab4a1cb6f90df": {
+          "id": "wait",
+          "args": {}
+        },
+        "b95fba4fad8775ea19038a29e2900c119e4091d03336c88b89782f6b56ba0c7f": {
+          "id": "inspect_witness_c",
+          "args": {}
+        },
+        "9b9b4bca35f1fe318fbb4dec8d50f6ddce1d849bdb9bd97d4124a0cc5ddd5989": {
+          "id": "wait",
+          "args": {}
+        }
+      },
+      "D": {
+        "48fb2b3f76528b7f2aa8b668cd6580db4e1c5ba65e3810a8c4c8fce450251d5a": {
+          "id": "wait",
+          "args": {}
+        },
+        "99a6adc0b73f7d79b41df27ece49bd221602dfe9b9092742be389f6c9e69fb4e": {
+          "id": "wait",
+          "args": {}
+        },
+        "9b6de38150a79cb0b5f320abd6ace89156b38abec84dd964fb93b233edb398a5": {
+          "id": "wait",
+          "args": {}
+        },
+        "5ae9e6656eb7329e781100f2547daa95ea032b8202290f0886aa58eb091c10f3": {
+          "id": "wait",
+          "args": {}
+        },
+        "4d93710299dd4508e70881ddb516be08573710db86774876f59341ffc1c536d3": {
+          "id": "inspect_witness_d",
+          "args": {}
+        },
+        "854bd4d8b0401155f9d083d042f09fbb58a32c7c0af79c2056cf852311818300": {
+          "id": "wait",
+          "args": {}
+        }
+      }
+    },
+    "queries": [
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          3,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2,
+          4
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          3,
+          4
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          3
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          3
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          3
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          2
+        ],
+        "thresholds": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          4
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          4
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          4
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1,
+          5
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          3,
+          4
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          3,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          3,
+          4
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          3,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          4,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          3,
+          4
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          3,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          3,
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          4,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          3,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          3,
+          4
+        ],
+        "thresholds": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          5
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          4
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          5
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          5
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          4
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          4
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          0,
+          1,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          1
+        ],
+        "thresholds": [
+          1,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          2
+        ],
+        "thresholds": [
+          1,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          0,
+          3
+        ],
+        "thresholds": [
+          1,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          2
+        ],
+        "thresholds": [
+          0,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          1,
+          3
+        ],
+        "thresholds": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2,
+          3
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0
+        ],
+        "outcome": "bounded_unsat",
+        "reason": "no_common_policy_in_checked_language",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      },
+      {
+        "indices": [
+          2
+        ],
+        "thresholds": [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        "outcome": "witness_found",
+        "reason": "common_local_history_policy_replayed",
+        "backend": "baseline_smt",
+        "graph_eligibility": null
+      }
+    ],
+    "reward_team": "investigation_team",
+    "reward_bounds": [
+      0,
+      1
+    ],
+    "reward_levels": [
+      0,
+      1
+    ],
+    "remaining_boxes": 0,
+    "scope": "Expected terminal integer reward on supplied weighted worlds; actual graph/chat/budgets; deterministic perfect recall. Illegal episode receives the reward floor."
+  },
+  "fallback": null,
+  "role_usefulness": {
+    "A": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "role_budget_unavailable"
+    },
+    "B": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "role_budget_unavailable"
+    },
+    "C": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "role_budget_unavailable"
+    },
+    "D": {
+      "status": "NOT_ESTABLISHED",
+      "reason": "role_budget_unavailable"
+    }
+  },
+  "information_hints": [],
+  "information_hints_are_proof": false,
+  "local_reference_replay": {
+    "enabled_value": "1",
+    "muted_value": "0"
+  },
+  "ideal_reference_used": false,
+  "ideal_reference_note": "Legacy binary TEAM reference is not a numeric reward certificate.",
+  "elapsed_seconds": 42.92593,
+  "certificate_digest": "a7053e4f41fce5e04ce02761b10d29940dcdf36e1fa2f48ae8c15c07dffc4ad6"
+}
