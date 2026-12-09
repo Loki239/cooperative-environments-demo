@@ -170,6 +170,7 @@
     const ratio = canvas.offsetWidth / bounds.width;
     svg.setAttribute("viewBox", `0 0 ${canvas.offsetWidth} ${canvas.offsetHeight}`);
     svg.replaceChildren();
+    addArrowheads(svg, "overview");
     const central = $('[data-skill="mikhail"]', canvas);
     const relationships = [
       { from: $('[data-skill="enrich"]', canvas), to: central, type: "normal" },
@@ -179,13 +180,15 @@
       if (!row.from || !row.to) continue;
       const a = row.from.getBoundingClientRect();
       const b = row.to.getBoundingClientRect();
-      const x1 = (a.left + a.width / 2 - bounds.left) * ratio;
-      const y1 = (a.top + a.height / 2 - bounds.top) * ratio;
-      const x2 = (b.left + b.width / 2 - bounds.left) * ratio;
-      const y2 = (b.top + b.height / 2 - bounds.top) * ratio;
+      const vertical = Math.abs(a.top - b.top) > Math.abs(a.left - b.left);
+      const x1 = ((vertical ? a.left + a.width / 2 : a.left > b.left ? a.left : a.right) - bounds.left) * ratio;
+      const y1 = ((vertical ? a.top > b.top ? a.top : a.bottom : a.top + a.height / 2) - bounds.top) * ratio;
+      const x2 = ((vertical ? b.left + b.width / 2 : a.left > b.left ? b.right : b.left) - bounds.left) * ratio;
+      const y2 = ((vertical ? a.top > b.top ? b.bottom : b.top : b.top + b.height / 2) - bounds.top) * ratio;
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", `M ${x1} ${y1} C ${x1 + (x2-x1)*.35} ${y1}, ${x1 + (x2-x1)*.65} ${y2}, ${x2} ${y2}`);
       path.setAttribute("class", `overview-edge ${row.type === "conditional" ? "conditional" : ""}`);
+      path.setAttribute("marker-end", `url(#overview-arrow-${row.type})`);
       svg.append(path);
     }
   }
@@ -254,7 +257,7 @@
     host.replaceChildren();
     const layout = SkillCanvas.layoutNodes(graph.nodes || []);
     host.style.gridTemplateColumns = `repeat(${layout.columns}, 230px)`;
-    $("#process-canvas").style.width = `${layout.columns * 230 + (layout.columns - 1) * 38 + 64}px`;
+    $("#process-canvas").style.width = `${layout.columns * 230 + (layout.columns - 1) * 80 + 128}px`;
     for (const node of graph.nodes || []) {
       const model = modelFor(node);
       const button = text("button", "stage-button", "");
@@ -277,6 +280,10 @@
       button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", highlight));
       button.title = [node.title, ...(node.promptHighlights || [node.summary])].join("\n");
       button.addEventListener("click", () => navigate({ ...state.route, stage: node.id, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
+      button.addEventListener("pointerenter", () => traceConnections(node.id));
+      button.addEventListener("pointerleave", () => traceConnections(state.inspectorOpen ? state.route.stage : null));
+      button.addEventListener("focus", () => traceConnections(node.id));
+      button.addEventListener("blur", () => traceConnections(state.inspectorOpen ? state.route.stage : null));
       host.append(button);
     }
   }
@@ -287,6 +294,30 @@
     if (kind === "success") return "edge-success";
     return "";
   }
+  function addArrowheads(svg, prefix) {
+    const defs = document.createElementNS(NS, "defs");
+    for (const kind of ["normal", "repair", "conditional", "waiting", "success"]) {
+      const marker = document.createElementNS(NS, "marker");
+      marker.id = `${prefix}-arrow-${kind}`;
+      for (const [name, value] of Object.entries({viewBox:"0 0 10 10", markerWidth:"4", markerHeight:"4", refX:"10", refY:"5", orient:"auto", markerUnits:"strokeWidth"})) marker.setAttribute(name, value);
+      const tip = document.createElementNS(NS, "path");
+      tip.setAttribute("d", "M 0 0 L 10 5 L 0 10 L 2.5 5 z");
+      tip.setAttribute("fill", `var(--edge-${kind})`);
+      marker.append(tip); defs.append(marker);
+    }
+    svg.append(defs);
+  }
+  function traceConnections(stageId) {
+    if (state.inspectorOpen) stageId = state.route?.stage;
+    const svg = $("#process-edges"), neighbours = new Set([stageId]);
+    svg.classList.toggle("is-tracing", Boolean(stageId));
+    for (const group of svg.querySelectorAll(".edge-connection")) {
+      const connected = group.dataset.from === stageId || group.dataset.to === stageId;
+      group.classList.toggle("is-connected", connected);
+      if (connected) { neighbours.add(group.dataset.from); neighbours.add(group.dataset.to); }
+    }
+    for (const node of $("#stage-grid").children) node.classList.toggle("is-unrelated", Boolean(stageId) && !neighbours.has(node.dataset.stageId));
+  }
   function drawProcessEdges() {
     const skill = selectedSkill();
     if (!skill) return;
@@ -295,42 +326,34 @@
     const svg = $("#process-edges");
     const bounds = canvas.getBoundingClientRect();
     if (!bounds.width) return;
-    const ratio = canvas.offsetWidth / bounds.width;
     svg.setAttribute("viewBox", `0 0 ${canvas.offsetWidth} ${canvas.offsetHeight}`);
     svg.replaceChildren();
-    const defs = document.createElementNS(NS, "defs");
-    const marker = document.createElementNS(NS, "marker");
-    marker.id = "arrowhead";
-    marker.setAttribute("markerWidth", "9");
-    marker.setAttribute("markerHeight", "8");
-    marker.setAttribute("refX", "8");
-    marker.setAttribute("refY", "4");
-    marker.setAttribute("orient", "auto");
-    marker.setAttribute("markerUnits", "userSpaceOnUse");
-    const tip = document.createElementNS(NS, "path");
-    tip.setAttribute("d", "M 0 0 L 9 4 L 0 8 z");
-    tip.setAttribute("fill", "#84968c");
-    marker.append(tip); defs.append(marker); svg.append(defs);
-    const boxes = [...$("#stage-grid").querySelectorAll("[data-stage-id]")].map(item => {
-      const rect = item.getBoundingClientRect();
-      return {id:item.dataset.stageId, left:(rect.left-bounds.left)*ratio, top:(rect.top-bounds.top)*ratio, width:rect.width*ratio, height:rect.height*ratio};
-    });
-    for (const edge of graph.edges || []) {
-      const a = boxes.find(box => box.id===edge.from), b = boxes.find(box => box.id===edge.to);
-      if (!a || !b) continue;
-      const points = SkillCanvas.routeEdge(a, b, boxes);
+    addArrowheads(svg, "process");
+    const grid = $("#stage-grid");
+    const boxes = [...grid.querySelectorAll("[data-stage-id]")].map(item => ({
+      id:item.dataset.stageId, left:grid.offsetLeft+item.offsetLeft, top:grid.offsetTop+item.offsetTop,
+      width:item.offsetWidth, height:item.offsetHeight
+    }));
+    const previousRoutes = [];
+    for (const route of SkillCanvas.routeEdges(boxes, graph.edges || [])) {
+      const {edge, points} = route;
       if (!points.length) continue;
-      const d = points.map((point, index) => `${index ? "L" : "M"} ${point.x} ${point.y}`).join(" ");
+      const d = SkillCanvas.pathWithBridges(points, previousRoutes);
+      const group = document.createElementNS(NS, "g");
+      group.setAttribute("class", "edge-connection");
+      group.dataset.from = edge.from; group.dataset.to = edge.to;
+      const halo = document.createElementNS(NS, "path");
+      halo.setAttribute("d", d); halo.setAttribute("class", "edge-halo");
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", d);
       path.setAttribute("class", `process-edge ${edgeClass(edge.kind)}`);
-      path.setAttribute("marker-end", "url(#arrowhead)");
+      path.setAttribute("marker-end", `url(#process-arrow-${edge.kind || "normal"})`);
       const title = document.createElementNS(NS, "title");
       title.textContent = edge.label;
       path.append(title);
-      if ([edge.from, edge.to].includes(state.route.stage)) path.classList.add("is-connected");
-      svg.append(path);
+      group.append(halo, path); svg.append(group); previousRoutes.push(route);
     }
+    traceConnections(state.inspectorOpen ? state.route.stage : null);
   }
   function renderEdgeLegend(edges) {
     const host = $("#edge-legend");
@@ -345,6 +368,7 @@
       item.append(text("span", `edge-line ${kind === "normal" ? "" : kind}`), text("span", "", label));
       host.append(item);
     }
+    if (edges.length) host.append(text("span", "edge-reading-hint", "Мостик — пересечение без связи · Клик по этапу выделяет его связи"));
   }
   function tabButton(name, label) {
     const button = $(`.detail-tab[data-tab="${name}"]`);
