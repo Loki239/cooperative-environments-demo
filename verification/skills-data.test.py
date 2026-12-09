@@ -11,6 +11,61 @@ MANIFEST = SITE / "skills" / "sources" / "manifest.json"
 
 
 class SkillMapContractTests(unittest.TestCase):
+    def test_prompt_highlights_cover_every_graph_node(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        for skill in data["skills"]:
+            graphs = [(skill["id"], skill["nodes"])]
+            graphs.extend(
+                (f"{skill['id']}/{mode['id']}", mode["nodes"])
+                for mode in skill.get("modes", [])
+            )
+            for graph_name, nodes in graphs:
+                is_domain = skill["id"] == "domain"
+                for node in nodes:
+                    highlights = node.get("promptHighlights")
+                    self.assertIsInstance(
+                        highlights, list,
+                        f"missing prompt highlights for {graph_name}/{node['id']}",
+                    )
+                    self.assertGreaterEqual(len(highlights), 1 if is_domain else 2, node["id"])
+                    self.assertLessEqual(len(highlights), 2 if is_domain else 4, node["id"])
+                    self.assertTrue(
+                        all(isinstance(item, str) and item.strip() for item in highlights),
+                        node["id"],
+                    )
+
+    def test_mikhail_uses_selected_sol_and_gif_model_stays_unknown(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        skills = {skill["id"]: skill for skill in data["skills"]}
+        mikhail_graphs = [skills["mikhail"]["nodes"]]
+        mikhail_graphs.extend(mode["nodes"] for mode in skills["mikhail"].get("modes", []))
+        mikhail_model_nodes = [
+            node for nodes in mikhail_graphs for node in nodes if node["kind"] == "model"
+        ]
+        self.assertTrue(mikhail_model_nodes)
+        self.assertTrue(all(node.get("modelId") == "gpt-6.2-sol" for node in mikhail_model_nodes))
+        semantic_reviews = [
+            node for nodes in mikhail_graphs for node in nodes if node["id"] == "semantic-review"
+        ]
+        self.assertEqual(len(semantic_reviews), 3)
+        self.assertTrue(all(node["kind"] == "agent" for node in semantic_reviews))
+        self.assertTrue(all(node.get("modelId") == "gpt-6.2-sol" for node in semantic_reviews))
+        self.assertTrue(all(node["role"] == "Смысловой разбор (Sol)" for node in semantic_reviews))
+        for nodes in mikhail_graphs:
+            for node in nodes:
+                if node["kind"] != "model" and node["id"] != "semantic-review":
+                    self.assertIsNone(node.get("modelId"), node["id"])
+        self.assertEqual(
+            skills["mikhail"]["modelNote"],
+            "Sol выбран пользователем 09.12.2026; исходная инструкция не закрепляет модель.",
+        )
+        for skill_id in ("gif", "variants"):
+            graphs = [skills[skill_id]["nodes"]]
+            graphs.extend(mode["nodes"] for mode in skills[skill_id].get("modes", []))
+            nodes = [node for graph_nodes in graphs for node in graph_nodes]
+            self.assertTrue(nodes)
+            self.assertTrue(all(node.get("modelId") is None for node in nodes))
+
     def test_map_sources_routes_and_homepage_link_are_complete(self):
         self.assertTrue(DATA.is_file(), "missing five-skill map data")
         self.assertTrue(MANIFEST.is_file(), "missing source provenance manifest")
@@ -30,8 +85,6 @@ class SkillMapContractTests(unittest.TestCase):
         self.assertEqual(enrich_nodes["editor"]["modelId"], "gpt-6.2-sol")
         self.assertEqual(enrich_nodes["critic"]["effort"], "max")
         self.assertEqual(enrich_nodes["editor"]["effort"], "max")
-        for skill_id in ("mikhail", "gif"):
-            self.assertTrue(all(node.get("modelId") is None for node in skills[skill_id]["nodes"]))
 
         domain = skills["domain"]
         self.assertIn(domain["status"], {"not-found", "unconfirmed"})

@@ -3,7 +3,8 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const NS = "http://www.w3.org/2000/svg";
-  const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0 };
+  const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0, inspectorOpen: false, graphKey: null };
+  let overviewCamera, processCamera;
   const sourceNames = {
     "enrich-skill": "Инструкция предобработки",
     "enrich-critic-template": "Шаблон критика",
@@ -75,6 +76,7 @@
     return `#${params.toString()}`;
   }
   function navigate(route, options = {}) {
+    if (options.focusDetails) state.inspectorOpen = true;
     const next = routeHash(route);
     if (window.location.hash === next) {
       readRoute();
@@ -88,11 +90,8 @@
     if (options.focusDetails) focusDetailsOnNarrow();
   }
   function focusDetailsOnNarrow() {
-    if (!window.matchMedia("(max-width: 1050px)").matches) return;
     requestAnimationFrame(() => {
-      const panel = $("#details-panel");
-      panel.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      panel.focus({ preventScroll: true });
+      $("#details-panel").focus({ preventScroll: true });
     });
   }
   function readRoute() {
@@ -120,6 +119,7 @@
     if (!skill) return;
     const mode = skill.modes && skill.modes.length ? skill.modes[0].id : null;
     const graph = mode ? skill.modes[0] : skill;
+    state.inspectorOpen = false;
     navigate({ skill: id, mode, stage: graph.nodes[0] && graph.nodes[0].id, tab: "description" });
   }
   function nodeFor(skill) {
@@ -149,6 +149,7 @@
       button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Открыть маршрут.`);
       button.append(text("span", "card-kicker", skill.role));
       button.append(text("h3", "card-title", skill.title));
+      if (["enrich", "mikhail"].includes(skill.id)) button.append(text("span", "skill-model", "gpt-6.2-sol"));
       if (skill.status === "not-found") button.append(text("span", "card-status", "Источник не подтверждён"));
       button.append(text("p", "card-summary", skill.summary));
       button.append(text("span", "card-open", "Открыть процесс"));
@@ -165,8 +166,9 @@
     const svg = $("#overview-edges");
     const canvas = $("#overview-canvas");
     const bounds = canvas.getBoundingClientRect();
-    if (bounds.width < 850) { svg.replaceChildren(); return; }
-    svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+    if (!bounds.width) return;
+    const ratio = canvas.offsetWidth / bounds.width;
+    svg.setAttribute("viewBox", `0 0 ${canvas.offsetWidth} ${canvas.offsetHeight}`);
     svg.replaceChildren();
     const central = $('[data-skill="mikhail"]', canvas);
     const relationships = [
@@ -177,10 +179,10 @@
       if (!row.from || !row.to) continue;
       const a = row.from.getBoundingClientRect();
       const b = row.to.getBoundingClientRect();
-      const x1 = a.left + a.width / 2 - bounds.left;
-      const y1 = a.top + a.height / 2 - bounds.top;
-      const x2 = b.left + b.width / 2 - bounds.left;
-      const y2 = b.top + b.height / 2 - bounds.top;
+      const x1 = (a.left + a.width / 2 - bounds.left) * ratio;
+      const y1 = (a.top + a.height / 2 - bounds.top) * ratio;
+      const x2 = (b.left + b.width / 2 - bounds.left) * ratio;
+      const y2 = (b.top + b.height / 2 - bounds.top) * ratio;
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", `M ${x1} ${y1} C ${x1 + (x2-x1)*.35} ${y1}, ${x1 + (x2-x1)*.65} ${y2}, ${x2} ${y2}`);
       path.setAttribute("class", `overview-edge ${row.type === "conditional" ? "conditional" : ""}`);
@@ -220,15 +222,20 @@
   }
   function renderProcess() {
     const skill = selectedSkill();
+    document.body.classList.toggle("is-process", Boolean(skill));
+    document.body.classList.toggle("inspector-closed", !state.inspectorOpen);
+    $("#toggle-inspector").setAttribute("aria-expanded", String(state.inspectorOpen));
     $("#overview-view").hidden = Boolean(skill);
     $("#process-view").hidden = !skill;
-    if (!skill) return;
+    if (!skill) { state.graphKey = null; requestAnimationFrame(() => overviewCamera?.refresh()); return; }
     const graph = activeGraph(skill);
     const selected = nodeFor(skill);
     $("#breadcrumb").textContent = `Карта навыков / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
     $("#process-role").textContent = skill.role;
     $("#process-title").textContent = skill.title;
     $("#process-summary").textContent = skill.detail || skill.summary;
+    $("#model-note").textContent = skill.modelNote || "";
+    $("#model-note").hidden = !skill.modelNote;
     $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : skill.input;
     $("#process-output").textContent = skill.output;
     $("#mode-description").textContent = graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
@@ -237,11 +244,17 @@
     renderStages(graph, selected);
     renderDetails(skill, graph, selected);
     renderEdgeLegend(graph.edges || []);
-    requestAnimationFrame(drawProcessEdges);
+    const key = `${skill.id}/${state.route.mode || ""}`;
+    const changed = key !== state.graphKey;
+    state.graphKey = key;
+    requestAnimationFrame(() => { drawProcessEdges(); processCamera?.refresh({fit:changed}); });
   }
   function renderStages(graph, selected) {
     const host = $("#stage-grid");
     host.replaceChildren();
+    const layout = SkillCanvas.layoutNodes(graph.nodes || []);
+    host.style.gridTemplateColumns = `repeat(${layout.columns}, 230px)`;
+    $("#process-canvas").style.width = `${layout.columns * 230 + (layout.columns - 1) * 38 + 64}px`;
     for (const node of graph.nodes || []) {
       const model = modelFor(node);
       const button = text("button", "stage-button", "");
@@ -251,15 +264,18 @@
       button.style.setProperty("--model-fill", model.fill);
       button.setAttribute("aria-current", String(node.id === (selected && selected.id)));
       button.setAttribute("aria-label", `${node.title}. ${node.role}. ${node.summary}`);
-      button.style.gridColumn = String((node.col || 0) + 1);
-      button.style.gridRow = String((node.row || 0) + 1);
+      const position = layout.positions.get(node.id);
+      button.style.gridColumn = String(position.col + 1);
+      button.style.gridRow = String(position.row + 1);
       const meta = text("span", "stage-meta", "");
       meta.append(text("span", "", node.role));
-      if (node.kind === "model") meta.append(text("span", "", model.label));
+      if (node.modelId || node.kind === "model") meta.append(text("span", "", model.label));
       else if (node.kind === "cpu") meta.append(text("span", "", model.label));
       else if (node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
       else if (node.kind === "agent" || node.kind === "mixed") meta.append(text("span", "", "Содержательная проверка"));
-      button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", node.summary));
+      const highlight = node.promptHighlights?.[0] || node.summary;
+      button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", highlight));
+      button.title = [node.title, ...(node.promptHighlights || [node.summary])].join("\n");
       button.addEventListener("click", () => navigate({ ...state.route, stage: node.id, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
       host.append(button);
     }
@@ -278,7 +294,9 @@
     const canvas = $("#process-canvas");
     const svg = $("#process-edges");
     const bounds = canvas.getBoundingClientRect();
-    svg.setAttribute("viewBox", `0 0 ${Math.max(bounds.width, 1)} ${Math.max(bounds.height, 1)}`);
+    if (!bounds.width) return;
+    const ratio = canvas.offsetWidth / bounds.width;
+    svg.setAttribute("viewBox", `0 0 ${canvas.offsetWidth} ${canvas.offsetHeight}`);
     svg.replaceChildren();
     const defs = document.createElementNS(NS, "defs");
     const marker = document.createElementNS(NS, "marker");
@@ -293,20 +311,16 @@
     tip.setAttribute("d", "M 0 0 L 9 4 L 0 8 z");
     tip.setAttribute("fill", "#84968c");
     marker.append(tip); defs.append(marker); svg.append(defs);
-    const rectOf = (id) => [...$("#stage-grid").querySelectorAll("[data-stage-id]")].find((item) => item.dataset.stageId === id)?.getBoundingClientRect();
+    const boxes = [...$("#stage-grid").querySelectorAll("[data-stage-id]")].map(item => {
+      const rect = item.getBoundingClientRect();
+      return {id:item.dataset.stageId, left:(rect.left-bounds.left)*ratio, top:(rect.top-bounds.top)*ratio, width:rect.width*ratio, height:rect.height*ratio};
+    });
     for (const edge of graph.edges || []) {
-      const a = rectOf(edge.from); const b = rectOf(edge.to);
+      const a = boxes.find(box => box.id===edge.from), b = boxes.find(box => box.id===edge.to);
       if (!a || !b) continue;
-      const start = {x:a.left + a.width/2 - bounds.left, y:a.top + a.height - bounds.top};
-      const end = {x:b.left + b.width/2 - bounds.left, y:b.top - bounds.top};
-      let d;
-      if (end.y > start.y + 4) {
-        const lift = Math.max(12, (end.y - start.y) * .38);
-        d = `M ${start.x} ${start.y} C ${start.x} ${start.y + lift}, ${end.x} ${end.y - lift}, ${end.x} ${end.y}`;
-      } else {
-        const side = Math.max(start.x, end.x) + 22;
-        d = `M ${start.x} ${start.y} C ${side} ${start.y + 10}, ${side} ${end.y - 10}, ${end.x} ${end.y}`;
-      }
+      const points = SkillCanvas.routeEdge(a, b, boxes);
+      if (!points.length) continue;
+      const d = points.map((point, index) => `${index ? "L" : "M"} ${point.x} ${point.y}`).join(" ");
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", d);
       path.setAttribute("class", `process-edge ${edgeClass(edge.kind)}`);
@@ -365,6 +379,7 @@
     section.append(list); panel.append(section);
   }
   function renderDescriptionTab(panel, node) {
+    appendList(panel, node.kind === "model" ? "Особенности промпта" : "Важные условия шага", node.promptHighlights);
     const detail = text("p", "", node.note || node.summary);
     panel.append(detail);
     if (node.context) panel.append(text("p", "detail-callout", `Контекст: ${node.context}`));
@@ -384,6 +399,10 @@
     return kinds[source.sourceKind] || source.sourceKind;
   }
   function renderPromptTab(panel, node) {
+    const highlights = text("details", "prompt-highlights");
+    highlights.append(text("summary", "", "Важные особенности этого шага"));
+    appendList(highlights, "Что важно сохранить", node.promptHighlights);
+    panel.append(highlights);
     const sources = allSources(node);
     if (!sources.length) {
       panel.append(text("p", "source-empty", "В доступных источниках нет отдельного подтверждённого промпта или точной инструкции для этого узла. Здесь ничего не реконструировано."));
@@ -423,7 +442,7 @@
       block.className = "source-error"; block.textContent = "Путь к файлу исходника некорректен."; return;
     }
     const url = `sources/${safePath.split("/").map(encodeURIComponent).join("/")}`;
-    fetch(url).then((response) => {
+    fetch(url, {cache:"no-cache"}).then((response) => {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();
     }).then((content) => {
@@ -482,6 +501,26 @@
     requestAnimationFrame(drawOverviewEdges);
   }
   function bindEvents() {
+    function toolbar(id) {
+      const host = $(id);
+      host.append(text("span", "canvas-hint", "Перетаскивайте · Ctrl/⌘ + колесо — масштаб"));
+      for (const [action, label, title] of [["out", "−", "Уменьшить масштаб"], ["in", "+", "Увеличить масштаб"], ["actual", "100%", "Масштаб 100%"], ["fit", "Вместить", "Вместить всю схему"]]) {
+        const button = text("button", "camera-button", label);
+        button.type = "button"; button.dataset.camera = action; button.setAttribute("aria-label", title); host.append(button);
+        if (action === "out") { const value = text("output", "camera-scale", "100%"); value.dataset.cameraScale = ""; value.setAttribute("aria-label", "Текущий масштаб"); host.append(value); }
+      }
+      return host;
+    }
+    overviewCamera = new SkillCanvas.Camera($("#overview-viewport"), $("#overview-canvas"), toolbar("#overview-toolbar"));
+    processCamera = new SkillCanvas.Camera($("#process-scroll"), $("#process-canvas"), toolbar("#process-toolbar"));
+    const closeInspector = () => {
+      state.inspectorOpen = false; render();
+      const selected = $(".stage-button[aria-current='true']");
+      selected?.focus({preventScroll:true});
+    };
+    $("#toggle-inspector").addEventListener("click", () => { state.inspectorOpen = !state.inspectorOpen; render(); if (state.inspectorOpen) focusDetailsOnNarrow(); });
+    $("#close-inspector").addEventListener("click", closeInspector);
+    $("#details-panel").addEventListener("keydown", event => { if (event.key === "Escape") { event.preventDefault(); closeInspector(); } });
     $(".skip-link").addEventListener("click", (event) => {
       event.preventDefault();
       const target = $("#workspace");
@@ -500,8 +539,9 @@
         next.focus(); next.click();
       });
     }
-    window.addEventListener("popstate", () => { readRoute(); render(); });
-    window.addEventListener("hashchange", () => { readRoute(); render(); });
+    const restoreRoute = () => { readRoute(); state.inspectorOpen = Boolean(state.route && new URLSearchParams(location.hash.slice(1)).has("stage")); render(); };
+    window.addEventListener("popstate", restoreRoute);
+    window.addEventListener("hashchange", restoreRoute);
     window.addEventListener("resize", () => { drawOverviewEdges(); drawProcessEdges(); });
     if ("ResizeObserver" in window) {
       const observer = new ResizeObserver(() => { drawOverviewEdges(); drawProcessEdges(); });
@@ -511,7 +551,7 @@
   }
   async function load() {
     try {
-      const [dataResponse, manifestResponse] = await Promise.all([fetch("data/skills.json"), fetch("sources/manifest.json")]);
+      const [dataResponse, manifestResponse] = await Promise.all([fetch("data/skills.json", {cache:"no-cache"}), fetch("sources/manifest.json", {cache:"no-cache"})]);
       if (!dataResponse.ok || !manifestResponse.ok) throw new Error("Статические данные недоступны.");
       state.data = await dataResponse.json();
       const manifest = await manifestResponse.json();
@@ -520,6 +560,7 @@
       renderLegend();
       renderOverview();
       readRoute();
+      state.inspectorOpen = Boolean(state.route && new URLSearchParams(location.hash.slice(1)).has("stage"));
       render();
     } catch (error) {
       setStatus(`Не удалось открыть карту: ${error.message}`);
