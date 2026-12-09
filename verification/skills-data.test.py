@@ -64,7 +64,7 @@ class SkillMapContractTests(unittest.TestCase):
             self.assertTrue(nodes)
             self.assertTrue(all(node.get("modelId") is None for node in nodes))
 
-    def test_active_map_is_english_and_uses_our_project_skill(self):
+    def test_russian_interface_keeps_english_project_skill(self):
         data = json.loads(DATA.read_text())
         manifest = {s["id"]: s for s in json.loads(MANIFEST.read_text())["sources"]}
         project = manifest["generate-environment-skill"]
@@ -77,10 +77,12 @@ class SkillMapContractTests(unittest.TestCase):
         self.assertNotIn("github.com/nortem", skill_text)
         self.assertNotIn("mikhail-original.md", skill_text)
         self.assertNotIn("Mikhail", next(s for s in data["skills"] if s["id"] == "mikhail")["title"])
-        self.assertIsNone(re.search(r"[А-Яа-яЁё]", json.dumps(data, ensure_ascii=False)))
-        for path in [DATA, SITE / "skills/index.html", SITE / "skills/app.js", SITE / "skills/canvas.js"]:
-            self.assertIsNone(re.search(r"[А-Яа-яЁё]", path.read_text()), str(path))
-        self.assertIn('lang="en"', (SITE / "skills/index.html").read_text())
+        self.assertIn('lang="ru"', (SITE / "skills/index.html").read_text())
+        for skill in data["skills"]:
+            self.assertRegex(skill["title"], r"[А-Яа-яЁё]")
+            for graph in [skill, *skill.get("modes", [])]:
+                for node in graph["nodes"]:
+                    self.assertRegex(node["title"], r"[А-Яа-яЁё]", node["id"])
         for skill in data["skills"]:
             for graph in [skill, *skill.get("modes", [])]:
                 for node in graph["nodes"]:

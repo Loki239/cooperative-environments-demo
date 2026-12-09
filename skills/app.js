@@ -7,38 +7,38 @@
   let overviewCamera, processCamera;
   const projectSkillSources = ["generate-environment-skill", "generate-environment-procedure", "generate-environment-subject-checks", "generate-environment-installation"];
   const sourceNames = {
-    "generate-environment-skill": "Skill",
-    "generate-environment-procedure": "Full procedure",
-    "generate-environment-subject-checks": "Subject checks",
-    "generate-environment-installation": "Runtime setup",
-    "mikhail-repair-instruction": "Repair instruction template",
-    "enrich-skill": "Card enrichment skill",
-    "enrich-critic-template": "Critic template",
-    "enrich-editor-template": "Editor template",
-    "enrich-card-contract": "Shared input contract",
-    "pump-source-card": "Original pump card",
-    "pump-constraints": "Saved example constraints",
-    "pump-critic-request": "Sent critic request · pump",
-    "pump-critic-result": "Critic response · pump",
-    "pump-editor-request": "Sent editor request · pump",
-    "pump-enriched-card": "Enriched card · pump",
-    "pump-change-log": "Changes · pump",
-    "pump-checks": "Saved example checks",
-    "mode1-base-system": "Mode 1 · base world · system instruction",
-    "mode1-base-table-rows": "Mode 1 · base world · table instruction",
-    "mode1-base-reward": "Mode 1 · base world · reward instruction",
-    "mode1-concept-system": "Mode 1 · system instruction",
-    "mode1-concept-instruction": "Mode 1 · concept · fixed instruction",
-    "mode1-contract-instruction": "Mode 1 · contract · fixed instruction",
-    "mode1-executable-instruction": "Mode 1 · rules · fixed instruction",
-    "mode2-source-fixed-instructions": "Mode 2 · source world · fixed instructions",
-    "mode2-allocation-instructions": "Mode 2 · roles and access · fixed instructions",
-    "variants-skill": "Procedural variants skill",
-    "gif-skill": "GIF visualization skill",
-    "gif-wide-template": "Wide replay template",
-    "gif-starter-visualize": "Starter · visualize-environment",
-    "gif-starter-player": "Starter · episode-player",
-    "gif-starter-design": "Starter · visualization-design"
+    "generate-environment-skill": "Наш скилл",
+    "generate-environment-procedure": "Полная процедура",
+    "generate-environment-subject-checks": "Предметные проверки",
+    "generate-environment-installation": "Настройка движка",
+    "mikhail-repair-instruction": "Ремонт · шаблон инструкции",
+    "enrich-skill": "Инструкция предобработки",
+    "enrich-critic-template": "Шаблон критика",
+    "enrich-editor-template": "Шаблон редактора",
+    "enrich-card-contract": "Общий файловый контракт",
+    "pump-source-card": "Исходная карточка насоса",
+    "pump-constraints": "Условия сохранённого примера",
+    "pump-critic-request": "Отправленный запрос критику · насос",
+    "pump-critic-result": "Ответ критика · насос",
+    "pump-editor-request": "Отправленный запрос редактору · насос",
+    "pump-enriched-card": "Дополненная карточка · насос",
+    "pump-change-log": "Список изменений · насос",
+    "pump-checks": "Проверки сохранённого примера",
+    "mode1-base-system": "Режим 1 · базовый мир · системная инструкция",
+    "mode1-base-table-rows": "Режим 1 · базовый мир · табличная схема",
+    "mode1-base-reward": "Режим 1 · базовый мир · награда",
+    "mode1-concept-system": "Режим 1 · системная инструкция",
+    "mode1-concept-instruction": "Режим 1 · идея механики",
+    "mode1-contract-instruction": "Режим 1 · интерфейсный контракт",
+    "mode1-executable-instruction": "Режим 1 · исполнимые правила",
+    "mode2-source-fixed-instructions": "Режим 2 · исходный мир",
+    "mode2-allocation-instructions": "Режим 2 · роли и доступ",
+    "variants-skill": "Инструкция comm-env-variants",
+    "gif-skill": "Инструкция визуализации GIF",
+    "gif-wide-template": "Шаблон широкого повтора",
+    "gif-starter-visualize": "Стартовая инструкция · visualize-environment",
+    "gif-starter-player": "Стартовая инструкция · episode-player",
+    "gif-starter-design": "Стартовая инструкция · visualization-design"
   };
 
   function setStatus(message) { $("#app-status").textContent = message || ""; }
@@ -46,7 +46,7 @@
     const models = state.data.models;
     if (node.modelId) return models.find((item) => item.id === node.modelId) || models.find((item) => item.id === "unspecified");
     if (node.kind === "cpu") return models.find((item) => item.id === "cpu");
-    if (node.kind === "model" || /model not (?:pinned|specified|fixed)/i.test(node.role || "")) return models.find((item) => item.id === "unspecified");
+    if (node.kind === "model" || /модель не закреплена/i.test(node.role || "")) return models.find((item) => item.id === "unspecified");
     return models.find((item) => item.id === "none");
   }
   function text(tag, className, value) {
@@ -151,20 +151,20 @@
       button.type = "button";
       button.dataset.skill = skill.id;
       button.dataset.position = skill.position || "";
-      button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Open workflow.`);
+      button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Открыть маршрут.`);
       button.append(text("span", "card-kicker", skill.role));
       button.append(text("h3", "card-title", skill.title));
       if (["enrich", "mikhail"].includes(skill.id)) button.append(text("span", "skill-model", "gpt-6.2-sol"));
-      if (skill.status === "not-found") button.append(text("span", "card-status", "Source not confirmed"));
+      if (skill.status === "not-found") button.append(text("span", "card-status", "Источник не подтверждён"));
       button.append(text("p", "card-summary", skill.summary));
-      button.append(text("span", "card-open", "Open workflow"));
+      button.append(text("span", "card-open", "Открыть процесс"));
       button.addEventListener("click", () => openSkill(skill.id));
       host.append(button);
     }
     const notes = $("#relationship-notes");
     notes.replaceChildren();
-    notes.append(text("p", "", "Enrichment → generator: pass enriched_card.json to a separate run with --card; loading the original card discards the additions."));
-    notes.append(text("p", "", "Variants → generator: return only when useful variants are insufficient and a new mechanic or role is needed."));
+    notes.append(text("p", "", "Предобработка → генератор: enriched_card.json передаётся отдельным запуском через --card; загрузка исходной карточки теряет дополнения."));
+    notes.append(text("p", "", "Варианты → генератор: условный возврат только если полезных вариантов не хватает и нужна новая механика или роль."));
     drawOverviewEdges();
   }
   function drawOverviewEdges() {
@@ -216,10 +216,10 @@
     if (!skill.budget) { box.hidden = true; return; }
     box.hidden = false;
     const note = document.createElement("span");
-    note.append(text("strong", "", `Model: gpt-6.2-sol. Up to ${skill.budget.local} global repairs.`));
+    note.append(text("strong", "", `Модель — gpt-6.2-sol. До ${skill.budget.local} ремонтов.`));
     note.append(text("span", "", ` ${skill.budget.explanation}`));
     box.append(note);
-    const button = text("button", "", "Open our skill · Sol · 5 repairs");
+    const button = text("button", "", "Открыть наш скилл · Sol · 5 ремонтов");
     button.type = "button";
     button.addEventListener("click", () => {
       navigate({ ...state.route, tab: "skill", source: "generate-environment-skill" }, {focusDetails:true});
@@ -236,15 +236,15 @@
     if (!skill) { state.graphKey = null; requestAnimationFrame(() => overviewCamera?.refresh()); return; }
     const graph = activeGraph(skill);
     const selected = nodeFor(skill);
-    $("#breadcrumb").textContent = `Skills map / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
+    $("#breadcrumb").textContent = `Карта навыков / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
     $("#process-role").textContent = skill.role;
     $("#process-title").textContent = skill.title;
     $("#process-summary").textContent = skill.detail || skill.summary;
     $("#model-note").textContent = skill.modelNote || "";
     $("#model-note").hidden = !skill.modelNote;
-    $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Frozen source world + source contract" : skill.input;
+    $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : skill.input;
     $("#process-output").textContent = skill.output;
-    $("#mode-description").textContent = graph.description || "Select a stage; connections show verified artifacts and conditions.";
+    $("#mode-description").textContent = graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
     renderModeSwitch(skill);
     renderBudget(skill);
     renderStages(graph, selected);
@@ -277,8 +277,8 @@
       meta.append(text("span", "", node.role));
       if (node.modelId || node.kind === "model") meta.append(text("span", "", model.label));
       else if (node.kind === "cpu") meta.append(text("span", "", model.label));
-      else if (node.role && /model not (?:pinned|specified|fixed)/i.test(node.role)) meta.append(text("span", "", "Model not pinned"));
-      else if (node.kind === "agent" || node.kind === "mixed") meta.append(text("span", "", "Semantic review"));
+      else if (node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
+      else if (node.kind === "agent" || node.kind === "mixed") meta.append(text("span", "", "Содержательная проверка"));
       const highlight = node.promptHighlights?.[0] || node.summary;
       button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", highlight));
       button.title = [node.title, ...(node.promptHighlights || [node.summary])].join("\n");
@@ -363,7 +363,7 @@
     host.replaceChildren();
     const kinds = new Set(edges.map((item) => item.kind));
     const rows = [
-      ["normal", "Main flow"], ["conditional", "Condition"], ["repair", "Repair return"], ["waiting", "Waiting / UNKNOWN"]
+      ["normal", "Основной переход"], ["conditional", "Условие"], ["repair", "Возврат с ремонтом"], ["waiting", "Ожидание / UNKNOWN"]
     ];
     for (const [kind, label] of rows) {
       if (!kinds.has(kind)) continue;
@@ -371,7 +371,7 @@
       item.append(text("span", `edge-line ${kind === "normal" ? "" : kind}`), text("span", "", label));
       host.append(item);
     }
-    if (edges.length) host.append(text("span", "edge-reading-hint", "Bridge = crossing without a connection · Select a stage to highlight its links"));
+    if (edges.length) host.append(text("span", "edge-reading-hint", "Мостик — пересечение без связи · Клик по этапу выделяет его связи"));
   }
   function tabButton(name, label) {
     const button = $(`.detail-tab[data-tab="${name}"]`);
@@ -383,9 +383,9 @@
     const panel = $("#detail-content");
     if (!node) {
       $("#detail-role").textContent = "";
-      $("#detail-title").textContent = "Select a stage";
+      $("#detail-title").textContent = "Выберите этап";
       $("#detail-summary").textContent = "";
-      panel.replaceChildren(text("p", "source-empty", "This workflow has no stages yet."));
+      panel.replaceChildren(text("p", "source-empty", "У этого маршрута пока нет этапов."));
       return;
     }
     const model = modelFor(node);
@@ -409,34 +409,34 @@
     section.append(list); panel.append(section);
   }
   function renderDescriptionTab(panel, node) {
-    appendList(panel, node.kind === "model" ? "Prompt essentials" : "Key requirements", node.promptHighlights);
+    appendList(panel, node.kind === "model" ? "Особенности промпта" : "Важные условия шага", node.promptHighlights);
     const detail = text("p", "", node.note || node.summary);
     panel.append(detail);
-    if (node.context) panel.append(text("p", "detail-callout", `Context: ${node.context}`));
-    appendList(panel, "Inputs", node.inputs);
-    appendList(panel, "Outputs", node.outputs);
+    if (node.context) panel.append(text("p", "detail-callout", `Контекст: ${node.context}`));
+    appendList(panel, "Входы", node.inputs);
+    appendList(panel, "Выходы", node.outputs);
     if (node.promptStatus) panel.append(text("p", "detail-callout warning", node.promptStatus));
-    if (!node.sources || !node.sources.length) panel.append(text("p", "source-empty", "No verified prompt or instruction is available for this stage."));
+    if (!node.sources || !node.sources.length) panel.append(text("p", "source-empty", "Подтверждённого промпта или инструкции для этого узла нет."));
   }
   function statusDescription(source) {
-    if (source.translation) return source.translation.note || "English project edition; the original is preserved in the archive.";
-    if (source.sourceKind === "project-skill") return "Our maintained project skill: gpt-6.2-sol and five global repairs. The complete English procedure and references are included here.";
-    if (source.status === "sent-example") return "A sent request from the saved pump-card example. This is a historical example.";
-    if (source.status === "current-unsent") return "Current starter instruction; it has not been sent as a request.";
-    if (source.sourceKind === "builder-instruction-excerpt") return "Exact fixed text from the request builder. The full request includes run-specific data; this excerpt is not a saved sent request.";
-    if (source.sourceKind === "prompt-template") return "Current project prompt template. It differs from the sent request in the saved example.";
-    if (source.sourceKind === "skill-instruction") return "Skill instructions, not a sent model request.";
-    const kinds = { "shared-input-contract":"Shared file contract", "example-input":"Saved example input", "prepared-request":"Prepared request", "model-response":"Model response", "verification-summary":"Verification summary", "workflow-template":"Workflow template", "starter-prompt":"Starter instruction" };
+    if (source.translation) return "Английская редакция для нашего проекта; оригинал сохранён отдельно для сверки.";
+    if (source.sourceKind === "project-skill") return "Наш поддерживаемый скилл: gpt-6.2-sol и пять ремонтов на всю цепочку. Скилл, полная процедура и инструкции — на английском.";
+    if (source.status === "sent-example") return "Отправленный запрос из сохранённого примера обработки карточки насоса; это исторический пример.";
+    if (source.status === "current-unsent") return "Актуальная стартовая инструкция; это не отправленный запрос.";
+    if (source.sourceKind === "builder-instruction-excerpt") return "Точный фиксированный фрагмент сборщика запроса. Полный запрос собирается с данными запуска; этот текст не является сохранённым отправленным запросом.";
+    if (source.sourceKind === "prompt-template") return "Точный текущий шаблон из локальной инструкции. Он отличается от отправленного запроса сохранённого примера.";
+    if (source.sourceKind === "skill-instruction") return "Точная инструкция скилла; это не отправленный запрос модели.";
+    const kinds = { "shared-input-contract":"Общий файловый контракт", "example-input":"Вход сохранённого примера", "prepared-request":"Подготовленный запрос", "model-response":"Ответ модели", "verification-summary":"Сводка проверок", "workflow-template":"Шаблон процесса", "starter-prompt":"Стартовая инструкция" };
     return kinds[source.sourceKind] || source.sourceKind;
   }
   function renderPromptTab(panel, node, showHighlights = true) {
     const highlights = text("details", "prompt-highlights");
-    highlights.append(text("summary", "", "Key details of this stage"));
-    appendList(highlights, "What to preserve", node.promptHighlights);
+    highlights.append(text("summary", "", "Важные особенности этого шага"));
+    appendList(highlights, "Что важно сохранить", node.promptHighlights);
     if (showHighlights) panel.append(highlights);
     const sources = allSources(node);
     if (!sources.length) {
-      panel.append(text("p", "source-empty", "No separate verified prompt or exact instruction is available for this stage. No prompt has been reconstructed."));
+      panel.append(text("p", "source-empty", "В доступных источниках нет отдельного подтверждённого промпта или точной инструкции для этого узла. Здесь ничего не реконструировано."));
       return;
     }
     const list = text("div", "source-list");
@@ -453,24 +453,29 @@
     const requestId = ++state.request;
     const meta = text("div", "source-meta");
     meta.append(text("strong", "", statusDescription(source)));
-    meta.append(text("span", "", `Source: ${source.provenance} · ${source.revision}`));
-    meta.append(text("span", "", `Source SHA-256: ${source.sourceSha256}`));
-    meta.append(text("span", "", `Displayed file SHA-256: ${source.publishedSha256}`));
-    if (source.extraction) meta.append(text("span", "", `Excerpt: ${source.extraction}`));
-    if (source.redaction) meta.append(text("span", "", source.redaction));
+    meta.append(text("span", "", `Источник: ${source.provenance.replace(/^Project skill: /, "Наш скилл: ").replace(/^Project runtime: /, "Движок проекта: ").replace(/^Project map: /, "Карта проекта: ")} · ${source.revision.replace("Project runtime: English instructions and five global repairs", "английские инструкции, пять общих ремонтов").replace("English project edition, 2026-12-09", "английская редакция проекта от 09.12.2026")}`));
+    meta.append(text("span", "", `SHA-256 источника: ${source.sourceSha256}`));
+    meta.append(text("span", "", `SHA-256 показанного файла: ${source.publishedSha256}`));
+    if (source.extraction) {
+      const location = source.extraction.match(/^[\w.-]+\.py:\d+(?:-\d+)?/);
+      const note = source.sourceKind === "starter-prompt" ? "Поле default_prompt из инструкции запуска; это не отправленный запрос." : "Фиксированные инструкции сборщика; данные конкретного запуска добавляются отдельно.";
+      meta.append(text("span", "", `${location ? location[0] + ": " : ""}${note}`));
+    }
+    if (source.redaction) meta.append(text("span", "", "В публичной копии локальные пути заменены обозначениями; хеши исходника и показанного файла указаны отдельно."));
     panel.append(meta);
     const actions = text("div", "source-actions");
-    const copy = text("button", "source-action", "Copy text");
+    const copy = text("button", "source-action", "Скопировать текст");
     copy.type = "button";
-    const download = text("button", "source-action", "Download file");
+    const download = text("button", "source-action", "Скачать файл");
     download.type = "button";
     actions.append(copy, download); panel.append(actions);
-    const block = text("pre", "source-loading", "Loading source text…");
+    const block = text("pre", "source-loading", "Загружаем исходный текст…");
     block.setAttribute("aria-live", "polite");
+    block.setAttribute("lang", "en");
     panel.append(block);
     const safePath = String(source.path || "");
     if (safePath.startsWith("/") || safePath.split("/").includes("..")) {
-      block.className = "source-error"; block.textContent = "Invalid source file path."; return;
+      block.className = "source-error"; block.textContent = "Путь к файлу исходника некорректен."; return;
     }
     const url = `sources/${safePath.split("/").map(encodeURIComponent).join("/")}`;
     fetch(url, {cache:"no-cache"}).then((response) => {
@@ -483,14 +488,14 @@
       copy.addEventListener("click", async () => {
         try {
           await navigator.clipboard.writeText(content);
-          setStatus("Text copied.");
+          setStatus("Текст скопирован.");
         } catch (_) {
           const box = document.createElement("textarea");
           box.value = content; box.setAttribute("readonly", "");
           box.style.position = "fixed"; box.style.opacity = "0";
           document.body.append(box); box.select();
           const ok = document.execCommand("copy"); box.remove();
-          setStatus(ok ? "Text copied." : "The browser blocked copying. Select the text manually.");
+          setStatus(ok ? "Текст скопирован." : "Браузер не разрешил копирование. Выделите текст вручную.");
         }
       });
       download.addEventListener("click", () => {
@@ -504,16 +509,16 @@
     }).catch((error) => {
       if (requestId !== state.request) return;
       block.className = "source-error";
-      block.textContent = `Could not load the source text (${error.message}). Check the published source file.`;
+      block.textContent = `Не удалось загрузить исходный текст (${error.message}). Проверьте опубликованный файл по пути из источника.`;
     });
   }
   function renderFlowTab(panel, graph, node) {
-    appendList(panel, "Inputs", node.inputs);
-    appendList(panel, "Outputs", node.outputs);
-    const title = text("p", "relationship-heading", "Connections for this stage");
+    appendList(panel, "Входы", node.inputs);
+    appendList(panel, "Выходы", node.outputs);
+    const title = text("p", "relationship-heading", "Переходы от этого этапа");
     panel.append(title);
     const edges = (graph.edges || []).filter((item) => item.from === node.id || item.to === node.id);
-    if (!edges.length) { panel.append(text("p", "source-empty", "No separate connections are recorded for this stage.")); return; }
+    if (!edges.length) { panel.append(text("p", "source-empty", "Отдельных переходов в подтверждённой схеме нет.")); return; }
     const list = text("ul", "transition-list");
     for (const edge of edges) {
       const from = graph.nodes.find((item) => item.id === edge.from)?.title || edge.from;
@@ -534,11 +539,11 @@
   function bindEvents() {
     function toolbar(id) {
       const host = $(id);
-      host.append(text("span", "canvas-hint", "Drag to pan · Ctrl/⌘ + wheel to zoom"));
-      for (const [action, label, title] of [["out", "−", "Zoom out"], ["in", "+", "Zoom in"], ["actual", "100%", "Actual size"], ["fit", "Fit", "Fit the full diagram"]]) {
+      host.append(text("span", "canvas-hint", "Перетаскивайте · Ctrl/⌘ + колесо — масштаб"));
+      for (const [action, label, title] of [["out", "−", "Уменьшить масштаб"], ["in", "+", "Увеличить масштаб"], ["actual", "100%", "Масштаб 100%"], ["fit", "Вместить", "Вместить всю схему"]]) {
         const button = text("button", "camera-button", label);
         button.type = "button"; button.dataset.camera = action; button.setAttribute("aria-label", title); host.append(button);
-        if (action === "out") { const value = text("output", "camera-scale", "100%"); value.dataset.cameraScale = ""; value.setAttribute("aria-label", "Current zoom"); host.append(value); }
+        if (action === "out") { const value = text("output", "camera-scale", "100%"); value.dataset.cameraScale = ""; value.setAttribute("aria-label", "Текущий масштаб"); host.append(value); }
       }
       return host;
     }
@@ -583,7 +588,7 @@
   async function load() {
     try {
       const [dataResponse, manifestResponse] = await Promise.all([fetch("data/skills.json", {cache:"no-cache"}), fetch("sources/manifest.json", {cache:"no-cache"})]);
-      if (!dataResponse.ok || !manifestResponse.ok) throw new Error("Static data is unavailable.");
+      if (!dataResponse.ok || !manifestResponse.ok) throw new Error("Статические данные недоступны.");
       state.data = await dataResponse.json();
       const manifest = await manifestResponse.json();
       for (const source of manifest.sources || []) state.sources.set(source.id, source);
@@ -594,7 +599,7 @@
       state.inspectorOpen = Boolean(state.route && new URLSearchParams(location.hash.slice(1)).has("stage"));
       render();
     } catch (error) {
-      setStatus(`Could not open the map: ${error.message}`);
+      setStatus(`Не удалось открыть карту: ${error.message}`);
     }
   }
   load();

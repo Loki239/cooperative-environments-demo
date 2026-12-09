@@ -1,4 +1,6 @@
-# Interactive Skills Map
+# Карта скиллов
+
+Интерфейс карты, названия этапов и пояснения — на русском. Тексты скиллов, промпты и инструкции — на английском.
 
 Open `index.html` through a local HTTP server or GitHub Pages. The page uses HTML, CSS, JavaScript, JSON, and SVG; no external libraries are required.
 
