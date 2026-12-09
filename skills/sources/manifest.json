@@ -1,0 +1,323 @@
+{
+  "capturedAt": "2026-12-09",
+  "sources": [
+    {
+      "id": "enrich-skill",
+      "path": "enrich/SKILL.md",
+      "sourceKind": "skill-instruction",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/SKILL.md",
+      "revision": "installed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
+      "publishedSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59"
+    },
+    {
+      "id": "enrich-critic-template",
+      "path": "enrich/critic-template.md",
+      "sourceKind": "prompt-template",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/critic-prompt.md",
+      "revision": "installed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "1c60e13a9362718e2f0def6701c5332948e4480a6eb021665f7e2b024c6418b0",
+      "publishedSha256": "1c60e13a9362718e2f0def6701c5332948e4480a6eb021665f7e2b024c6418b0"
+    },
+    {
+      "id": "enrich-editor-template",
+      "path": "enrich/editor-template.md",
+      "sourceKind": "prompt-template",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/editor-prompt.md",
+      "revision": "installed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "1300adc35df792f9a49cdb576fa79e13d163624916cc20abf691ec8f9af6bcc2",
+      "publishedSha256": "1300adc35df792f9a49cdb576fa79e13d163624916cc20abf691ec8f9af6bcc2"
+    },
+    {
+      "id": "enrich-card-contract",
+      "path": "enrich/card-contract.md",
+      "sourceKind": "shared-input-contract",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/card-contract.md",
+      "revision": "installed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
+      "publishedSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df"
+    },
+    {
+      "id": "pump-source-card",
+      "path": "enrich/pump/source_card.json",
+      "sourceKind": "example-input",
+      "provenance": "output/card_enrich_sol_20261209/pump/source_card.json",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "5a37f79c737d3dbc734caf2145a7882d9294d570727071d87927328d43cc2546",
+      "publishedSha256": "5a37f79c737d3dbc734caf2145a7882d9294d570727071d87927328d43cc2546"
+    },
+    {
+      "id": "pump-constraints",
+      "path": "enrich/pump/constraints.txt",
+      "sourceKind": "example-input",
+      "provenance": "output/card_enrich_sol_20261209/pump/constraints.txt",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "d4f93a67bef5cba7b49e02903672ca236dd971cf1de57a482d34e961da07d8ab",
+      "publishedSha256": "d4f93a67bef5cba7b49e02903672ca236dd971cf1de57a482d34e961da07d8ab"
+    },
+    {
+      "id": "pump-critic-request",
+      "path": "enrich/pump/critic_request.md",
+      "sourceKind": "prepared-request",
+      "provenance": "output/card_enrich_sol_20261209/pump/critic_request.md",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "sent-example",
+      "sourceSha256": "7bb394f67afe63000e5f406407b658eb93dd36f044e4418d08b32fddcb6055c3",
+      "publishedSha256": "6e8904a41c7664c1ae7f6619964a94621ad82e7f96199f8c8364d121a14c2c1a",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "pump-critic-result",
+      "path": "enrich/pump/critic.md",
+      "sourceKind": "model-response",
+      "provenance": "output/card_enrich_sol_20261209/pump/critic.md",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "response",
+      "sourceSha256": "2d13206797788e87e8697cb6caa0685e14c5eceaa3c39e25b1260c501edb080e",
+      "publishedSha256": "2d13206797788e87e8697cb6caa0685e14c5eceaa3c39e25b1260c501edb080e"
+    },
+    {
+      "id": "pump-editor-request",
+      "path": "enrich/pump/editor_request.md",
+      "sourceKind": "prepared-request",
+      "provenance": "output/card_enrich_sol_20261209/pump/editor_request.md",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "sent-example",
+      "sourceSha256": "34d5d6de8c8056006ea56333d53ff4dcbd553037ebb6f87ef3b29f887f80d057",
+      "publishedSha256": "3b939f464e2fafb89326ad1b3a7c0612579ca36491e37f40837f89cab8614a71",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "pump-enriched-card",
+      "path": "enrich/pump/enriched_card.json",
+      "sourceKind": "model-response",
+      "provenance": "output/card_enrich_sol_20261209/pump/enriched_card.json",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "response",
+      "sourceSha256": "e8467c892a33dd0d763a0330579b32f45883a7cfff54d4c826442437b7181a19",
+      "publishedSha256": "e8467c892a33dd0d763a0330579b32f45883a7cfff54d4c826442437b7181a19"
+    },
+    {
+      "id": "pump-change-log",
+      "path": "enrich/pump/changes.md",
+      "sourceKind": "model-response",
+      "provenance": "output/card_enrich_sol_20261209/pump/changes.md",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "response",
+      "sourceSha256": "ec051d01a21f3341ea0a55998e14eb206ddafdf6d283ad11583b5b3e7d5df5c9",
+      "publishedSha256": "ec051d01a21f3341ea0a55998e14eb206ddafdf6d283ad11583b5b3e7d5df5c9"
+    },
+    {
+      "id": "pump-checks",
+      "path": "enrich/pump/checks.json",
+      "sourceKind": "verification-summary",
+      "provenance": "output/card_enrich_sol_20261209/pump/checks.json",
+      "revision": "saved Sol pass, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "34d0ad69251266f04e315422163a5e44470e0668e19d0227f33c01cc61e2720d",
+      "publishedSha256": "d04f5e861f2a80d329508ebf575f039ab4c140ad4449a78afcacd922a7ec0a15",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mikhail-local-skill",
+      "path": "mikhail/local-generate-environment.md",
+      "sourceKind": "skill-instruction",
+      "provenance": "data/skills/generate-environment/SKILL.md",
+      "revision": "local wrapper, pinned upstream 84e5011; observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
+      "publishedSha256": "c1a25a238ca06ec351fe5f1c9465ebe30210b5a939a09b8ab293cd74b462a634",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mikhail-upstream-skill",
+      "path": "mikhail/upstream-comm-env-fast.md",
+      "sourceKind": "upstream-skill-snapshot",
+      "provenance": "data/skills/generate-environment/references/mikhail-original.md",
+      "revision": "comm-env-fast-v6-subject; pinned 84e5011",
+      "status": "source",
+      "sourceSha256": "05d0806bd42a4317e8ae86bdaf040d47b35050178ee97b1b4927c069579abc91",
+      "publishedSha256": "28e0d6e35e58a87fbe10762a1382c47237d41159affe3d8a8ffd80d08f8f9853",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mode1-concept-system",
+      "path": "mikhail/mode1-concept-system.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "92277074527ab9b56c58dde37365d51b9871cba53f232ad980d452ba1669fb07",
+      "extraction": "staged_generation.py:245; Exact system-message literal used by staged request builder; request is dynamically assembled."
+    },
+    {
+      "id": "mode1-concept-instruction",
+      "path": "mikhail/mode1-concept-instruction.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "9230aafa249fbc59a6c5583a4f83fa2d8ab97934cf8f1f2d1c39173ac28128a5",
+      "extraction": "staged_generation.py:225; Exact concept-stage instruction literal."
+    },
+    {
+      "id": "mode1-contract-instruction",
+      "path": "mikhail/mode1-contract-instruction.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "af7846f3b06e94774ef38dca5465796a223508553512f79b95b4a12f77583c28",
+      "extraction": "staged_generation.py:226; Exact contract-stage instruction literal."
+    },
+    {
+      "id": "mode1-executable-instruction",
+      "path": "mikhail/mode1-executable-instruction.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "054bb113b4ab275e2c8c3327198634d1708bf98cbe930eef6c851c9bdec5ee0a",
+      "extraction": "staged_generation.py:227; Exact staged executable-stage instruction literal; one-shot alternative is not the selected default."
+    },
+    {
+      "id": "mode1-base-system",
+      "path": "mikhail/mode1-base-system.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
+      "publishedSha256": "6260432b43cdb83354c8a556d75a59c8876314d4a9cda86ccbcc3b8b1f57c913",
+      "extraction": "table_language.py:274; Exact system-message literal for base synthesis."
+    },
+    {
+      "id": "mode1-base-table-rows",
+      "path": "mikhail/mode1-base-table-rows.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
+      "publishedSha256": "69863d67259963383193bf1f0dc822490c71b788ecc9fa0b20e017ae7e9ec9b6",
+      "extraction": "table_language.py:252; Exact fixed table-language instruction string."
+    },
+    {
+      "id": "mode1-base-reward",
+      "path": "mikhail/mode1-base-reward.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
+      "publishedSha256": "f8187b232212a70cf1f1391d3a0f8b6115aace61afd9460cfb32fe5d0521ecfc",
+      "extraction": "table_language.py:248; Exact fixed reward and team instruction string."
+    },
+    {
+      "id": "mode2-source-fixed-instructions",
+      "path": "mikhail/mode2-source-fixed-instructions.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "0cd9389f1c3908bfffa5300e19cb197ce1fc0b49b0bbf475901880f3bd3542e2",
+      "publishedSha256": "6f23c7c1d7db31db0a913a76babe027c2da2979fa7a1d60c7ddb89940a72df9b",
+      "extraction": "reward_preserving_adaptation.py:51-59; exact system, execution_contract items, and stage instruction strings. Request also includes dynamic source card, schema and settings."
+    },
+    {
+      "id": "mode2-allocation-instructions",
+      "path": "mikhail/mode2-allocation-instructions.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
+      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "status": "source",
+      "sourceSha256": "0cd9389f1c3908bfffa5300e19cb197ce1fc0b49b0bbf475901880f3bd3542e2",
+      "publishedSha256": "2920df8e74e38bbbd833978ec24c13b6ebe5c24efa3c5bb366f3ea7851e8e16d",
+      "extraction": "reward_preserving_adaptation.py:86-94; exact system and instruction strings. Frozen source/card/schema are dynamic request fields."
+    },
+    {
+      "id": "mikhail-local-repair-budget",
+      "path": "mikhail/local-repair-budget.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "data/skills/generate-environment/SKILL.md",
+      "revision": "local user-authorized wrapper, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
+      "publishedSha256": "32e576ff0759336c951e5698202bab9a2a2c4ecb5782b95cc6ddd4e1217539e4",
+      "extraction": "Exact local skill excerpt. This is a workflow instruction, not a saved model request."
+    },
+    {
+      "id": "variants-skill",
+      "path": "variants/comm-env-variants.SKILL.md",
+      "sourceKind": "upstream-skill-snapshot",
+      "provenance": "nortem/multi-agent-communication-envs@f45b920250ff4656151176482de4d3b3395134af:data/skills/comm-env-variants/SKILL.md",
+      "revision": "mikhail-dev 2026-12-09",
+      "status": "source",
+      "sourceSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0",
+      "publishedSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0"
+    },
+    {
+      "id": "gif-skill",
+      "path": "gif/visualize-environment.SKILL.md",
+      "sourceKind": "skill-instruction",
+      "provenance": ".agents/skills/visualize-environment/SKILL.md",
+      "revision": "installed project copy, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "0f760249966a575f6df211c237ac9044aac866ed57071de7030cb248c90153f2",
+      "publishedSha256": "0f760249966a575f6df211c237ac9044aac866ed57071de7030cb248c90153f2"
+    },
+    {
+      "id": "gif-wide-template",
+      "path": "gif/wide-template-workflow.md",
+      "sourceKind": "workflow-template",
+      "provenance": ".agents/skills/visualize-environment/references/wide-template-workflow.md",
+      "revision": "installed project copy, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "404d74d4e29ce2ca22067264d75053a36d0af69488cf4bf24ea951ef7f57439e",
+      "publishedSha256": "404d74d4e29ce2ca22067264d75053a36d0af69488cf4bf24ea951ef7f57439e"
+    },
+    {
+      "id": "gif-starter-visualize",
+      "path": "gif/gif-starter-visualize.txt",
+      "sourceKind": "starter-prompt",
+      "provenance": ".agents/skills/visualize-environment/agents/openai.yaml",
+      "revision": "current installed default_prompt, observed 2026-12-09",
+      "status": "current-unsent",
+      "sourceSha256": "0ab129fedc12120f98269c723dfaa4afb6e804438e604c7018f0b9d07f193359",
+      "publishedSha256": "eace0a072a7c2f7232fd110db3f0d34eba559374e9a46336a5b3b751ebe7628e",
+      "extraction": "Exact default_prompt field value copied from the source YAML. This is a reusable starter instruction, not a sent request."
+    },
+    {
+      "id": "gif-starter-player",
+      "path": "gif/gif-starter-player.txt",
+      "sourceKind": "starter-prompt",
+      "provenance": ".agents/skills/episode-player/agents/openai.yaml",
+      "revision": "current installed default_prompt, observed 2026-12-09",
+      "status": "current-unsent",
+      "sourceSha256": "557bbe29d6a55c8bed83a7563d3f564966650adac7956435fdd2ab78e8f7c312",
+      "publishedSha256": "0e3b2f7b87c0fdc9cb482a44bba5a8a51d9e3d411c8cf89b3f6abc8d6d1a7cae",
+      "extraction": "Exact default_prompt field value copied from the source YAML. This is a reusable starter instruction, not a sent request."
+    },
+    {
+      "id": "gif-starter-design",
+      "path": "gif/gif-starter-design.txt",
+      "sourceKind": "starter-prompt",
+      "provenance": ".agents/skills/visualization-design/agents/openai.yaml",
+      "revision": "current installed default_prompt, observed 2026-12-09",
+      "status": "current-unsent",
+      "sourceSha256": "133de2e67d00ff34b1aada338d23e799c462caff0095bdc86973d4bc6837188b",
+      "publishedSha256": "3e25a9c130784a8582f75c1b34d6dd4b3dc9821552954b73099ebab63873b835",
+      "extraction": "Exact default_prompt field value copied from the source YAML. This is a reusable starter instruction, not a sent request."
+    }
+  ]
+}

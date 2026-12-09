@@ -1,0 +1,529 @@
+(() => {
+  "use strict";
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const NS = "http://www.w3.org/2000/svg";
+  const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0 };
+  const sourceNames = {
+    "enrich-skill": "Инструкция предобработки",
+    "enrich-critic-template": "Шаблон критика",
+    "enrich-editor-template": "Шаблон редактора",
+    "enrich-card-contract": "Общий файловый контракт",
+    "pump-source-card": "Исходная карточка насоса",
+    "pump-constraints": "Условия сохранённого примера",
+    "pump-critic-request": "Отправленный запрос критику · насос",
+    "pump-critic-result": "Ответ критика · насос",
+    "pump-editor-request": "Отправленный запрос редактору · насос",
+    "pump-enriched-card": "Дополненная карточка · насос",
+    "pump-change-log": "Список изменений · насос",
+    "pump-checks": "Проверки сохранённого примера",
+    "mikhail-local-skill": "Текущий локальный маршрут",
+    "mikhail-upstream-skill": "Исходная инструкция Миши",
+    "mikhail-local-repair-budget": "Точный локальный фрагмент о лимите ремонтов",
+    "mode1-base-system": "Режим 1 · базовый мир · system instruction",
+    "mode1-base-table-rows": "Режим 1 · базовый мир · table instruction",
+    "mode1-base-reward": "Режим 1 · базовый мир · reward instruction",
+    "mode1-concept-system": "Режим 1 · system instruction",
+    "mode1-concept-instruction": "Режим 1 · идея · fixed instruction",
+    "mode1-contract-instruction": "Режим 1 · контракт · fixed instruction",
+    "mode1-executable-instruction": "Режим 1 · правила · fixed instruction",
+    "mode2-source-fixed-instructions": "Режим 2 · исходный мир · fixed instructions",
+    "mode2-allocation-instructions": "Режим 2 · роли и доступ · fixed instructions",
+    "variants-skill": "Инструкция comm-env-variants",
+    "gif-skill": "Инструкция визуализации GIF",
+    "gif-wide-template": "Шаблон широкого повтора",
+    "gif-starter-visualize": "Стартовая инструкция · visualize-environment",
+    "gif-starter-player": "Стартовая инструкция · episode-player",
+    "gif-starter-design": "Стартовая инструкция · visualization-design"
+  };
+
+  function setStatus(message) { $("#app-status").textContent = message || ""; }
+  function modelFor(node) {
+    const models = state.data.models;
+    if (node.modelId) return models.find((item) => item.id === node.modelId) || models.find((item) => item.id === "unspecified");
+    if (node.kind === "cpu") return models.find((item) => item.id === "cpu");
+    if (node.kind === "model" || /модель не закреплена/i.test(node.role || "")) return models.find((item) => item.id === "unspecified");
+    return models.find((item) => item.id === "none");
+  }
+  function text(tag, className, value) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (value !== undefined) node.textContent = String(value);
+    return node;
+  }
+  function safeText(value) { return value === null || value === undefined ? "" : String(value); }
+  function selectedSkill() { return state.route ? state.data.skills.find((item) => item.id === state.route.skill) || null : null; }
+  function activeMode(skill) {
+    if (!skill.modes || !skill.modes.length) return null;
+    return skill.modes.find((mode) => mode.id === state.route.mode) || skill.modes[0];
+  }
+  function activeGraph(skill) {
+    const mode = activeMode(skill);
+    return mode || skill;
+  }
+  function allSources(node) {
+    return (node.sources || []).map((id) => state.sources.get(id)).filter(Boolean);
+  }
+  function routeHash(route) {
+    if (!route || !route.skill) return "";
+    const params = new URLSearchParams();
+    params.set("skill", route.skill);
+    if (route.mode) params.set("mode", route.mode);
+    if (route.stage) params.set("stage", route.stage);
+    if (route.tab) params.set("tab", route.tab);
+    if (route.source) params.set("source", route.source);
+    return `#${params.toString()}`;
+  }
+  function navigate(route, options = {}) {
+    const next = routeHash(route);
+    if (window.location.hash === next) {
+      readRoute();
+      render();
+      if (options.focusDetails) focusDetailsOnNarrow();
+      return;
+    }
+    window.history.pushState(null, "", `${window.location.pathname}${window.location.search}${next}`);
+    readRoute();
+    render();
+    if (options.focusDetails) focusDetailsOnNarrow();
+  }
+  function focusDetailsOnNarrow() {
+    if (!window.matchMedia("(max-width: 1050px)").matches) return;
+    requestAnimationFrame(() => {
+      const panel = $("#details-panel");
+      panel.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      panel.focus({ preventScroll: true });
+    });
+  }
+  function readRoute() {
+    const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const skillId = params.get("skill");
+    const skill = state.data.skills.find((item) => item.id === skillId);
+    if (!skill) {
+      state.route = null;
+      state.selectedSource = null;
+      return;
+    }
+    const mode = skill.modes && skill.modes.some((item) => item.id === params.get("mode")) ? params.get("mode") : (skill.modes ? skill.modes[0].id : null);
+    const graph = mode ? skill.modes.find((item) => item.id === mode) : skill;
+    const nodes = graph.nodes || [];
+    const stage = nodes.some((item) => item.id === params.get("stage")) ? params.get("stage") : (nodes[0] && nodes[0].id);
+    const tab = ["description", "prompt", "flow"].includes(params.get("tab")) ? params.get("tab") : "description";
+    const currentNode = nodes.find((item) => item.id === stage);
+    const sourceIds = currentNode ? currentNode.sources || [] : [];
+    const source = sourceIds.includes(params.get("source")) ? params.get("source") : sourceIds[0] || null;
+    state.route = { skill: skill.id, mode, stage, tab, source };
+    state.selectedSource = source;
+  }
+  function openSkill(id) {
+    const skill = state.data.skills.find((item) => item.id === id);
+    if (!skill) return;
+    const mode = skill.modes && skill.modes.length ? skill.modes[0].id : null;
+    const graph = mode ? skill.modes[0] : skill;
+    navigate({ skill: id, mode, stage: graph.nodes[0] && graph.nodes[0].id, tab: "description" });
+  }
+  function nodeFor(skill) {
+    const graph = activeGraph(skill);
+    return graph.nodes.find((item) => item.id === state.route.stage) || graph.nodes[0];
+  }
+
+  function renderLegend() {
+    const host = $("#model-legend");
+    host.replaceChildren();
+    for (const model of state.data.models.filter((item) => item.id !== "none")) {
+      const chip = text("span", "legend-chip");
+      chip.style.setProperty("--model-color", model.color);
+      chip.append(text("span", "legend-dot"), text("span", "", model.label));
+      host.append(chip);
+    }
+  }
+  function renderOverview() {
+    const host = $("#overview-grid");
+    const ordered = [...state.data.skills].sort((a, b) => Number(Boolean(b.central)) - Number(Boolean(a.central)));
+    host.replaceChildren();
+    for (const skill of ordered) {
+      const button = text("button", "overview-card", "");
+      button.type = "button";
+      button.dataset.skill = skill.id;
+      button.dataset.position = skill.position || "";
+      button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Открыть маршрут.`);
+      button.append(text("span", "card-kicker", skill.role));
+      button.append(text("h3", "card-title", skill.title));
+      if (skill.status === "not-found") button.append(text("span", "card-status", "Источник не подтверждён"));
+      button.append(text("p", "card-summary", skill.summary));
+      button.append(text("span", "card-open", "Открыть процесс"));
+      button.addEventListener("click", () => openSkill(skill.id));
+      host.append(button);
+    }
+    const notes = $("#relationship-notes");
+    notes.replaceChildren();
+    notes.append(text("p", "", "Предобработка → генератор: enriched_card.json передаётся отдельным запуском через --card; загрузка исходной карточки теряет дополнения."));
+    notes.append(text("p", "", "Варианты → генератор: условный возврат только если полезных вариантов не хватает и нужна новая механика или роль."));
+    drawOverviewEdges();
+  }
+  function drawOverviewEdges() {
+    const svg = $("#overview-edges");
+    const canvas = $("#overview-canvas");
+    const bounds = canvas.getBoundingClientRect();
+    if (bounds.width < 850) { svg.replaceChildren(); return; }
+    svg.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+    svg.replaceChildren();
+    const central = $('[data-skill="mikhail"]', canvas);
+    const relationships = [
+      { from: $('[data-skill="enrich"]', canvas), to: central, type: "normal" },
+      { from: $('[data-skill="variants"]', canvas), to: central, type: "conditional" }
+    ];
+    for (const row of relationships) {
+      if (!row.from || !row.to) continue;
+      const a = row.from.getBoundingClientRect();
+      const b = row.to.getBoundingClientRect();
+      const x1 = a.left + a.width / 2 - bounds.left;
+      const y1 = a.top + a.height / 2 - bounds.top;
+      const x2 = b.left + b.width / 2 - bounds.left;
+      const y2 = b.top + b.height / 2 - bounds.top;
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", `M ${x1} ${y1} C ${x1 + (x2-x1)*.35} ${y1}, ${x1 + (x2-x1)*.65} ${y2}, ${x2} ${y2}`);
+      path.setAttribute("class", `overview-edge ${row.type === "conditional" ? "conditional" : ""}`);
+      svg.append(path);
+    }
+  }
+  function renderModeSwitch(skill) {
+    const host = $("#mode-switch");
+    host.replaceChildren();
+    const modes = skill.modes || [];
+    host.hidden = modes.length < 2;
+    for (const mode of modes) {
+      const button = text("button", "mode-button", mode.label);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(mode.id === state.route.mode));
+      button.addEventListener("click", () => navigate({ ...state.route, mode: mode.id, stage: mode.nodes[0] && mode.nodes[0].id, source: null }));
+      host.append(button);
+    }
+  }
+  function renderBudget(skill) {
+    const box = $("#budget-note");
+    box.replaceChildren();
+    if (!skill.budget) { box.hidden = true; return; }
+    box.hidden = false;
+    const note = document.createElement("span");
+    note.append(text("strong", "", `Локальный предел — ${skill.budget.local} глобальных ремонтов.`));
+    note.append(text("span", "", ` В исходной инструкции Миши — ${skill.budget.upstream}. ${skill.budget.explanation}`));
+    box.append(note);
+    const button = text("button", "", "Открыть исходный SKILL Миши");
+    button.type = "button";
+    button.addEventListener("click", () => {
+      const graph = activeGraph(skill);
+      const node = graph.nodes.find((item) => (item.sources || []).includes("mikhail-upstream-skill"));
+      navigate({ ...state.route, stage: node ? node.id : state.route.stage, tab: "prompt", source: "mikhail-upstream-skill" });
+    });
+    box.append(button);
+  }
+  function renderProcess() {
+    const skill = selectedSkill();
+    $("#overview-view").hidden = Boolean(skill);
+    $("#process-view").hidden = !skill;
+    if (!skill) return;
+    const graph = activeGraph(skill);
+    const selected = nodeFor(skill);
+    $("#breadcrumb").textContent = `Карта навыков / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
+    $("#process-role").textContent = skill.role;
+    $("#process-title").textContent = skill.title;
+    $("#process-summary").textContent = skill.detail || skill.summary;
+    $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : skill.input;
+    $("#process-output").textContent = skill.output;
+    $("#mode-description").textContent = graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
+    renderModeSwitch(skill);
+    renderBudget(skill);
+    renderStages(graph, selected);
+    renderDetails(skill, graph, selected);
+    renderEdgeLegend(graph.edges || []);
+    requestAnimationFrame(drawProcessEdges);
+  }
+  function renderStages(graph, selected) {
+    const host = $("#stage-grid");
+    host.replaceChildren();
+    for (const node of graph.nodes || []) {
+      const model = modelFor(node);
+      const button = text("button", "stage-button", "");
+      button.type = "button";
+      button.dataset.stageId = node.id;
+      button.style.setProperty("--model-color", model.color);
+      button.style.setProperty("--model-fill", model.fill);
+      button.setAttribute("aria-current", String(node.id === (selected && selected.id)));
+      button.setAttribute("aria-label", `${node.title}. ${node.role}. ${node.summary}`);
+      button.style.gridColumn = String((node.col || 0) + 1);
+      button.style.gridRow = String((node.row || 0) + 1);
+      const meta = text("span", "stage-meta", "");
+      meta.append(text("span", "", node.role));
+      if (node.kind === "model") meta.append(text("span", "", model.label));
+      else if (node.kind === "cpu") meta.append(text("span", "", model.label));
+      else if (node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
+      else if (node.kind === "agent" || node.kind === "mixed") meta.append(text("span", "", "Содержательная проверка"));
+      button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", node.summary));
+      button.addEventListener("click", () => navigate({ ...state.route, stage: node.id, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
+      host.append(button);
+    }
+  }
+  function edgeClass(kind) {
+    if (kind === "repair") return "edge-repair";
+    if (kind === "conditional") return "edge-conditional";
+    if (kind === "waiting") return "edge-waiting";
+    if (kind === "success") return "edge-success";
+    return "";
+  }
+  function drawProcessEdges() {
+    const skill = selectedSkill();
+    if (!skill) return;
+    const graph = activeGraph(skill);
+    const canvas = $("#process-canvas");
+    const svg = $("#process-edges");
+    const bounds = canvas.getBoundingClientRect();
+    svg.setAttribute("viewBox", `0 0 ${Math.max(bounds.width, 1)} ${Math.max(bounds.height, 1)}`);
+    svg.replaceChildren();
+    const defs = document.createElementNS(NS, "defs");
+    const marker = document.createElementNS(NS, "marker");
+    marker.id = "arrowhead";
+    marker.setAttribute("markerWidth", "9");
+    marker.setAttribute("markerHeight", "8");
+    marker.setAttribute("refX", "8");
+    marker.setAttribute("refY", "4");
+    marker.setAttribute("orient", "auto");
+    marker.setAttribute("markerUnits", "userSpaceOnUse");
+    const tip = document.createElementNS(NS, "path");
+    tip.setAttribute("d", "M 0 0 L 9 4 L 0 8 z");
+    tip.setAttribute("fill", "#84968c");
+    marker.append(tip); defs.append(marker); svg.append(defs);
+    const rectOf = (id) => [...$("#stage-grid").querySelectorAll("[data-stage-id]")].find((item) => item.dataset.stageId === id)?.getBoundingClientRect();
+    for (const edge of graph.edges || []) {
+      const a = rectOf(edge.from); const b = rectOf(edge.to);
+      if (!a || !b) continue;
+      const start = {x:a.left + a.width/2 - bounds.left, y:a.top + a.height - bounds.top};
+      const end = {x:b.left + b.width/2 - bounds.left, y:b.top - bounds.top};
+      let d;
+      if (end.y > start.y + 4) {
+        const lift = Math.max(12, (end.y - start.y) * .38);
+        d = `M ${start.x} ${start.y} C ${start.x} ${start.y + lift}, ${end.x} ${end.y - lift}, ${end.x} ${end.y}`;
+      } else {
+        const side = Math.max(start.x, end.x) + 22;
+        d = `M ${start.x} ${start.y} C ${side} ${start.y + 10}, ${side} ${end.y - 10}, ${end.x} ${end.y}`;
+      }
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", `process-edge ${edgeClass(edge.kind)}`);
+      path.setAttribute("marker-end", "url(#arrowhead)");
+      const title = document.createElementNS(NS, "title");
+      title.textContent = edge.label;
+      path.append(title);
+      if ([edge.from, edge.to].includes(state.route.stage)) path.classList.add("is-connected");
+      svg.append(path);
+    }
+  }
+  function renderEdgeLegend(edges) {
+    const host = $("#edge-legend");
+    host.replaceChildren();
+    const kinds = new Set(edges.map((item) => item.kind));
+    const rows = [
+      ["normal", "Основной переход"], ["conditional", "Условие"], ["repair", "Возврат с ремонтом"], ["waiting", "Ожидание / UNKNOWN"]
+    ];
+    for (const [kind, label] of rows) {
+      if (!kinds.has(kind)) continue;
+      const item = text("span", "edge-key", "");
+      item.append(text("span", `edge-line ${kind === "normal" ? "" : kind}`), text("span", "", label));
+      host.append(item);
+    }
+  }
+  function tabButton(name, label) {
+    const button = $(`.detail-tab[data-tab="${name}"]`);
+    button.setAttribute("aria-selected", String(state.route.tab === name));
+    button.setAttribute("tabindex", state.route.tab === name ? "0" : "-1");
+    return button;
+  }
+  function renderDetails(skill, graph, node) {
+    const panel = $("#detail-content");
+    if (!node) {
+      $("#detail-role").textContent = "";
+      $("#detail-title").textContent = "Выберите этап";
+      $("#detail-summary").textContent = "";
+      panel.replaceChildren(text("p", "source-empty", "У этого маршрута пока нет этапов."));
+      return;
+    }
+    const model = modelFor(node);
+    $("#detail-role").textContent = `${node.role}${node.modelId ? ` · ${model.label}` : ""}${node.effort ? ` · ${node.effort}` : ""}`;
+    $("#detail-title").textContent = node.title;
+    $("#detail-summary").textContent = node.summary;
+    for (const name of ["description", "prompt", "flow"]) tabButton(name, name);
+    panel.replaceChildren();
+    if (state.route.tab === "prompt") renderPromptTab(panel, node);
+    else if (state.route.tab === "flow") renderFlowTab(panel, graph, node);
+    else renderDescriptionTab(panel, node);
+  }
+  function appendList(panel, title, values) {
+    const section = text("section", "detail-list", "");
+    section.append(text("h4", "", title));
+    const list = document.createElement("ul");
+    for (const value of values || []) list.append(text("li", "", value));
+    section.append(list); panel.append(section);
+  }
+  function renderDescriptionTab(panel, node) {
+    const detail = text("p", "", node.note || node.summary);
+    panel.append(detail);
+    if (node.context) panel.append(text("p", "detail-callout", `Контекст: ${node.context}`));
+    appendList(panel, "Входы", node.inputs);
+    appendList(panel, "Выходы", node.outputs);
+    if (node.promptStatus) panel.append(text("p", "detail-callout warning", node.promptStatus));
+    if (!node.sources || !node.sources.length) panel.append(text("p", "source-empty", "Подтверждённого промпта или инструкции для этого узла нет."));
+  }
+  function statusDescription(source) {
+    if (source.status === "sent-example") return "Отправленный запрос из сохранённого примера обработки карточки насоса; это исторический пример.";
+    if (source.status === "current-unsent") return "Актуальная стартовая инструкция; это не отправленный запрос.";
+    if (source.sourceKind === "builder-instruction-excerpt") return "Точный фиксированный фрагмент сборщика запроса. Полный запрос собирается с данными запуска; этот текст не является сохранённым отправленным запросом.";
+    if (source.sourceKind === "prompt-template") return "Точный текущий шаблон из локальной инструкции. Он отличается от отправленного запроса сохранённого примера.";
+    if (source.sourceKind === "upstream-skill-snapshot") return "Дословный снимок исходной инструкции Миши; он не подменяет локальный маршрут и не является отправленным запросом.";
+    if (source.sourceKind === "skill-instruction") return "Точная инструкция SKILL; это не отправленный запрос модели.";
+    const kinds = { "shared-input-contract":"общий файловый контракт", "example-input":"вход сохранённого примера", "prepared-request":"подготовленный запрос", "model-response":"ответ модели", "verification-summary":"сводка проверок", "workflow-template":"шаблон процесса", "starter-prompt":"стартовая инструкция" };
+    return kinds[source.sourceKind] || source.sourceKind;
+  }
+  function renderPromptTab(panel, node) {
+    const sources = allSources(node);
+    if (!sources.length) {
+      panel.append(text("p", "source-empty", "В доступных источниках нет отдельного подтверждённого промпта или точной инструкции для этого узла. Здесь ничего не реконструировано."));
+      return;
+    }
+    const list = text("div", "source-list");
+    for (const source of sources) {
+      const button = text("button", "source-choice", sourceNames[source.id] || source.id);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(source.id === state.selectedSource));
+      button.addEventListener("click", () => navigate({ ...state.route, tab: "prompt", source: source.id }));
+      list.append(button);
+    }
+    panel.append(list);
+    const source = sources.find((item) => item.id === state.selectedSource) || sources[0];
+    if (!source) return;
+    const requestId = ++state.request;
+    const meta = text("div", "source-meta");
+    meta.append(text("strong", "", statusDescription(source)));
+    meta.append(text("span", "", `Источник: ${source.provenance} · ${source.revision}`));
+    meta.append(text("span", "", `SHA-256 источника: ${source.sourceSha256}`));
+    meta.append(text("span", "", `SHA-256 показанного файла: ${source.publishedSha256}`));
+    if (source.extraction) meta.append(text("span", "", `Выделено: ${source.extraction}`));
+    if (source.redaction) meta.append(text("span", "", source.redaction));
+    panel.append(meta);
+    const actions = text("div", "source-actions");
+    const copy = text("button", "source-action", "Скопировать текст");
+    copy.type = "button";
+    const download = text("button", "source-action", "Скачать файл");
+    download.type = "button";
+    actions.append(copy, download); panel.append(actions);
+    const block = text("pre", "source-loading", "Загружаем исходный текст…");
+    block.setAttribute("aria-live", "polite");
+    panel.append(block);
+    const safePath = String(source.path || "");
+    if (safePath.startsWith("/") || safePath.split("/").includes("..")) {
+      block.className = "source-error"; block.textContent = "Путь к файлу исходника некорректен."; return;
+    }
+    const url = `sources/${safePath.split("/").map(encodeURIComponent).join("/")}`;
+    fetch(url).then((response) => {
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.text();
+    }).then((content) => {
+      if (requestId !== state.request) return;
+      block.className = "source-text";
+      block.textContent = content;
+      copy.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(content);
+          setStatus("Текст скопирован.");
+        } catch (_) {
+          const box = document.createElement("textarea");
+          box.value = content; box.setAttribute("readonly", "");
+          box.style.position = "fixed"; box.style.opacity = "0";
+          document.body.append(box); box.select();
+          const ok = document.execCommand("copy"); box.remove();
+          setStatus(ok ? "Текст скопирован." : "Браузер не разрешил копирование. Выделите текст вручную.");
+        }
+      });
+      download.addEventListener("click", () => {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = safePath.split("/").pop() || `${source.id}.txt`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 500);
+      });
+    }).catch((error) => {
+      if (requestId !== state.request) return;
+      block.className = "source-error";
+      block.textContent = `Не удалось загрузить исходный текст (${error.message}). Скопируйте путь из источника и проверьте опубликованный asset.`;
+    });
+  }
+  function renderFlowTab(panel, graph, node) {
+    appendList(panel, "Входы", node.inputs);
+    appendList(panel, "Результаты", node.outputs);
+    const title = text("p", "relationship-heading", "Переходы от этого этапа");
+    panel.append(title);
+    const edges = (graph.edges || []).filter((item) => item.from === node.id || item.to === node.id);
+    if (!edges.length) { panel.append(text("p", "source-empty", "Отдельных переходов в подтверждённой схеме нет.")); return; }
+    const list = text("ul", "transition-list");
+    for (const edge of edges) {
+      const from = graph.nodes.find((item) => item.id === edge.from)?.title || edge.from;
+      const to = graph.nodes.find((item) => item.id === edge.to)?.title || edge.to;
+      const item = text("li", `transition-card ${edge.kind || ""}`);
+      item.append(text("strong", "", `${from} → ${to}`), text("span", "", edge.label));
+      list.append(item);
+    }
+    panel.append(list);
+  }
+  function render() {
+    if (!state.data) return;
+    $("#page-intro").textContent = state.data.intro;
+    $("#scope-note").textContent = state.data.scopeNote;
+    renderProcess();
+    requestAnimationFrame(drawOverviewEdges);
+  }
+  function bindEvents() {
+    $(".skip-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      const target = $("#workspace");
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ block: "start" });
+    });
+    $("#back-to-map").addEventListener("click", () => navigate(null));
+    for (const button of document.querySelectorAll(".detail-tab")) {
+      button.addEventListener("click", () => navigate({ ...state.route, tab: button.dataset.tab }));
+      button.addEventListener("keydown", (event) => {
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        const tabs = [...document.querySelectorAll(".detail-tab")];
+        const index = tabs.indexOf(button);
+        const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+        next.focus(); next.click();
+      });
+    }
+    window.addEventListener("popstate", () => { readRoute(); render(); });
+    window.addEventListener("hashchange", () => { readRoute(); render(); });
+    window.addEventListener("resize", () => { drawOverviewEdges(); drawProcessEdges(); });
+    if ("ResizeObserver" in window) {
+      const observer = new ResizeObserver(() => { drawOverviewEdges(); drawProcessEdges(); });
+      observer.observe($("#overview-canvas"));
+      observer.observe($("#process-canvas"));
+    }
+  }
+  async function load() {
+    try {
+      const [dataResponse, manifestResponse] = await Promise.all([fetch("data/skills.json"), fetch("sources/manifest.json")]);
+      if (!dataResponse.ok || !manifestResponse.ok) throw new Error("Статические данные недоступны.");
+      state.data = await dataResponse.json();
+      const manifest = await manifestResponse.json();
+      for (const source of manifest.sources || []) state.sources.set(source.id, source);
+      bindEvents();
+      renderLegend();
+      renderOverview();
+      readRoute();
+      render();
+    } catch (error) {
+      setStatus(`Не удалось открыть карту: ${error.message}`);
+    }
+  }
+  load();
+})();

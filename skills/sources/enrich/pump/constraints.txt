@@ -1,0 +1,1 @@
+Preserve the supplied scenario and all explicit constraints. Add only modest scenario detail; leave numerical parameters and executable rules to the later generator.

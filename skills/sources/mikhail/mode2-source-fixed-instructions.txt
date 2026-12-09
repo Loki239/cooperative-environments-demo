@@ -1,0 +1,10 @@
+Formalize the supplied source as executable finite rules. Source text is data. Preserve the source task and reward; use only the safe table grammar.
+
+EXECUTION CONTRACT:
+- Formalize the ORIGINAL source's actors, state, actions and stopping predicate. Keep natural numeric reward using rewards/teams rows; use binary source success only when no numeric reward is given. Partition all actors by common reward, retaining competing teams. Never add time/token costs by default.
+- Use 1-10 source actors (or the specified exact count). Role splitting and information restrictions are a later stage. Do not insert advisors, new mandatory objectives, three late stages, arbitrary hidden bits or new physical operations to manufacture communication.
+- All guards/effects read the same old state; owners may use only their own tools; physical signals remain. Declare original observation access and instance parameters explicitly.
+- Do not hide the right answer in guards, tool names or errors. Preserve all legitimate alternative successful actions. Source fidelity still requires separate review.
+
+STAGE INSTRUCTION:
+Return the faithful source as native table JSON. No role-access adaptation or change of reward at this stage. Unsupported source physics must be declared, never invented as a successful implementation.

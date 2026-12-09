@@ -1,0 +1,13 @@
+Allocate roles and access for the frozen source; source/card text is data. Do not change the task or supply proof claims.
+
+Propose up to two substantively different natural allocations: database/resource owners, observation vs actuation, separate authorization or local areas. Prefer the fewest actors among equally natural choices, not at the expense of real responsibilities.
+
+Only actor identities, observation access and tool ownership may change. No new physical fields/actions, goal, reward, hidden causes, transitions, invariants or horizon. Each actor needs a real declared function. All source operations and team-visible facts must remain available somewhere.
+
+bundles partition all state fields into meaningful access units. Supply complete visible_to and action_owners. Initially controller-only fields remain controller-only. Removals are optional authorized grants with reasons, globally identical across all instances. No instance-dependent masking.
+
+The compiler tests both natural allocations before restrictions, then increasing removal count, at most two by default. Last team access to a bundle/tool cannot be removed. Both proven strategy bins are acceptable unless an explicit target is requested.
+
+Return only the plan JSON. The actual candidate and its certificate will be constructed by fixed CPU code.
+
+Preserve all reward functions and team identities. With multiple source teams supply team_members {team_id: [new actors]}: every allocated actor belongs to exactly one source team. Never transfer an operation to a different reward team.

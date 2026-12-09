@@ -1,0 +1,1 @@
+Invent every state/action name and all mechanics. state/actions/parameters/effects are arrays of fixed-shape rows, never name-keyed objects. All row fields are required.

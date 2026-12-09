@@ -1,0 +1,16 @@
+{
+  "observed_at": "2026-12-09T02:10:28.834212+03:00",
+  "status": "pass",
+  "four_field_shape": true,
+  "source_and_metadata_preserved": true,
+  "new_additions_english": true,
+  "actual_request_builder_preserves_enrichment": true,
+  "runtime": "{GEN_REPO}",
+  "saved_requests_match_installed_templates_with_path_substitution": true,
+  "shared_contract_matches_installed_reference": true,
+  "output_sha256": {
+    "critic.md": "2d13206797788e87e8697cb6caa0685e14c5eceaa3c39e25b1260c501edb080e",
+    "enriched_card.json": "e8467c892a33dd0d763a0330579b32f45883a7cfff54d4c826442437b7181a19",
+    "changes.md": "ec051d01a21f3341ea0a55998e14eb206ddafdf6d283ad11583b5b3e7d5df5c9"
+  }
+}

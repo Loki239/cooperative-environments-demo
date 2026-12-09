@@ -1,0 +1,1 @@
+Use $episode-player to adapt the ready replay template, check key frames before encoding, and export the requested format.

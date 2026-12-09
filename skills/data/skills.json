@@ -1,0 +1,1802 @@
+{
+  "title": "Интерактивная карта пяти навыков",
+  "observedAt": "2026-12-09",
+  "intro": "Откройте навык, чтобы увидеть его процесс; выберите этап для объяснения, входов, результатов и проверенного исходного текста.",
+  "scopeNote": "Цвет привязан к точному model ID. Модель не закреплена — охристая метка; CPU и скрипт — серые. Положение навыка на обзорной схеме не означает автоматический вызов.",
+  "models": [
+    {
+      "id": "gpt-6.2-sol",
+      "label": "gpt-6.2-sol",
+      "color": "#5368c9",
+      "fill": "#eef0ff",
+      "description": "Только там, где он закреплён в источнике."
+    },
+    {
+      "id": "cpu",
+      "label": "Программная проверка",
+      "color": "#687580",
+      "fill": "#eef1f3",
+      "description": "Программная операция без модельного вызова."
+    },
+    {
+      "id": "unspecified",
+      "label": "Модель не закреплена",
+      "color": "#866640",
+      "fill": "#f7f1e7",
+      "description": "В доступном источнике конкретная модель не назначена."
+    },
+    {
+      "id": "none",
+      "label": "Без модельного вызова",
+      "color": "#718078",
+      "fill": "#f0f3f1",
+      "description": "Работа с файлами, человеком или сохранённым эпизодом."
+    }
+  ],
+  "skills": [
+    {
+      "id": "enrich",
+      "title": "Предобработка карточки",
+      "shortTitle": "Карточка",
+      "role": "Детализация входа",
+      "status": "confirmed",
+      "position": "west",
+      "summary": "Сохраняет исходник, уточняет причинную связь и отдаёт генератору отдельную enriched_card.json.",
+      "input": "Каталожная карточка + условия + контракт",
+      "output": "enriched_card.json + changes.md",
+      "detail": "Критик и редактор работают на gpt-6.2-sol/max в двух свежих контекстах. Редактор получает тот же оригинал и замечания критика. Пример насоса сохранён; среда по нему не генерировалась.",
+      "nodes": [
+        {
+          "id": "save-source",
+          "title": "Сохранить вход",
+          "kind": "workflow",
+          "role": "Работа с файлами",
+          "summary": "Исходная карточка, условия пользователя и общий файловый контракт остаются отдельными входами.",
+          "inputs": [
+            "карточка",
+            "условия",
+            "контракт"
+          ],
+          "outputs": [
+            "неизменённый исходник"
+          ],
+          "sources": [
+            "enrich-skill",
+            "enrich-card-contract"
+          ],
+          "modelId": null,
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "critic",
+          "title": "Критик",
+          "kind": "model",
+          "role": "Критик",
+          "summary": "Ищет существенные пробелы: цель, роли, позднее знание и сообщение, которое меняет решение.",
+          "inputs": [
+            "исходная карточка",
+            "условия",
+            "контракт"
+          ],
+          "outputs": [
+            "critic.md"
+          ],
+          "sources": [
+            "enrich-critic-template",
+            "enrich-card-contract",
+            "pump-source-card",
+            "pump-constraints",
+            "pump-critic-request",
+            "pump-critic-result"
+          ],
+          "modelId": "gpt-6.2-sol",
+          "row": 1,
+          "col": 0,
+          "effort": "max",
+          "context": "Свежий контекст; исходная карточка не меняется.",
+          "promptStatus": "Шаблон и один сохранённый отправленный запрос"
+        },
+        {
+          "id": "editor",
+          "title": "Редактор",
+          "kind": "model",
+          "role": "Редактор",
+          "summary": "Получает тот же исходник и замечания критика в другом свежем контексте; добавляет только маркированные предположения.",
+          "inputs": [
+            "исходная карточка",
+            "условия",
+            "контракт",
+            "замечания критика"
+          ],
+          "outputs": [
+            "enriched_card.json",
+            "changes.md"
+          ],
+          "sources": [
+            "enrich-editor-template",
+            "enrich-card-contract",
+            "pump-source-card",
+            "pump-constraints",
+            "pump-critic-result",
+            "pump-editor-request",
+            "pump-enriched-card",
+            "pump-change-log"
+          ],
+          "modelId": "gpt-6.2-sol",
+          "row": 2,
+          "col": 0,
+          "effort": "max",
+          "context": "Новый контекст; не продолжает ход критика.",
+          "promptStatus": "Шаблон и один сохранённый отправленный запрос"
+        },
+        {
+          "id": "coordinator-check",
+          "title": "Проверка координатором",
+          "kind": "agent",
+          "role": "Координатор",
+          "summary": "Содержательно сверяет добавления с исходником, условиями пользователя и замечаниями критика; отделяет требования источника от предположения.",
+          "inputs": [
+            "enriched_card.json",
+            "исходная карточка"
+          ],
+          "outputs": [
+            "результат проверки"
+          ],
+          "sources": [
+            "pump-checks"
+          ],
+          "modelId": null,
+          "row": 3,
+          "col": 0,
+          "note": "В pump-примере автоматические проверки формы, сохранения metadata и реальной передачи карточки — evidence этого запуска. Они не являются обязательным третьим автоматическим проходом для каждой карточки."
+        }
+      ],
+      "edges": [
+        {
+          "from": "save-source",
+          "to": "critic",
+          "label": "тот же исходник",
+          "kind": "normal"
+        },
+        {
+          "from": "save-source",
+          "to": "editor",
+          "label": "тот же исходник",
+          "kind": "normal"
+        },
+        {
+          "from": "critic",
+          "to": "editor",
+          "label": "замечания критика",
+          "kind": "normal"
+        },
+        {
+          "from": "editor",
+          "to": "coordinator-check",
+          "label": "карточка + список изменений",
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "id": "mikhail",
+      "title": "Мишин генератор",
+      "shortTitle": "Генератор",
+      "role": "Базовый маршрут",
+      "status": "current-default",
+      "position": "center",
+      "central": true,
+      "summary": "Основной текущий маршрут для новой кооперативная среда. По умолчанию — режим 1; режим 2 сохраняет исходную физику, цель и награду.",
+      "input": "Карточка или замороженный мир + subject contract",
+      "output": "Кандидат + отдельные CPU и смысловые проверки",
+      "detail": "Модель генератора в источниках не закреплена. Новый локальный workflow разрешает пять глобальных ответов на ремонт; исходная инструкция ограничивал их двумя. Это разные версии, показанные рядом в источнике.",
+      "budget": {
+        "local": 5,
+        "upstream": 2,
+        "explanation": "Локальное разрешение пользователя от 08.12.2026 сохраняет счётчик уже использованных ремонтов. Пять — на всю новую цепочку, не на каждый этап."
+      },
+      "nodes": [
+        {
+          "id": "subject-contract",
+          "title": "Подготовить subject contract",
+          "kind": "workflow",
+          "role": "Источник и требования",
+          "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+          "inputs": [
+            "исходная карточка",
+            "прямые требования пользователя"
+          ],
+          "outputs": [
+            "subject_contract.json"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 0,
+          "col": 0,
+          "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира."
+        },
+        {
+          "id": "base",
+          "title": "Базовый мир",
+          "kind": "model",
+          "role": "Генератор, модель не закреплена",
+          "summary": "Создаёт мир по исходной карточке и фиксированным правилам синтеза. Запрос собирается из источника, контракта, схемы и параметров запуска.",
+          "inputs": [
+            "исходная карточка",
+            "subject_contract.json",
+            "число участников",
+            "режим и описание задачи",
+            "схема таблицы"
+          ],
+          "outputs": [
+            "черновик WorldSpec"
+          ],
+          "sources": [
+            "mikhail-local-skill",
+            "mode1-base-system",
+            "mode1-base-table-rows",
+            "mode1-base-reward",
+            "mikhail-upstream-skill"
+          ],
+          "modelId": null,
+          "row": 1,
+          "col": 0,
+          "promptStatus": "Точные фиксированные строки запроса; dynamic inputs указаны отдельно"
+        },
+        {
+          "id": "base-check",
+          "title": "Программный допуск + проверка требований базы",
+          "kind": "cpu",
+          "role": "программные проверки",
+          "summary": "Компиляция, применимые программные проверки и обязательная сверка базового мира с subject_contract до его заморозки. UNKNOWN не считается ошибкой мира.",
+          "inputs": [
+            "черновик мира",
+            "требования источника"
+          ],
+          "outputs": [
+            "PASS, REPAIR_REQUIRED или UNKNOWN"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "concept",
+          "title": "Идея механики",
+          "kind": "model",
+          "role": "Генератор, модель не закреплена",
+          "summary": "Первый из трёх свежих этапов режима 1: причинная схема и последовательность поздней информации.",
+          "inputs": [
+            "замороженная база",
+            "описание задачи",
+            "скрытые домены"
+          ],
+          "outputs": [
+            "concept.json"
+          ],
+          "sources": [
+            "mikhail-local-skill",
+            "mode1-concept-system",
+            "mode1-concept-instruction"
+          ],
+          "modelId": null,
+          "row": 3,
+          "col": 0,
+          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+        },
+        {
+          "id": "concept-check",
+          "title": "Проверка концепта",
+          "kind": "cpu",
+          "role": "программные проверки",
+          "summary": "Проверка структуры и применимых свойств перед заморозкой этапа.",
+          "inputs": [
+            "concept.json",
+            "база"
+          ],
+          "outputs": [
+            "принятие или фактические замечания"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "repair",
+          "title": "Условная переделка",
+          "kind": "model",
+          "role": "Генератор, модель не закреплена",
+          "summary": "Возвращает только исправляемую стадию с фактической обратной связью; используется общий лимит цепочки.",
+          "inputs": [
+            "отклонённый ответ",
+            "фактические замечания проверки"
+          ],
+          "outputs": [
+            "новый ответ той же стадии"
+          ],
+          "sources": [
+            "mikhail-local-skill",
+            "mikhail-local-repair-budget"
+          ],
+          "modelId": null,
+          "row": 4,
+          "col": 1,
+          "promptStatus": "Условный запрос; это не сохранённый отправленный prompt"
+        },
+        {
+          "id": "contract",
+          "title": "Интерфейсный контракт",
+          "kind": "model",
+          "role": "Генератор, модель не закреплена",
+          "summary": "Второй свежий этап описывает типы и начальные значения полей, видимость, действия и привязки трёх стадий. Это замороженный интерфейсный контракт, не контракт предметных требований.",
+          "inputs": [
+            "concept.json",
+            "замороженная база"
+          ],
+          "outputs": [
+            "contract.json"
+          ],
+          "sources": [
+            "mikhail-local-skill",
+            "mode1-concept-system",
+            "mode1-contract-instruction"
+          ],
+          "modelId": null,
+          "row": 5,
+          "col": 0,
+          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+        },
+        {
+          "id": "contract-check",
+          "title": "Проверка контракта",
+          "kind": "cpu",
+          "role": "программные проверки",
+          "summary": "Сверяет контракт с концептом и исходной механикой.",
+          "inputs": [
+            "contract.json",
+            "concept.json"
+          ],
+          "outputs": [
+            "принятие или фактические замечания"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 6,
+          "col": 0
+        },
+        {
+          "id": "executable",
+          "title": "Исполнимые правила",
+          "kind": "model",
+          "role": "Генератор, модель не закреплена",
+          "summary": "Третий свежий этап режима 1: выполняемые выражения поверх замороженного контракта.",
+          "inputs": [
+            "base",
+            "concept.json",
+            "contract.json"
+          ],
+          "outputs": [
+            "кандидат среды"
+          ],
+          "sources": [
+            "mikhail-local-skill",
+            "mode1-concept-system",
+            "mode1-executable-instruction"
+          ],
+          "modelId": null,
+          "row": 7,
+          "col": 0,
+          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+        },
+        {
+          "id": "final-check",
+          "title": "Финальные программные проверки",
+          "kind": "cpu",
+          "role": "Программный повтор",
+          "summary": "Запускает применимые компиляторные, поведенческие и командные проверки по зафиксированной области; сам по себе PASS не подтверждает предметную верность.",
+          "inputs": [
+            "кандидат",
+            "контракт источника"
+          ],
+          "outputs": [
+            "статус проверок и границы результата"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 8,
+          "col": 0
+        },
+        {
+          "id": "semantic-review",
+          "title": "Смысловой разбор",
+          "kind": "agent",
+          "role": "Смысловой рецензент, модель не закреплена",
+          "summary": "Отдельно сверяет итог с subject contract, исходной целью, реальными функциями ролей, поздней информацией и коммуникационным протоколом.",
+          "inputs": [
+            "кандидат",
+            "subject_contract",
+            "результаты программных проверок"
+          ],
+          "outputs": [
+            "статус смыслового разбора + границы проверки"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 9,
+          "col": 0,
+          "note": "Это отдельный содержательный разбор. В источниках конкретная модель рецензента не назначена."
+        },
+        {
+          "id": "mode1-result",
+          "title": "Результат режима 1",
+          "kind": "workflow",
+          "role": "Результат",
+          "summary": "При готовой базе: карточка → идея → контракт → исполнимые правила. База может потребовать отдельного шага.",
+          "inputs": [
+            "прошедшие допуски"
+          ],
+          "outputs": [
+            "проверяемый кандидат и отчёт"
+          ],
+          "sources": [
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 10,
+          "col": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "subject-contract",
+          "to": "base",
+          "label": "обязательные требования до первого запроса",
+          "kind": "normal"
+        },
+        {
+          "from": "base",
+          "to": "base-check",
+          "label": "черновик",
+          "kind": "normal"
+        },
+        {
+          "from": "base-check",
+          "to": "concept",
+          "label": "после subject gate и заморозки базы",
+          "kind": "normal"
+        },
+        {
+          "from": "base-check",
+          "to": "repair",
+          "label": "если есть исправимая ошибка",
+          "kind": "repair"
+        },
+        {
+          "from": "repair",
+          "to": "base",
+          "label": "возврат к отклонённому этапу",
+          "kind": "repair"
+        },
+        {
+          "from": "concept",
+          "to": "concept-check",
+          "label": "concept.json",
+          "kind": "normal"
+        },
+        {
+          "from": "concept-check",
+          "to": "contract",
+          "label": "если принят",
+          "kind": "normal"
+        },
+        {
+          "from": "concept-check",
+          "to": "repair",
+          "label": "если есть исправимая ошибка",
+          "kind": "repair"
+        },
+        {
+          "from": "repair",
+          "to": "concept",
+          "label": "повтор концепта",
+          "kind": "repair"
+        },
+        {
+          "from": "contract",
+          "to": "contract-check",
+          "label": "contract.json",
+          "kind": "normal"
+        },
+        {
+          "from": "contract-check",
+          "to": "executable",
+          "label": "если принят",
+          "kind": "normal"
+        },
+        {
+          "from": "contract-check",
+          "to": "repair",
+          "label": "если есть исправимая ошибка",
+          "kind": "repair"
+        },
+        {
+          "from": "repair",
+          "to": "contract",
+          "label": "повтор контракта",
+          "kind": "repair"
+        },
+        {
+          "from": "executable",
+          "to": "final-check",
+          "label": "кандидат",
+          "kind": "normal"
+        },
+        {
+          "from": "final-check",
+          "to": "semantic-review",
+          "label": "результаты программных проверок → отдельный смысловой разбор",
+          "kind": "normal"
+        },
+        {
+          "from": "final-check",
+          "to": "repair",
+          "label": "если есть исправимая ошибка и остался лимит",
+          "kind": "repair"
+        },
+        {
+          "from": "repair",
+          "to": "executable",
+          "label": "повтор правил",
+          "kind": "repair"
+        },
+        {
+          "from": "semantic-review",
+          "to": "mode1-result",
+          "label": "если предметный разбор завершён",
+          "kind": "success"
+        },
+        {
+          "from": "semantic-review",
+          "to": "repair",
+          "label": "если замечание исправимо и глобальный budget не исчерпан",
+          "kind": "repair"
+        }
+      ],
+      "modes": [
+        {
+          "id": "mode1",
+          "label": "Режим 1 · новая механика",
+          "description": "Готовая база → идея → контракт → исполнимые правила. Три свежие генерирующие стадии после базы.",
+          "nodes": [
+            {
+              "id": "subject-contract",
+              "title": "Подготовить subject contract",
+              "kind": "workflow",
+              "role": "Источник и требования",
+              "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+              "inputs": [
+                "исходная карточка",
+                "прямые требования пользователя"
+              ],
+              "outputs": [
+                "subject_contract.json"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 0,
+              "col": 0,
+              "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира."
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Создаёт мир по исходной карточке и фиксированным правилам синтеза. Запрос собирается из источника, контракта, схемы и параметров запуска.",
+              "inputs": [
+                "исходная карточка",
+                "subject_contract.json",
+                "число участников",
+                "режим и описание задачи",
+                "схема таблицы"
+              ],
+              "outputs": [
+                "черновик WorldSpec"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode1-base-system",
+                "mode1-base-table-rows",
+                "mode1-base-reward",
+                "mikhail-upstream-skill"
+              ],
+              "modelId": null,
+              "row": 1,
+              "col": 0,
+              "promptStatus": "Точные фиксированные строки запроса; dynamic inputs указаны отдельно"
+            },
+            {
+              "id": "base-check",
+              "title": "Программный допуск + проверка требований базы",
+              "kind": "cpu",
+              "role": "программные проверки",
+              "summary": "Компиляция, применимые программные проверки и обязательная сверка базового мира с subject_contract до его заморозки. UNKNOWN не считается ошибкой мира.",
+              "inputs": [
+                "черновик мира",
+                "требования источника"
+              ],
+              "outputs": [
+                "PASS, REPAIR_REQUIRED или UNKNOWN"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 2,
+              "col": 0
+            },
+            {
+              "id": "concept",
+              "title": "Идея механики",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Первый из трёх свежих этапов режима 1: причинная схема и последовательность поздней информации.",
+              "inputs": [
+                "замороженная база",
+                "описание задачи",
+                "скрытые домены"
+              ],
+              "outputs": [
+                "concept.json"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode1-concept-system",
+                "mode1-concept-instruction"
+              ],
+              "modelId": null,
+              "row": 3,
+              "col": 0,
+              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+            },
+            {
+              "id": "concept-check",
+              "title": "Проверка концепта",
+              "kind": "cpu",
+              "role": "программные проверки",
+              "summary": "Проверка структуры и применимых свойств перед заморозкой этапа.",
+              "inputs": [
+                "concept.json",
+                "база"
+              ],
+              "outputs": [
+                "принятие или фактические замечания"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 4,
+              "col": 0
+            },
+            {
+              "id": "repair",
+              "title": "Условная переделка",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Возвращает только исправляемую стадию с фактической обратной связью; используется общий лимит цепочки.",
+              "inputs": [
+                "отклонённый ответ",
+                "фактические замечания проверки"
+              ],
+              "outputs": [
+                "новый ответ той же стадии"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mikhail-local-repair-budget"
+              ],
+              "modelId": null,
+              "row": 4,
+              "col": 1,
+              "promptStatus": "Условный запрос; это не сохранённый отправленный prompt"
+            },
+            {
+              "id": "contract",
+              "title": "Интерфейсный контракт",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Второй свежий этап описывает типы и начальные значения полей, видимость, действия и привязки трёх стадий. Это замороженный интерфейсный контракт, не контракт предметных требований.",
+              "inputs": [
+                "concept.json",
+                "замороженная база"
+              ],
+              "outputs": [
+                "contract.json"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode1-concept-system",
+                "mode1-contract-instruction"
+              ],
+              "modelId": null,
+              "row": 5,
+              "col": 0,
+              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+            },
+            {
+              "id": "contract-check",
+              "title": "Проверка контракта",
+              "kind": "cpu",
+              "role": "программные проверки",
+              "summary": "Сверяет контракт с концептом и исходной механикой.",
+              "inputs": [
+                "contract.json",
+                "concept.json"
+              ],
+              "outputs": [
+                "принятие или фактические замечания"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 6,
+              "col": 0
+            },
+            {
+              "id": "executable",
+              "title": "Исполнимые правила",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Третий свежий этап режима 1: выполняемые выражения поверх замороженного контракта.",
+              "inputs": [
+                "base",
+                "concept.json",
+                "contract.json"
+              ],
+              "outputs": [
+                "кандидат среды"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode1-concept-system",
+                "mode1-executable-instruction"
+              ],
+              "modelId": null,
+              "row": 7,
+              "col": 0,
+              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно"
+            },
+            {
+              "id": "final-check",
+              "title": "Финальные программные проверки",
+              "kind": "cpu",
+              "role": "Программный повтор",
+              "summary": "Запускает применимые компиляторные, поведенческие и командные проверки по зафиксированной области; сам по себе PASS не подтверждает предметную верность.",
+              "inputs": [
+                "кандидат",
+                "контракт источника"
+              ],
+              "outputs": [
+                "статус проверок и границы результата"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 8,
+              "col": 0
+            },
+            {
+              "id": "semantic-review",
+              "title": "Смысловой разбор",
+              "kind": "agent",
+              "role": "Смысловой рецензент, модель не закреплена",
+              "summary": "Отдельно сверяет итог с subject contract, исходной целью, реальными функциями ролей, поздней информацией и коммуникационным протоколом.",
+              "inputs": [
+                "кандидат",
+                "subject_contract",
+                "результаты программных проверок"
+              ],
+              "outputs": [
+                "статус смыслового разбора + границы проверки"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 9,
+              "col": 0,
+              "note": "Это отдельный содержательный разбор. В источниках конкретная модель рецензента не назначена."
+            },
+            {
+              "id": "mode1-result",
+              "title": "Результат режима 1",
+              "kind": "workflow",
+              "role": "Результат",
+              "summary": "При готовой базе: карточка → идея → контракт → исполнимые правила. База может потребовать отдельного шага.",
+              "inputs": [
+                "прошедшие допуски"
+              ],
+              "outputs": [
+                "проверяемый кандидат и отчёт"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 10,
+              "col": 0
+            }
+          ],
+          "edges": [
+            {
+              "from": "subject-contract",
+              "to": "base",
+              "label": "обязательные требования до первого запроса",
+              "kind": "normal"
+            },
+            {
+              "from": "base",
+              "to": "base-check",
+              "label": "черновик",
+              "kind": "normal"
+            },
+            {
+              "from": "base-check",
+              "to": "concept",
+              "label": "после subject gate и заморозки базы",
+              "kind": "normal"
+            },
+            {
+              "from": "base-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "base",
+              "label": "возврат к отклонённому этапу",
+              "kind": "repair"
+            },
+            {
+              "from": "concept",
+              "to": "concept-check",
+              "label": "concept.json",
+              "kind": "normal"
+            },
+            {
+              "from": "concept-check",
+              "to": "contract",
+              "label": "если принят",
+              "kind": "normal"
+            },
+            {
+              "from": "concept-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "concept",
+              "label": "повтор концепта",
+              "kind": "repair"
+            },
+            {
+              "from": "contract",
+              "to": "contract-check",
+              "label": "contract.json",
+              "kind": "normal"
+            },
+            {
+              "from": "contract-check",
+              "to": "executable",
+              "label": "если принят",
+              "kind": "normal"
+            },
+            {
+              "from": "contract-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "contract",
+              "label": "повтор контракта",
+              "kind": "repair"
+            },
+            {
+              "from": "executable",
+              "to": "final-check",
+              "label": "кандидат",
+              "kind": "normal"
+            },
+            {
+              "from": "final-check",
+              "to": "semantic-review",
+              "label": "результаты программных проверок → отдельный смысловой разбор",
+              "kind": "normal"
+            },
+            {
+              "from": "final-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка и остался лимит",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "executable",
+              "label": "повтор правил",
+              "kind": "repair"
+            },
+            {
+              "from": "semantic-review",
+              "to": "mode1-result",
+              "label": "если предметный разбор завершён",
+              "kind": "success"
+            },
+            {
+              "from": "semantic-review",
+              "to": "repair",
+              "label": "если замечание исправимо и глобальный budget не исчерпан",
+              "kind": "repair"
+            }
+          ]
+        },
+        {
+          "id": "mode2",
+          "label": "Режим 2 · исходная физика",
+          "description": "Исходный мир → распределение ролей и доступа → проверки. Физика, цель, награда и горизонт остаются исходными.",
+          "nodes": [
+            {
+              "id": "subject-contract",
+              "title": "Подготовить subject contract",
+              "kind": "workflow",
+              "role": "Источник и требования",
+              "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+              "inputs": [
+                "исходная карточка",
+                "прямые требования пользователя"
+              ],
+              "outputs": [
+                "subject_contract.json"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 0,
+              "col": 0,
+              "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира."
+            },
+            {
+              "id": "source",
+              "title": "Формализация исходного мира",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Создаёт конечное представление исходных физических правил, сохраняя исходные цель и награду.",
+              "inputs": [
+                "исходная карточка",
+                "subject_contract.json",
+                "исходная цель и награда"
+              ],
+              "outputs": [
+                "замороженный исходный мир"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode2-source-fixed-instructions",
+                "mikhail-upstream-skill"
+              ],
+              "modelId": null,
+              "row": 1,
+              "col": 0,
+              "promptStatus": "Точная фиксированная часть запроса; исходный мир и схема динамические поля"
+            },
+            {
+              "id": "source-check",
+              "title": "Программный допуск + проверка требований источника",
+              "kind": "cpu",
+              "role": "программные проверки",
+              "summary": "Компилирует источник и проверяет его до freeze: исходная физика и явные требования должны быть сохранены. UNKNOWN не принимается за ошибку или PASS.",
+              "inputs": [
+                "candidate source world"
+              ],
+              "outputs": [
+                "замороженный исходник либо feedback"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 2,
+              "col": 0
+            },
+            {
+              "id": "allocation",
+              "title": "Роли и доступ",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Предлагает естественное распределение ролей и наблюдений, меняя доступ, а не физику, награду или цель.",
+              "inputs": [
+                "замороженный мир",
+                "исходная карточка"
+              ],
+              "outputs": [
+                "план распределения"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mode2-allocation-instructions"
+              ],
+              "modelId": null,
+              "row": 3,
+              "col": 0,
+              "promptStatus": "Точные фиксированные инструкции; замороженный источник и schema динамические поля"
+            },
+            {
+              "id": "allocation-check",
+              "title": "CPU-поиск распределения",
+              "kind": "cpu",
+              "role": "программные проверки",
+              "summary": "Проверяет варианты доступа на исходной задаче и реальном протоколе чата; scoped certificate переносится только при доказанной эквивалентности.",
+              "inputs": [
+                "план доступа",
+                "замороженный источник"
+              ],
+              "outputs": [
+                "кандидат и scoped результаты программных проверок"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 4,
+              "col": 0
+            },
+            {
+              "id": "repair",
+              "title": "Условная переделка",
+              "kind": "model",
+              "role": "Генератор, модель не закреплена",
+              "summary": "Новый ответ только при реальном отклонении и оставшемся общем лимите цепочки.",
+              "inputs": [
+                "отклонённый ответ",
+                "фактическая обратная связь"
+              ],
+              "outputs": [
+                "повтор текущего этапа"
+              ],
+              "sources": [
+                "mikhail-local-skill",
+                "mikhail-local-repair-budget"
+              ],
+              "modelId": null,
+              "row": 4,
+              "col": 1,
+              "promptStatus": "Условный запрос; отдельный сохранённый отправленный prompt отсутствует"
+            },
+            {
+              "id": "semantic-review",
+              "title": "Финальный смысловой разбор",
+              "kind": "agent",
+              "role": "Смысловой рецензент, модель не закреплена",
+              "summary": "После CPU-поиска сверяет соответствие источнику и обязательный subject contract. Физика, цель, награда и горизонт остаются исходными.",
+              "inputs": [
+                "кандидат распределения",
+                "subject_contract",
+                "результаты программных проверок"
+              ],
+              "outputs": [
+                "статус смыслового разбора + границы проверки"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 5,
+              "col": 0,
+              "note": "В доступном источнике конкретная модель рецензента не назначена."
+            },
+            {
+              "id": "mode2-result",
+              "title": "Итог режима 2",
+              "kind": "workflow",
+              "role": "Результат",
+              "summary": "Отчёт показывает независимые статусы CPU и смысловой проверки, а также область применимости.",
+              "inputs": [
+                "статус смыслового разбора",
+                "scoped результаты программных проверок"
+              ],
+              "outputs": [
+                "кандидат и отчёт"
+              ],
+              "sources": [
+                "mikhail-local-skill"
+              ],
+              "modelId": null,
+              "row": 6,
+              "col": 0
+            }
+          ],
+          "edges": [
+            {
+              "from": "subject-contract",
+              "to": "source",
+              "label": "requirements до первого запроса",
+              "kind": "normal"
+            },
+            {
+              "from": "source-check",
+              "to": "allocation",
+              "label": "после subject gate и freeze",
+              "kind": "normal"
+            },
+            {
+              "from": "source-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "source",
+              "label": "повтор исходника",
+              "kind": "repair"
+            },
+            {
+              "from": "allocation",
+              "to": "allocation-check",
+              "label": "план",
+              "kind": "normal"
+            },
+            {
+              "from": "allocation-check",
+              "to": "semantic-review",
+              "label": "accepted candidate + результаты программных проверок",
+              "kind": "normal"
+            },
+            {
+              "from": "allocation-check",
+              "to": "repair",
+              "label": "если есть исправимая ошибка",
+              "kind": "repair"
+            },
+            {
+              "from": "repair",
+              "to": "allocation",
+              "label": "повтор распределения",
+              "kind": "repair"
+            },
+            {
+              "from": "semantic-review",
+              "to": "mode2-result",
+              "label": "смысловой gate завершён",
+              "kind": "success"
+            },
+            {
+              "from": "semantic-review",
+              "to": "repair",
+              "label": "если замечание исправимо и глобальный budget не исчерпан",
+              "kind": "repair"
+            },
+            {
+              "from": "source",
+              "to": "source-check",
+              "label": "черновик исходного мира",
+              "kind": "normal"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "variants",
+      "title": "Семейства процедурных вариантов",
+      "shortTitle": "Варианты",
+      "role": "Расширение проверенной базы",
+      "status": "confirmed",
+      "position": "north",
+      "summary": "Из замороженного WorldSpec строит конечную сетку вариантов и переносит сертификаты только при доказанной эквивалентности.",
+      "input": "world.json + contract.json + ensemble.json",
+      "output": "Варианты, recipes, hashes, scoped evidence, report.json",
+      "detail": "Цель 20 вариантов не означает 20 модельных вызовов. Основной путь детерминированный CPU; при новом агенте или механике требуется отдельный возврат к генераторному допуску.",
+      "nodes": [
+        {
+          "id": "variants-input",
+          "title": "Замороженная среда",
+          "kind": "workflow",
+          "role": "Входные данные",
+          "summary": "Вход — комплект world.json, contract.json, ensemble.json и, если есть, локальная политика или CPU-сертификат.",
+          "inputs": [
+            "WorldSpec",
+            "contract",
+            "ensemble",
+            "доступные evidence"
+          ],
+          "outputs": [
+            "исходный пакет"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "inventory",
+          "title": "Инвентаризация",
+          "kind": "cpu",
+          "role": "Программная проверка",
+          "summary": "Фиксирует параметры, объекты, участников, горизонт, наблюдения, награду и доставку.",
+          "inputs": [
+            "исходный пакет"
+          ],
+          "outputs": [
+            "карта параметров и ограничений"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "family-design",
+          "title": "Выбор семейства",
+          "kind": "workflow",
+          "role": "Процедура",
+          "summary": "Сначала старты и доказуемо эквивалентные преобразования, затем до пяти ограниченных осей изменений.",
+          "inputs": [
+            "карта параметров",
+            "цель по умолчанию: 20 вариантов"
+          ],
+          "outputs": [
+            "декларативный шаблон и конечная сетка"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "compile",
+          "title": "Компиляция кандидатов",
+          "kind": "cpu",
+          "role": "Программная проверка",
+          "summary": "Фиксированный код материализует конечные варианты и проверяет согласованность WorldSpec.",
+          "inputs": [
+            "шаблон",
+            "ограниченная сетка"
+          ],
+          "outputs": [
+            "кандидаты"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 3,
+          "col": 0
+        },
+        {
+          "id": "equivalent",
+          "title": "Перенос сертификата",
+          "kind": "cpu",
+          "role": "Программная проверка",
+          "summary": "Используется только при доказанном тождестве или переименовании; графовая гарантия требует совпадения протокола, версии и области.",
+          "inputs": [
+            "кандидат",
+            "сертификат исходника"
+          ],
+          "outputs": [
+            "переиспользованный scoped evidence"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 4,
+          "col": 0
+        },
+        {
+          "id": "recheck",
+          "title": "Новые проверки",
+          "kind": "cpu",
+          "role": "Программная проверка",
+          "summary": "Если задача изменилась, выполняются нужные физические, предметные, командные проверки и контроль без доставки.",
+          "inputs": [
+            "кандидат с изменениями"
+          ],
+          "outputs": [
+            "новый scoped evidence или UNKNOWN"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "filter",
+          "title": "Отбор и отчёт",
+          "kind": "cpu",
+          "role": "Программная проверка",
+          "summary": "Убирает содержательные дубли и сохраняет варианты, рецепты, хеши, графовые сводки и сертификаты.",
+          "inputs": [
+            "кандидаты и evidence"
+          ],
+          "outputs": [
+            "варианты и report.json"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 5,
+          "col": 0
+        },
+        {
+          "id": "return-generator",
+          "title": "Условное расширение на +1 полезного агента",
+          "kind": "conditional",
+          "role": "Приёмка генератора",
+          "summary": "Если полезных вариантов не хватает и источник допускает дополнительную роль, вернуть расширение в генератор и пройти полный admission.",
+          "inputs": [
+            "причина расширения"
+          ],
+          "outputs": [
+            "кандидат с +1 полезным агентом после отдельного генераторного допуска"
+          ],
+          "sources": [
+            "variants-skill",
+            "mikhail-local-skill"
+          ],
+          "modelId": null,
+          "row": 6,
+          "col": 1,
+          "promptStatus": "Никакой новый запрос здесь не отправляется автоматически"
+        },
+        {
+          "id": "variants-result",
+          "title": "Результат",
+          "kind": "workflow",
+          "role": "Результат",
+          "summary": "Набор проверенных вариантов с точной областью reuse и нового результаты программных проверок.",
+          "inputs": [
+            "отобранные варианты"
+          ],
+          "outputs": [
+            "материализованные данные и отчёт"
+          ],
+          "sources": [
+            "variants-skill"
+          ],
+          "modelId": null,
+          "row": 6,
+          "col": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "variants-input",
+          "to": "inventory",
+          "label": "зафиксированный пакет",
+          "kind": "normal"
+        },
+        {
+          "from": "inventory",
+          "to": "family-design",
+          "label": "ограничения источника",
+          "kind": "normal"
+        },
+        {
+          "from": "family-design",
+          "to": "compile",
+          "label": "конечная сетка",
+          "kind": "normal"
+        },
+        {
+          "from": "compile",
+          "to": "equivalent",
+          "label": "только если доказана эквивалентность",
+          "kind": "conditional"
+        },
+        {
+          "from": "compile",
+          "to": "recheck",
+          "label": "если изменены задача или протокол",
+          "kind": "conditional"
+        },
+        {
+          "from": "equivalent",
+          "to": "filter",
+          "label": "перенесённый scoped evidence",
+          "kind": "normal"
+        },
+        {
+          "from": "recheck",
+          "to": "filter",
+          "label": "новые проверки",
+          "kind": "normal"
+        },
+        {
+          "from": "filter",
+          "to": "variants-result",
+          "label": "без содержательных дублей",
+          "kind": "normal"
+        },
+        {
+          "from": "filter",
+          "to": "return-generator",
+          "label": "если вариантов недостаточно",
+          "kind": "conditional"
+        },
+        {
+          "from": "return-generator",
+          "to": "variants-result",
+          "label": "только после отдельного допуска",
+          "kind": "conditional"
+        }
+      ]
+    },
+    {
+      "id": "gif",
+      "title": "GIF из записанного эпизода",
+      "shortTitle": "GIF",
+      "role": "Визуализация и повтор",
+      "status": "confirmed",
+      "position": "east",
+      "summary": "Сверяет источник и записанный эпизод, затем повторяет совместимый плеер или адаптирует один и проверяет кадры до экспорта.",
+      "input": "Источник среды + записанный эпизод",
+      "output": "Проверенная GIF или другой запрошенный формат",
+      "detail": "Модель в навыке не закреплена. Три стартовые инструкции — переиспользуемые defaults, а не отправленные requests.",
+      "nodes": [
+        {
+          "id": "episode-input",
+          "title": "Исходник + записанный эпизод",
+          "kind": "workflow",
+          "role": "Входные данные",
+          "summary": "Нужны правила/источник среды и конкретная записанная траектория; наличие среды само по себе не создаёт модельную партию.",
+          "inputs": [
+            "источник или карточка среды",
+            "записанный эпизод"
+          ],
+          "outputs": [
+            "проверяемые факты и события"
+          ],
+          "sources": [
+            "gif-skill"
+          ],
+          "modelId": null,
+          "row": 0,
+          "col": 0
+        },
+        {
+          "id": "renderer-choice",
+          "title": "Выбрать плеер",
+          "kind": "conditional",
+          "role": "Исполнитель",
+          "summary": "Совместимый плеер — короткий путь. Новое название, схема или иные события требуют отдельной адаптации.",
+          "inputs": [
+            "проверенный плеер",
+            "поля эпизода",
+            "выбранный стиль"
+          ],
+          "outputs": [
+            "маршрут повтор или адаптация"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template",
+            "gif-starter-player"
+          ],
+          "modelId": null,
+          "row": 1,
+          "col": 0
+        },
+        {
+          "id": "design-option",
+          "title": "Промпт выбора стиля",
+          "kind": "workflow",
+          "role": "Стартовая инструкция",
+          "summary": "Третий стартовая инструкция — только когда выбор стиля открыт; он не закрепляет модель и не является отправленным запросом.",
+          "inputs": [
+            "эпизод",
+            "не выбранный стиль"
+          ],
+          "outputs": [
+            "альтернативы визуальной концепции"
+          ],
+          "sources": [
+            "gif-starter-design"
+          ],
+          "modelId": null,
+          "row": 1,
+          "col": 1,
+          "promptStatus": "Текущая стартовая инструкция; не sent request"
+        },
+        {
+          "id": "reuse-player",
+          "title": "Подготовить совместимый повтор",
+          "kind": "cpu",
+          "role": "Плеер",
+          "summary": "Использует готовый плеер и готовит HTML для конкретного нового эпизода.",
+          "inputs": [
+            "совместимый плеер",
+            "эпизод"
+          ],
+          "outputs": [
+            "подготовленное превью"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template",
+            "gif-starter-player"
+          ],
+          "modelId": null,
+          "row": 2,
+          "col": 0
+        },
+        {
+          "id": "adapt-player",
+          "title": "Подготовить адаптированный плеер",
+          "kind": "workflow",
+          "role": "Исполнитель",
+          "summary": "Один исполнитель адаптирует предметные объекты, роли и события по сохранённой рабочей заготовке.",
+          "inputs": [
+            "сцена и события",
+            "source mapping"
+          ],
+          "outputs": [
+            "изменённый плеер"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template",
+            "gif-starter-visualize"
+          ],
+          "modelId": null,
+          "row": 2,
+          "col": 1
+        },
+        {
+          "id": "preview",
+          "title": "Проверить ключевые кадры",
+          "kind": "agent",
+          "role": "Исполнитель · визуальная проверка",
+          "summary": "Исполнитель проверяет начальный, насыщенный и конечный кадры, раскрытие информации, движение, повторный перемотку и размещение текста.",
+          "inputs": [
+            "подготовленный плеер"
+          ],
+          "outputs": [
+            "исправленный предпросмотр"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template"
+          ],
+          "modelId": null,
+          "row": 3,
+          "col": 0,
+          "note": "Это визуальная проверка владельцем задачи; её нельзя считать CPU-прохождением или модельной игрой."
+        },
+        {
+          "id": "review",
+          "title": "Объединённое ревью изменения",
+          "kind": "agent",
+          "role": "Независимый рецензент",
+          "summary": "Для изменённого плеер один независимый рецензент сверяет исходник, mapping, кадры, ясность и ложные передачи.",
+          "inputs": [
+            "изменённый плеер",
+            "предпросмотр",
+            "источник"
+          ],
+          "outputs": [
+            "точечные замечания"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template"
+          ],
+          "modelId": null,
+          "row": 4,
+          "col": 1
+        },
+        {
+          "id": "recheck",
+          "title": "Точечная перепроверка",
+          "kind": "agent",
+          "role": "Исполнитель · точечная проверка",
+          "summary": "После исправлений исполнитель повторно проверяет только затронутые кадры и инварианты.",
+          "inputs": [
+            "правки по замечаниям"
+          ],
+          "outputs": [
+            "проверку кадров"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template"
+          ],
+          "modelId": null,
+          "row": 5,
+          "col": 1
+        },
+        {
+          "id": "export",
+          "title": "Экспорт и проверка",
+          "kind": "cpu",
+          "role": "Экспорт",
+          "summary": "Экспортирует только запрошенный формат после прохождения проверку кадров.",
+          "inputs": [
+            "принятый предпросмотр"
+          ],
+          "outputs": [
+            "GIF/MP4 и export metadata"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template"
+          ],
+          "modelId": null,
+          "row": 6,
+          "col": 0
+        },
+        {
+          "id": "encoded-check",
+          "title": "Проверить экспортированный файл",
+          "kind": "agent",
+          "role": "Исполнитель · визуальная проверка",
+          "summary": "Декодирует итог и визуально сверяет реальные первые, средние и последние кадры после экспорта.",
+          "inputs": [
+            "закодированный файл"
+          ],
+          "outputs": [
+            "подтверждённый файл или точечное исправление"
+          ],
+          "sources": [
+            "gif-skill",
+            "gif-wide-template"
+          ],
+          "modelId": null,
+          "row": 7,
+          "col": 0
+        }
+      ],
+      "edges": [
+        {
+          "from": "episode-input",
+          "to": "renderer-choice",
+          "label": "проверить совместимость",
+          "kind": "normal"
+        },
+        {
+          "from": "renderer-choice",
+          "to": "reuse-player",
+          "label": "готовый плеер",
+          "kind": "conditional"
+        },
+        {
+          "from": "renderer-choice",
+          "to": "adapt-player",
+          "label": "нужна адаптация",
+          "kind": "conditional"
+        },
+        {
+          "from": "renderer-choice",
+          "to": "design-option",
+          "label": "если стиль ещё открыт",
+          "kind": "conditional"
+        },
+        {
+          "from": "design-option",
+          "to": "adapt-player",
+          "label": "выбранный стиль",
+          "kind": "conditional"
+        },
+        {
+          "from": "reuse-player",
+          "to": "preview",
+          "label": "новое превью",
+          "kind": "normal"
+        },
+        {
+          "from": "adapt-player",
+          "to": "preview",
+          "label": "изменённый плеер",
+          "kind": "normal"
+        },
+        {
+          "from": "preview",
+          "to": "export",
+          "label": "если плеер неизменён и gate пройден",
+          "kind": "normal"
+        },
+        {
+          "from": "preview",
+          "to": "review",
+          "label": "если плеер изменён",
+          "kind": "conditional"
+        },
+        {
+          "from": "review",
+          "to": "recheck",
+          "label": "после адресных правок",
+          "kind": "normal"
+        },
+        {
+          "from": "recheck",
+          "to": "export",
+          "label": "gate пройден",
+          "kind": "normal"
+        },
+        {
+          "from": "export",
+          "to": "encoded-check",
+          "label": "проверка декодированного файла",
+          "kind": "normal"
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "title": "Среда из домена",
+      "shortTitle": "Домен",
+      "role": "Источник не подтверждён",
+      "status": "not-found",
+      "position": "south",
+      "summary": "В доступных проверенных каталогах отдельная процедура «домен → новая кооперативная среда» не подтверждена.",
+      "input": "Область и источники",
+      "output": "Нет подтверждённого подтверждённый процесс работы",
+      "detail": "Текущий источник add-a-domain относится к tau2-локализации, а не к созданию нового benchmark domain. На этой карточке нет выдуманного промпта, модели или результата.",
+      "nodes": [
+        {
+          "id": "domain-source",
+          "title": "Процедура не найдена",
+          "kind": "explanation",
+          "role": "Проверка источника",
+          "summary": "В проверенных каталогах проекта отдельная инструкция «домен → новая кооперативная среда» не обнаружена. Найденный add-a-domain относится к tau2 и локализации.",
+          "inputs": [
+            "описание домена и источники"
+          ],
+          "outputs": [
+            "пока нет подтверждённого маршрута"
+          ],
+          "sources": [],
+          "modelId": null,
+          "row": 0,
+          "col": 0,
+          "note": "Это объяснение границы источника, а не работающий domain skill и не промпт."
+        }
+      ],
+      "edges": []
+    }
+  ]
+}

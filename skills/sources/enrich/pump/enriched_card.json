@@ -1,0 +1,24 @@
+{
+  "source_id": "CARD_PUMP",
+  "title": "Repair the pump",
+  "source_pdf_pages": [12],
+  "source_idea": {
+    "premise": "Three teammates repair a pump with a replaceable faulty part.",
+    "objective": "Restore the pump and verify that it runs.",
+    "roles": {
+      "A": "Mechanic: opens the housing and installs a replacement.",
+      "B": "Diagnostic operator: sees a diagnostic reading only after A opens the housing.",
+      "C": "Storekeeper: knows the available spare parts and dispatches a requested replacement."
+    },
+    "constraints": [
+      "Exactly three agents, A, B and C.",
+      "B's diagnostic reading is private to B.",
+      "The source does not specify the numerical horizon or the number of spare parts."
+    ],
+    "added_assumptions": {
+      "stock_knowledge": "C knows which spares are in stock at the start.",
+      "diagnosis_and_request": "After A opens the housing, B uses the private reading to identify the faulty part and tells A which part needs replacing. A uses the diagnosis to request the corresponding spare from C. C dispatches the requested spare from stock to A for installation.",
+      "run_check": "After installing the spare, A checks that the pump runs."
+    }
+  }
+}

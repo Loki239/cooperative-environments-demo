@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Интерактивная карта пяти навыков для подготовки, генерации, проверки и визуализации кооперативных сред.">
+  <meta name="color-scheme" content="light">
+  <title>Карта пяти навыков — Среды для общения агентов</title>
+  <link rel="stylesheet" href="styles.css?v=skills20261209">
+  <script defer src="app.js?v=skills20261209"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К содержанию</a>
+  <header class="topbar">
+    <a class="brand" href="../">Среды для общения агентов</a>
+    <nav aria-label="Разделы сайта" class="top-links">
+      <a href="../">Каталог</a>
+      <a href="../generation/">Карта генерации</a>
+    </nav>
+  </header>
+  <main id="workspace" class="page-shell" tabindex="-1">
+    <div class="page-heading">
+      <p class="section-label">Карта пяти скиллов</p>
+      <h1>Карта навыков</h1>
+      <p id="page-intro" class="intro">Выберите навык, затем этап, чтобы открыть точную инструкцию, источники и переходы.</p>
+      <p id="scope-note" class="scope-note">Цвет показывает исполнителя; расположение не означает автоматический вызов.</p>
+    </div>
+    <p id="app-status" class="status-message" role="status" aria-live="polite"></p>
+
+    <section id="overview-view" aria-labelledby="overview-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="overview-title">Выберите маршрут</h2>
+          <p>Пять процессов вокруг базового генератора. Откройте блок, чтобы увидеть его этапы.</p>
+        </div>
+        <span id="model-legend" class="model-legend" aria-label="Цвета исполнителей"></span>
+      </div>
+      <div id="overview-canvas" class="overview-canvas">
+        <svg id="overview-edges" aria-hidden="true"></svg>
+        <div id="overview-grid" class="overview-grid"></div>
+      </div>
+      <div id="relationship-notes" class="relationship-notes" aria-label="Подтверждённые переходы"></div>
+    </section>
+
+    <section id="process-view" class="process-view" aria-labelledby="process-title" hidden>
+      <div class="process-heading">
+        <button id="back-to-map" class="back-link" type="button">← Карта навыков</button>
+        <p id="breadcrumb" class="breadcrumb"></p>
+        <div class="process-title-row">
+          <div>
+            <p id="process-role" class="section-label"></p>
+            <h2 id="process-title"></h2>
+            <p id="process-summary" class="intro"></p>
+          </div>
+          <div id="mode-switch" class="mode-switch" role="group" aria-label="Режим генератора" hidden></div>
+        </div>
+        <div id="budget-note" class="budget-note" hidden></div>
+        <div class="io-summary">
+          <div><span>Вход</span><strong id="process-input"></strong></div>
+          <div><span>Результат</span><strong id="process-output"></strong></div>
+        </div>
+      </div>
+
+      <div class="process-layout">
+        <section class="graph-section" aria-labelledby="graph-title">
+          <div class="section-heading compact-heading">
+            <div><h3 id="graph-title">Этапы процесса</h3><p id="mode-description"></p></div>
+          </div>
+          <div id="process-scroll" class="process-scroll" tabindex="0" aria-label="Прокручиваемая схема этапов">
+            <div id="process-canvas" class="process-canvas">
+              <svg id="process-edges" aria-hidden="true"></svg>
+              <div id="stage-grid" class="stage-grid"></div>
+            </div>
+          </div>
+          <div id="edge-legend" class="edge-legend" aria-label="Типы переходов"></div>
+        </section>
+
+        <aside id="details-panel" class="details-panel" aria-labelledby="detail-title" tabindex="-1">
+          <div class="detail-heading">
+            <p id="detail-role" class="detail-role"></p>
+            <h3 id="detail-title">Выберите этап</h3>
+            <p id="detail-summary" class="detail-summary">Пояснение, точный исходный текст, входы, результаты и условия перехода появятся здесь.</p>
+          </div>
+          <div id="detail-tabs" class="detail-tabs" role="tablist" aria-label="Сведения об этапе">
+            <button type="button" class="detail-tab" data-tab="description" role="tab">Описание</button>
+            <button type="button" class="detail-tab" data-tab="prompt" role="tab">Промпт / источник</button>
+            <button type="button" class="detail-tab" data-tab="flow" role="tab">Входы и переходы</button>
+          </div>
+          <div id="detail-content" class="detail-content" role="tabpanel" tabindex="0"></div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <a href="../">Каталог сред</a>
+      <a href="../generation/">Отдельная карта генераторного процесса</a>
+      <span>Исходные тексты снабжены видом источника и SHA-256 копии.</span>
+    </footer>
+  </main>
+</body>
+</html>
