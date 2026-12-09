@@ -66,6 +66,29 @@ class SkillMapContractTests(unittest.TestCase):
             self.assertTrue(nodes)
             self.assertTrue(all(node.get("modelId") is None for node in nodes))
 
+    def test_mikhail_skill_is_upstream_with_only_sol_and_five_repairs(self):
+        sources = SITE / "skills" / "sources" / "mikhail"
+        original = (sources / "upstream-comm-env-fast.md").read_text()
+        expected = original.replace("до двух возвратов с фидбеком", "до пяти возвратов с фидбеком")
+        expected = expected.replace("Не более двух дополнительных генерирующих ответов", "Не более пяти дополнительных генерирующих ответов")
+        expected = expected.replace("После двух\nнеудачных возвратов", "После пяти\nнеудачных возвратов")
+        pin = "\nМодель для всех модельных этапов, включая ремонты и смысловой разбор: `gpt-6.2-sol`.\n"
+        expected = expected.replace("Новые цепочки используют `comm-env-fast-v6-subject`.\n", "Новые цепочки используют `comm-env-fast-v6-subject`.\n" + pin)
+        self.assertEqual((sources / "mikhail-sol-five.md").read_text(), expected)
+        data = json.loads(DATA.read_text())
+        skill = next(s for s in data["skills"] if s["id"] == "mikhail")
+        manifest = {s["id"]: s for s in json.loads(MANIFEST.read_text())["sources"]}
+        for graph in [skill, *skill["modes"]]:
+            for node in graph["nodes"]:
+                self.assertNotIn("mikhail-local-skill", node["sources"])
+                if node["kind"] == "model":
+                    self.assertTrue(node["sources"], node["id"])
+                    for source_id in node["sources"]:
+                        source = manifest[source_id]
+                        self.assertEqual(source["sourceKind"], "builder-instruction-excerpt")
+                        content = (SITE / "skills" / "sources" / source["path"]).read_text()
+                        self.assertIsNone(re.search(r"[А-Яа-яЁё]", content), source_id)
+
     def test_map_sources_routes_and_homepage_link_are_complete(self):
         self.assertTrue(DATA.is_file(), "missing five-skill map data")
         self.assertTrue(MANIFEST.is_file(), "missing source provenance manifest")

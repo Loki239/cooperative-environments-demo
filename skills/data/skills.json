@@ -212,11 +212,11 @@
       "summary": "Создаёт новую кооперативную среду. По умолчанию — режим 1; режим 2 сохраняет исходную физику, цель и награду.",
       "input": "Карточка или замороженный мир + subject contract",
       "output": "Кандидат + отдельные CPU и смысловые проверки",
-      "detail": "Локальный протокол разрешает пять ответов на ремонт на всю цепочку; исходная инструкция разрешала два. Эти версии показаны отдельно в источниках.",
+      "detail": "Копия скилла Миши: модель gpt-6.2-sol и до пяти ремонтов на всю цепочку. Английские запросы этапов — во вкладке «Промпт»; полный текст — во вкладке «Скилл».",
       "budget": {
         "local": 5,
         "upstream": 2,
-        "explanation": "Локальное разрешение пользователя от 08.12.2026 сохраняет счётчик уже использованных ремонтов. Пять — на всю новую цепочку, не на каждый этап."
+        "explanation": "Пять ремонтов на всю новую цепочку, включая базу; переход этапа не обнуляет счётчик."
       },
       "nodes": [
         {
@@ -233,7 +233,7 @@
             "subject_contract.json"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 0,
@@ -263,11 +263,9 @@
             "черновик WorldSpec"
           ],
           "sources": [
-            "mikhail-local-skill",
             "mode1-base-system",
             "mode1-base-table-rows",
-            "mode1-base-reward",
-            "mikhail-upstream-skill"
+            "mode1-base-reward"
           ],
           "modelId": "gpt-6.2-sol",
           "row": 1,
@@ -293,7 +291,7 @@
             "PASS, REPAIR_REQUIRED или UNKNOWN"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 2,
@@ -319,7 +317,6 @@
             "concept.json"
           ],
           "sources": [
-            "mikhail-local-skill",
             "mode1-concept-system",
             "mode1-concept-instruction"
           ],
@@ -348,7 +345,7 @@
             "принятие или фактические замечания"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 4,
@@ -373,8 +370,7 @@
             "новый ответ той же стадии"
           ],
           "sources": [
-            "mikhail-local-skill",
-            "mikhail-local-repair-budget"
+            "mikhail-repair-instruction"
           ],
           "modelId": "gpt-6.2-sol",
           "row": 4,
@@ -400,7 +396,6 @@
             "contract.json"
           ],
           "sources": [
-            "mikhail-local-skill",
             "mode1-concept-system",
             "mode1-contract-instruction"
           ],
@@ -429,7 +424,7 @@
             "принятие или фактические замечания"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 6,
@@ -455,7 +450,6 @@
             "кандидат среды"
           ],
           "sources": [
-            "mikhail-local-skill",
             "mode1-concept-system",
             "mode1-executable-instruction"
           ],
@@ -484,7 +478,7 @@
             "статус проверок и границы результата"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 8,
@@ -511,7 +505,7 @@
             "статус смыслового разбора + границы проверки"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": "gpt-6.2-sol",
           "row": 9,
@@ -537,7 +531,7 @@
             "проверяемый кандидат и отчёт"
           ],
           "sources": [
-            "mikhail-local-skill"
+            "mikhail-skill-sol-five"
           ],
           "modelId": null,
           "row": 10,
@@ -685,7 +679,7 @@
                 "subject_contract.json"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 0,
@@ -715,11 +709,9 @@
                 "черновик WorldSpec"
               ],
               "sources": [
-                "mikhail-local-skill",
                 "mode1-base-system",
                 "mode1-base-table-rows",
-                "mode1-base-reward",
-                "mikhail-upstream-skill"
+                "mode1-base-reward"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 1,
@@ -745,7 +737,7 @@
                 "PASS, REPAIR_REQUIRED или UNKNOWN"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 2,
@@ -771,7 +763,6 @@
                 "concept.json"
               ],
               "sources": [
-                "mikhail-local-skill",
                 "mode1-concept-system",
                 "mode1-concept-instruction"
               ],
@@ -800,7 +791,7 @@
                 "принятие или фактические замечания"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 4,
@@ -825,8 +816,7 @@
                 "новый ответ той же стадии"
               ],
               "sources": [
-                "mikhail-local-skill",
-                "mikhail-local-repair-budget"
+                "mikhail-repair-instruction"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 4,
@@ -852,7 +842,6 @@
                 "contract.json"
               ],
               "sources": [
-                "mikhail-local-skill",
                 "mode1-concept-system",
                 "mode1-contract-instruction"
               ],
@@ -881,7 +870,7 @@
                 "принятие или фактические замечания"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 6,
@@ -907,7 +896,6 @@
                 "кандидат среды"
               ],
               "sources": [
-                "mikhail-local-skill",
                 "mode1-concept-system",
                 "mode1-executable-instruction"
               ],
@@ -936,7 +924,7 @@
                 "статус проверок и границы результата"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 8,
@@ -963,7 +951,7 @@
                 "статус смыслового разбора + границы проверки"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 9,
@@ -989,7 +977,7 @@
                 "проверяемый кандидат и отчёт"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 10,
@@ -1137,7 +1125,7 @@
                 "subject_contract.json"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 0,
@@ -1165,9 +1153,7 @@
                 "замороженный исходный мир"
               ],
               "sources": [
-                "mikhail-local-skill",
-                "mode2-source-fixed-instructions",
-                "mikhail-upstream-skill"
+                "mode2-source-fixed-instructions"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 1,
@@ -1193,7 +1179,7 @@
                 "замороженный исходник либо feedback"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 2,
@@ -1218,7 +1204,6 @@
                 "план распределения"
               ],
               "sources": [
-                "mikhail-local-skill",
                 "mode2-allocation-instructions"
               ],
               "modelId": "gpt-6.2-sol",
@@ -1246,7 +1231,7 @@
                 "кандидат и scoped результаты программных проверок"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 4,
@@ -1272,8 +1257,7 @@
                 "повтор текущего этапа"
               ],
               "sources": [
-                "mikhail-local-skill",
-                "mikhail-local-repair-budget"
+                "mikhail-repair-instruction"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 4,
@@ -1300,7 +1284,7 @@
                 "статус смыслового разбора + границы проверки"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 5,
@@ -1327,7 +1311,7 @@
                 "кандидат и отчёт"
               ],
               "sources": [
-                "mikhail-local-skill"
+                "mikhail-skill-sol-five"
               ],
               "modelId": null,
               "row": 6,

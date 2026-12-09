@@ -6,6 +6,8 @@
   const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0, inspectorOpen: false, graphKey: null };
   let overviewCamera, processCamera;
   const sourceNames = {
+    "mikhail-skill-sol-five": "Скилл Миши · Sol · 5 ремонтов",
+    "mikhail-repair-instruction": "Ремонт · английский шаблон инструкции",
     "enrich-skill": "Инструкция предобработки",
     "enrich-critic-template": "Шаблон критика",
     "enrich-editor-template": "Шаблон редактора",
@@ -107,9 +109,11 @@
     const graph = mode ? skill.modes.find((item) => item.id === mode) : skill;
     const nodes = graph.nodes || [];
     const stage = nodes.some((item) => item.id === params.get("stage")) ? params.get("stage") : (nodes[0] && nodes[0].id);
-    const tab = ["description", "prompt", "flow"].includes(params.get("tab")) ? params.get("tab") : "description";
+    let tab = ["description", "prompt", "skill", "flow"].includes(params.get("tab")) ? params.get("tab") : "description";
     const currentNode = nodes.find((item) => item.id === stage);
-    const sourceIds = currentNode ? currentNode.sources || [] : [];
+    if (skill.id !== "mikhail" && tab === "skill") tab = "description";
+    if (skill.id === "mikhail" && tab === "prompt" && (currentNode?.kind !== "model" || ["mikhail-local-skill", "mikhail-upstream-skill", "mikhail-skill-sol-five"].includes(params.get("source")))) tab = "skill";
+    const sourceIds = tab === "skill" ? ["mikhail-skill-sol-five"] : currentNode ? currentNode.sources || [] : [];
     const source = sourceIds.includes(params.get("source")) ? params.get("source") : sourceIds[0] || null;
     state.route = { skill: skill.id, mode, stage, tab, source };
     state.selectedSource = source;
@@ -211,15 +215,13 @@
     if (!skill.budget) { box.hidden = true; return; }
     box.hidden = false;
     const note = document.createElement("span");
-    note.append(text("strong", "", `Локальный предел — ${skill.budget.local} глобальных ремонтов.`));
-    note.append(text("span", "", ` В исходной инструкции Миши — ${skill.budget.upstream}. ${skill.budget.explanation}`));
+    note.append(text("strong", "", `Модель — gpt-6.2-sol. До ${skill.budget.local} ремонтов.`));
+    note.append(text("span", "", ` ${skill.budget.explanation}`));
     box.append(note);
-    const button = text("button", "", "Открыть исходный SKILL Миши");
+    const button = text("button", "", "Открыть скилл Миши · Sol · 5 ремонтов");
     button.type = "button";
     button.addEventListener("click", () => {
-      const graph = activeGraph(skill);
-      const node = graph.nodes.find((item) => (item.sources || []).includes("mikhail-upstream-skill"));
-      navigate({ ...state.route, stage: node ? node.id : state.route.stage, tab: "prompt", source: "mikhail-upstream-skill" });
+      navigate({ ...state.route, tab: "skill", source: "mikhail-skill-sol-five" }, {focusDetails:true});
     });
     box.append(button);
   }
@@ -389,9 +391,12 @@
     $("#detail-role").textContent = `${node.role}${node.modelId ? ` · ${model.label}` : ""}${node.effort ? ` · ${node.effort}` : ""}`;
     $("#detail-title").textContent = node.title;
     $("#detail-summary").textContent = node.summary;
-    for (const name of ["description", "prompt", "flow"]) tabButton(name, name);
+    $(".detail-tab[data-tab='skill']").hidden = skill.id !== "mikhail";
+    $(".detail-tab[data-tab='prompt']").hidden = skill.id === "mikhail" && node.kind !== "model";
+    for (const name of ["description", "prompt", "skill", "flow"]) tabButton(name, name);
     panel.replaceChildren();
-    if (state.route.tab === "prompt") renderPromptTab(panel, node);
+    if (state.route.tab === "skill") renderPromptTab(panel, {...node, sources:["mikhail-skill-sol-five"]}, false);
+    else if (state.route.tab === "prompt") renderPromptTab(panel, node);
     else if (state.route.tab === "flow") renderFlowTab(panel, graph, node);
     else renderDescriptionTab(panel, node);
   }
@@ -413,6 +418,7 @@
     if (!node.sources || !node.sources.length) panel.append(text("p", "source-empty", "Подтверждённого промпта или инструкции для этого узла нет."));
   }
   function statusDescription(source) {
+    if (source.sourceKind === "upstream-skill-variant") return "Копия SKILL Миши: добавлена модель gpt-6.2-sol, лимит ремонтов изменён с двух на пять. Остальной текст сохранён; русский язык — язык исходного SKILL, а не промпта генератору.";
     if (source.status === "sent-example") return "Отправленный запрос из сохранённого примера обработки карточки насоса; это исторический пример.";
     if (source.status === "current-unsent") return "Актуальная стартовая инструкция; это не отправленный запрос.";
     if (source.sourceKind === "builder-instruction-excerpt") return "Точный фиксированный фрагмент сборщика запроса. Полный запрос собирается с данными запуска; этот текст не является сохранённым отправленным запросом.";
@@ -422,11 +428,11 @@
     const kinds = { "shared-input-contract":"общий файловый контракт", "example-input":"вход сохранённого примера", "prepared-request":"подготовленный запрос", "model-response":"ответ модели", "verification-summary":"сводка проверок", "workflow-template":"шаблон процесса", "starter-prompt":"стартовая инструкция" };
     return kinds[source.sourceKind] || source.sourceKind;
   }
-  function renderPromptTab(panel, node) {
+  function renderPromptTab(panel, node, showHighlights = true) {
     const highlights = text("details", "prompt-highlights");
     highlights.append(text("summary", "", "Важные особенности этого шага"));
     appendList(highlights, "Что важно сохранить", node.promptHighlights);
-    panel.append(highlights);
+    if (showHighlights) panel.append(highlights);
     const sources = allSources(node);
     if (!sources.length) {
       panel.append(text("p", "source-empty", "В доступных источниках нет отдельного подтверждённого промпта или точной инструкции для этого узла. Здесь ничего не реконструировано."));
@@ -553,11 +559,11 @@
     });
     $("#back-to-map").addEventListener("click", () => navigate(null));
     for (const button of document.querySelectorAll(".detail-tab")) {
-      button.addEventListener("click", () => navigate({ ...state.route, tab: button.dataset.tab }));
+      button.addEventListener("click", () => navigate({ ...state.route, tab: button.dataset.tab, source: null }));
       button.addEventListener("keydown", (event) => {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         event.preventDefault();
-        const tabs = [...document.querySelectorAll(".detail-tab")];
+        const tabs = [...document.querySelectorAll(".detail-tab")].filter(tab => !tab.hidden);
         const index = tabs.indexOf(button);
         const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
         next.focus(); next.click();

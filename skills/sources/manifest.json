@@ -318,6 +318,29 @@
       "sourceSha256": "133de2e67d00ff34b1aada338d23e799c462caff0095bdc86973d4bc6837188b",
       "publishedSha256": "3e25a9c130784a8582f75c1b34d6dd4b3dc9821552954b73099ebab63873b835",
       "extraction": "Exact default_prompt field value copied from the source YAML. This is a reusable starter instruction, not a sent request."
+    },
+    {
+      "id": "mikhail-skill-sol-five",
+      "path": "mikhail/mikhail-sol-five.md",
+      "sourceKind": "upstream-skill-variant",
+      "provenance": "nortem/multi-agent-communication-envs@84e5011:data/skills/comm-env-fast/SKILL.md",
+      "revision": "comm-env-fast-v6-subject + gpt-6.2-sol + 5 global repairs",
+      "status": "source",
+      "sourceSha256": "05d0806bd42a4317e8ae86bdaf040d47b35050178ee97b1b4927c069579abc91",
+      "publishedSha256": "d0f260ff0d82139feeada1b95620a306f0d5e7c4693cd85e9efded172305eb24",
+      "extraction": "Copied upstream SKILL with only two semantic changes: gpt-6.2-sol for model steps; repair cap 2 → 5 (three matching occurrences).",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mikhail-repair-instruction",
+      "path": "mikhail/repair-instruction-template.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py:260",
+      "revision": "pinned upstream 84e5011 plus recorded English/repair-budget patches",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "1a34e6d09877550ed05f476f7f690b47161e245007dfba450eaf5c4b9ae5a90b",
+      "extraction": "Exact build_feedback_request instruction literal + LANGUAGE_POLICY. The two %d placeholders receive max_returns=5 and the current remaining budget; previous messages, rejected answer and actual feedback are added by the builder."
     }
   ]
 }
