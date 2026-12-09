@@ -4,7 +4,7 @@ const path = require('node:path');
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../skills/data/skills.json')));
 const file = path.join(__dirname, '../skills/canvas.js');
 assert.ok(fs.existsSync(file), 'pan/zoom geometry is not implemented yet');
-const { fitView, zoomAt, layoutNodes, routeEdge, routeEdges, pathWithBridges } = require(file);
+const { fitView, zoomAt, layoutNodes, routeEdge, routeEdges, pathWithBridges, projectGeneratorGraph, routeGeneratorEdges } = require(file);
 
 for (const [vw, vh, ww, wh] of [[1200, 500, 1080, 620], [325, 420, 1080, 620], [800, 500, 260, 140]]) {
   const view = fitView(vw, vh, ww, wh);
@@ -36,6 +36,62 @@ const compactMode1 = layoutNodes(generatorMode1.nodes);
 assert.equal(compactMode1.columns, 5, 'the 14-stage mode 1 map uses five columns');
 assert.equal(compactMode1.rows, 3, 'five columns keep the mode 1 map to three rows');
 assert.equal(typeof routeEdge, 'function', 'arrows must route around unrelated cards');
+assert.equal(typeof projectGeneratorGraph, 'function', 'generator stages need a display-only column projection');
+const generator = data.skills.find(skill => skill.id === 'mikhail');
+const expectedRepairs = {
+  mode1: [
+    ['repair-base', 'base', ['base-check', 'base-check-timeout-critic']],
+    ['repair-concept', 'concept', ['concept-check']],
+    ['repair-contract', 'contract', ['contract-check']],
+    ['repair-executable', 'executable', ['final-check', 'final-check-timeout-critic', 'semantic-review']]
+  ],
+  mode2: [
+    ['repair-source', 'source', ['source-check', 'source-check-timeout-critic']],
+    ['repair-allocation', 'allocation', ['allocation-check', 'allocation-check-timeout-critic', 'semantic-review']]
+  ]
+};
+const expectedColumns = {
+  mode1: ['База', 'Концепт', 'Контракт', 'Исполнимые правила', 'Смысл / итог'],
+  mode2: ['Исходный мир', 'Роли и доступ', 'Смысл / итог']
+};
+for (const mode of generator.modes) {
+  const original = JSON.stringify(mode);
+  const projection = projectGeneratorGraph(mode);
+  assert.deepEqual(projection.layout.headers.map(header => header.label), expectedColumns[mode.id], `${mode.id} has the approved phase columns`);
+  const aliases = projection.nodes.filter(node => node.canonicalId === 'repair');
+  assert.deepEqual(aliases.map(node => [node.id, node.repairTarget, node.repairTriggers]).sort((a,b) => a[0].localeCompare(b[0])), expectedRepairs[mode.id].sort((a,b) => a[0].localeCompare(b[0])), `${mode.id} gives each local repair an explicit target and trigger`);
+  assert.ok(projection.layout.width <= 1500 && projection.layout.height <= 530, `${mode.id} stays in the compact world bounds`);
+  const canonicalRepair = mode.nodes.find(node => node.id === 'repair');
+  for (const alias of aliases) {
+    assert.equal(alias.modelId, 'gpt-6.2-sol', `${alias.id} keeps the Sol color mapping`);
+    assert.deepEqual(alias.sources, canonicalRepair.sources, `${alias.id} opens the canonical repair prompt sources`);
+    assert.equal(projection.edges.filter(edge => edge.from === alias.id || edge.to === alias.id).length > 1, true, `${alias.id} owns a local repair loop`);
+  }
+  assert.equal(projection.nodes.some(node => node.id === 'repair'), false, `${mode.id} does not render the shared canonical repair as a separate stage`);
+  assert.equal(projection.edges.length, mode.edges.length, `${mode.id} preserves every logical edge`);
+  assert.deepEqual(projection.edges.map(edge => [edge.label, edge.kind]).sort(), mode.edges.map(edge => [edge.label, edge.kind]).sort(), `${mode.id} preserves edge meaning`);
+  const byId = new Map(projection.nodes.map(node => [node.id, node]));
+  for (const edge of projection.edges) {
+    assert.ok(byId.has(edge.from) && byId.has(edge.to), `${mode.id} maps both endpoints of ${edge.from}→${edge.to}`);
+  }
+  const getEdge = (from, to) => projection.edges.find(edge => edge.from === from && edge.to === to);
+  const semantic = getEdge('semantic-review', mode.id === 'mode1' ? 'repair-executable' : 'repair-allocation');
+  assert.equal(semantic.label, 'если замечание исправимо и глобальный budget не исчерпан', `${mode.id} keeps the conditional semantic feedback`);
+  const checks = mode.id === 'mode1'
+    ? [['base-check', 'base-check-timeout-critic'], ['final-check', 'final-check-timeout-critic']]
+    : [['source-check', 'source-check-timeout-critic'], ['allocation-check', 'allocation-check-timeout-critic']];
+  for (const [checkId, criticId] of checks) {
+    const check = projection.layout.positions.get(checkId), critic = projection.layout.positions.get(criticId);
+    assert.equal(critic.x, check.x, `${criticId} is horizontally aligned below its CPU check`);
+    assert.ok(critic.y > check.y + check.height, `${criticId} sits directly below ${checkId}`);
+  }
+  const positions = [...projection.layout.positions.entries()].map(([id, p]) => ({id, left:p.x, top:p.y, width:p.width, height:p.height}));
+  for (let i=0;i<positions.length;i++) for (let j=i+1;j<positions.length;j++) {
+    const a=positions[i], b=positions[j];
+    assert.ok(a.left+a.width<=b.left || b.left+b.width<=a.left || a.top+a.height<=b.top || b.top+b.height<=a.top, `${mode.id} cards ${a.id} and ${b.id} do not overlap`);
+  }
+  assert.equal(JSON.stringify(mode), original, `${mode.id} projection leaves canonical data unchanged`);
+}
 function sampleSvg(d) {
   const tokens=d.match(/[MLQ]|-?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/gi), samples=[];
   let index=0, current;
@@ -78,15 +134,19 @@ function hitsBox(a, b, box) {
 }
 assert.equal(typeof routeEdges, 'function', 'all links need a graph-wide routeEdges planner');
 for (const skill of data.skills) for (const graph of skill.modes || [skill]) {
-  const layout = layoutNodes(graph.nodes);
-  const boxes = graph.nodes.map(n => {
+  const display = skill.id === 'mikhail' ? projectGeneratorGraph(graph) : graph;
+  const layout = display.generatorDisplay ? display.layout : layoutNodes(display.nodes);
+  const boxes = display.nodes.map(n => {
     const p = layout.positions.get(n.id);
-    return {id:n.id, left:64+p.col*310, top:64+p.row*192, width:230, height:112};
+    return display.generatorDisplay
+      ? {id:n.id, left:p.x, top:p.y, width:p.width, height:p.height}
+      : {id:n.id, left:64+p.col*310, top:64+p.row*192, width:230, height:112};
   });
-  const worldWidth=layout.columns*230+(layout.columns-1)*80+128, worldHeight=layout.rows*112+(layout.rows-1)*80+128;
-  for (const edge of graph.edges) {
+  const worldWidth=display.generatorDisplay ? layout.width : layout.columns*230+(layout.columns-1)*80+128;
+  const worldHeight=display.generatorDisplay ? layout.height : layout.rows*112+(layout.rows-1)*80+128;
+  for (const edge of display.edges) {
     const from = boxes.find(b => b.id===edge.from), to = boxes.find(b => b.id===edge.to);
-    const points = routeEdge(from, to, boxes);
+    const points = display.generatorDisplay ? routeGeneratorEdges(display).find(route => route.edge === edge).points : routeEdge(from, to, boxes);
     assert.ok(points.length >= 2, `${skill.id}/${edge.from}: route exists`);
     if (edge.from.endsWith('-timeout-critic') || edge.to.endsWith('-timeout-critic')) timeoutReviewEdges++;
     for (let i=1; i<points.length; i++) {
@@ -101,10 +161,10 @@ for (const skill of data.skills) for (const graph of skill.modes || [skill]) {
     }
     checkedEdges++;
   }
-  const routes = routeEdges(boxes, graph.edges);
-  assert.equal(routes.length, graph.edges.length, `${skill.id}/${graph.id} retains every edge`);
-  assert.deepEqual(routes.map(route => route.edge), graph.edges, `${skill.id}/${graph.id} preserves edge order and direction`);
-  const repeated = routeEdges(boxes, graph.edges);
+  const routes = display.generatorDisplay ? routeGeneratorEdges(display) : routeEdges(boxes, display.edges);
+  assert.equal(routes.length, display.edges.length, `${skill.id}/${graph.id} retains every edge`);
+  assert.deepEqual(routes.map(route => route.edge), display.edges, `${skill.id}/${graph.id} preserves edge order and direction`);
+  const repeated = display.generatorDisplay ? routeGeneratorEdges(display) : routeEdges(boxes, display.edges);
   assert.deepEqual(routes.map(route => route.points), repeated.map(route => route.points), `${skill.id}/${graph.id} routes deterministically`);
   const sourcePorts = new Map(), targetPorts = new Map(), segments = routes.map(route => routeSegments(route.points));
   for (let r=0; r<routes.length; r++) {

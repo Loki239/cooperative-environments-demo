@@ -6,9 +6,9 @@
   <meta name="description" content="Интерактивная карта пяти навыков для подготовки, генерации, проверки и визуализации кооперативных сред.">
   <meta name="color-scheme" content="light">
   <title>Карта пяти навыков — Среды для общения агентов</title>
-  <link rel="stylesheet" href="styles.css?v=routes20261209a">
-  <script defer src="canvas.js?v=routes20261209b-astra-compact"></script>
-  <script defer src="app.js?v=ru-ui-en-skills-astra-timeout20261209b"></script>
+  <link rel="stylesheet" href="styles.css?v=columns20261210">
+  <script defer src="canvas.js?v=columns20261210"></script>
+  <script defer src="app.js?v=columns20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">К содержанию</a>
@@ -60,13 +60,14 @@
         <details class="process-context">
           <summary>Вход, результат и условия скилла</summary>
           <p id="model-note" class="model-note" hidden></p>
-          <div id="budget-note" class="budget-note" hidden></div>
           <div class="io-summary">
             <div><span>Вход</span><strong id="process-input"></strong></div>
             <div><span>Результат</span><strong id="process-output"></strong></div>
           </div>
         </details>
       </div>
+
+      <div id="budget-note" class="budget-note" hidden></div>
 
       <div class="process-layout">
         <section class="graph-section" aria-labelledby="graph-title">

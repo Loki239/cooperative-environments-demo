@@ -3,7 +3,7 @@
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const NS = "http://www.w3.org/2000/svg";
-  const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0, inspectorOpen: false, graphKey: null };
+  const state = { data: null, sources: new Map(), route: null, selectedSource: null, request: 0, inspectorOpen: false, graphKey: null, displayGraph: null };
   let overviewCamera, processCamera;
   const projectSkillSources = ["generate-environment-skill", "generate-environment-procedure", "generate-environment-subject-checks", "generate-environment-installation", "generate-environment-timeout-review", "generate-environment-timeout-critic"];
   const sourceNames = {
@@ -76,6 +76,7 @@
     params.set("skill", route.skill === "mikhail" ? "generate-environment" : route.skill);
     if (route.mode) params.set("mode", route.mode);
     if (route.stage) params.set("stage", route.stage);
+    if (route.stage === "repair" && route.phase) params.set("phase", route.phase);
     if (route.tab) params.set("tab", route.tab);
     if (route.source) params.set("source", route.source);
     return `#${params.toString()}`;
@@ -120,7 +121,8 @@
     if (skill.id === "mikhail" && tab === "prompt" && (currentNode?.kind !== "model" || (projectSkillSource && !(currentNode?.sources || []).includes(requestedSource)))) tab = "skill";
     const sourceIds = tab === "skill" ? projectSkillSources : currentNode ? currentNode.sources || [] : [];
     const source = sourceIds.includes(params.get("source")) ? params.get("source") : sourceIds[0] || null;
-    state.route = { skill: skill.id, mode, stage, tab, source };
+    const phase = skill.id === "mikhail" && stage === "repair" && SkillCanvas.projectGeneratorGraph(graph).nodes.some(node => node.canonicalId === "repair" && node.repairTarget === params.get("phase")) ? params.get("phase") : null;
+    state.route = { skill: skill.id, mode, stage, tab, source, phase };
     state.selectedSource = source;
   }
   function openSkill(id) {
@@ -221,10 +223,10 @@
     if (!skill.budget) { box.hidden = true; return; }
     box.hidden = false;
     const note = document.createElement("span");
-    note.append(text("strong", "", `gpt-6.2-sol · gpt-6.2-astra только при таймауте CPU. До ${skill.budget.local} ремонтов.`));
-    note.append(text("span", "", ` ${skill.budget.explanation}`));
+    note.append(text("strong", "", `До ${skill.budget.local} ремонтов Sol на всю цепочку`));
+    note.append(text("span", "", " · Все блоки ремонта используют один общий лимит."));
     box.append(note);
-    const button = text("button", "", "Открыть скилл · Sol / Astra при таймауте · 5 ремонтов");
+    const button = text("button", "", "Условия скилла");
     button.type = "button";
     button.addEventListener("click", () => {
       navigate({ ...state.route, tab: "skill", source: "generate-environment-skill" }, {focusDetails:true});
@@ -241,19 +243,23 @@
     if (!skill) { state.graphKey = null; requestAnimationFrame(() => overviewCamera?.refresh()); return; }
     const graph = activeGraph(skill);
     const selected = nodeFor(skill);
+    const display = skill.id === "mikhail" ? SkillCanvas.projectGeneratorGraph(graph) : graph;
+    state.displayGraph = display;
+    const localRepair = state.route.stage === "repair" && state.route.phase ? display.nodes.find(node => node.repairTarget === state.route.phase) : null;
+    const displaySelected = localRepair ? {...localRepair, context: `Текущий этап: ${graph.nodes.find(node => node.id === localRepair.repairTarget).title}. Этот вызов расходует общий лимит пяти ремонтов. Изменение замороженной базы или контракта требует новой цепочки.`} : selected;
     $("#breadcrumb").textContent = `Карта навыков / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
     $("#process-role").textContent = skill.role;
     $("#process-title").textContent = skill.title;
-    $("#process-summary").textContent = skill.detail || skill.summary;
+    $("#process-summary").textContent = skill.id === "mikhail" ? "Sol создаёт и ремонтирует. Astra разбирает только CPU-таймаут своей проверки." : skill.detail || skill.summary;
     $("#model-note").textContent = skill.modelNote || "";
     $("#model-note").hidden = !skill.modelNote;
     $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : skill.input;
     $("#process-output").textContent = skill.output;
-    $("#mode-description").textContent = graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
+    $("#mode-description").textContent = skill.id === "mikhail" ? "Слева направо — этапы. В колонке — создание, проверка и возвраты." : graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
     renderModeSwitch(skill);
     renderBudget(skill);
-    renderStages(graph, selected);
-    renderDetails(skill, graph, selected);
+    renderStages(display, displaySelected);
+    renderDetails(skill, selected.id === "repair" && !localRepair ? graph : display, displaySelected);
     renderEdgeLegend(graph.edges || []);
     const key = `${skill.id}/${state.route.mode || ""}`;
     const changed = key !== state.graphKey;
@@ -263,31 +269,67 @@
   function renderStages(graph, selected) {
     const host = $("#stage-grid");
     host.replaceChildren();
-    const layout = SkillCanvas.layoutNodes(graph.nodes || []);
-    host.style.gridTemplateColumns = `repeat(${layout.columns}, 230px)`;
-    $("#process-canvas").style.width = `${layout.columns * 230 + (layout.columns - 1) * 80 + 128}px`;
+    const canvas = $("#process-canvas"), columns = Boolean(graph.generatorDisplay);
+    const layout = columns ? graph.layout : SkillCanvas.layoutNodes(graph.nodes || []);
+    canvas.classList.toggle("phase-canvas", columns);
+    host.style.gridTemplateColumns = columns ? "" : `repeat(${layout.columns}, 230px)`;
+    canvas.style.width = `${columns ? layout.width : layout.columns * 230 + (layout.columns - 1) * 80 + 128}px`;
+    canvas.style.height = columns ? `${layout.height}px` : "";
+    if (columns) for (const [index, header] of layout.headers.entries()) {
+      const label = text("div", "phase-heading", `${index + 1}. ${header.label}`);
+      Object.assign(label.style, {left:`${header.x}px`, top:`${header.y}px`, width:`${header.width}px`, height:`${header.height}px`});
+      host.append(label);
+    }
+    const compactCopy = {
+      "subject-contract":["Предметные требования", ""],
+      "base":["Базовый мир", "Карточка → физика мира"],
+      "base-check":["Допуск базы", "Код + требования источника"],
+      "concept":["Идея механики", "Причины и поздние сведения"],
+      "concept-check":["Проверка идеи", "Структура и порядок ветвей"],
+      "contract":["Интерфейсный контракт", "Поля, действия и видимость"],
+      "contract-check":["Проверка контракта", "Соответствие идее и базе"],
+      "executable":["Исполнимые правила", "Выражения поверх контракта"],
+      "final-check":["Финальные проверки", "Физика, поведение, команда"],
+      "source":["Исходный мир", "Формализовать исходную физику"],
+      "source-check":["Допуск исходника", "Код + требования источника"],
+      "allocation":["Роли и доступ", "Распределить действия и знания"],
+      "allocation-check":["Поиск распределения", "CPU: команда и одиночка"],
+      "semantic-review":["Смысловой разбор", "Цель, роли, поздняя информация"],
+      "mode1-result":["Готовая среда", "Статусы проверок раздельно"],
+      "mode2-result":["Готовая среда", "Исходная физика сохранена"]
+    };
     for (const node of graph.nodes || []) {
       const model = modelFor(node);
       const button = text("button", "stage-button", "");
       button.type = "button";
       button.dataset.stageId = node.id;
+      button.dataset.canonicalId = node.canonicalId || node.id;
       button.style.setProperty("--model-color", model.color);
       button.style.setProperty("--model-fill", model.fill);
       button.setAttribute("aria-current", String(node.id === (selected && selected.id)));
       button.setAttribute("aria-label", `${node.title}. ${node.role}. ${node.summary}`);
       const position = layout.positions.get(node.id);
-      button.style.gridColumn = String(position.col + 1);
-      button.style.gridRow = String(position.row + 1);
+      if (columns) {
+        Object.assign(button.style, {left:`${position.x}px`, top:`${position.y}px`, width:`${position.width}px`, height:`${position.height}px`});
+        button.classList.toggle("repair-alias", Boolean(node.canonicalId));
+        button.classList.toggle("subject-input", node.id === "subject-contract");
+        button.classList.toggle("astra-stage", node.modelId === "gpt-6.2-astra");
+      } else {
+        button.style.gridColumn = String(position.col + 1);
+        button.style.gridRow = String(position.row + 1);
+      }
       const meta = text("span", "stage-meta", "");
-      meta.append(text("span", "", node.role));
-      if (node.modelId || node.kind === "model") meta.append(text("span", "", model.label));
-      else if (node.kind === "cpu") meta.append(text("span", "", model.label));
-      else if (node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
-      else if (node.kind === "agent" || node.kind === "mixed") meta.append(text("span", "", "Содержательная проверка"));
-      const highlight = node.promptHighlights?.[0] || node.summary;
-      button.append(meta, text("span", "stage-title", node.title), text("span", "stage-summary", highlight));
+      if (columns) meta.append(text("span", "", node.modelId === "gpt-6.2-sol" ? "Sol" : node.modelId === "gpt-6.2-astra" ? "Astra" : node.kind === "cpu" ? "CPU / код" : node.role));
+      else meta.append(text("span", "", node.role));
+      if (!columns && (node.modelId || node.kind === "model")) meta.append(text("span", "", model.label));
+      else if (!columns && node.kind === "cpu") meta.append(text("span", "", model.label));
+      else if (!columns && node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
+      else if (!columns && (node.kind === "agent" || node.kind === "mixed")) meta.append(text("span", "", "Содержательная проверка"));
+      const copy = columns ? node.canonicalId ? ["Ремонт", "По фидбеку"] : node.modelId === "gpt-6.2-astra" ? ["Разбор таймаута", "PASS шага / фидбек"] : compactCopy[node.id] : null;
+      const highlight = copy ? copy[1] : node.promptHighlights?.[0] || node.summary;
+      button.append(meta, text("span", "stage-title", copy ? copy[0] : node.title), text("span", "stage-summary", highlight));
       button.title = [node.title, ...(node.promptHighlights || [node.summary])].join("\n");
-      button.addEventListener("click", () => navigate({ ...state.route, stage: node.id, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
+      button.addEventListener("click", () => navigate({ ...state.route, stage: node.canonicalId || node.id, phase:node.repairTarget || null, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
       button.addEventListener("pointerenter", () => traceConnections(node.id));
       button.addEventListener("pointerleave", () => traceConnections(state.inspectorOpen ? state.route.stage : null));
       button.addEventListener("focus", () => traceConnections(node.id));
@@ -316,7 +358,7 @@
     svg.append(defs);
   }
   function traceConnections(stageId) {
-    if (state.inspectorOpen) stageId = state.route?.stage;
+    if (state.inspectorOpen) stageId = state.route?.stage === "repair" ? (state.route.phase ? `repair-${state.route.phase}` : null) : state.route?.stage;
     const svg = $("#process-edges"), neighbours = new Set([stageId]);
     svg.classList.toggle("is-tracing", Boolean(stageId));
     for (const group of svg.querySelectorAll(".edge-connection")) {
@@ -324,12 +366,12 @@
       group.classList.toggle("is-connected", connected);
       if (connected) { neighbours.add(group.dataset.from); neighbours.add(group.dataset.to); }
     }
-    for (const node of $("#stage-grid").children) node.classList.toggle("is-unrelated", Boolean(stageId) && !neighbours.has(node.dataset.stageId));
+    for (const node of $("#stage-grid").querySelectorAll("[data-stage-id]")) node.classList.toggle("is-unrelated", Boolean(stageId) && !neighbours.has(node.dataset.stageId));
   }
   function drawProcessEdges() {
     const skill = selectedSkill();
     if (!skill) return;
-    const graph = activeGraph(skill);
+    const graph = state.displayGraph || activeGraph(skill);
     const canvas = $("#process-canvas");
     const svg = $("#process-edges");
     const bounds = canvas.getBoundingClientRect();
@@ -343,7 +385,8 @@
       width:item.offsetWidth, height:item.offsetHeight
     }));
     const previousRoutes = [];
-    for (const route of SkillCanvas.routeEdges(boxes, graph.edges || [])) {
+    const routes = graph.generatorDisplay ? SkillCanvas.routeGeneratorEdges(graph) : SkillCanvas.routeEdges(boxes, graph.edges || []);
+    for (const route of routes) {
       const {edge, points} = route;
       if (!points.length) continue;
       const d = SkillCanvas.pathWithBridges(points, previousRoutes);

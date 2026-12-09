@@ -244,6 +244,24 @@ body { height: 100vh; height: 100dvh; overflow: hidden; }
 .prompt-highlights > summary { cursor: pointer; color: #435fa1; font-weight: 650; }
 .source-text { max-height: none; }
 
+/* The generator is read by phase; all repair cards share one Sol budget. */
+.phase-canvas { padding: 0; }
+.phase-canvas .stage-grid { display: block; position: absolute; inset: 0; }
+.phase-canvas .stage-button { position: absolute; padding: 8px 9px; gap: 3px; background: var(--model-fill, white); }
+.phase-heading { position: absolute; border-bottom: 1px solid #d5dfd9; color: #355747; font-size: 15px; font-weight: 700; }
+.phase-canvas .stage-meta { flex: 0 0 auto; font-size: 12px; line-height: 15px; font-weight: 650; color: var(--model-color); }
+.phase-canvas .stage-title { flex: 0 0 auto; font-size: 17px; line-height: 20px; -webkit-line-clamp: 2; }
+.phase-canvas .stage-summary { flex: 0 0 15px; font-size: 12px; line-height: 15px; -webkit-line-clamp: 1; }
+.phase-canvas .repair-alias { padding: 8px; gap: 3px; }
+.phase-canvas .repair-alias .stage-title { font-size: 15px; line-height: 18px; }
+.phase-canvas .repair-alias .stage-summary { flex-basis: 13px; font-size: 11px; line-height: 13px; }
+.phase-canvas .subject-input { justify-content: center; padding: 5px 9px; }
+.phase-canvas .subject-input .stage-meta, .phase-canvas .subject-input .stage-summary { display: none; }
+.phase-canvas .subject-input .stage-title { font-size: 14px; line-height: 17px; }
+.process-view > .budget-note { flex: 0 0 auto; justify-content: space-between; margin: 0 0 7px; padding: 6px 10px; border-left-color: var(--sol); background: #edf0fc; font-size: 12px; }
+.process-view > .budget-note strong { color: #4355a1; }
+.phase-canvas .edge-connection .process-edge { stroke-width: 2; }
+
 @media (max-width: 900px) {
   .page-shell { padding: 7px 9px 8px; }
   .topbar { padding: 0 12px; gap: 10px; }

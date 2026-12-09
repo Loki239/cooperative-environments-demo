@@ -19,6 +19,107 @@
     }));
     return { positions, rows:Math.ceil(nodes.length / columns), columns };
   }
+  function projectGeneratorGraph(graph) {
+    const configs = {
+      mode1: {
+        headers:["База", "Концепт", "Контракт", "Исполнимые правила", "Смысл / итог"],
+        phases:[
+          {id:"base", target:"base", title:"Ремонт базы", triggers:["base-check", "base-check-timeout-critic"]},
+          {id:"concept", target:"concept", title:"Ремонт концепта", triggers:["concept-check"]},
+          {id:"contract", target:"contract", title:"Ремонт контракта", triggers:["contract-check"]},
+          {id:"executable", target:"executable", title:"Ремонт правил", triggers:["final-check", "final-check-timeout-critic", "semantic-review"]}
+        ],
+        rows:{"subject-contract":[0,48,172,48], base:[0,112,172,96], "base-check":[0,224,172,96], "base-check-timeout-critic":[0,352,172,96], concept:[1,112,172,96], "concept-check":[1,224,172,96], contract:[2,112,172,96], "contract-check":[2,224,172,96], executable:[3,112,172,96], "final-check":[3,224,172,96], "final-check-timeout-critic":[3,352,172,96], "semantic-review":[4,112,172,96], "mode1-result":[4,224,172,96]}
+      },
+      mode2: {
+        headers:["Исходный мир", "Роли и доступ", "Смысл / итог"],
+        phases:[
+          {id:"source", target:"source", title:"Ремонт исходника", triggers:["source-check", "source-check-timeout-critic"]},
+          {id:"allocation", target:"allocation", title:"Ремонт распределения", triggers:["allocation-check", "allocation-check-timeout-critic", "semantic-review"]}
+        ],
+        rows:{"subject-contract":[0,48,172,48], source:[0,112,172,96], "source-check":[0,224,172,96], "source-check-timeout-critic":[0,352,172,96], allocation:[1,112,172,96], "allocation-check":[1,224,172,96], "allocation-check-timeout-critic":[1,352,172,96], "semantic-review":[2,112,172,96], "mode2-result":[2,224,172,96]}
+      }
+    };
+    const config = configs[graph.id];
+    if (!config) throw new Error(`Unknown generator mode: ${graph.id}`);
+    const phaseWidth = 298, phaseGap = 22, originX = 20, mainWidth = 172, repairWidth = 90, repairGap = 36;
+    const positions = new Map(), phaseX = column => originX + column * (phaseWidth + phaseGap);
+    const headers = config.headers.map((label, column) => ({label, x:phaseX(column), y:12, width:column === config.headers.length - 1 ? mainWidth : phaseWidth, height:24}));
+    const place = (id, column, y, width, height, x = phaseX(column)) => positions.set(id, {x, y, width, height, col:column});
+    for (const [id, [column, y, width, height]] of Object.entries(config.rows)) place(id, column, y, width, height);
+    const canonicalRepair = graph.nodes.find(node => node.id === "repair");
+    if (!canonicalRepair) throw new Error(`Generator mode ${graph.id} has no canonical repair stage`);
+    const aliasForTrigger = new Map(), aliasForTarget = new Map();
+    const aliases = config.phases.map(phase => {
+      const target = graph.nodes.find(node => node.id === phase.target);
+      const targetPosition = positions.get(phase.target);
+      if (!target || !targetPosition) throw new Error(`Missing repair target in ${graph.id}: ${phase.target}`);
+      const checkPosition = positions.get(phase.triggers.find(id => !id.endsWith("-timeout-critic")));
+      const id = `repair-${phase.id}`;
+      for (const trigger of phase.triggers) aliasForTrigger.set(trigger, id);
+      aliasForTarget.set(phase.target, id);
+      place(id, targetPosition.col, checkPosition.y + 40, repairWidth, 74, phaseX(targetPosition.col) + mainWidth + repairGap);
+      return {
+        ...canonicalRepair,
+        id,
+        canonicalId:"repair",
+        title:phase.title,
+        role:"Ремонт Sol",
+        summary:"Фидбек только этого этапа.",
+        repairTarget:phase.target,
+        repairTriggers:[...phase.triggers]
+      };
+    });
+    const nodes = [
+      ...graph.nodes.filter(node => node.id !== "repair"),
+      ...aliases
+    ].sort((a,b) => positions.get(a.id).y - positions.get(b.id).y || positions.get(a.id).x - positions.get(b.id).x);
+    const edges = graph.edges.map(edge => ({
+      ...edge,
+      from:edge.from === "repair" ? aliasForTarget.get(edge.to) : edge.from,
+      to:edge.to === "repair" ? aliasForTrigger.get(edge.from) : edge.to
+    }));
+    if (edges.some(edge => !edge.from || !edge.to)) throw new Error(`Unmapped repair edge in ${graph.id}`);
+    const columns = config.headers.length;
+    const width = originX * 2 + (columns - 1) * (phaseWidth + phaseGap) + mainWidth;
+    return {
+      ...graph,
+      nodes,
+      edges,
+      generatorDisplay:true,
+      layout:{positions, headers, columns, rows:4, width, height:470}
+    };
+  }
+  // The phase layout has fixed local lanes: advance, feedback, retry, timeout.
+  // Keep them explicit so adding a nearby repair cannot crowd the main route.
+  function routeGeneratorEdges(graph) {
+    const positions = graph.layout.positions;
+    const point = (x, y) => ({x, y});
+    return graph.edges.map(edge => {
+      const a = positions.get(edge.from), b = positions.get(edge.to);
+      let points;
+      if (edge.from === "semantic-review" && edge.kind === "repair") {
+        points = [point(a.x + 86, a.y), point(a.x + 86, 72), point(b.x + 70, 72), point(b.x + 70, b.y)];
+      } else if (edge.from.startsWith("repair-")) {
+        points = [point(a.x + 30, a.y), point(a.x + 30, b.y + 68), point(b.x + b.width, b.y + 68)];
+      } else if (edge.to.startsWith("repair-")) {
+        if (edge.from.endsWith("-timeout-critic")) {
+          points = [point(a.x + a.width, a.y + 48), point(b.x + 48, a.y + 48), point(b.x + 48, b.y + b.height)];
+        } else {
+          points = [point(a.x + a.width, a.y + 64), point(a.x + 192, a.y + 64), point(a.x + 192, b.y + 31), point(b.x, b.y + 31)];
+        }
+      } else if (edge.to.endsWith("-timeout-critic")) {
+        points = [point(a.x + 62, a.y + a.height), point(b.x + 62, b.y)];
+      } else if (edge.from.endsWith("-timeout-critic")) {
+        points = [point(a.x + 110, a.y), point(b.x + 110, b.y + b.height)];
+      } else if (a.col !== b.col) {
+        points = [point(a.x + a.width, a.y + 12), point(a.x + 306, a.y + 12), point(a.x + 306, b.y + 32), point(b.x, b.y + 32)];
+      } else {
+        points = [point(a.x + 86, a.y + a.height), point(b.x + 86, b.y)];
+      }
+      return {edge, points};
+    });
+  }
   function routeEdge(from, to, boxes) {
     const ports = box => {
       const x = box.left + box.width/2, y = box.top + box.height/2, right = box.left + box.width, bottom = box.top + box.height;
@@ -346,7 +447,7 @@
       if (dx || dy) this.pan(dx, dy);
     }
   }
-  const api = {fitView, zoomAt, layoutNodes, routeEdge, routeEdges, pathWithBridges, Camera};
+  const api = {fitView, zoomAt, layoutNodes, projectGeneratorGraph, routeGeneratorEdges, routeEdge, routeEdges, pathWithBridges, Camera};
   if (typeof module !== "undefined") module.exports = api;
   if (typeof window !== "undefined") window.SkillCanvas = api;
 })();
