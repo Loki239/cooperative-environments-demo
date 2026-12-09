@@ -1,0 +1,35 @@
+{
+  "translationIndexVersion": 1,
+  "files": [
+    {
+      "path": "variants/comm-env-variants.SKILL.md",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/variants/comm-env-variants.SKILL.md",
+        "originalSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0",
+        "note": "English project edition of the archived skill; new mechanics use our generate-environment entry point."
+      },
+      "englishSha256": "32f6713edd51865a61b71e07e9685e6484de4de304e39117b1116ac2806fba80"
+    },
+    {
+      "path": "enrich/SKILL.md",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/enrich/SKILL.md",
+        "originalSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
+        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
+      },
+      "englishSha256": "69a4a661de99da01a82064e114805a2c04ae7785d8ca60314e99b073031fc0d3"
+    },
+    {
+      "path": "enrich/card-contract.md",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/enrich/card-contract.md",
+        "originalSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
+        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
+      },
+      "englishSha256": "e210beba03d97578bf436e83a29562523eb634924999e609b8dd654dfe68752b"
+    }
+  ]
+}

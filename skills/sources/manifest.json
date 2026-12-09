@@ -6,10 +6,20 @@
       "path": "enrich/SKILL.md",
       "sourceKind": "skill-instruction",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/SKILL.md",
-      "revision": "installed 2026-12-09",
+      "revision": "English project edition, 2026-12-09",
       "status": "source",
       "sourceSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
-      "publishedSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59"
+      "publishedSha256": "69a4a661de99da01a82064e114805a2c04ae7785d8ca60314e99b073031fc0d3",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/enrich/SKILL.md",
+        "originalSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
+        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
+      },
+      "origin": {
+        "provenance": "local: ~/.codex/skills/comm-card-enrich/SKILL.md",
+        "revision": "installed 2026-12-09"
+      }
     },
     {
       "id": "enrich-critic-template",
@@ -36,10 +46,20 @@
       "path": "enrich/card-contract.md",
       "sourceKind": "shared-input-contract",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/references/card-contract.md",
-      "revision": "installed 2026-12-09",
+      "revision": "English project edition, 2026-12-09",
       "status": "source",
       "sourceSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
-      "publishedSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df"
+      "publishedSha256": "e210beba03d97578bf436e83a29562523eb634924999e609b8dd654dfe68752b",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/enrich/card-contract.md",
+        "originalSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
+        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
+      },
+      "origin": {
+        "provenance": "local: ~/.codex/skills/comm-card-enrich/references/card-contract.md",
+        "revision": "installed 2026-12-09"
+      }
     },
     {
       "id": "pump-source-card",
@@ -125,146 +145,159 @@
       "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
     },
     {
-      "id": "mikhail-local-skill",
-      "path": "mikhail/local-generate-environment.md",
-      "sourceKind": "skill-instruction",
-      "provenance": "data/skills/generate-environment/SKILL.md",
-      "revision": "local wrapper, pinned upstream 84e5011; observed 2026-12-09",
-      "status": "source",
-      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
-      "publishedSha256": "c1a25a238ca06ec351fe5f1c9465ebe30210b5a939a09b8ab293cd74b462a634",
-      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
-    },
-    {
-      "id": "mikhail-upstream-skill",
-      "path": "mikhail/upstream-comm-env-fast.md",
-      "sourceKind": "upstream-skill-snapshot",
-      "provenance": "data/skills/generate-environment/references/mikhail-original.md",
-      "revision": "comm-env-fast-v6-subject; pinned 84e5011",
-      "status": "source",
-      "sourceSha256": "05d0806bd42a4317e8ae86bdaf040d47b35050178ee97b1b4927c069579abc91",
-      "publishedSha256": "28e0d6e35e58a87fbe10762a1382c47237d41159affe3d8a8ffd80d08f8f9853",
-      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
-    },
-    {
       "id": "mode1-concept-system",
-      "path": "mikhail/mode1-concept-system.txt",
+      "path": "generate-environment/prompts/mode1-concept-system.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
       "publishedSha256": "92277074527ab9b56c58dde37365d51b9871cba53f232ad980d452ba1669fb07",
-      "extraction": "staged_generation.py:245; Exact system-message literal used by staged request builder; request is dynamically assembled."
+      "extraction": "staged_generation.py:245; Exact system-message literal used by staged request builder; request is dynamically assembled.",
+      "origin": {
+        "previousPath": "mikhail/mode1-concept-system.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-concept-instruction",
-      "path": "mikhail/mode1-concept-instruction.txt",
+      "path": "generate-environment/prompts/mode1-concept-instruction.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
       "publishedSha256": "9230aafa249fbc59a6c5583a4f83fa2d8ab97934cf8f1f2d1c39173ac28128a5",
-      "extraction": "staged_generation.py:225; Exact concept-stage instruction literal."
+      "extraction": "staged_generation.py:225; Exact concept-stage instruction literal.",
+      "origin": {
+        "previousPath": "mikhail/mode1-concept-instruction.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-contract-instruction",
-      "path": "mikhail/mode1-contract-instruction.txt",
+      "path": "generate-environment/prompts/mode1-contract-instruction.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
       "publishedSha256": "af7846f3b06e94774ef38dca5465796a223508553512f79b95b4a12f77583c28",
-      "extraction": "staged_generation.py:226; Exact contract-stage instruction literal."
+      "extraction": "staged_generation.py:226; Exact contract-stage instruction literal.",
+      "origin": {
+        "previousPath": "mikhail/mode1-contract-instruction.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-executable-instruction",
-      "path": "mikhail/mode1-executable-instruction.txt",
+      "path": "generate-environment/prompts/mode1-executable-instruction.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/staged_generation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
       "publishedSha256": "054bb113b4ab275e2c8c3327198634d1708bf98cbe930eef6c851c9bdec5ee0a",
-      "extraction": "staged_generation.py:227; Exact staged executable-stage instruction literal; one-shot alternative is not the selected default."
+      "extraction": "staged_generation.py:227; Exact staged executable-stage instruction literal; one-shot alternative is not the selected default.",
+      "origin": {
+        "previousPath": "mikhail/mode1-executable-instruction.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-base-system",
-      "path": "mikhail/mode1-base-system.txt",
+      "path": "generate-environment/prompts/mode1-base-system.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
       "publishedSha256": "6260432b43cdb83354c8a556d75a59c8876314d4a9cda86ccbcc3b8b1f57c913",
-      "extraction": "table_language.py:274; Exact system-message literal for base synthesis."
+      "extraction": "table_language.py:274; Exact system-message literal for base synthesis.",
+      "origin": {
+        "previousPath": "mikhail/mode1-base-system.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-base-table-rows",
-      "path": "mikhail/mode1-base-table-rows.txt",
+      "path": "generate-environment/prompts/mode1-base-table-rows.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
       "publishedSha256": "69863d67259963383193bf1f0dc822490c71b788ecc9fa0b20e017ae7e9ec9b6",
-      "extraction": "table_language.py:252; Exact fixed table-language instruction string."
+      "extraction": "table_language.py:252; Exact fixed table-language instruction string.",
+      "origin": {
+        "previousPath": "mikhail/mode1-base-table-rows.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode1-base-reward",
-      "path": "mikhail/mode1-base-reward.txt",
+      "path": "generate-environment/prompts/mode1-base-reward.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/table_language.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/table_language.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "902bc67f6c239931459b55de80e5634ce8c637591e4db20ce2eb8b430fcd75f2",
       "publishedSha256": "f8187b232212a70cf1f1391d3a0f8b6115aace61afd9460cfb32fe5d0521ecfc",
-      "extraction": "table_language.py:248; Exact fixed reward and team instruction string."
+      "extraction": "table_language.py:248; Exact fixed reward and team instruction string.",
+      "origin": {
+        "previousPath": "mikhail/mode1-base-reward.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode2-source-fixed-instructions",
-      "path": "mikhail/mode2-source-fixed-instructions.txt",
+      "path": "generate-environment/prompts/mode2-source-fixed-instructions.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "0cd9389f1c3908bfffa5300e19cb197ce1fc0b49b0bbf475901880f3bd3542e2",
       "publishedSha256": "6f23c7c1d7db31db0a913a76babe027c2da2979fa7a1d60c7ddb89940a72df9b",
-      "extraction": "reward_preserving_adaptation.py:51-59; exact system, execution_contract items, and stage instruction strings. Request also includes dynamic source card, schema and settings."
+      "extraction": "reward_preserving_adaptation.py:51-59; exact system, execution_contract items, and stage instruction strings. Request also includes dynamic source card, schema and settings.",
+      "origin": {
+        "previousPath": "mikhail/mode2-source-fixed-instructions.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "mode2-allocation-instructions",
-      "path": "mikhail/mode2-allocation-instructions.txt",
+      "path": "generate-environment/prompts/mode2-allocation-instructions.txt",
       "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
-      "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches",
+      "provenance": "Project runtime: research/world_synthesis_prototype/reward_preserving_adaptation.py",
+      "revision": "Project runtime: English instructions and five global repairs",
       "status": "source",
       "sourceSha256": "0cd9389f1c3908bfffa5300e19cb197ce1fc0b49b0bbf475901880f3bd3542e2",
       "publishedSha256": "2920df8e74e38bbbd833978ec24c13b6ebe5c24efa3c5bb366f3ea7851e8e16d",
-      "extraction": "reward_preserving_adaptation.py:86-94; exact system and instruction strings. Frozen source/card/schema are dynamic request fields."
-    },
-    {
-      "id": "mikhail-local-repair-budget",
-      "path": "mikhail/local-repair-budget.txt",
-      "sourceKind": "builder-instruction-excerpt",
-      "provenance": "data/skills/generate-environment/SKILL.md",
-      "revision": "local user-authorized wrapper, observed 2026-12-09",
-      "status": "source",
-      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
-      "publishedSha256": "32e576ff0759336c951e5698202bab9a2a2c4ecb5782b95cc6ddd4e1217539e4",
-      "extraction": "Exact local skill excerpt. This is a workflow instruction, not a saved model request."
+      "extraction": "reward_preserving_adaptation.py:86-94; exact system and instruction strings. Frozen source/card/schema are dynamic request fields.",
+      "origin": {
+        "previousPath": "mikhail/mode2-allocation-instructions.txt",
+        "revision": "mikhail-dev local runtime, pinned upstream 84e5011 plus recorded local patches"
+      }
     },
     {
       "id": "variants-skill",
       "path": "variants/comm-env-variants.SKILL.md",
-      "sourceKind": "upstream-skill-snapshot",
-      "provenance": "nortem/multi-agent-communication-envs@f45b920250ff4656151176482de4d3b3395134af:data/skills/comm-env-variants/SKILL.md",
-      "revision": "mikhail-dev 2026-12-09",
+      "sourceKind": "skill-instruction",
+      "provenance": "Project map: comm-env-variants",
+      "revision": "English project edition, 2026-12-09",
       "status": "source",
       "sourceSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0",
-      "publishedSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0"
+      "publishedSha256": "32f6713edd51865a61b71e07e9685e6484de4de304e39117b1116ac2806fba80",
+      "translation": {
+        "language": "en",
+        "originalPath": "archive/variants/comm-env-variants.SKILL.md",
+        "originalSha256": "5b029174dcba1e869b61df2a5a1bc52ba8ca138af8c56957ff6b7cd839ea9de0",
+        "note": "English project edition of the archived skill; new mechanics use our generate-environment entry point."
+      },
+      "origin": {
+        "provenance": "nortem/multi-agent-communication-envs@f45b920250ff4656151176482de4d3b3395134af:data/skills/comm-env-variants/SKILL.md",
+        "revision": "mikhail-dev 2026-12-09"
+      }
     },
     {
       "id": "gif-skill",
@@ -320,6 +353,97 @@
       "extraction": "Exact default_prompt field value copied from the source YAML. This is a reusable starter instruction, not a sent request."
     },
     {
+      "id": "mikhail-repair-instruction",
+      "path": "generate-environment/prompts/repair-instruction-template.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "Project runtime: research/world_synthesis_prototype/staged_generation.py:260",
+      "revision": "Project runtime: English instructions and five global repairs",
+      "status": "source",
+      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
+      "publishedSha256": "1a34e6d09877550ed05f476f7f690b47161e245007dfba450eaf5c4b9ae5a90b",
+      "extraction": "Exact build_feedback_request instruction literal + LANGUAGE_POLICY. The two %d placeholders receive max_returns=5 and the current remaining budget; previous messages, rejected answer and actual feedback are added by the builder.",
+      "origin": {
+        "previousPath": "mikhail/repair-instruction-template.txt",
+        "revision": "pinned upstream 84e5011 plus recorded English/repair-budget patches"
+      }
+    },
+    {
+      "id": "generate-environment-skill",
+      "path": "generate-environment/SKILL.md",
+      "sourceKind": "project-skill",
+      "provenance": "Project skill: generate-environment/SKILL.md",
+      "revision": "project-en-sol5-v1",
+      "status": "source",
+      "sourceSha256": "1636a54afd2fa9d4a686da6270c9a5557067d12e36f9ad4e35c47fb48bac439e",
+      "publishedSha256": "1636a54afd2fa9d4a686da6270c9a5557067d12e36f9ad4e35c47fb48bac439e"
+    },
+    {
+      "id": "generate-environment-procedure",
+      "path": "generate-environment/references/procedure.md",
+      "sourceKind": "project-skill",
+      "provenance": "Project skill: generate-environment/references/procedure.md",
+      "revision": "project-en-sol5-v1",
+      "status": "source",
+      "sourceSha256": "2de9ea3b4a3f977ecc684d5558b4f49d2b03f577405065c07809dea7da58892b",
+      "publishedSha256": "2de9ea3b4a3f977ecc684d5558b4f49d2b03f577405065c07809dea7da58892b"
+    },
+    {
+      "id": "generate-environment-subject-checks",
+      "path": "generate-environment/references/subject-checks.md",
+      "sourceKind": "project-skill",
+      "provenance": "Project skill: generate-environment/references/subject-checks.md",
+      "revision": "project-en-sol5-v1",
+      "status": "source",
+      "sourceSha256": "6416a658b90e5bf17761a449ffbedc780718a59f001286efbd85eef3b319b0ab",
+      "publishedSha256": "6416a658b90e5bf17761a449ffbedc780718a59f001286efbd85eef3b319b0ab"
+    },
+    {
+      "id": "generate-environment-installation",
+      "path": "generate-environment/references/installation.md",
+      "sourceKind": "project-skill",
+      "provenance": "Project skill: generate-environment/references/installation.md",
+      "revision": "project-en-sol5-v1",
+      "status": "source",
+      "sourceSha256": "c7d1a8b8fafb8043fdd3a2a8da49f7fadb4b311018d203231b63244d0ca28ee5",
+      "publishedSha256": "73579d66cd0ae846b329b3db1b69bec45e2ed81515cce760f86c021e6f98ce4e",
+      "redaction": "The public setup replaces the local runtime path with /path/to/installed/runtime; all other text is identical."
+    }
+  ],
+  "archivedSources": [
+    {
+      "id": "mikhail-local-skill",
+      "path": "mikhail/local-generate-environment.md",
+      "sourceKind": "skill-instruction",
+      "provenance": "data/skills/generate-environment/SKILL.md",
+      "revision": "local wrapper, pinned upstream 84e5011; observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
+      "publishedSha256": "c1a25a238ca06ec351fe5f1c9465ebe30210b5a939a09b8ab293cd74b462a634",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mikhail-upstream-skill",
+      "path": "mikhail/upstream-comm-env-fast.md",
+      "sourceKind": "upstream-skill-snapshot",
+      "provenance": "data/skills/generate-environment/references/mikhail-original.md",
+      "revision": "comm-env-fast-v6-subject; pinned 84e5011",
+      "status": "source",
+      "sourceSha256": "05d0806bd42a4317e8ae86bdaf040d47b35050178ee97b1b4927c069579abc91",
+      "publishedSha256": "28e0d6e35e58a87fbe10762a1382c47237d41159affe3d8a8ffd80d08f8f9853",
+      "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
+    },
+    {
+      "id": "mikhail-local-repair-budget",
+      "path": "mikhail/local-repair-budget.txt",
+      "sourceKind": "builder-instruction-excerpt",
+      "provenance": "data/skills/generate-environment/SKILL.md",
+      "revision": "local user-authorized wrapper, observed 2026-12-09",
+      "status": "source",
+      "sourceSha256": "2ce6e4ebe1ddc3ae4cf9a2ecb9746fffbff81ad9609535d7e39765c925a29f56",
+      "publishedSha256": "32e576ff0759336c951e5698202bab9a2a2c4ecb5782b95cc6ddd4e1217539e4",
+      "extraction": "Exact local skill excerpt. This is a workflow instruction, not a saved model request."
+    },
+    {
       "id": "mikhail-skill-sol-five",
       "path": "mikhail/mikhail-sol-five.md",
       "sourceKind": "upstream-skill-variant",
@@ -330,17 +454,6 @@
       "publishedSha256": "d0f260ff0d82139feeada1b95620a306f0d5e7c4693cd85e9efded172305eb24",
       "extraction": "Copied upstream SKILL with only two semantic changes: gpt-6.2-sol for model steps; repair cap 2 → 5 (three matching occurrences).",
       "redaction": "Public copy replaces user-local absolute paths with named placeholders; sourceSha256 hashes the original, publishedSha256 hashes this displayed copy."
-    },
-    {
-      "id": "mikhail-repair-instruction",
-      "path": "mikhail/repair-instruction-template.txt",
-      "sourceKind": "builder-instruction-excerpt",
-      "provenance": "local runtime: research/world_synthesis_prototype/staged_generation.py:260",
-      "revision": "pinned upstream 84e5011 plus recorded English/repair-budget patches",
-      "status": "source",
-      "sourceSha256": "a8cddd0cd9f14cf4b6013e11cf78030da69779609547c7dc8584c90053170d93",
-      "publishedSha256": "1a34e6d09877550ed05f476f7f690b47161e245007dfba450eaf5c4b9ae5a90b",
-      "extraction": "Exact build_feedback_request instruction literal + LANGUAGE_POLICY. The two %d placeholders receive max_returns=5 and the current remaining budget; previous messages, rejected answer and actual feedback are added by the builder."
     }
   ]
 }

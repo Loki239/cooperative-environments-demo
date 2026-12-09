@@ -1,64 +1,64 @@
 {
-  "title": "Интерактивная карта пяти навыков",
+  "title": "Interactive map of five skills",
   "observedAt": "2026-12-09",
-  "intro": "Откройте навык, чтобы увидеть его процесс; выберите этап для объяснения, входов, результатов и проверенного исходного текста.",
-  "scopeNote": "Цвет привязан к точному model ID. Модель не закреплена — охристая метка; CPU и скрипт — серые. Положение навыка на обзорной схеме не означает автоматический вызов.",
+  "intro": "Open a skill to view its workflow; select a stage to see its explanation, inputs, outputs, and verified source text.",
+  "scopeNote": "Colors map to exact model IDs. Unspecified models use ochre; CPU and script steps use gray. Position on the overview does not imply an automatic call.",
   "models": [
     {
       "id": "gpt-6.2-sol",
       "label": "gpt-6.2-sol",
       "color": "#5368c9",
       "fill": "#eef0ff",
-      "description": "Модель закреплена инструкцией или явно выбрана пользователем."
+      "description": "A model is fixed by the instruction or explicitly selected by the user."
     },
     {
       "id": "cpu",
-      "label": "Программная проверка",
+      "label": "Programmatic check",
       "color": "#687580",
       "fill": "#eef1f3",
-      "description": "Программная операция без модельного вызова."
+      "description": "A software operation with no model call."
     },
     {
       "id": "unspecified",
-      "label": "Модель не закреплена",
+      "label": "Model unspecified",
       "color": "#866640",
       "fill": "#f7f1e7",
-      "description": "В доступном источнике конкретная модель не назначена."
+      "description": "No specific model is assigned in the available source."
     },
     {
       "id": "none",
-      "label": "Без модельного вызова",
+      "label": "No model call",
       "color": "#718078",
       "fill": "#f0f3f1",
-      "description": "Работа с файлами, человеком или сохранённым эпизодом."
+      "description": "Work with files, a person, or a saved episode."
     }
   ],
   "skills": [
     {
       "id": "enrich",
-      "title": "Предобработка карточки",
-      "shortTitle": "Карточка",
-      "role": "Детализация входа",
+      "title": "Card enrichment",
+      "shortTitle": "Card",
+      "role": "Input refinement",
       "status": "confirmed",
       "position": "west",
-      "summary": "Сохраняет исходник, уточняет причинную связь и отдаёт генератору отдельную enriched_card.json.",
-      "input": "Каталожная карточка + условия + контракт",
+      "summary": "Preserves the source, clarifies a causal link, and passes a separate enriched_card.json to the generator.",
+      "input": "Catalogue card + constraints + contract",
       "output": "enriched_card.json + changes.md",
-      "detail": "Критик и редактор работают на gpt-6.2-sol/max в двух свежих контекстах. Редактор получает тот же оригинал и замечания критика. Пример насоса сохранён; среда по нему не генерировалась.",
+      "detail": "The critic and editor use gpt-6.2-sol/max in two fresh contexts. The editor receives the same original card and the critic's notes. The pump example is saved; no environment was generated from it.",
       "nodes": [
         {
           "id": "save-source",
-          "title": "Сохранить вход",
+          "title": "Save input",
           "kind": "workflow",
-          "role": "Работа с файлами",
-          "summary": "Исходная карточка, условия пользователя и общий файловый контракт остаются отдельными входами.",
+          "role": "File handling",
+          "summary": "Keep the source card, user constraints, and shared file contract as separate inputs.",
           "inputs": [
-            "карточка",
-            "условия",
-            "контракт"
+            "card",
+            "constraints",
+            "contract"
           ],
           "outputs": [
-            "неизменённый исходник"
+            "unchanged source"
           ],
           "sources": [
             "enrich-skill",
@@ -68,21 +68,21 @@
           "row": 0,
           "col": 0,
           "promptHighlights": [
-            "Сохрани исходник отдельно и не перезаписывай его или прежние результаты.",
-            "Держи прямые ограничения пользователя отдельно; нормализуй вход по файловому контракту.",
-            "Это подготовка данных, а не модельный запрос."
+            "Keep the source in a separate file; do not overwrite it or prior results.",
+            "Keep the user's direct constraints separate; normalize the input using the file contract.",
+            "This prepares data; it is not a model request."
           ]
         },
         {
           "id": "critic",
-          "title": "Критик",
+          "title": "Critic",
           "kind": "model",
-          "role": "Критик",
-          "summary": "Ищет существенные пробелы: цель, роли, позднее знание и сообщение, которое меняет решение.",
+          "role": "Critic",
+          "summary": "Finds material gaps in the goal, roles, late-arriving information, and messages that can change a decision.",
           "inputs": [
-            "исходная карточка",
-            "условия",
-            "контракт"
+            "source card",
+            "constraints",
+            "contract"
           ],
           "outputs": [
             "critic.md"
@@ -99,26 +99,26 @@
           "row": 1,
           "col": 0,
           "effort": "max",
-          "context": "Свежий контекст; исходная карточка не меняется.",
-          "promptStatus": "Шаблон и один сохранённый отправленный запрос",
+          "context": "Fresh context; the source card is unchanged.",
+          "promptStatus": "Template + one saved sent request",
           "promptHighlights": [
-            "Свежий контекст получает исходную карточку, ограничения и контракт; читает только их.",
-            "Ищи пробелы в цели, ролях, действиях и позднем знании; выясни, чьё решение меняет сообщение.",
-            "Проверь сильный обход, включая передачу всей информации вначале; укажи его область.",
-            "Верни короткую английскую критику: preserve, clarify, assumptions/open choices, communication caveat."
+            "A fresh context receives only the source card, constraints, and contract.",
+            "Look for gaps in goals, roles, actions, and late-arriving information; identify whose decision a message could change.",
+            "Check strong bypasses, including sending all information upfront; state the scope of any finding.",
+            "Return a concise English critique covering what to preserve, clarify, assumptions and open choices, and communication caveats."
           ]
         },
         {
           "id": "editor",
-          "title": "Редактор",
+          "title": "Editor",
           "kind": "model",
-          "role": "Редактор",
-          "summary": "Получает тот же исходник и замечания критика в другом свежем контексте; добавляет только маркированные предположения.",
+          "role": "Editor",
+          "summary": "Receives the same source card and the critic's notes in a separate fresh context; adds only clearly marked assumptions.",
           "inputs": [
-            "исходная карточка",
-            "условия",
-            "контракт",
-            "замечания критика"
+            "source card",
+            "constraints",
+            "contract",
+            "critic notes"
           ],
           "outputs": [
             "enriched_card.json",
@@ -138,27 +138,27 @@
           "row": 2,
           "col": 0,
           "effort": "max",
-          "context": "Новый контекст; не продолжает ход критика.",
-          "promptStatus": "Шаблон и один сохранённый отправленный запрос",
+          "context": "A new context; it does not continue the critic's turn.",
+          "promptStatus": "Template + one saved sent request",
           "promptHighlights": [
-            "Новый свежий контекст получает тот же исходник, ограничения, контракт и замечания критика.",
-            "Сохрани исходные требования; замечание, противоречащее источнику, отклони с причиной.",
-            "Добавь одну конкретную совместимую причинную связь и пометь новые предположения в карточке.",
-            "Верни полную enriched_card.json и компактный английский changes.md; не пиши исполнимые правила."
+            "A separate fresh context receives the same source, constraints, contract, and critic's notes.",
+            "Preserve the original requirements; reject any note that conflicts with the source and explain why.",
+            "Add one concrete, compatible causal link and mark any new assumptions in the card.",
+            "Return the complete enriched_card.json and a concise English changes.md; do not write executable rules."
           ]
         },
         {
           "id": "coordinator-check",
-          "title": "Проверка координатором",
+          "title": "Coordinator review",
           "kind": "agent",
-          "role": "Координатор",
-          "summary": "Содержательно сверяет добавления с исходником, условиями пользователя и замечаниями критика; отделяет требования источника от предположения.",
+          "role": "Coordinator",
+          "summary": "Reviews additions against the source, user constraints, and critic's notes; distinguishes source requirements from assumptions.",
           "inputs": [
             "enriched_card.json",
-            "исходная карточка"
+            "source card"
           ],
           "outputs": [
-            "результат проверки"
+            "review result"
           ],
           "sources": [
             "pump-checks"
@@ -166,11 +166,11 @@
           "modelId": null,
           "row": 3,
           "col": 0,
-          "note": "В pump-примере автоматические проверки формы, сохранения metadata и реальной передачи карточки — evidence этого запуска. Они не являются обязательным третьим автоматическим проходом для каждой карточки.",
+          "note": "In the pump example, automated checks cover the schema, preserved metadata, and actual card handoff; these are evidence from that run, not a required third automated pass for every card.",
           "promptHighlights": [
-            "Сверь карточку с исходником, прямыми ограничениями и замечаниями критика.",
-            "Проверь четыре поля, сохранённые метаданные и то, что добавления находятся в source_idea.",
-            "Разделяй факт, предположение и непроверенное; автопроверки примера насоса не обязательны для всех карточек."
+            "Compare the card against the source, direct constraints, and critic's notes.",
+            "Check the four fields, preserved metadata, and that additions appear in source_idea.",
+            "Separate facts, assumptions, and unchecked claims; the pump example's automated checks are not required for every card."
           ]
         }
       ],
@@ -178,89 +178,88 @@
         {
           "from": "save-source",
           "to": "critic",
-          "label": "тот же исходник",
+          "label": "same source",
           "kind": "normal"
         },
         {
           "from": "save-source",
           "to": "editor",
-          "label": "тот же исходник",
+          "label": "same source",
           "kind": "normal"
         },
         {
           "from": "critic",
           "to": "editor",
-          "label": "замечания критика",
+          "label": "critic notes",
           "kind": "normal"
         },
         {
           "from": "editor",
           "to": "coordinator-check",
-          "label": "карточка + список изменений",
+          "label": "card + change log",
           "kind": "normal"
         }
       ]
     },
     {
       "id": "mikhail",
-      "title": "Мишин генератор",
-      "shortTitle": "Генератор",
-      "role": "Базовый маршрут",
+      "title": "Environment generator",
+      "shortTitle": "Generator",
+      "role": "Default route",
       "status": "current-default",
       "position": "center",
       "central": true,
-      "summary": "Создаёт новую кооперативную среду. По умолчанию — режим 1; режим 2 сохраняет исходную физику, цель и награду.",
-      "input": "Карточка или замороженный мир + subject contract",
-      "output": "Кандидат + отдельные CPU и смысловые проверки",
-      "detail": "Копия скилла Миши: модель gpt-6.2-sol и до пяти ремонтов на всю цепочку. Английские запросы этапов — во вкладке «Промпт»; полный текст — во вкладке «Скилл».",
+      "summary": "Creates a new cooperative environment. Mode 1 is the default; Mode 2 preserves the source physics, goal, and reward.",
+      "input": "Card or frozen world + subject contract",
+      "output": "Candidate + separate CPU and semantic checks",
+      "detail": "Project-maintained Environment generator skill: gpt-6.2-sol is used for model stages and semantic review, with five repairs shared across the full generation chain. The Prompts tab shows request excerpts; the Skill tab shows the full instructions.",
       "budget": {
         "local": 5,
-        "upstream": 2,
-        "explanation": "Пять ремонтов на всю новую цепочку, включая базу; переход этапа не обнуляет счётчик."
+        "explanation": "Five repairs across the entire new chain, including the base; moving to another stage does not reset the count."
       },
       "nodes": [
         {
           "id": "subject-contract",
-          "title": "Подготовить subject contract",
+          "title": "Prepare the subject contract",
           "kind": "workflow",
-          "role": "Источник и требования",
-          "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+          "role": "Source and requirements",
+          "summary": "Before the first generator request, independently record the required goal, role functions, information sources, success conditions, and late ordering from the card and user requirements.",
           "inputs": [
-            "исходная карточка",
-            "прямые требования пользователя"
+            "source card",
+            "user's direct requirements"
           ],
           "outputs": [
             "subject_contract.json"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 0,
           "col": 0,
-          "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира.",
+          "note": "This subject contract is distinct from the interface contract.json, which later describes world fields and actions.",
           "promptHighlights": [
-            "До первого запроса сверь карточку, прямые требования пользователя и обязательные свойства задачи.",
-            "Запиши цель, функции ролей, источники знания, успех и поздний порядок; для каждого требования укажи основание, предикат, область и контрпример.",
-            "Проверь требования до заморозки базы и на финале; UNKNOWN сохраняй как неполную проверку.",
-            "Это независимый subject contract, не ответ модели и не интерфейсный contract.json."
+            "Before the first request, compare the card, the user's direct requirements, and the task's required properties.",
+            "Record the goal, role functions, information sources, success conditions, and late ordering. For each requirement, give its basis, predicate, scope, and counterexample.",
+            "Check the requirements before freezing the base and again at the end; keep UNKNOWN as an incomplete check.",
+            "This is an independent subject contract, not a model response or the interface contract.json."
           ]
         },
         {
           "id": "base",
-          "title": "Базовый мир",
+          "title": "Base world",
           "kind": "model",
-          "role": "Генератор (Sol)",
-          "summary": "Создаёт мир по исходной карточке и фиксированным правилам синтеза. Запрос собирается из источника, контракта, схемы и параметров запуска.",
+          "role": "Generator (Sol)",
+          "summary": "Creates a world from the source card and fixed synthesis rules. The request combines the source, contract, schema, and run parameters.",
           "inputs": [
-            "исходная карточка",
+            "source card",
             "subject_contract.json",
-            "число участников",
-            "режим и описание задачи",
-            "схема таблицы"
+            "number of participants",
+            "mode and task description",
+            "table schema"
           ],
           "outputs": [
-            "черновик WorldSpec"
+            "WorldSpec draft"
           ],
           "sources": [
             "mode1-base-system",
@@ -270,48 +269,48 @@
           "modelId": "gpt-6.2-sol",
           "row": 1,
           "col": 0,
-          "promptStatus": "Точные фиксированные строки запроса; dynamic inputs указаны отдельно",
+          "promptStatus": "Fixed request text; dynamic inputs are listed separately.",
           "promptHighlights": [
-            "Получает карточку как данные, subject contract, число участников, режим и схему таблицы.",
-            "Свежий изолированный запрос строит новые физические правила; готовой механики и решения нет.",
-            "Возвращает только табличный JSON по схеме; новые тексты — на английском, ID — ASCII."
+            "Receives the card as data, the subject contract, number of participants, mode, and table schema.",
+            "A fresh isolated request creates new physical rules; no ready-made mechanics or solution are supplied.",
+            "Returns only table-shaped JSON matching the schema; new text must be in English and IDs must use ASCII."
           ]
         },
         {
           "id": "base-check",
-          "title": "Программный допуск + проверка требований базы",
+          "title": "Programmatic admission + base requirements check",
           "kind": "cpu",
-          "role": "программные проверки",
-          "summary": "Компиляция, применимые программные проверки и обязательная сверка базового мира с subject_contract до его заморозки. UNKNOWN не считается ошибкой мира.",
+          "role": "programmatic checks",
+          "summary": "Compile the base world, run applicable programmatic checks, and compare it with the subject contract before freezing. UNKNOWN does not mean the world is invalid.",
           "inputs": [
-            "черновик мира",
-            "требования источника"
+            "world draft",
+            "source requirements"
           ],
           "outputs": [
-            "PASS, REPAIR_REQUIRED или UNKNOWN"
+            "PASS, REPAIR_REQUIRED, or UNKNOWN"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 2,
           "col": 0,
           "promptHighlights": [
-            "До заморозки скомпилируй базу и сверь её с предметными требованиями subject contract.",
-            "Это программная проверка со статусом PASS, REPAIR_REQUIRED или UNKNOWN, а не модельный запрос.",
-            "UNKNOWN означает неполную проверку и само по себе не доказывает ошибку мира."
+            "Before freezing the base, compile it and compare it with the subject requirements in the subject contract.",
+            "This is a programmatic check with status PASS, REPAIR_REQUIRED, or UNKNOWN, not a model request.",
+            "UNKNOWN means the check is incomplete; it does not by itself prove a world is invalid."
           ]
         },
         {
           "id": "concept",
-          "title": "Идея механики",
+          "title": "Mechanic concept",
           "kind": "model",
-          "role": "Генератор (Sol)",
-          "summary": "Первый из трёх свежих этапов режима 1: причинная схема и последовательность поздней информации.",
+          "role": "Generator (Sol)",
+          "summary": "The first of three fresh stages in Mode 1: causal structure and the order in which information appears.",
           "inputs": [
-            "замороженная база",
-            "описание задачи",
-            "скрытые домены"
+            "frozen base",
+            "task description",
+            "hidden domains"
           ],
           "outputs": [
             "concept.json"
@@ -323,51 +322,51 @@
           "modelId": "gpt-6.2-sol",
           "row": 3,
           "col": 0,
-          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+          "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
           "promptHighlights": [
-            "Свежий запрос получает замороженную базу, описание задачи и домены скрытых параметров.",
-            "Опиши причинную схему, три поздние развилки, их различия и последовательность информации.",
-            "Зафиксируй ID стадий, причины, наблюдателей и получателей; не пиши поля состояния, guards/effects или Python.",
-            "Верни только JSON концепта по схеме."
+            "A fresh request receives the frozen base, task description, and hidden-parameter domains.",
+            "Describe the causal structure, three late branches, how they differ, and the sequence in which information appears.",
+            "Record stage IDs, causes, observers, and recipients; do not write state fields, guards/effects, or Python.",
+            "Return only schema-compliant concept JSON."
           ]
         },
         {
           "id": "concept-check",
-          "title": "Проверка концепта",
+          "title": "Concept check",
           "kind": "cpu",
-          "role": "программные проверки",
-          "summary": "Проверка структуры и применимых свойств перед заморозкой этапа.",
+          "role": "programmatic checks",
+          "summary": "Checks the structure and applicable properties before a stage is frozen.",
           "inputs": [
             "concept.json",
-            "база"
+            "base"
           ],
           "outputs": [
-            "принятие или фактические замечания"
+            "acceptance or factual findings"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 4,
           "col": 0,
           "promptHighlights": [
-            "До заморозки проверь структуру концепта, домены причин, порядок ветвей и привязки стадий.",
-            "Это программный шаг; передавай только фактические замечания, не придумывай текст модельного промпта.",
-            "UNKNOWN означает неполную проверку, а не ошибку или автоматический повод для ремонта."
+            "Before freezing, check the concept structure, causal domains, branch order, and stage links.",
+            "This is a programmatic step; pass on factual findings only and do not invent model prompt text.",
+            "UNKNOWN means the check is incomplete, not that the world is invalid or should automatically be repaired."
           ]
         },
         {
           "id": "repair",
-          "title": "Условная переделка",
+          "title": "Conditional repair",
           "kind": "model",
-          "role": "Генератор (Sol)",
-          "summary": "Возвращает только исправляемую стадию с фактической обратной связью; используется общий лимит цепочки.",
+          "role": "Generator (Sol)",
+          "summary": "Returns only the stage being repaired, using factual feedback and the shared chain-wide limit.",
           "inputs": [
-            "отклонённый ответ",
-            "фактические замечания проверки"
+            "rejected response",
+            "factual check findings"
           ],
           "outputs": [
-            "новый ответ той же стадии"
+            "new response for the same stage"
           ],
           "sources": [
             "mikhail-repair-instruction"
@@ -375,22 +374,22 @@
           "modelId": "gpt-6.2-sol",
           "row": 4,
           "col": 1,
-          "promptStatus": "Условный запрос; это не сохранённый отправленный prompt",
+          "promptStatus": "Conditional request; this is not a saved sent prompt.",
           "promptHighlights": [
-            "Запускай только после REPAIR_REQUIRED и при оставшемся общем лимите цепочки.",
-            "Свежий запрос получает отклонённый ответ и реальные замечания; исправляет только текущий этап.",
-            "Верни ответ в формате того же этапа; локальный предел — пять ответов на всю цепочку, включая базу."
+            "Run only after REPAIR_REQUIRED and while the shared chain-wide limit has capacity.",
+            "A fresh request receives the rejected answer and factual feedback; it repairs only the current stage.",
+            "Return an answer in the same stage format; the shared limit is five responses for the full chain, including the base world."
           ]
         },
         {
           "id": "contract",
-          "title": "Интерфейсный контракт",
+          "title": "Interface contract",
           "kind": "model",
-          "role": "Генератор (Sol)",
-          "summary": "Второй свежий этап описывает типы и начальные значения полей, видимость, действия и привязки трёх стадий. Это замороженный интерфейсный контракт, не контракт предметных требований.",
+          "role": "Generator (Sol)",
+          "summary": "The second fresh stage defines field types and initial values, visibility, actions, and links for three stages. This is the frozen interface contract, not the subject requirements contract.",
           "inputs": [
             "concept.json",
-            "замороженная база"
+            "frozen base"
           ],
           "outputs": [
             "contract.json"
@@ -402,52 +401,52 @@
           "modelId": "gpt-6.2-sol",
           "row": 5,
           "col": 0,
-          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+          "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
           "promptHighlights": [
-            "Свежий вызов получает сохранённый концепт и замороженную базу; роли, причины и стадии уже заданы.",
-            "Опиши все поля, начальные значения, типы и видимость, действия, владельцев, параметры и три привязки.",
-            "ID, роли и домены из концепта не меняются; новые скрытые параметры перечисли в порядке стадий.",
-            "Дай только текстовые предусловия и эффекты; верни JSON контракта, без исполняемых выражений."
+            "A fresh call receives the saved concept and frozen base; roles, causes, and stages are already defined.",
+            "Describe every field, initial value, type, visibility rule, action, owner, parameter, and all three links.",
+            "Keep concept IDs, roles, and domains unchanged; list new hidden parameters in stage order.",
+            "Provide textual preconditions and effects only; return contract JSON without executable expressions."
           ]
         },
         {
           "id": "contract-check",
-          "title": "Проверка контракта",
+          "title": "Contract check",
           "kind": "cpu",
-          "role": "программные проверки",
-          "summary": "Сверяет контракт с концептом и исходной механикой.",
+          "role": "programmatic checks",
+          "summary": "Checks the contract against the concept and source mechanics.",
           "inputs": [
             "contract.json",
             "concept.json"
           ],
           "outputs": [
-            "принятие или фактические замечания"
+            "acceptance or factual findings"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 6,
           "col": 0,
           "promptHighlights": [
-            "Сверь контракт с концептом и исходной механикой: поля, типы, видимость и сигнатуры действий должны совпадать.",
-            "Это программная проверка без модельного промпта; передавай дальше только фактические замечания.",
-            "Переходи к исполнению после принятия и заморозки контракта."
+            "Compare the contract with the concept and source mechanics: fields, types, visibility, and action signatures must match.",
+            "This is a programmatic check with no model prompt; pass on factual findings only.",
+            "Proceed to executable rules after the contract is accepted and frozen."
           ]
         },
         {
           "id": "executable",
-          "title": "Исполнимые правила",
+          "title": "Executable rules",
           "kind": "model",
-          "role": "Генератор (Sol)",
-          "summary": "Третий свежий этап режима 1: выполняемые выражения поверх замороженного контракта.",
+          "role": "Generator (Sol)",
+          "summary": "The third fresh stage in Mode 1: executable expressions built on the frozen contract.",
           "inputs": [
             "base",
             "concept.json",
             "contract.json"
           ],
           "outputs": [
-            "кандидат среды"
+            "environment candidate"
           ],
           "sources": [
             "mode1-concept-system",
@@ -456,90 +455,90 @@
           "modelId": "gpt-6.2-sol",
           "row": 7,
           "col": 0,
-          "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+          "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
           "promptHighlights": [
-            "Свежий вызов получает базу, концепт и замороженный интерфейсный контракт.",
-            "Добавь только исполняемые guards/effects, entry_condition и physical_goal.",
-            "Не меняй поля, типы, видимость, действия, их владельцев, параметры, horizon или new_instance_parameters.",
-            "Верни JSON по схеме и короткое описание; новые тексты — на английском, ID — ASCII."
+            "A fresh call receives the base, concept, and frozen interface contract.",
+            "Add executable guards/effects, entry_condition, and physical_goal only.",
+            "Do not change fields, types, visibility, actions, their owners, parameters, horizon, or new_instance_parameters.",
+            "Return schema-compliant JSON and a short description; new text must be in English and IDs must use ASCII."
           ]
         },
         {
           "id": "final-check",
-          "title": "Финальные программные проверки",
+          "title": "Final programmatic checks",
           "kind": "cpu",
-          "role": "Программный повтор",
-          "summary": "Запускает применимые компиляторные, поведенческие и командные проверки по зафиксированной области; сам по себе PASS не подтверждает предметную верность.",
+          "role": "Programmatic replay",
+          "summary": "Runs applicable compilation, behavior, and team checks within the recorded scope; a PASS alone does not establish scenario fidelity.",
           "inputs": [
-            "кандидат",
-            "контракт источника"
+            "candidate",
+            "source contract"
           ],
           "outputs": [
-            "статус проверок и границы результата"
+            "check status and result scope"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 8,
           "col": 0,
           "promptHighlights": [
-            "После структурной проверки выполни strict_validation_v2 для физики, показаний и позднего порядка на новой сетке.",
-            "Для числовой награды или отдельного условия завершения tool_chat идёт только после успешной проверки поведения.",
-            "UNKNOWN и таймауты оставляй неполными; раздельно показывай программный допуск и смысловую проверку.",
-            "CPU PASS подтверждает только заявленную область, не предметную верность и не качество игры модели."
+            "After the structural check, run strict_validation_v2 on the new grid to check physics, observations, and late ordering.",
+            "For numeric rewards or a separate termination condition, run tool_chat only after behavior checks pass.",
+            "Treat UNKNOWN and timeouts as incomplete checks; report programmatic admission separately from semantic review.",
+            "A CPU PASS confirms only the stated scope; it does not establish scenario fidelity or model game quality."
           ]
         },
         {
           "id": "semantic-review",
-          "title": "Смысловой разбор",
+          "title": "Semantic review",
           "kind": "agent",
-          "role": "Смысловой разбор (Sol)",
-          "summary": "Отдельно сверяет итог с subject contract, исходной целью, реальными функциями ролей, поздней информацией и коммуникационным протоколом.",
+          "role": "Semantic review (Sol)",
+          "summary": "Separately checks the result against the subject contract, original goal, actual role functions, late-arriving information, and communication protocol.",
           "inputs": [
-            "кандидат",
+            "candidate",
             "subject_contract",
-            "результаты программных проверок"
+            "programmatic check results"
           ],
           "outputs": [
-            "статус смыслового разбора + границы проверки"
+            "semantic-review status + check scope"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": "gpt-6.2-sol",
           "row": 9,
           "col": 0,
-          "note": "Это отдельный содержательный разбор. В источниках конкретная модель рецензента не назначена.",
+          "note": "This is a separate semantic review. The sources do not assign a specific reviewer model.",
           "promptHighlights": [
-            "В текущем контексте после CPU-сверки оцени цель, ограничения, способы решения, функции ролей и поздние сведения.",
-            "Заполни выводы с основаниями, разрешёнными и фактическими изменениями, JSON pointers; укажи рецензента и границы.",
-            "Смысловой разбор проходит в текущем контексте без дополнительного генерирующего ответа.",
-            "Если его нельзя завершить, оставь REVIEW_PENDING; не переписывай ответ генератора ради положительного вывода."
+            "In the current context, after the CPU comparison, review the goal, constraints, solution paths, role functions, and information revealed later.",
+            "Document findings with their basis, allowed and actual changes, JSON pointers, reviewer, and scope.",
+            "Semantic review happens in the current context and does not add a generation response.",
+            "If it cannot be completed, leave it as REVIEW_PENDING; do not rewrite the generator's answer to obtain a positive result."
           ]
         },
         {
           "id": "mode1-result",
-          "title": "Результат режима 1",
+          "title": "Mode 1 result",
           "kind": "workflow",
-          "role": "Результат",
-          "summary": "При готовой базе: карточка → идея → контракт → исполнимые правила. База может потребовать отдельного шага.",
+          "role": "Result",
+          "summary": "With a ready base: card → concept → contract → executable rules. The base may require a separate step.",
           "inputs": [
-            "прошедшие допуски"
+            "candidates that passed admission"
           ],
           "outputs": [
-            "проверяемый кандидат и отчёт"
+            "candidate and report for checking"
           ],
           "sources": [
-            "mikhail-skill-sol-five"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 10,
           "col": 0,
           "promptHighlights": [
-            "Собери принятые и замороженные этапы: база → идея → контракт → исполнимые правила.",
-            "Покажи отдельные статусы CPU, требований источника и смыслового разбора с их областью.",
-            "Это итог маршрута, не дополнительный вызов модели; непроверенное остаётся непроверенным."
+            "Assemble the accepted and frozen stages: base → concept → contract → executable rules.",
+            "Show separate statuses and scopes for CPU checks, source requirements, and semantic review.",
+            "This is the route's result, not an additional model call; unchecked items remain unchecked."
           ]
         }
       ],
@@ -547,31 +546,31 @@
         {
           "from": "subject-contract",
           "to": "base",
-          "label": "обязательные требования до первого запроса",
+          "label": "required constraints before the first request",
           "kind": "normal"
         },
         {
           "from": "base",
           "to": "base-check",
-          "label": "черновик",
+          "label": "draft",
           "kind": "normal"
         },
         {
           "from": "base-check",
           "to": "concept",
-          "label": "после subject gate и заморозки базы",
+          "label": "after the subject gate and base freeze",
           "kind": "normal"
         },
         {
           "from": "base-check",
           "to": "repair",
-          "label": "если есть исправимая ошибка",
+          "label": "if a repairable error is found",
           "kind": "repair"
         },
         {
           "from": "repair",
           "to": "base",
-          "label": "возврат к отклонённому этапу",
+          "label": "return to the rejected stage",
           "kind": "repair"
         },
         {
@@ -583,19 +582,19 @@
         {
           "from": "concept-check",
           "to": "contract",
-          "label": "если принят",
+          "label": "if accepted",
           "kind": "normal"
         },
         {
           "from": "concept-check",
           "to": "repair",
-          "label": "если есть исправимая ошибка",
+          "label": "if a repairable error is found",
           "kind": "repair"
         },
         {
           "from": "repair",
           "to": "concept",
-          "label": "повтор концепта",
+          "label": "concept replay",
           "kind": "repair"
         },
         {
@@ -607,106 +606,106 @@
         {
           "from": "contract-check",
           "to": "executable",
-          "label": "если принят",
+          "label": "if accepted",
           "kind": "normal"
         },
         {
           "from": "contract-check",
           "to": "repair",
-          "label": "если есть исправимая ошибка",
+          "label": "if a repairable error is found",
           "kind": "repair"
         },
         {
           "from": "repair",
           "to": "contract",
-          "label": "повтор контракта",
+          "label": "contract replay",
           "kind": "repair"
         },
         {
           "from": "executable",
           "to": "final-check",
-          "label": "кандидат",
+          "label": "candidate",
           "kind": "normal"
         },
         {
           "from": "final-check",
           "to": "semantic-review",
-          "label": "результаты программных проверок → отдельный смысловой разбор",
+          "label": "programmatic check results → separate semantic review",
           "kind": "normal"
         },
         {
           "from": "final-check",
           "to": "repair",
-          "label": "если есть исправимая ошибка и остался лимит",
+          "label": "if a repairable error is found and the limit remains",
           "kind": "repair"
         },
         {
           "from": "repair",
           "to": "executable",
-          "label": "повтор правил",
+          "label": "rules replay",
           "kind": "repair"
         },
         {
           "from": "semantic-review",
           "to": "mode1-result",
-          "label": "если предметный разбор завершён",
+          "label": "if semantic review is complete",
           "kind": "success"
         },
         {
           "from": "semantic-review",
           "to": "repair",
-          "label": "если замечание исправимо и глобальный budget не исчерпан",
+          "label": "if the finding is repairable and the global budget remains",
           "kind": "repair"
         }
       ],
       "modes": [
         {
           "id": "mode1",
-          "label": "Режим 1 · новая механика",
-          "description": "Готовая база → идея → контракт → исполнимые правила. Три свежие генерирующие стадии после базы.",
+          "label": "Mode 1 · new mechanics",
+          "description": "With a ready base: idea → contract → executable rules. Three fresh generation stages follow the base.",
           "nodes": [
             {
               "id": "subject-contract",
-              "title": "Подготовить subject contract",
+              "title": "Prepare the subject contract",
               "kind": "workflow",
-              "role": "Источник и требования",
-              "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+              "role": "Source and requirements",
+              "summary": "Before the first generator request, independently record the required goal, role functions, information sources, success conditions, and late ordering from the card and user requirements.",
               "inputs": [
-                "исходная карточка",
-                "прямые требования пользователя"
+                "source card",
+                "user's direct requirements"
               ],
               "outputs": [
                 "subject_contract.json"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 0,
               "col": 0,
-              "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира.",
+              "note": "This subject contract is distinct from the interface contract.json, which later describes world fields and actions.",
               "promptHighlights": [
-                "До первого запроса сверь карточку, прямые требования пользователя и обязательные свойства задачи.",
-                "Запиши цель, функции ролей, источники знания, успех и поздний порядок; для каждого требования укажи основание, предикат, область и контрпример.",
-                "Проверь требования до заморозки базы и на финале; UNKNOWN сохраняй как неполную проверку.",
-                "Это независимый subject contract, не ответ модели и не интерфейсный contract.json."
+                "Before the first request, compare the card, the user's direct requirements, and the task's required properties.",
+                "Record the goal, role functions, information sources, success conditions, and late ordering. For each requirement, give its basis, predicate, scope, and counterexample.",
+                "Check the requirements before freezing the base and again at the end; keep UNKNOWN as an incomplete check.",
+                "This is an independent subject contract, not a model response or the interface contract.json."
               ]
             },
             {
               "id": "base",
-              "title": "Базовый мир",
+              "title": "Base world",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Создаёт мир по исходной карточке и фиксированным правилам синтеза. Запрос собирается из источника, контракта, схемы и параметров запуска.",
+              "role": "Generator (Sol)",
+              "summary": "Creates a world from the source card and fixed synthesis rules. The request combines the source, contract, schema, and run parameters.",
               "inputs": [
-                "исходная карточка",
+                "source card",
                 "subject_contract.json",
-                "число участников",
-                "режим и описание задачи",
-                "схема таблицы"
+                "number of participants",
+                "mode and task description",
+                "table schema"
               ],
               "outputs": [
-                "черновик WorldSpec"
+                "WorldSpec draft"
               ],
               "sources": [
                 "mode1-base-system",
@@ -716,48 +715,48 @@
               "modelId": "gpt-6.2-sol",
               "row": 1,
               "col": 0,
-              "promptStatus": "Точные фиксированные строки запроса; dynamic inputs указаны отдельно",
+              "promptStatus": "Fixed request text; dynamic inputs are listed separately.",
               "promptHighlights": [
-                "Получает карточку как данные, subject contract, число участников, режим и схему таблицы.",
-                "Свежий изолированный запрос строит новые физические правила; готовой механики и решения нет.",
-                "Возвращает только табличный JSON по схеме; новые тексты — на английском, ID — ASCII."
+                "Receives the card as data, the subject contract, number of participants, mode, and table schema.",
+                "A fresh isolated request creates new physical rules; no ready-made mechanics or solution are supplied.",
+                "Returns only table-shaped JSON matching the schema; new text must be in English and IDs must use ASCII."
               ]
             },
             {
               "id": "base-check",
-              "title": "Программный допуск + проверка требований базы",
+              "title": "Programmatic admission + base requirements check",
               "kind": "cpu",
-              "role": "программные проверки",
-              "summary": "Компиляция, применимые программные проверки и обязательная сверка базового мира с subject_contract до его заморозки. UNKNOWN не считается ошибкой мира.",
+              "role": "programmatic checks",
+              "summary": "Compile the base world, run applicable programmatic checks, and compare it with the subject contract before freezing. UNKNOWN does not mean the world is invalid.",
               "inputs": [
-                "черновик мира",
-                "требования источника"
+                "world draft",
+                "source requirements"
               ],
               "outputs": [
-                "PASS, REPAIR_REQUIRED или UNKNOWN"
+                "PASS, REPAIR_REQUIRED, or UNKNOWN"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 2,
               "col": 0,
               "promptHighlights": [
-                "До заморозки скомпилируй базу и сверь её с предметными требованиями subject contract.",
-                "Это программная проверка со статусом PASS, REPAIR_REQUIRED или UNKNOWN, а не модельный запрос.",
-                "UNKNOWN означает неполную проверку и само по себе не доказывает ошибку мира."
+                "Before freezing the base, compile it and compare it with the subject requirements in the subject contract.",
+                "This is a programmatic check with status PASS, REPAIR_REQUIRED, or UNKNOWN, not a model request.",
+                "UNKNOWN means the check is incomplete; it does not by itself prove a world is invalid."
               ]
             },
             {
               "id": "concept",
-              "title": "Идея механики",
+              "title": "Mechanic concept",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Первый из трёх свежих этапов режима 1: причинная схема и последовательность поздней информации.",
+              "role": "Generator (Sol)",
+              "summary": "The first of three fresh stages in Mode 1: causal structure and the order in which information appears.",
               "inputs": [
-                "замороженная база",
-                "описание задачи",
-                "скрытые домены"
+                "frozen base",
+                "task description",
+                "hidden domains"
               ],
               "outputs": [
                 "concept.json"
@@ -769,51 +768,51 @@
               "modelId": "gpt-6.2-sol",
               "row": 3,
               "col": 0,
-              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+              "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
               "promptHighlights": [
-                "Свежий запрос получает замороженную базу, описание задачи и домены скрытых параметров.",
-                "Опиши причинную схему, три поздние развилки, их различия и последовательность информации.",
-                "Зафиксируй ID стадий, причины, наблюдателей и получателей; не пиши поля состояния, guards/effects или Python.",
-                "Верни только JSON концепта по схеме."
+                "A fresh request receives the frozen base, task description, and hidden-parameter domains.",
+                "Describe the causal structure, three late branches, how they differ, and the sequence in which information appears.",
+                "Record stage IDs, causes, observers, and recipients; do not write state fields, guards/effects, or Python.",
+                "Return only schema-compliant concept JSON."
               ]
             },
             {
               "id": "concept-check",
-              "title": "Проверка концепта",
+              "title": "Concept check",
               "kind": "cpu",
-              "role": "программные проверки",
-              "summary": "Проверка структуры и применимых свойств перед заморозкой этапа.",
+              "role": "programmatic checks",
+              "summary": "Checks the structure and applicable properties before a stage is frozen.",
               "inputs": [
                 "concept.json",
-                "база"
+                "base"
               ],
               "outputs": [
-                "принятие или фактические замечания"
+                "acceptance or factual findings"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 4,
               "col": 0,
               "promptHighlights": [
-                "До заморозки проверь структуру концепта, домены причин, порядок ветвей и привязки стадий.",
-                "Это программный шаг; передавай только фактические замечания, не придумывай текст модельного промпта.",
-                "UNKNOWN означает неполную проверку, а не ошибку или автоматический повод для ремонта."
+                "Before freezing, check the concept structure, causal domains, branch order, and stage links.",
+                "This is a programmatic step; pass on factual findings only and do not invent model prompt text.",
+                "UNKNOWN means the check is incomplete, not that the world is invalid or should automatically be repaired."
               ]
             },
             {
               "id": "repair",
-              "title": "Условная переделка",
+              "title": "Conditional repair",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Возвращает только исправляемую стадию с фактической обратной связью; используется общий лимит цепочки.",
+              "role": "Generator (Sol)",
+              "summary": "Returns only the stage being repaired, using factual feedback and the shared chain-wide limit.",
               "inputs": [
-                "отклонённый ответ",
-                "фактические замечания проверки"
+                "rejected response",
+                "factual check findings"
               ],
               "outputs": [
-                "новый ответ той же стадии"
+                "new response for the same stage"
               ],
               "sources": [
                 "mikhail-repair-instruction"
@@ -821,22 +820,22 @@
               "modelId": "gpt-6.2-sol",
               "row": 4,
               "col": 1,
-              "promptStatus": "Условный запрос; это не сохранённый отправленный prompt",
+              "promptStatus": "Conditional request; this is not a saved sent prompt.",
               "promptHighlights": [
-                "Запускай только после REPAIR_REQUIRED и при оставшемся общем лимите цепочки.",
-                "Свежий запрос получает отклонённый ответ и реальные замечания; исправляет только текущий этап.",
-                "Верни ответ в формате того же этапа; локальный предел — пять ответов на всю цепочку, включая базу."
+                "Run only after REPAIR_REQUIRED and while the shared chain-wide limit has capacity.",
+                "A fresh request receives the rejected answer and factual feedback; it repairs only the current stage.",
+                "Return an answer in the same stage format; the shared limit is five responses for the full chain, including the base world."
               ]
             },
             {
               "id": "contract",
-              "title": "Интерфейсный контракт",
+              "title": "Interface contract",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Второй свежий этап описывает типы и начальные значения полей, видимость, действия и привязки трёх стадий. Это замороженный интерфейсный контракт, не контракт предметных требований.",
+              "role": "Generator (Sol)",
+              "summary": "The second fresh stage defines field types and initial values, visibility, actions, and links for three stages. This is the frozen interface contract, not the subject requirements contract.",
               "inputs": [
                 "concept.json",
-                "замороженная база"
+                "frozen base"
               ],
               "outputs": [
                 "contract.json"
@@ -848,52 +847,52 @@
               "modelId": "gpt-6.2-sol",
               "row": 5,
               "col": 0,
-              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+              "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
               "promptHighlights": [
-                "Свежий вызов получает сохранённый концепт и замороженную базу; роли, причины и стадии уже заданы.",
-                "Опиши все поля, начальные значения, типы и видимость, действия, владельцев, параметры и три привязки.",
-                "ID, роли и домены из концепта не меняются; новые скрытые параметры перечисли в порядке стадий.",
-                "Дай только текстовые предусловия и эффекты; верни JSON контракта, без исполняемых выражений."
+                "A fresh call receives the saved concept and frozen base; roles, causes, and stages are already defined.",
+                "Describe every field, initial value, type, visibility rule, action, owner, parameter, and all three links.",
+                "Keep concept IDs, roles, and domains unchanged; list new hidden parameters in stage order.",
+                "Provide textual preconditions and effects only; return contract JSON without executable expressions."
               ]
             },
             {
               "id": "contract-check",
-              "title": "Проверка контракта",
+              "title": "Contract check",
               "kind": "cpu",
-              "role": "программные проверки",
-              "summary": "Сверяет контракт с концептом и исходной механикой.",
+              "role": "programmatic checks",
+              "summary": "Checks the contract against the concept and source mechanics.",
               "inputs": [
                 "contract.json",
                 "concept.json"
               ],
               "outputs": [
-                "принятие или фактические замечания"
+                "acceptance or factual findings"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 6,
               "col": 0,
               "promptHighlights": [
-                "Сверь контракт с концептом и исходной механикой: поля, типы, видимость и сигнатуры действий должны совпадать.",
-                "Это программная проверка без модельного промпта; передавай дальше только фактические замечания.",
-                "Переходи к исполнению после принятия и заморозки контракта."
+                "Compare the contract with the concept and source mechanics: fields, types, visibility, and action signatures must match.",
+                "This is a programmatic check with no model prompt; pass on factual findings only.",
+                "Proceed to executable rules after the contract is accepted and frozen."
               ]
             },
             {
               "id": "executable",
-              "title": "Исполнимые правила",
+              "title": "Executable rules",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Третий свежий этап режима 1: выполняемые выражения поверх замороженного контракта.",
+              "role": "Generator (Sol)",
+              "summary": "The third fresh stage in Mode 1: executable expressions built on the frozen contract.",
               "inputs": [
                 "base",
                 "concept.json",
                 "contract.json"
               ],
               "outputs": [
-                "кандидат среды"
+                "environment candidate"
               ],
               "sources": [
                 "mode1-concept-system",
@@ -902,90 +901,90 @@
               "modelId": "gpt-6.2-sol",
               "row": 7,
               "col": 0,
-              "promptStatus": "Точные фиксированные инструкции; dynamic JSON поля указаны отдельно",
+              "promptStatus": "Fixed instructions; dynamic JSON fields are listed separately.",
               "promptHighlights": [
-                "Свежий вызов получает базу, концепт и замороженный интерфейсный контракт.",
-                "Добавь только исполняемые guards/effects, entry_condition и physical_goal.",
-                "Не меняй поля, типы, видимость, действия, их владельцев, параметры, horizon или new_instance_parameters.",
-                "Верни JSON по схеме и короткое описание; новые тексты — на английском, ID — ASCII."
+                "A fresh call receives the base, concept, and frozen interface contract.",
+                "Add executable guards/effects, entry_condition, and physical_goal only.",
+                "Do not change fields, types, visibility, actions, their owners, parameters, horizon, or new_instance_parameters.",
+                "Return schema-compliant JSON and a short description; new text must be in English and IDs must use ASCII."
               ]
             },
             {
               "id": "final-check",
-              "title": "Финальные программные проверки",
+              "title": "Final programmatic checks",
               "kind": "cpu",
-              "role": "Программный повтор",
-              "summary": "Запускает применимые компиляторные, поведенческие и командные проверки по зафиксированной области; сам по себе PASS не подтверждает предметную верность.",
+              "role": "Programmatic replay",
+              "summary": "Runs applicable compilation, behavior, and team checks within the recorded scope; a PASS alone does not establish scenario fidelity.",
               "inputs": [
-                "кандидат",
-                "контракт источника"
+                "candidate",
+                "source contract"
               ],
               "outputs": [
-                "статус проверок и границы результата"
+                "check status and result scope"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 8,
               "col": 0,
               "promptHighlights": [
-                "После структурной проверки выполни strict_validation_v2 для физики, показаний и позднего порядка на новой сетке.",
-                "Для числовой награды или отдельного условия завершения tool_chat идёт только после успешной проверки поведения.",
-                "UNKNOWN и таймауты оставляй неполными; раздельно показывай программный допуск и смысловую проверку.",
-                "CPU PASS подтверждает только заявленную область, не предметную верность и не качество игры модели."
+                "After the structural check, run strict_validation_v2 on the new grid to check physics, observations, and late ordering.",
+                "For numeric rewards or a separate termination condition, run tool_chat only after behavior checks pass.",
+                "Treat UNKNOWN and timeouts as incomplete checks; report programmatic admission separately from semantic review.",
+                "A CPU PASS confirms only the stated scope; it does not establish scenario fidelity or model game quality."
               ]
             },
             {
               "id": "semantic-review",
-              "title": "Смысловой разбор",
+              "title": "Semantic review",
               "kind": "agent",
-              "role": "Смысловой разбор (Sol)",
-              "summary": "Отдельно сверяет итог с subject contract, исходной целью, реальными функциями ролей, поздней информацией и коммуникационным протоколом.",
+              "role": "Semantic review (Sol)",
+              "summary": "Separately checks the result against the subject contract, original goal, actual role functions, late-arriving information, and communication protocol.",
               "inputs": [
-                "кандидат",
+                "candidate",
                 "subject_contract",
-                "результаты программных проверок"
+                "programmatic check results"
               ],
               "outputs": [
-                "статус смыслового разбора + границы проверки"
+                "semantic-review status + check scope"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 9,
               "col": 0,
-              "note": "Это отдельный содержательный разбор. В источниках конкретная модель рецензента не назначена.",
+              "note": "This is a separate semantic review. The sources do not assign a specific reviewer model.",
               "promptHighlights": [
-                "В текущем контексте после CPU-сверки оцени цель, ограничения, способы решения, функции ролей и поздние сведения.",
-                "Заполни выводы с основаниями, разрешёнными и фактическими изменениями, JSON pointers; укажи рецензента и границы.",
-                "Смысловой разбор проходит в текущем контексте без дополнительного генерирующего ответа.",
-                "Если его нельзя завершить, оставь REVIEW_PENDING; не переписывай ответ генератора ради положительного вывода."
+                "In the current context, after the CPU comparison, review the goal, constraints, solution paths, role functions, and information revealed later.",
+                "Document findings with their basis, allowed and actual changes, JSON pointers, reviewer, and scope.",
+                "Semantic review happens in the current context and does not add a generation response.",
+                "If it cannot be completed, leave it as REVIEW_PENDING; do not rewrite the generator's answer to obtain a positive result."
               ]
             },
             {
               "id": "mode1-result",
-              "title": "Результат режима 1",
+              "title": "Mode 1 result",
               "kind": "workflow",
-              "role": "Результат",
-              "summary": "При готовой базе: карточка → идея → контракт → исполнимые правила. База может потребовать отдельного шага.",
+              "role": "Result",
+              "summary": "With a ready base: card → concept → contract → executable rules. The base may require a separate step.",
               "inputs": [
-                "прошедшие допуски"
+                "candidates that passed admission"
               ],
               "outputs": [
-                "проверяемый кандидат и отчёт"
+                "candidate and report for checking"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 10,
               "col": 0,
               "promptHighlights": [
-                "Собери принятые и замороженные этапы: база → идея → контракт → исполнимые правила.",
-                "Покажи отдельные статусы CPU, требований источника и смыслового разбора с их областью.",
-                "Это итог маршрута, не дополнительный вызов модели; непроверенное остаётся непроверенным."
+                "Assemble the accepted and frozen stages: base → concept → contract → executable rules.",
+                "Show separate statuses and scopes for CPU checks, source requirements, and semantic review.",
+                "This is the route's result, not an additional model call; unchecked items remain unchecked."
               ]
             }
           ],
@@ -993,31 +992,31 @@
             {
               "from": "subject-contract",
               "to": "base",
-              "label": "обязательные требования до первого запроса",
+              "label": "required constraints before the first request",
               "kind": "normal"
             },
             {
               "from": "base",
               "to": "base-check",
-              "label": "черновик",
+              "label": "draft",
               "kind": "normal"
             },
             {
               "from": "base-check",
               "to": "concept",
-              "label": "после subject gate и заморозки базы",
+              "label": "after the subject gate and base freeze",
               "kind": "normal"
             },
             {
               "from": "base-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка",
+              "label": "if a repairable error is found",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "base",
-              "label": "возврат к отклонённому этапу",
+              "label": "return to the rejected stage",
               "kind": "repair"
             },
             {
@@ -1029,19 +1028,19 @@
             {
               "from": "concept-check",
               "to": "contract",
-              "label": "если принят",
+              "label": "if accepted",
               "kind": "normal"
             },
             {
               "from": "concept-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка",
+              "label": "if a repairable error is found",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "concept",
-              "label": "повтор концепта",
+              "label": "concept replay",
               "kind": "repair"
             },
             {
@@ -1053,104 +1052,104 @@
             {
               "from": "contract-check",
               "to": "executable",
-              "label": "если принят",
+              "label": "if accepted",
               "kind": "normal"
             },
             {
               "from": "contract-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка",
+              "label": "if a repairable error is found",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "contract",
-              "label": "повтор контракта",
+              "label": "contract replay",
               "kind": "repair"
             },
             {
               "from": "executable",
               "to": "final-check",
-              "label": "кандидат",
+              "label": "candidate",
               "kind": "normal"
             },
             {
               "from": "final-check",
               "to": "semantic-review",
-              "label": "результаты программных проверок → отдельный смысловой разбор",
+              "label": "programmatic check results → separate semantic review",
               "kind": "normal"
             },
             {
               "from": "final-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка и остался лимит",
+              "label": "if a repairable error is found and the limit remains",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "executable",
-              "label": "повтор правил",
+              "label": "rules replay",
               "kind": "repair"
             },
             {
               "from": "semantic-review",
               "to": "mode1-result",
-              "label": "если предметный разбор завершён",
+              "label": "if semantic review is complete",
               "kind": "success"
             },
             {
               "from": "semantic-review",
               "to": "repair",
-              "label": "если замечание исправимо и глобальный budget не исчерпан",
+              "label": "if the finding is repairable and the global budget remains",
               "kind": "repair"
             }
           ]
         },
         {
           "id": "mode2",
-          "label": "Режим 2 · исходная физика",
-          "description": "Исходный мир → распределение ролей и доступа → проверки. Физика, цель, награда и горизонт остаются исходными.",
+          "label": "Mode 2 · source physics",
+          "description": "Source world → role and access allocation → checks. Preserve the original physics, goal, reward, and horizon.",
           "nodes": [
             {
               "id": "subject-contract",
-              "title": "Подготовить subject contract",
+              "title": "Prepare the subject contract",
               "kind": "workflow",
-              "role": "Источник и требования",
-              "summary": "До первого generator request независимо зафиксировать обязательные цель, функции ролей, источники информации, success conditions и поздний порядок из карточки и требований пользователя.",
+              "role": "Source and requirements",
+              "summary": "Before the first generator request, independently record the required goal, role functions, information sources, success conditions, and late ordering from the card and user requirements.",
               "inputs": [
-                "исходная карточка",
-                "прямые требования пользователя"
+                "source card",
+                "user's direct requirements"
               ],
               "outputs": [
                 "subject_contract.json"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 0,
               "col": 0,
-              "note": "Этот subject contract не равен интерфейсному contract.json, который позднее описывает поля и действия мира.",
+              "note": "This subject contract is distinct from the interface contract.json, which later describes world fields and actions.",
               "promptHighlights": [
-                "До первого запроса сверь карточку, прямые требования пользователя и обязательные свойства задачи.",
-                "Запиши цель, функции ролей, источники знания, успех и поздний порядок; для каждого требования укажи основание, предикат, область и контрпример.",
-                "Проверь требования до заморозки базы и на финале; UNKNOWN сохраняй как неполную проверку.",
-                "Это независимый subject contract, не ответ модели и не интерфейсный contract.json."
+                "Before the first request, compare the card, the user's direct requirements, and the task's required properties.",
+                "Record the goal, role functions, information sources, success conditions, and late ordering. For each requirement, give its basis, predicate, scope, and counterexample.",
+                "Check the requirements before freezing the base and again at the end; keep UNKNOWN as an incomplete check.",
+                "This is an independent subject contract, not a model response or the interface contract.json."
               ]
             },
             {
               "id": "source",
-              "title": "Формализация исходного мира",
+              "title": "Formalize the source world",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Создаёт конечное представление исходных физических правил, сохраняя исходные цель и награду.",
+              "role": "Generator (Sol)",
+              "summary": "Creates a finite representation of the source physics while preserving the original goal and reward.",
               "inputs": [
-                "исходная карточка",
+                "source card",
                 "subject_contract.json",
-                "исходная цель и награда"
+                "source goal and reward"
               ],
               "outputs": [
-                "замороженный исходный мир"
+                "frozen source world"
               ],
               "sources": [
                 "mode2-source-fixed-instructions"
@@ -1158,50 +1157,50 @@
               "modelId": "gpt-6.2-sol",
               "row": 1,
               "col": 0,
-              "promptStatus": "Точная фиксированная часть запроса; исходный мир и схема динамические поля",
+              "promptStatus": "Fixed request text; the source world and schema are dynamic fields.",
               "promptHighlights": [
-                "Свежий вызов получает исходный мир и subject contract; текст источника трактируется как данные.",
-                "Формализуй исходные объекты, состояние, действия, остановку и награду, сохраняя физику и горизонт.",
-                "Сохрани исходное число участников (1–10, если не задано точно); распределение ролей будет позже.",
-                "Не добавляй новые цели, скрытые причины или действия; неподдерживаемую физику обозначь, не выдумывай."
+                "A fresh call receives the source world and subject contract; treat source text as data.",
+                "Formalize source objects, state, actions, termination, and reward while preserving the physics and horizon.",
+                "Preserve the source number of participants (1–10 unless specified exactly); allocate roles later.",
+                "Do not add goals, hidden causes, or actions; flag unsupported physics instead of inventing it."
               ]
             },
             {
               "id": "source-check",
-              "title": "Программный допуск + проверка требований источника",
+              "title": "Programmatic admission + source requirements check",
               "kind": "cpu",
-              "role": "программные проверки",
-              "summary": "Компилирует источник и проверяет его до freeze: исходная физика и явные требования должны быть сохранены. UNKNOWN не принимается за ошибку или PASS.",
+              "role": "programmatic checks",
+              "summary": "Compiles and checks the source before freezing: preserve the original physics and explicit requirements. UNKNOWN is neither an error nor PASS.",
               "inputs": [
                 "candidate source world"
               ],
               "outputs": [
-                "замороженный исходник либо feedback"
+                "frozen source or feedback"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 2,
               "col": 0,
               "promptHighlights": [
-                "До заморозки скомпилируй формализацию и сверь её с исходной физикой и обязательными требованиями.",
-                "Проверка должна сохранять задачу, цель, награду и горизонт; это CPU-проход, не модельный промпт.",
-                "UNKNOWN не считается ни PASS, ни доказанной ошибкой источника."
+                "Before freezing, compile the formalization and compare it with the original physics and required constraints.",
+                "The check must preserve the task, goal, reward, and horizon; this is a CPU run, not a model prompt.",
+                "UNKNOWN is neither PASS nor a proven source violation."
               ]
             },
             {
               "id": "allocation",
-              "title": "Роли и доступ",
+              "title": "Roles and access",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Предлагает естественное распределение ролей и наблюдений, меняя доступ, а не физику, награду или цель.",
+              "role": "Generator (Sol)",
+              "summary": "Proposes a natural allocation of roles and observations by changing access, not physics, reward, or goal.",
               "inputs": [
-                "замороженный мир",
-                "исходная карточка"
+                "frozen world",
+                "source card"
               ],
               "outputs": [
-                "план распределения"
+                "allocation plan"
               ],
               "sources": [
                 "mode2-allocation-instructions"
@@ -1209,52 +1208,52 @@
               "modelId": "gpt-6.2-sol",
               "row": 3,
               "col": 0,
-              "promptStatus": "Точные фиксированные инструкции; замороженный источник и schema динамические поля",
+              "promptStatus": "Fixed instructions; the frozen source and schema are dynamic fields.",
               "promptHighlights": [
-                "Свежий вызов получает карточку и замороженный исходный мир; сама задача и награда уже зафиксированы.",
-                "Предложи не более двух естественных распределений, меняя только роли, доступ к наблюдениям и владельцев инструментов.",
-                "У каждого участника должна быть реальная функция; сохрани операции и принадлежность исходным командам.",
-                "Верни только JSON-план без утверждений о доказанной полезности или победе."
+                "A fresh call receives the card and frozen source world; the task and reward are already fixed.",
+                "Propose at most two natural allocations, changing only roles, observation access, and tool owners.",
+                "Every participant must have a real function; preserve operations and membership in the source teams.",
+                "Return only plan JSON; do not claim proven usefulness or wins."
               ]
             },
             {
               "id": "allocation-check",
-              "title": "CPU-поиск распределения",
+              "title": "CPU role-allocation search",
               "kind": "cpu",
-              "role": "программные проверки",
-              "summary": "Проверяет варианты доступа на исходной задаче и реальном протоколе чата; scoped certificate переносится только при доказанной эквивалентности.",
+              "role": "programmatic checks",
+              "summary": "Checks access options on the original task and actual chat protocol; reuse a scoped certificate only when equivalence is proven.",
               "inputs": [
-                "план доступа",
-                "замороженный источник"
+                "access plan",
+                "frozen source"
               ],
               "outputs": [
-                "кандидат и scoped результаты программных проверок"
+                "candidate + scoped programmatic check results"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 4,
               "col": 0,
               "promptHighlights": [
-                "Фиксированный CPU-код строит кандидата из плана и проверяет его на исходной задаче и протоколе.",
-                "Проверяй естественные распределения, затем допустимые ограничения доступа; сохраняй награды и команды.",
-                "Сертификат ограничен проверенными протоколом и набором стартов; он не является новым модельным ответом.",
-                "Переноси прежний сертификат только при доказанной эквивалентности."
+                "Fixed CPU code builds a candidate from the plan and checks it against the source task and protocol.",
+                "Check natural allocations, then allowed access restrictions; preserve rewards and teams.",
+                "A certificate is limited to the tested protocol and start set; it is not a new model response.",
+                "Reuse a prior certificate only when equivalence is proven."
               ]
             },
             {
               "id": "repair",
-              "title": "Условная переделка",
+              "title": "Conditional repair",
               "kind": "model",
-              "role": "Генератор (Sol)",
-              "summary": "Новый ответ только при реальном отклонении и оставшемся общем лимите цепочки.",
+              "role": "Generator (Sol)",
+              "summary": "Request another response only for an actual rejection and while the shared chain-wide limit has capacity.",
               "inputs": [
-                "отклонённый ответ",
-                "фактическая обратная связь"
+                "rejected response",
+                "factual feedback"
               ],
               "outputs": [
-                "повтор текущего этапа"
+                "current-stage replay"
               ],
               "sources": [
                 "mikhail-repair-instruction"
@@ -1262,64 +1261,64 @@
               "modelId": "gpt-6.2-sol",
               "row": 4,
               "col": 1,
-              "promptStatus": "Условный запрос; отдельный сохранённый отправленный prompt отсутствует",
+              "promptStatus": "Conditional request; no separate sent prompt is saved.",
               "promptHighlights": [
-                "Запускай только после REPAIR_REQUIRED и при оставшемся общем лимите цепочки.",
-                "Свежий запрос получает отклонённый ответ и реальные замечания; исправляет только текущий этап.",
-                "Верни ответ в формате того же этапа; локальный предел — пять ответов на всю цепочку, включая базу."
+                "Run only after REPAIR_REQUIRED and while the shared chain-wide limit has capacity.",
+                "A fresh request receives the rejected answer and factual feedback; it repairs only the current stage.",
+                "Return an answer in the same stage format; the shared limit is five responses for the full chain, including the base world."
               ]
             },
             {
               "id": "semantic-review",
-              "title": "Финальный смысловой разбор",
+              "title": "Final semantic review",
               "kind": "agent",
-              "role": "Смысловой разбор (Sol)",
-              "summary": "После CPU-поиска сверяет соответствие источнику и обязательный subject contract. Физика, цель, награда и горизонт остаются исходными.",
+              "role": "Semantic review (Sol)",
+              "summary": "After the CPU search, compare the result with the source and required subject contract. Preserve the original physics, goal, reward, and horizon.",
               "inputs": [
-                "кандидат распределения",
+                "allocation candidate",
                 "subject_contract",
-                "результаты программных проверок"
+                "programmatic check results"
               ],
               "outputs": [
-                "статус смыслового разбора + границы проверки"
+                "semantic-review status + check scope"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": "gpt-6.2-sol",
               "row": 5,
               "col": 0,
-              "note": "В доступном источнике конкретная модель рецензента не назначена.",
+              "note": "The available source does not assign a specific reviewer model.",
               "promptHighlights": [
-                "В текущем контексте после CPU-сверки оцени цель, ограничения, способы решения, функции ролей и поздние сведения.",
-                "Заполни выводы с основаниями, разрешёнными и фактическими изменениями, JSON pointers; укажи рецензента и границы.",
-                "Смысловой разбор проходит в текущем контексте без дополнительного генерирующего ответа.",
-                "Если его нельзя завершить, оставь REVIEW_PENDING; не переписывай ответ генератора ради положительного вывода."
+                "In the current context, after the CPU comparison, review the goal, constraints, solution paths, role functions, and information revealed later.",
+                "Document findings with their basis, allowed and actual changes, JSON pointers, reviewer, and scope.",
+                "Semantic review happens in the current context and does not add a generation response.",
+                "If it cannot be completed, leave it as REVIEW_PENDING; do not rewrite the generator's answer to obtain a positive result."
               ]
             },
             {
               "id": "mode2-result",
-              "title": "Итог режима 2",
+              "title": "Mode 2 result",
               "kind": "workflow",
-              "role": "Результат",
-              "summary": "Отчёт показывает независимые статусы CPU и смысловой проверки, а также область применимости.",
+              "role": "Result",
+              "summary": "The report shows CPU and semantic-review statuses separately, with their scopes.",
               "inputs": [
-                "статус смыслового разбора",
-                "scoped результаты программных проверок"
+                "semantic-review status",
+                "scoped programmatic check results"
               ],
               "outputs": [
-                "кандидат и отчёт"
+                "candidate + report"
               ],
               "sources": [
-                "mikhail-skill-sol-five"
+                "generate-environment-skill"
               ],
               "modelId": null,
               "row": 6,
               "col": 0,
               "promptHighlights": [
-                "Собери кандидата и отдельно покажи результаты CPU-поиска и смысловой сверки.",
-                "Сохрани исходную физику, цель, награду и горизонт; перечисли границы применимости сертификата.",
-                "Это отчёт маршрута, не дополнительный модельный вызов."
+                "Build a candidate and report CPU search results separately from semantic review.",
+                "Preserve the source physics, goal, reward, and horizon; list the limits of the certificate's scope.",
+                "This is the route report, not an additional model call."
               ]
             }
           ],
@@ -1327,100 +1326,100 @@
             {
               "from": "subject-contract",
               "to": "source",
-              "label": "requirements до первого запроса",
+              "label": "requirements before the first request",
               "kind": "normal"
             },
             {
               "from": "source-check",
               "to": "allocation",
-              "label": "после subject gate и freeze",
+              "label": "after the subject gate and freeze",
               "kind": "normal"
             },
             {
               "from": "source-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка",
+              "label": "if a repairable error is found",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "source",
-              "label": "повтор исходника",
+              "label": "source replay",
               "kind": "repair"
             },
             {
               "from": "allocation",
               "to": "allocation-check",
-              "label": "план",
+              "label": "plan",
               "kind": "normal"
             },
             {
               "from": "allocation-check",
               "to": "semantic-review",
-              "label": "accepted candidate + результаты программных проверок",
+              "label": "accepted candidate + programmatic check results",
               "kind": "normal"
             },
             {
               "from": "allocation-check",
               "to": "repair",
-              "label": "если есть исправимая ошибка",
+              "label": "if a repairable error is found",
               "kind": "repair"
             },
             {
               "from": "repair",
               "to": "allocation",
-              "label": "повтор распределения",
+              "label": "allocation replay",
               "kind": "repair"
             },
             {
               "from": "semantic-review",
               "to": "mode2-result",
-              "label": "смысловой gate завершён",
+              "label": "semantic gate complete",
               "kind": "success"
             },
             {
               "from": "semantic-review",
               "to": "repair",
-              "label": "если замечание исправимо и глобальный budget не исчерпан",
+              "label": "if the finding is repairable and the global budget remains",
               "kind": "repair"
             },
             {
               "from": "source",
               "to": "source-check",
-              "label": "черновик исходного мира",
+              "label": "source-world draft",
               "kind": "normal"
             }
           ]
         }
       ],
-      "modelNote": "Sol выбран пользователем 09.12.2026; исходная инструкция не закрепляет модель."
+      "modelNote": "Project default: gpt-6.2-sol for every model stage and semantic review."
     },
     {
       "id": "variants",
-      "title": "Семейства процедурных вариантов",
-      "shortTitle": "Варианты",
-      "role": "Расширение проверенной базы",
+      "title": "Procedural variant families",
+      "shortTitle": "Variants",
+      "role": "Extend the verified base",
       "status": "confirmed",
       "position": "north",
-      "summary": "Из замороженного WorldSpec строит конечную сетку вариантов и переносит сертификаты только при доказанной эквивалентности.",
+      "summary": "Builds a finite variant grid from the frozen WorldSpec and transfers certificates only when equivalence is proven.",
       "input": "world.json + contract.json + ensemble.json",
-      "output": "Варианты, recipes, hashes, scoped evidence, report.json",
-      "detail": "Цель 20 вариантов не означает 20 модельных вызовов. Основной путь детерминированный CPU; при новом агенте или механике требуется отдельный возврат к генераторному допуску.",
+      "output": "Variants, recipes, hashes, scoped evidence, report.json",
+      "detail": "A target of 20 variants does not mean 20 model calls. The main path is deterministic CPU code; a new agent or mechanics requires separate generator admission.",
       "nodes": [
         {
           "id": "variants-input",
-          "title": "Замороженная среда",
+          "title": "Frozen environment",
           "kind": "workflow",
-          "role": "Входные данные",
-          "summary": "Вход — комплект world.json, contract.json, ensemble.json и, если есть, локальная политика или CPU-сертификат.",
+          "role": "Input data",
+          "summary": "Input: world.json, contract.json, ensemble.json, and, if available, a local policy or CPU certificate.",
           "inputs": [
             "WorldSpec",
             "contract",
             "ensemble",
-            "доступные evidence"
+            "available evidence"
           ],
           "outputs": [
-            "исходный пакет"
+            "source package"
           ],
           "sources": [
             "variants-skill"
@@ -1429,22 +1428,22 @@
           "row": 0,
           "col": 0,
           "promptHighlights": [
-            "Нужны world.json, contract.json и ensemble.json; при наличии приложи локальную политику или CPU-сертификат.",
-            "Зафиксируй реальный runtime, протокол, команды, награду, горизонт, наблюдения, доставку и старты.",
-            "Это входные данные детерминированной процедуры; модельный эксперимент не запускается."
+            "Requires world.json, contract.json, and ensemble.json; include a local policy or CPU certificate if available.",
+            "Record the actual runtime, protocol, teams, reward, horizon, observations, delivery, and starts.",
+            "These are inputs to a deterministic procedure; no model experiment is run."
           ]
         },
         {
           "id": "inventory",
-          "title": "Инвентаризация",
+          "title": "Inventory",
           "kind": "cpu",
-          "role": "Программная проверка",
-          "summary": "Фиксирует параметры, объекты, участников, горизонт, наблюдения, награду и доставку.",
+          "role": "Programmatic check",
+          "summary": "Records parameters, objects, participants, horizon, observations, reward, and delivery.",
           "inputs": [
-            "исходный пакет"
+            "source package"
           ],
           "outputs": [
-            "карта параметров и ограничений"
+            "parameter and constraint map"
           ],
           "sources": [
             "variants-skill"
@@ -1453,23 +1452,23 @@
           "row": 1,
           "col": 0,
           "promptHighlights": [
-            "Перечисли все instance_parameters и значения проверенного ensemble, а также ограничения задачи.",
-            "Новый старт внутри допустимого диапазона всё равно требует собственного допуска вне старого ensemble.",
-            "Это инвентаризация CPU, а не запрос модели."
+            "List every instance_parameter and tested ensemble value, along with task constraints.",
+            "A new start within the allowed range still needs its own admission outside the old ensemble.",
+            "This is a CPU inventory, not a model request."
           ]
         },
         {
           "id": "family-design",
-          "title": "Выбор семейства",
+          "title": "Family selection",
           "kind": "workflow",
-          "role": "Процедура",
-          "summary": "Сначала старты и доказуемо эквивалентные преобразования, затем до пяти ограниченных осей изменений.",
+          "role": "Procedure",
+          "summary": "Start with new starts and provably equivalent transformations, then consider up to five bounded change axes.",
           "inputs": [
-            "карта параметров",
-            "цель по умолчанию: 20 вариантов"
+            "parameter map",
+            "default target: 20 variants"
           ],
           "outputs": [
-            "декларативный шаблон и конечная сетка"
+            "declarative template and finite grid"
           ],
           "sources": [
             "variants-skill"
@@ -1478,24 +1477,24 @@
           "row": 2,
           "col": 0,
           "promptHighlights": [
-            "Сначала рассматривай новые старты и доказуемую эквивалентность, затем изменения объектов и графа.",
-            "Цель по умолчанию — 20 содержательно разных вариантов; выбери до пяти осей и ограниченную сетку.",
-            "Не сообщай агентам скрытые параметры и не добавляй в их контекст прежние генерации.",
-            "Новый механизм или дополнительный агент требуют отдельного генераторного допуска."
+            "Consider new starts and provably equivalent transformations first, then object and graph changes.",
+            "The default target is 20 meaningfully different variants; choose up to five axes and a bounded grid.",
+            "Do not reveal hidden parameters to agents or add prior generations to their context.",
+            "New mechanics or an additional agent require separate generator admission."
           ]
         },
         {
           "id": "compile",
-          "title": "Компиляция кандидатов",
+          "title": "Compile candidates",
           "kind": "cpu",
-          "role": "Программная проверка",
-          "summary": "Фиксированный код материализует конечные варианты и проверяет согласованность WorldSpec.",
+          "role": "Programmatic check",
+          "summary": "Fixed code materializes finite variants and checks WorldSpec consistency.",
           "inputs": [
-            "шаблон",
-            "ограниченная сетка"
+            "template",
+            "bounded grid"
           ],
           "outputs": [
-            "кандидаты"
+            "candidates"
           ],
           "sources": [
             "variants-skill"
@@ -1504,23 +1503,23 @@
           "row": 3,
           "col": 0,
           "promptHighlights": [
-            "Фиксированный CPU-код материализует конечную сетку по декларативному шаблону.",
-            "Каждая заявленная перемена должна согласованно отражаться в состоянии, инструментах, наблюдениях, награде и проверках.",
-            "Не подменяй структурное обновление поиском/заменой текста; новую механику отправляй на полный допуск."
+            "Fixed CPU code materializes a finite grid from a declarative template.",
+            "Every claimed change must be reflected consistently in state, tools, observations, reward, and checks.",
+            "Do not replace a structural update with text search-and-replace; send new mechanics through full admission."
           ]
         },
         {
           "id": "equivalent",
-          "title": "Перенос сертификата",
+          "title": "Certificate transfer",
           "kind": "cpu",
-          "role": "Программная проверка",
-          "summary": "Используется только при доказанном тождестве или переименовании; графовая гарантия требует совпадения протокола, версии и области.",
+          "role": "Programmatic check",
+          "summary": "Use only for proven identity or renaming; a graph-level guarantee also requires matching protocol, version, and scope.",
           "inputs": [
-            "кандидат",
-            "сертификат исходника"
+            "candidate",
+            "source certificate"
           ],
           "outputs": [
-            "переиспользованный scoped evidence"
+            "reused scoped evidence"
           ],
           "sources": [
             "variants-skill"
@@ -1529,23 +1528,23 @@
           "row": 4,
           "col": 0,
           "promptHighlights": [
-            "Переноси сертификат только при точном совпадении или доказанном взаимно-однозначном переименовании.",
-            "Для графового переноса должны совпасть полный размеченный граф, протокол, версия, набор стартов и смысл награды.",
-            "Размеры графа, частичный обход и близость поведения сами по себе не доказывают эквивалентность.",
-            "Сохрани исходный сертификат и отдельную запись переноса; не подменяй хеш мира."
+            "Transfer a certificate only for an exact match or a proven one-to-one renaming.",
+            "A graph-level transfer requires an exact match in the full labeled graph, protocol, version, start set, and reward semantics.",
+            "Graph size, partial exploration, and behavioral similarity do not by themselves prove equivalence.",
+            "Preserve the source certificate and record transfers separately; do not replace the world hash."
           ]
         },
         {
           "id": "recheck",
-          "title": "Новые проверки",
+          "title": "New checks",
           "kind": "cpu",
-          "role": "Программная проверка",
-          "summary": "Если задача изменилась, выполняются нужные физические, предметные, командные проверки и контроль без доставки.",
+          "role": "Programmatic check",
+          "summary": "If the task changed, rerun the applicable physics, semantic, and team checks, plus a no-delivery control.",
           "inputs": [
-            "кандидат с изменениями"
+            "candidate with changes"
           ],
           "outputs": [
-            "новый scoped evidence или UNKNOWN"
+            "new scoped evidence or UNKNOWN"
           ],
           "sources": [
             "variants-skill"
@@ -1554,22 +1553,22 @@
           "row": 4,
           "col": 1,
           "promptHighlights": [
-            "При изменении правил, наблюдений, инструментов, награды, горизонта или доставки запускай соответствующие проверки заново.",
-            "Проверяй согласованность задачи и предметные свойства; tool-chat сравнивает с политиками без доставки.",
-            "UNKNOWN и таймаут остаются неполной проверкой; частичный граф нельзя считать PASS."
+            "When rules, observations, tools, reward, horizon, or delivery change, rerun the corresponding checks.",
+            "Check task consistency and scenario properties; tool_chat compares policies without message delivery.",
+            "UNKNOWN and timeouts are incomplete checks; a partial graph cannot be counted as PASS."
           ]
         },
         {
           "id": "filter",
-          "title": "Отбор и отчёт",
+          "title": "Selection and report",
           "kind": "cpu",
-          "role": "Программная проверка",
-          "summary": "Убирает содержательные дубли и сохраняет варианты, рецепты, хеши, графовые сводки и сертификаты.",
+          "role": "Programmatic check",
+          "summary": "Removes semantically duplicate variants and preserves variants, recipes, hashes, graph summaries, and certificates.",
           "inputs": [
-            "кандидаты и evidence"
+            "candidates and evidence"
           ],
           "outputs": [
-            "варианты и report.json"
+            "variants and report.json"
           ],
           "sources": [
             "variants-skill"
@@ -1578,49 +1577,49 @@
           "row": 5,
           "col": 0,
           "promptHighlights": [
-            "Убирай дубли по предметному поведению, а не по seed, названию или косметической цене.",
-            "Сохрани рецепты, хеши, графовые сводки и CPU-сертификаты выбранных кандидатов.",
-            "Отчитай реальные новые варианты отдельно от стартов и переименований; показывай причины нехватки и UNKNOWN.",
-            "Не объявляй недоказанную невозможность других генераций."
+            "Remove duplicates by scenario behavior, not by seed, name, or cosmetic cost.",
+            "Preserve recipes, hashes, graph summaries, and CPU certificates for selected candidates.",
+            "Report genuinely new variants separately from new starts and renamings; show why coverage is insufficient and where results are UNKNOWN.",
+            "Do not claim that other generations are impossible without evidence."
           ]
         },
         {
           "id": "return-generator",
-          "title": "Условное расширение на +1 полезного агента",
+          "title": "Conditional extension by +1 useful agent",
           "kind": "conditional",
-          "role": "Приёмка генератора",
-          "summary": "Если полезных вариантов не хватает и источник допускает дополнительную роль, вернуть расширение в генератор и пройти полный admission.",
+          "role": "Generator admission",
+          "summary": "If useful variants are missing and the source allows another role, return the extension to the generator for full admission.",
           "inputs": [
-            "причина расширения"
+            "reason for extension"
           ],
           "outputs": [
-            "кандидат с +1 полезным агентом после отдельного генераторного допуска"
+            "candidate with +1 useful agent after separate generator admission"
           ],
           "sources": [
             "variants-skill",
-            "mikhail-local-skill"
+            "generate-environment-skill"
           ],
           "modelId": null,
           "row": 6,
           "col": 1,
-          "promptStatus": "Никакой новый запрос здесь не отправляется автоматически",
+          "promptStatus": "No new request is sent automatically here.",
           "promptHighlights": [
-            "Переходи сюда, только если вариантов не хватает и источник допускает естественную полезную новую роль.",
-            "Полное распределение проходит отдельный генераторный допуск; CPU должен подтвердить пользу роли.",
-            "UNKNOWN по полезности не разрешает автоматический выбор; не клонируй участников для достижения числа."
+            "Proceed only if variants are insufficient and the source supports a naturally useful new role.",
+            "The full allocation requires separate generator admission; CPU checks must establish that the role is useful.",
+            "UNKNOWN usefulness does not permit automatic selection; do not clone participants to reach a target count."
           ]
         },
         {
           "id": "variants-result",
-          "title": "Результат",
+          "title": "Result",
           "kind": "workflow",
-          "role": "Результат",
-          "summary": "Набор проверенных вариантов с точной областью reuse и нового результаты программных проверок.",
+          "role": "Result",
+          "summary": "Verified variants with exact reuse scope and programmatic results for new variants.",
           "inputs": [
-            "отобранные варианты"
+            "selected variants"
           ],
           "outputs": [
-            "материализованные данные и отчёт"
+            "materialized data and report"
           ],
           "sources": [
             "variants-skill"
@@ -1629,9 +1628,9 @@
           "row": 6,
           "col": 0,
           "promptHighlights": [
-            "Покажи число действительно новых вариантов отдельно от прежних стартов и переименований.",
-            "Сохрани выбранные оси, отрицательные примеры, таймауты и точную область CPU-гарантий.",
-            "Результат не свидетельствует о качестве игры модели или универсальном поведении."
+            "Report the number of genuinely new variants separately from prior starts and renamings.",
+            "Preserve selected axes, negative examples, timeouts, and the precise scope of CPU guarantees.",
+            "The result does not establish model game quality or universal behavior."
           ]
         }
       ],
@@ -1639,89 +1638,89 @@
         {
           "from": "variants-input",
           "to": "inventory",
-          "label": "зафиксированный пакет",
+          "label": "recorded package",
           "kind": "normal"
         },
         {
           "from": "inventory",
           "to": "family-design",
-          "label": "ограничения источника",
+          "label": "source constraints",
           "kind": "normal"
         },
         {
           "from": "family-design",
           "to": "compile",
-          "label": "конечная сетка",
+          "label": "finite grid",
           "kind": "normal"
         },
         {
           "from": "compile",
           "to": "equivalent",
-          "label": "только если доказана эквивалентность",
+          "label": "only if equivalence is proven",
           "kind": "conditional"
         },
         {
           "from": "compile",
           "to": "recheck",
-          "label": "если изменены задача или протокол",
+          "label": "if the task or protocol changed",
           "kind": "conditional"
         },
         {
           "from": "equivalent",
           "to": "filter",
-          "label": "перенесённый scoped evidence",
+          "label": "transferred scoped evidence",
           "kind": "normal"
         },
         {
           "from": "recheck",
           "to": "filter",
-          "label": "новые проверки",
+          "label": "new checks",
           "kind": "normal"
         },
         {
           "from": "filter",
           "to": "variants-result",
-          "label": "без содержательных дублей",
+          "label": "no semantic duplicates",
           "kind": "normal"
         },
         {
           "from": "filter",
           "to": "return-generator",
-          "label": "если вариантов недостаточно",
+          "label": "if variants are insufficient",
           "kind": "conditional"
         },
         {
           "from": "return-generator",
           "to": "variants-result",
-          "label": "только после отдельного допуска",
+          "label": "only after separate admission",
           "kind": "conditional"
         }
       ]
     },
     {
       "id": "gif",
-      "title": "GIF из записанного эпизода",
+      "title": "GIF from a recorded episode",
       "shortTitle": "GIF",
-      "role": "Визуализация и повтор",
+      "role": "Visualization and replay",
       "status": "confirmed",
       "position": "east",
-      "summary": "Сверяет источник и записанный эпизод, затем повторяет совместимый плеер или адаптирует один и проверяет кадры до экспорта.",
-      "input": "Источник среды + записанный эпизод",
-      "output": "Проверенная GIF или другой запрошенный формат",
-      "detail": "Модель в навыке не закреплена. Три стартовые инструкции — переиспользуемые defaults, а не отправленные requests.",
+      "summary": "Checks the source and recorded episode, then replays them with a compatible player or adapts one and checks frames before export.",
+      "input": "Environment source + recorded episode",
+      "output": "Verified GIF or other requested format",
+      "detail": "The skill does not fix a model. The three starter instructions are reusable defaults, not sent requests.",
       "nodes": [
         {
           "id": "episode-input",
-          "title": "Исходник + записанный эпизод",
+          "title": "Source + recorded episode",
           "kind": "workflow",
-          "role": "Входные данные",
-          "summary": "Нужны правила/источник среды и конкретная записанная траектория; наличие среды само по себе не создаёт модельную партию.",
+          "role": "Input data",
+          "summary": "Requires the environment rules/source and a specific recorded trajectory; an environment alone does not provide a model game.",
           "inputs": [
-            "источник или карточка среды",
-            "записанный эпизод"
+            "environment source or card",
+            "recorded episode"
           ],
           "outputs": [
-            "проверяемые факты и события"
+            "facts and events to verify"
           ],
           "sources": [
             "gif-skill"
@@ -1730,24 +1729,24 @@
           "row": 0,
           "col": 0,
           "promptHighlights": [
-            "Нужны проверяемый исходник среды и конкретная записанная траектория; путь к среде не создаёт эпизод.",
-            "Сначала используй переданную запись, затем подходящий существующий эпизод; не придумывай модельную партию.",
-            "Инференс допустим только по запросу, при известном backend и ограниченном числе эпизодов."
+            "Requires a reviewable environment source and a specific recorded trajectory; an environment path does not provide an episode.",
+            "Use the provided recording first, then a suitable existing episode; do not invent a model game.",
+            "Run inference only when requested, with a known backend and a limited number of episodes."
           ]
         },
         {
           "id": "renderer-choice",
-          "title": "Выбрать плеер",
+          "title": "Choose a player",
           "kind": "conditional",
-          "role": "Исполнитель",
-          "summary": "Совместимый плеер — короткий путь. Новое название, схема или иные события требуют отдельной адаптации.",
+          "role": "Implementer",
+          "summary": "A compatible player is the shortest path. A new name, layout, or different events require a separate adaptation.",
           "inputs": [
-            "проверенный плеер",
-            "поля эпизода",
-            "выбранный стиль"
+            "verified player",
+            "episode fields",
+            "selected style"
           ],
           "outputs": [
-            "маршрут повтор или адаптация"
+            "replay or adaptation route"
           ],
           "sources": [
             "gif-skill",
@@ -1758,23 +1757,23 @@
           "row": 1,
           "col": 0,
           "promptHighlights": [
-            "Сначала проверь, поддерживает ли вход уже существующий плеер.",
-            "Совместимый повтор использует готовый renderer; новое устройство среды требует адаптации.",
-            "Сохраняй выбранный формат серии; пример другой среды не задаёт универсальную схему."
+            "First check whether an existing player supports the input.",
+            "A compatible replay uses the existing renderer; a different environment structure requires adaptation.",
+            "Preserve the selected series format; an example from another environment is not a universal template."
           ]
         },
         {
           "id": "design-option",
-          "title": "Промпт выбора стиля",
+          "title": "Style selection prompt",
           "kind": "workflow",
-          "role": "Стартовая инструкция",
-          "summary": "Третий стартовая инструкция — только когда выбор стиля открыт; он не закрепляет модель и не является отправленным запросом.",
+          "role": "Starter instruction",
+          "summary": "The third starter instruction is used only while the style is undecided; it does not fix a model or represent a sent request.",
           "inputs": [
-            "эпизод",
-            "не выбранный стиль"
+            "episode",
+            "style not selected"
           ],
           "outputs": [
-            "альтернативы визуальной концепции"
+            "visual concept alternatives"
           ],
           "sources": [
             "gif-starter-design"
@@ -1782,25 +1781,25 @@
           "modelId": null,
           "row": 1,
           "col": 1,
-          "promptStatus": "Текущая стартовая инструкция; не sent request",
+          "promptStatus": "Current starter instruction; not a sent request.",
           "promptHighlights": [
-            "Стартовая инструкция вызывает visualization-design для сопоставления эпизода с выбранным стилем.",
-            "Предлагай стили на выбор только если пользователь ещё не выбрал формат.",
-            "В существующем стиле отдельное одобрение концепта не требуется; модель навыком не назначена."
+            "The starter instruction invokes visualization-design to match the episode to the selected style.",
+            "Offer style options only if the user has not chosen a format.",
+            "The established style does not require separate concept approval; no model is assigned by the skill."
           ]
         },
         {
           "id": "reuse-player",
-          "title": "Подготовить совместимый повтор",
+          "title": "Prepare a compatible replay",
           "kind": "cpu",
-          "role": "Плеер",
-          "summary": "Использует готовый плеер и готовит HTML для конкретного нового эпизода.",
+          "role": "Player",
+          "summary": "Uses an existing player and prepares HTML for a specific new episode.",
           "inputs": [
-            "совместимый плеер",
-            "эпизод"
+            "compatible player",
+            "episode"
           ],
           "outputs": [
-            "подготовленное превью"
+            "prepared preview"
           ],
           "sources": [
             "gif-skill",
@@ -1811,23 +1810,23 @@
           "row": 2,
           "col": 0,
           "promptHighlights": [
-            "Подготовь HTML для конкретного эпизода даже при неизменённом совместимом плеере.",
-            "До экспорта проверь ключевые кадры, раскрытие информации, получателей и параллельные действия.",
-            "Это проверка записанного повтора; модельная игра для проверки renderer не нужна."
+            "Prepare HTML for the specific episode even when the compatible player is unchanged.",
+            "Before export, check key frames, information reveals, recipients, and parallel actions.",
+            "This checks a recorded replay; no model game is needed to verify the renderer."
           ]
         },
         {
           "id": "adapt-player",
-          "title": "Подготовить адаптированный плеер",
+          "title": "Prepare the adapted player",
           "kind": "workflow",
-          "role": "Исполнитель",
-          "summary": "Один исполнитель адаптирует предметные объекты, роли и события по сохранённой рабочей заготовке.",
+          "role": "Implementer",
+          "summary": "One implementer adapts the scenario objects, roles, and events from the saved working template.",
           "inputs": [
-            "сцена и события",
+            "scene and events",
             "source mapping"
           ],
           "outputs": [
-            "изменённый плеер"
+            "changed player"
           ],
           "sources": [
             "gif-skill",
@@ -1838,22 +1837,22 @@
           "row": 2,
           "col": 1,
           "promptHighlights": [
-            "Адаптируй ближайший рабочий renderer и зафиксируй только новое соответствие событий и объектов.",
-            "Сохраняй выбранную композицию и общий shell; не восстанавливай плеер по скриншоту.",
-            "Проверяй фактические поля источника; неизвестные сведения не достраивай из шаблона."
+            "Adapt the closest compatible renderer and record only the new event-to-object mapping.",
+            "Preserve the selected composition and shared shell; do not rebuild the player from a screenshot.",
+            "Check the source's actual fields; do not fill unknown details from the template."
           ]
         },
         {
           "id": "preview",
-          "title": "Проверить ключевые кадры",
+          "title": "Check key frames",
           "kind": "agent",
-          "role": "Исполнитель · визуальная проверка",
-          "summary": "Исполнитель проверяет начальный, насыщенный и конечный кадры, раскрытие информации, движение, повторный перемотку и размещение текста.",
+          "role": "Implementer · visual check",
+          "summary": "The implementer checks the opening, busiest, and final frames, information reveals, motion, rewind behavior, and text placement.",
           "inputs": [
-            "подготовленный плеер"
+            "prepared player"
           ],
           "outputs": [
-            "исправленный предпросмотр"
+            "corrected preview"
           ],
           "sources": [
             "gif-skill",
@@ -1862,26 +1861,26 @@
           "modelId": null,
           "row": 3,
           "col": 0,
-          "note": "Это визуальная проверка владельцем задачи; её нельзя считать CPU-прохождением или модельной игрой.",
+          "note": "This is a visual check by the task owner; it is not a CPU pass or model game.",
           "promptHighlights": [
-            "Владелец визуально проверяет начальный, самый насыщенный и конечный кадры.",
-            "Проверь раскрытие и доставку сообщений, движение предметов, обрезания и повторную перемотку.",
-            "Это проверка кадров, а не CPU-сертификат и не подтверждение игры модели."
+            "The task owner visually checks the opening, busiest, and final frames.",
+            "Check information reveals and message delivery, object motion, clipping, and rewind behavior.",
+            "This checks frames; it is not a CPU certificate or evidence of a model game."
           ]
         },
         {
           "id": "review",
-          "title": "Объединённое ревью изменения",
+          "title": "Combined change review",
           "kind": "agent",
-          "role": "Независимый рецензент",
-          "summary": "Для изменённого плеера один независимый рецензент сверяет исходник, привязку событий, кадры, ясность и ложные передачи.",
+          "role": "Independent reviewer",
+          "summary": "For a changed player, one independent reviewer checks the source, event mapping, frames, clarity, and false message deliveries.",
           "inputs": [
-            "изменённый плеер",
-            "предпросмотр",
-            "источник"
+            "changed player",
+            "preview",
+            "source"
           ],
           "outputs": [
-            "точечные замечания"
+            "focused findings"
           ],
           "sources": [
             "gif-skill",
@@ -1891,22 +1890,22 @@
           "row": 4,
           "col": 1,
           "promptHighlights": [
-            "Для изменённого renderer один независимый рецензент получает исходник, привязку событий и кадры вместе.",
-            "Сверь предметную точность, ясность и ложные передачи за один проход.",
-            "Для неизменённого плеера используй прежнее ревью и проверку владельцем нового входа."
+            "For a changed renderer, one independent reviewer receives the source, event mapping, and frames together.",
+            "Review scenario fidelity, clarity, and false message deliveries in one pass.",
+            "For an unchanged player, use the existing review and have the task owner check the new input."
           ]
         },
         {
           "id": "recheck",
-          "title": "Точечная перепроверка",
+          "title": "Focused recheck",
           "kind": "agent",
-          "role": "Исполнитель · точечная проверка",
-          "summary": "После исправлений исполнитель повторно проверяет только затронутые кадры и инварианты.",
+          "role": "Implementer · focused check",
+          "summary": "After fixes, the implementer rechecks only affected frames and invariants.",
           "inputs": [
-            "правки по замечаниям"
+            "fixes based on findings"
           ],
           "outputs": [
-            "проверку кадров"
+            "frame check"
           ],
           "sources": [
             "gif-skill",
@@ -1916,22 +1915,22 @@
           "row": 5,
           "col": 1,
           "promptHighlights": [
-            "После исправлений повторно проверь только затронутые кадры и инварианты.",
-            "Не запускай второй полный цикл ревью после точечной правки или обычного кодирования.",
-            "Если дефект возник в готовом медиа, проверь конкретное исправление адресно."
+            "After fixes, recheck only the affected frames and invariants.",
+            "Do not run a second full review cycle after a focused fix or routine encoding.",
+            "If a defect appears in the finished media, review the specific fix directly."
           ]
         },
         {
           "id": "export",
-          "title": "Экспорт и проверка",
+          "title": "Export and check",
           "kind": "cpu",
-          "role": "Экспорт",
-          "summary": "Экспортирует только запрошенный формат после прохождения проверку кадров.",
+          "role": "Export",
+          "summary": "Exports only the requested format after the frame check passes.",
           "inputs": [
-            "принятый предпросмотр"
+            "accepted preview"
           ],
           "outputs": [
-            "GIF/MP4 и export metadata"
+            "GIF/MP4 and export metadata"
           ],
           "sources": [
             "gif-skill",
@@ -1941,22 +1940,22 @@
           "row": 6,
           "col": 0,
           "promptHighlights": [
-            "Экспортируй только после прохождения предпросмотра и только запрошенный формат.",
-            "Используй общий encoder и сохраняй размеры существующего шаблона.",
-            "Закодированный файл декодируй и проверь реальные кадры и движение."
+            "Export only after preview passes, and only in the requested format.",
+            "Use the shared encoder and preserve the existing template dimensions.",
+            "Decode the encoded file and check the actual frames and motion."
           ]
         },
         {
           "id": "encoded-check",
-          "title": "Проверить экспортированный файл",
+          "title": "Check the exported file",
           "kind": "agent",
-          "role": "Исполнитель · визуальная проверка",
-          "summary": "Декодирует итог и визуально сверяет реальные первые, средние и последние кадры после экспорта.",
+          "role": "Implementer · visual check",
+          "summary": "Decodes the output and visually checks the actual opening, middle, and final frames after export.",
           "inputs": [
-            "закодированный файл"
+            "encoded file"
           ],
           "outputs": [
-            "подтверждённый файл или точечное исправление"
+            "verified file or focused fix"
           ],
           "sources": [
             "gif-skill",
@@ -1966,9 +1965,9 @@
           "row": 7,
           "col": 0,
           "promptHighlights": [
-            "После экспорта визуально просмотри первые, средние и последние декодированные кадры.",
-            "Подтверди, что движение, подписи и доставка сообщений сохранились в файле.",
-            "Дефект кодирования требует точечной правки; экспорт не подтверждает модельное поведение."
+            "After export, visually inspect the first, middle, and final decoded frames.",
+            "Confirm that motion, labels, and message delivery are preserved in the file.",
+            "An encoding defect requires a focused fix; export does not establish model behavior."
           ]
         }
       ],
@@ -1976,109 +1975,109 @@
         {
           "from": "episode-input",
           "to": "renderer-choice",
-          "label": "проверить совместимость",
+          "label": "check compatibility",
           "kind": "normal"
         },
         {
           "from": "renderer-choice",
           "to": "reuse-player",
-          "label": "готовый плеер",
+          "label": "existing player",
           "kind": "conditional"
         },
         {
           "from": "renderer-choice",
           "to": "adapt-player",
-          "label": "нужна адаптация",
+          "label": "adaptation needed",
           "kind": "conditional"
         },
         {
           "from": "renderer-choice",
           "to": "design-option",
-          "label": "если стиль ещё открыт",
+          "label": "if the style is still undecided",
           "kind": "conditional"
         },
         {
           "from": "design-option",
           "to": "adapt-player",
-          "label": "выбранный стиль",
+          "label": "selected style",
           "kind": "conditional"
         },
         {
           "from": "reuse-player",
           "to": "preview",
-          "label": "новое превью",
+          "label": "new preview",
           "kind": "normal"
         },
         {
           "from": "adapt-player",
           "to": "preview",
-          "label": "изменённый плеер",
+          "label": "changed player",
           "kind": "normal"
         },
         {
           "from": "preview",
           "to": "export",
-          "label": "если плеер неизменён и gate пройден",
+          "label": "if the player is unchanged and the gate passed",
           "kind": "normal"
         },
         {
           "from": "preview",
           "to": "review",
-          "label": "если плеер изменён",
+          "label": "if the player changed",
           "kind": "conditional"
         },
         {
           "from": "review",
           "to": "recheck",
-          "label": "после адресных правок",
+          "label": "after focused fixes",
           "kind": "normal"
         },
         {
           "from": "recheck",
           "to": "export",
-          "label": "gate пройден",
+          "label": "gate passed",
           "kind": "normal"
         },
         {
           "from": "export",
           "to": "encoded-check",
-          "label": "проверка декодированного файла",
+          "label": "decoded-file check",
           "kind": "normal"
         }
       ]
     },
     {
       "id": "domain",
-      "title": "Среда из домена",
-      "shortTitle": "Домен",
-      "role": "Источник не подтверждён",
+      "title": "Environment from a domain",
+      "shortTitle": "Domain",
+      "role": "Source not confirmed",
       "status": "not-found",
       "position": "south",
-      "summary": "В доступных проверенных каталогах отдельная процедура «домен → новая кооперативная среда» не подтверждена.",
-      "input": "Область и источники",
-      "output": "Процедура пока не подтверждена",
-      "detail": "Текущий источник add-a-domain относится к tau2-локализации, а не к созданию нового benchmark domain. На этой карточке нет выдуманного промпта, модели или результата.",
+      "summary": "The reviewed catalogs do not confirm a separate “domain → new cooperative environment” procedure.",
+      "input": "Scope and sources",
+      "output": "Procedure not yet confirmed",
+      "detail": "The available add-a-domain material is about tau2 localization, not creating a new benchmark domain. This card contains no invented prompt, model, or result.",
       "nodes": [
         {
           "id": "domain-source",
-          "title": "Процедура не найдена",
+          "title": "Procedure not found",
           "kind": "explanation",
-          "role": "Проверка источника",
-          "summary": "В проверенных каталогах проекта отдельная инструкция «домен → новая кооперативная среда» не обнаружена. Найденный add-a-domain относится к tau2 и локализации.",
+          "role": "Source check",
+          "summary": "No separate “domain → new cooperative environment” instruction was found in the reviewed project catalogs. The available add-a-domain material is about tau2 localization.",
           "inputs": [
-            "описание домена и источники"
+            "domain description and sources"
           ],
           "outputs": [
-            "пока нет подтверждённого маршрута"
+            "no confirmed route yet"
           ],
           "sources": [],
           "modelId": null,
           "row": 0,
           "col": 0,
-          "note": "Это объяснение границы источника, а не работающий domain skill и не промпт.",
+          "note": "This explains a source boundary; it is not an implemented domain skill or prompt.",
           "promptHighlights": [
-            "Доступный add-a-domain относится к tau2-локализации, а не к созданию нового benchmark domain.",
-            "Промпт, модель и результат для нового домена не подтверждены; здесь нет сведений, чтобы их показать."
+            "The available add-a-domain material is about tau2 localization, not creating a new benchmark domain.",
+            "The prompt, model, and result for a new domain are unconfirmed; there is no evidence to display them here."
           ]
         }
       ],

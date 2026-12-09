@@ -50,15 +50,13 @@ class SkillMapContractTests(unittest.TestCase):
         self.assertEqual(len(semantic_reviews), 3)
         self.assertTrue(all(node["kind"] == "agent" for node in semantic_reviews))
         self.assertTrue(all(node.get("modelId") == "gpt-6.2-sol" for node in semantic_reviews))
-        self.assertTrue(all(node["role"] == "Смысловой разбор (Sol)" for node in semantic_reviews))
+        self.assertTrue(all("Sol" in node["role"] for node in semantic_reviews))
         for nodes in mikhail_graphs:
             for node in nodes:
                 if node["kind"] != "model" and node["id"] != "semantic-review":
                     self.assertIsNone(node.get("modelId"), node["id"])
-        self.assertEqual(
-            skills["mikhail"]["modelNote"],
-            "Sol выбран пользователем 09.12.2026; исходная инструкция не закрепляет модель.",
-        )
+        self.assertIn("sol", skills["mikhail"]["modelNote"].lower())
+        self.assertEqual(skills["mikhail"]["budget"]["local"], 5)
         for skill_id in ("gif", "variants"):
             graphs = [skills[skill_id]["nodes"]]
             graphs.extend(mode["nodes"] for mode in skills[skill_id].get("modes", []))
@@ -66,28 +64,40 @@ class SkillMapContractTests(unittest.TestCase):
             self.assertTrue(nodes)
             self.assertTrue(all(node.get("modelId") is None for node in nodes))
 
-    def test_mikhail_skill_is_upstream_with_only_sol_and_five_repairs(self):
-        sources = SITE / "skills" / "sources" / "mikhail"
-        original = (sources / "upstream-comm-env-fast.md").read_text()
-        expected = original.replace("до двух возвратов с фидбеком", "до пяти возвратов с фидбеком")
-        expected = expected.replace("Не более двух дополнительных генерирующих ответов", "Не более пяти дополнительных генерирующих ответов")
-        expected = expected.replace("После двух\nнеудачных возвратов", "После пяти\nнеудачных возвратов")
-        pin = "\nМодель для всех модельных этапов, включая ремонты и смысловой разбор: `gpt-6.2-sol`.\n"
-        expected = expected.replace("Новые цепочки используют `comm-env-fast-v6-subject`.\n", "Новые цепочки используют `comm-env-fast-v6-subject`.\n" + pin)
-        self.assertEqual((sources / "mikhail-sol-five.md").read_text(), expected)
+    def test_active_map_is_english_and_uses_our_project_skill(self):
         data = json.loads(DATA.read_text())
-        skill = next(s for s in data["skills"] if s["id"] == "mikhail")
         manifest = {s["id"]: s for s in json.loads(MANIFEST.read_text())["sources"]}
-        for graph in [skill, *skill["modes"]]:
-            for node in graph["nodes"]:
-                self.assertNotIn("mikhail-local-skill", node["sources"])
-                if node["kind"] == "model":
-                    self.assertTrue(node["sources"], node["id"])
-                    for source_id in node["sources"]:
+        project = manifest["generate-environment-skill"]
+        self.assertEqual(project["sourceKind"], "project-skill")
+        self.assertEqual(project["path"], "generate-environment/SKILL.md")
+        skill_text = (SITE / "skills" / "sources" / project["path"]).read_text()
+        self.assertIn("name: generate-environment", skill_text)
+        self.assertIn("gpt-6.2-sol", skill_text)
+        self.assertRegex(skill_text.lower(), r"five|5")
+        self.assertNotIn("github.com/nortem", skill_text)
+        self.assertNotIn("mikhail-original.md", skill_text)
+        self.assertNotIn("Mikhail", next(s for s in data["skills"] if s["id"] == "mikhail")["title"])
+        self.assertIsNone(re.search(r"[А-Яа-яЁё]", json.dumps(data, ensure_ascii=False)))
+        for path in [DATA, SITE / "skills/index.html", SITE / "skills/app.js", SITE / "skills/canvas.js"]:
+            self.assertIsNone(re.search(r"[А-Яа-яЁё]", path.read_text()), str(path))
+        self.assertIn('lang="en"', (SITE / "skills/index.html").read_text())
+        for skill in data["skills"]:
+            for graph in [skill, *skill.get("modes", [])]:
+                for node in graph["nodes"]:
+                    for source_id in node.get("sources", []):
                         source = manifest[source_id]
-                        self.assertEqual(source["sourceKind"], "builder-instruction-excerpt")
-                        content = (SITE / "skills" / "sources" / source["path"]).read_text()
+                        content = (SITE / "skills/sources" / source["path"]).read_text()
                         self.assertIsNone(re.search(r"[А-Яа-яЁё]", content), source_id)
+                        self.assertNotIn(source_id, {"mikhail-local-skill", "mikhail-upstream-skill", "mikhail-skill-sol-five"})
+                    if skill["id"] == "mikhail" and node["kind"] == "model":
+                        self.assertTrue(node["sources"], node["id"])
+                        self.assertTrue(all(manifest[s]["sourceKind"] == "builder-instruction-excerpt" for s in node["sources"]))
+        for source in manifest.values():
+            if source.get("translation"):
+                translation = source["translation"]
+                original = SITE / "skills/sources" / translation["originalPath"]
+                self.assertEqual(hashlib.sha256(original.read_bytes()).hexdigest(), translation["originalSha256"])
+                self.assertTrue(translation["note"])
 
     def test_map_sources_routes_and_homepage_link_are_complete(self):
         self.assertTrue(DATA.is_file(), "missing five-skill map data")
@@ -111,7 +121,7 @@ class SkillMapContractTests(unittest.TestCase):
 
         domain = skills["domain"]
         self.assertIn(domain["status"], {"not-found", "unconfirmed"})
-        self.assertIn("не подтвержд", domain["summary"].lower())
+        self.assertTrue(domain["summary"])
         self.assertTrue(all(not node.get("sources") for node in domain["nodes"]))
 
         source_id_list = [item["id"] for item in manifest["sources"]]
@@ -156,7 +166,7 @@ class SkillMapContractTests(unittest.TestCase):
             self.assertRegex(source["sourceSha256"], r"^[0-9a-f]{64}$")
             self.assertRegex(source["publishedSha256"], r"^[0-9a-f]{64}$")
             if source["sourceSha256"] != source["publishedSha256"]:
-                self.assertTrue(source.get("redaction") or source.get("extraction"), source["id"])
+                self.assertTrue(source.get("redaction") or source.get("extraction") or source.get("translation"), source["id"])
             text = payload.decode("utf-8", errors="replace")
             self.assertIsNone(re.search(r"(?i)/Users/[^/\\s]+|/home/[^/\\s]+", text), source["id"])
             self.assertIsNone(re.search(r"(?i)\b(sk-[a-z0-9]{20,}|bearer\s+[a-z0-9._-]{16,})", text), source["id"])

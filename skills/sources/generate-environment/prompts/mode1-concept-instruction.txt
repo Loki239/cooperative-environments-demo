@@ -1,0 +1,1 @@
+Call 1/3. Propose only a causal design: physical entities, three late decision branches, branch differences, and the information sequence. Do not write executable guards/effects, a typed state-field table, or Python. Fix stage IDs, cause names/domains, observers, and recipients. Branch order must exactly match cause_values.

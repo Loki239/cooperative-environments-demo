@@ -1,6 +1,6 @@
 ---
 name: comm-card-enrich
-description: Use when a cooperative environment card, catalogue idea or scenario needs a little more detail before Mikhail's generate-environment skill. Not for review-only requests, executable environment generation or repair of an existing run.
+description: Use when a cooperative environment card, catalogue idea or scenario needs a little more detail before the project's generate-environment skill. Not for review-only requests, executable environment generation or repair of an existing run.
 ---
 
 # Enrich a communication-environment card

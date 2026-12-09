@@ -1,6 +1,6 @@
 # Card input and output
 
-The current Mikhail `fast_generate.py prepare --card` loader selects exactly:
+The current project `fast_generate.py prepare --card` loader selects exactly:
 
 ```json
 {

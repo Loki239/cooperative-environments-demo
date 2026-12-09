@@ -1,26 +1,24 @@
-# Интерактивная карта навыков
+# Interactive Skills Map
 
-Откройте `index.html` через локальный HTTP-сервер или GitHub Pages. Страница использует только HTML, CSS, JavaScript, JSON и SVG; внешние библиотеки не нужны.
+Open `index.html` through a local HTTP server or GitHub Pages. The page uses HTML, CSS, JavaScript, JSON, and SVG; no external libraries are required.
 
-## Данные и источники
+## Data and sources
 
-`data/skills.json` задаёт пять маршрутов, режимы, этапы и переходы. `sources/manifest.json` перечисляет публичные текстовые копии и происхождение каждой из них. У всех копий есть SHA-256 исходника и показанного файла. Если абсолютный локальный путь заменён меткой, это указано в `redaction`; у выборки фрагмента из большего исходника есть пояснение в `extraction`.
+`data/skills.json` defines five skill routes, modes, stages, and transitions. `sources/manifest.json` lists the public text assets and their provenance. The manifest records source and displayed-file SHA-256 hashes. When a local absolute path is replaced with a label, `redaction` explains it; `extraction` describes excerpts taken from larger sources. English display translations include their original path and hash in the manifest.
 
-Различайте текущую инструкцию навыка, шаблон, точный фиксированный фрагмент сборщика запроса и сохранённый отправленный запрос. Сохранённые насосные запросы — исторический пример; три стартовые инструкции GIF не отправлялись. Узел о создании среды из домена показывает неподтверждённое состояние и не содержит придуманного промпта.
+Distinguish current skill instructions, templates, fixed prompt-builder excerpts, and saved sent requests. The saved pump requests are historical examples; the three GIF starter instructions were not sent. The card for a domain-to-new-environment procedure shows its unconfirmed status and contains no invented prompt.
 
-У каждого этапа есть `promptHighlights`: краткие особенности запроса или требования к программному шагу. По выбору пользователя от 09.12.2026 Мишины генераторы и смысловой разбор используют Sol; смысловой разбор остаётся в текущем контексте, без дополнительного генерирующего ответа.
+Every stage has `promptHighlights` with concise notes about its request or programmatic requirements. The current Environment generator project skill uses `gpt-6.2-sol` for every model stage and semantic review, with up to five repairs shared across the full generation chain. Semantic review happens in the current context without an additional generation response. The Prompt tab shows English request-builder excerpts without run-specific data. The Skill tab provides the current project-maintained skill instructions, including the full procedure, subject checks, and runtime setup. English source displays are translations, not unchanged upstream copies.
 
-У Миши вкладка «Промпт» показывает английские фрагменты текущего сборщика запросов, включая ремонт; данные конкретного запуска в них не подставлены. Вкладка «Скилл» содержит копию закреплённого upstream `SKILL.md` с двумя смысловыми изменениями: модель `gpt-6.2-sol` и общий предел в пять ремонтов. Остальной текст сохранён, включая русский язык оригинала и его ограничения числа участников. Старые источники сохранены для сверки, но русская локальная обёртка больше не выбирается как промпт этапа. Закрепление Sol — инструкция внешнему исполнителю: скрипт подготовки сам модель не вызывает.
+## Canvas
 
-## Полотно
+Drag a diagram to pan. The `−`, `+`, `100%`, and `Fit` buttons change zoom. The mouse wheel pans; Ctrl/⌘ + wheel zooms around the pointer. When a canvas has focus, arrow keys pan, `+`/`−` zoom, `0` restores 100%, and `Home` fits the full diagram. Selecting a stage opens its details beside the diagram, or in a closable bottom panel on narrow screens. Panel text does not scale with the diagram.
 
-Перетаскивайте схему для перемещения. Кнопки `−`, `+`, `100%` и «Вместить» меняют масштаб. Колесо перемещает полотно, Ctrl/⌘ + колесо меняет масштаб вокруг указателя. При фокусе на полотне стрелки перемещают его, `+`/`−` меняют масштаб, `0` возвращает 100%, `Home` вмещает всю схему. Клик по этапу открывает сведения сбоку; на узком экране это закрываемая панель снизу. Масштаб текста панели не меняется вместе со схемой.
+Edges use separate ports and routing lanes. A bridge and gap in the lower path mark a crossing without a connection. Hover, keyboard focus, or stage selection highlights the stage's direct connections and dims unrelated edges. Arrowhead size and line width remain stable as the canvas zooms out.
 
-Связи прокладываются совместно с раздельными портами и полосами. Мостик и разрыв нижней линии обозначают пересечение без соединения. Наведение, фокус клавиатурой или выбор этапа выделяют его непосредственные связи; остальные приглушаются. Размер наконечников и толщина линий сохраняются при уменьшении полотна.
+## Verification
 
-## Проверка
-
-Из корня сайта выполните:
+From the site root, run:
 
 ```sh
 python3 -I -S verification/skills-data.test.py
@@ -29,4 +27,4 @@ node --check skills/canvas.js
 node verification/skills-canvas.test.cjs
 ```
 
-Проверка данных валидирует пять ID навыков, ASCII-ID узлов/рёбер, ссылки на source assets, хеши публичных копий, покрытие особенностями всех этапов, выбор Sol и ссылку с главной страницы. Геометрическая проверка контролирует вписывание, точку масштабирования, ограничения масштаба, компактную раскладку и отсутствие пересечения всех 56 связей с посторонними карточками. Дополнительно проверяются сохранность и направление связей, раздельные порты, отсутствие общих отрезков, расстояние между параллельными путями, границы полотна и точки отрисованных кривых.
+The data checks cover the five skill IDs, ASCII stage and edge IDs, source-asset references, public-copy hashes, stage highlight coverage, the Sol selection, and the link from the home page. Geometry checks cover fitting, zoom anchors and limits, compact layout, and routing all 56 edges clear of unrelated cards. Additional checks cover edge identity and direction, separated ports, missing shared segments, spacing between parallel routes, canvas bounds, and rendered path points.
