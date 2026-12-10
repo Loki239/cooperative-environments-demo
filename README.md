@@ -68,3 +68,7 @@
 ## Travel-flight CPU replays — 6 December 2026
 
 The separate [`travel-flights/`](https://loki239.github.io/cooperative-environments-demo/travel-flights/) gallery contains accepted E039, E112 and E115 r1 examples. These are concrete replays of saved CPU TEAM strategies with ideal shared observations, not LLM gameplay or recorded message exchange. Each original certificate covers eight uniform cases and bounds the best silent strategy by 2/8. The gallery links to the source hashes, standalone renderer and selected records. Existing galleries and generation results are unchanged.
+
+## Исторические схемы генерации — 10 декабря 2026
+
+Раздел [pipeline-history/](https://loki239.github.io/cooperative-environments-demo/pipeline-history/) содержит 14 интерактивных схем в семи семействах: модели и отдельные контексты, проверки, ремонты и подтверждённые результаты запусков. Точные сохранённые запросы и отчёты снабжены происхождением и хешами; недостающие промпты не подменяются реконструкцией. Это отдельный архив, текущая карта `/skills/` сохраняется. [Данные и воспроизведение](pipeline-history/README.md).

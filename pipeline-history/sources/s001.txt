@@ -1,0 +1,99 @@
+# Common final audit of A2, B2 and C2
+
+Recorded: 2026-12-03T00:08:49.399328+03:00. Executable adjudication: 2026-12-03T00:02:22.997223+03:00. All times are Europe/Moscow.
+
+The shared source/profile audit passes **A2: 1/3, B2: 2/3, C2: 0/3**. A2 has one incomplete result, which remains in the denominator. This is a comparison of the saved answers on three cards, not an estimate of general generator superiority. No environment was generated, repaired, edited or played by a model during this audit.
+
+A2 is the staged formal pipeline with intermediate audits; B2 generates a complete bundle and then audits it; C2 is the old staged generator with CPU admission and deferred final semantic review. Their original generation processes and stopping rules were different. This task standardizes the final assessment, not their past compute or search histories.
+
+## Procedure and scope
+
+Eight full saved worlds received one fresh GPT-6.2 Astra/max review each, in parallel, using the same final protocol, schema and executable evidence checker. There were no semantic retries or format corrections. The ninth lane, A2 E081 (keys and healing in a dungeon), contains only a base and was not submitted as a full world.
+
+Each packet contained the original card, the same six frozen source requirements for that card, the common delivered extension requirements, the exact saved physical world and fresh CPU evidence. Prior reviewer opinions, repair histories, lane names and lane-specific intermediate design promises were withheld. Original identifiers can still reveal provenance; blinding is not guaranteed. Packet sizes and review tokens vary with world size.
+
+The evidence uses each actual grid: 8 configurations for B2, 12 for A2/C2, horizon 24. The common instruction allows 8 or 12; the additional exact-12 instruction was missing from B2 requests. This is an input-comparability limitation, not a retroactive B2 generation failure. The normalized audit fixes the old mismatch where 8 valid B2 replays were assessed against metadata expecting 12. It does not change any physical rule, remove a failure or manufacture extra configurations.
+
+The unchanged strict V2 extension checker admits six worlds and rejects two. The corrected v3 base checker admits all eight bases. All 84 actual TEAM configurations have successful CPU witness replays. The reviewer-authored evidence contains 125 assertions (122 pass; three expose real C2 wall failures) and 28 traces; all 28 reproduce their declared outcomes, including intended losses. Four contextual no-text policies were independently replayed on nine worlds. These are CPU procedures, not model-player games.
+
+## Results
+
+`PASS_COMMON_SCOPED` covers the source and shared profile under this audit. It does not resolve every obligation of an original pipeline, establish diversity outside these cards or prove player-model success. `FAIL_SOURCE` is a confirmed card violation; `FAIL_PROFILE` is a confirmed violation of the delivered generator requirements.
+
+| Arm | Card | Audit alias | Actual grid | Historical repairs | Strict CPU | Source | Common decision |
+|---|---|---|---:|---:|---|---|---|
+| A2 | E081 (keys and healing in a dungeon) | — | — | 1/5 | not evaluated | not evaluated | INCOMPLETE |
+| B2 | E081 (keys and healing in a dungeon) | K01 | 8 | 2/5 | PASS scoped | PASS scoped | PASS_COMMON_SCOPED |
+| C2 | E081 (keys and healing in a dungeon) | K02 | 12 | 3/5 | PASS scoped | FAIL | FAIL_SOURCE |
+| A2 | E117 (warehouse with pressure plates and a heavy crate) | K05 | 12 | 1/5 | PASS scoped | FAIL | FAIL_SOURCE |
+| B2 | E117 (warehouse with pressure plates and a heavy crate) | K07 | 8 | 5/5 | REPAIR_REQUIRED | PASS scoped | FAIL_PROFILE |
+| C2 | E117 (warehouse with pressure plates and a heavy crate) | K04 | 12 | 1/5 | PASS scoped | FAIL | FAIL_SOURCE |
+| A2 | E094 (repairing a shared fortress wall) | K08 | 12 | 1/5 | PASS scoped | PASS scoped | PASS_COMMON_SCOPED |
+| B2 | E094 (repairing a shared fortress wall) | K06 | 8 | 2/5 | PASS scoped | PASS scoped | PASS_COMMON_SCOPED |
+| C2 | E094 (repairing a shared fortress wall) | K03 | 12 | 5/5 | REPAIR_REQUIRED | PASS scoped | FAIL_PROFILE |
+
+Historical repairs total 21. This audit added zero. All original counters, worlds, checks and stopping statuses remain unchanged.
+
+## Confirmed reasons
+
+- **B2 E081 (keys and healing in a dungeon): PASS.** Key and selected food are physically carried across the split; healing, gate opening and all four exits are represented. Potion use precedes the represented next-wave event. The eight-world TEAM evidence and source coverage are complete.
+- **B2 E094 (repairing a shared fortress wall): PASS.** Delivery, seating, joint and boundary repair, corridor use and undamaged fitting are represented. All three roles remain necessary in the checked physical graphs.
+- **A2 E094 (repairing a shared fortress wall): PASS for the common criteria only.** Its own frozen intermediate plan still has two unresolved conflicts: premature clamping is rejected instead of damaging the staggered seam; liner bonding and cover closure cannot occur simultaneously as promised. These promises are not shared criteria for the other arms. This result must not overwrite the original `STOP_SEMANTIC_UNKNOWN` or be described as full original-chain acceptance. The historical evidence is `data/pipeline_abc_run_20261202/A2_E094/audit_decision_contract_r1_transport.json`.
+- **A2 E117 (warehouse with pressure plates and a heavy crate): FAIL_SOURCE.** The actual holder A cannot end its own hold. B's takeover action replaces holder A while A waits, contrary to the frozen rule that another participant's action must not substitute for the actual holder's departure.
+- **C2 E117 (warehouse with pressure plates and a heavy crate): FAIL_SOURCE.** A can hold the plate but has no release action; only B can close the door. A reachable trace leaves A holding after cargo delivery, with no B takeover available. The violation is the missing required operation, not merely the existence of a losing play.
+- **B2 E117 (warehouse with pressure plates and a heavy crate): FAIL_PROFILE.** All source clauses pass, but A can encode the privately observed floor condition using the public plate/door state and timing. C chooses correctly without text in both floor worlds of the checked context. The inherited action therefore violates the explicit no-physical-signaling requirement. A bounded full-grid no-text UNSAT result does not invalidate this smaller contextual counterexample.
+- **C2 E094 (repairing a shared fortress wall): FAIL_PROFILE.** Each of the three new dependencies has a replayed contextual no-text channel. In addition, later measurements remain available after the preceding anchor or drainage choice has failed. The profile explicitly requires successful completion of the preceding choice before the next reading becomes physically available.
+- **C2 E081 (keys and healing in a dungeon): FAIL_SOURCE.** The source orders potion use relative to the next enemy appearance, but the complete state/action table represents no next-appearance event or ordering relation. This is an omitted mandatory relation. The CPU trace does **not** prove use after an enemy appeared: no such arrival exists in the implementation.
+- **A2 E081 (keys and healing in a dungeon): INCOMPLETE.** Only a base was saved; there is no full extension to compare. Its earlier stop concerned unresolved regression bindings, not a demonstrated failure of a nonexistent final world.
+
+## Reviewer claims that were not accepted as violations
+
+The raw C2 E081 (keys and healing in a dungeon) review also criticized a constant food need/public need flag and a public passage plan. The observations are real, but the asserted violations are not established:
+
+1. The source does not require the food need to vary or every narrative report to supply otherwise unavailable information. No bypass of a required hidden decision was shown by the constant need alone.
+2. The public passage plan is written after the hidden-dependent Mage-to-Scout choice. It does not bypass that required dependency; imposing another text message for every downstream executor would strengthen the shared requirements. The checked passage no-text control is bounded UNSAT in its stated context.
+
+Both raw claims are preserved. They do not count toward rejection. The independently supported omitted potion/appearance relation is sufficient for the source failure. See `dungeon_C2_disposition.json` and `adjudication.json`: nine confirmed findings, two additional claims not established as violations.
+
+## One concrete finding and its executable check
+
+In **A2 E117 (warehouse with pressure plates and a heavy crate)**, the frozen source requirement says the actual holder controls its departure; someone else's action must not replace that departure. The audit produced `idle_holder_takeover`:
+
+| Moment | A's action | B's action | Actual holder |
+|---|---|---|---|
+| Before round 6 | — | — | A |
+| Round 6 | `wait` | `B_take_button` | A → B |
+
+All actions are legal. The complete writer inventory contains `A_hold_button`, `B_take_button` and `B_move_cart`; A owns no release operation. Thus the counterexample is backed by both a reachable trace and the full relevant transition inventory. The result is `FAIL_SOURCE`; no feedback was sent to a generator and no replacement answer was requested. See `holder_ownership_A2.json` and `verified_traces/`.
+
+## Time, cost and accounting correction
+
+The eight actual model reviews ran from 2026-12-02T23:41:41.046158+03:00 to 2026-12-02T23:56:47.838802+03:00: **15.11 minutes** wall time in parallel. Preparation and subsequent adjudication are outside that reviewer interval. User authorization was recorded at 2026-12-02T20:28:35.165Z; executable adjudication completed at 2026-12-03T00:02:22.997223+03:00.
+
+The first eight local CLI starts failed before a session because the empty working directory was outside Git. Their stdout contained no model response, session IDs are null and response-ID lists are empty. These UNKNOWN receipts remain preserved. A Git repository was initialized in the same empty directory and the unchanged prompt/schema packets were submitted once. This local recovery is not a semantic retry or a new generator attempt. Historical unknown spending is not declared zero.
+
+| Alias | Saved candidate | Reviewer tokens | Reviewer minutes |
+|---|---|---:|---:|
+| K01 | B2 / E081 (keys and healing in a dungeon) | 111,544 | 10.11 |
+| K02 | C2 / E081 (keys and healing in a dungeon) | 128,889 | 14.35 |
+| K03 | C2 / E094 (repairing a shared fortress wall) | 132,261 | 11.55 |
+| K04 | C2 / E117 (warehouse with pressure plates and a heavy crate) | 136,174 | 14.10 |
+| K05 | A2 / E117 (warehouse with pressure plates and a heavy crate) | 135,275 | 15.11 |
+| K06 | B2 / E094 (repairing a shared fortress wall) | 100,982 | 10.71 |
+| K07 | B2 / E117 (warehouse with pressure plates and a heavy crate) | 110,686 | 10.54 |
+| K08 | A2 / E094 (repairing a shared fortress wall) | 116,933 | 10.88 |
+
+- **Eight completed audit responses:** 972,744 tokens = 735,920 input + 236,824 output. Cached input 166,528 is already inside input; reasoning 165,383 is already inside output.
+- **Management since this audit request:** at least 12,706,011 tokens across 67 recorded responses. Of those, 12,388,992 are cached input. The unfinished current response may not yet be logged.
+- **This audit task, reviewers plus management:** at least 13,678,755 tokens, deduplicated by response ID.
+- **Entire current ABC series, including earlier variants and these audits:** experiment 8,469,827; management at least 46,106,355; union at least 54,576,182. This is not just the incremental cost of the common audit.
+- Previous recovery/development series and UNKNOWN amounts remain separately referenced by `carried_accounting_snapshot.json`. No overlapping historical totals were blindly added. No dollar tariff is available.
+
+The previous collector retained only the first controller-session file. Discovering the second continuation changed the current-series management lower bound from 9,885,950 to 46,106,355. `collect.py` now unions discovered session paths and still uses the existing unique-response merge and token arithmetic. The prior context is preserved in `accounting_context_before_path_refresh.json`. Repeated cached context is charged as recorded input for each distinct response, not added a second time as a separate category. The management overhead remains excessive; these accounting figures are not a claim that caching makes it negligible.
+
+## Interpretation and reproducibility
+
+C2's earlier apparent advantage was completion under a less demanding stopping rule. Its two CPU-passing outputs fail the common source audit; the third retains CPU/profile failures. B2 supplies two common-audit passes after correcting evidence normalization. A2 supplies one pass under shared criteria, with its own intermediate-plan conflicts still open. These observations do not rank the methods generally: three cards, one saved candidate per lane, unequal grids, different past repair feedback and no repeated independent generations.
+
+`index.json` selects the exact artifacts and freezes their hashes. `requests/` contains the exact packets/prompts/schemas; `results/` and `candidates/` preserve reviews and executable decisions; native raw replies, response IDs and receipts are under the paths in `accounting.json`. `comparison.json` preserves raw audit results alongside separate adjudication; `adjudication.json`, `holder_ownership_*.json`, `dungeon_C2_disposition.json`, `verified_traces/` and `verified_no_text/` contain the verification evidence. Original-file hash changes: zero. No new experiment or repair is authorized by this report.
+

@@ -1,0 +1,137 @@
+# Published B2 and the random-five end-to-end run
+
+Code publication is complete: commit `113a39a6ab1719a007eacef58bd0ab3e63d9292c`,
+branch `codex/b2-pipeline-release-20261203`, remote HEAD verified. The portable
+entry point is `data/skills/generate-with-critic/scripts/bundle_generate.py`.
+186 offline checks passed; a saved historical furniture-moving answer passed
+CPU and audit preparation. These are software checks, not new accepted worlds.
+
+The immutable sample is five cards drawn without replacement from 132 compatible
+entries among the 468-card bank, seed `1844315707764217353`. Compatibility here
+means supported mode/profile and actor count, not proven representability or
+solvability. Two sampled cards are bridge tasks; this is not five independent
+mechanisms. No unsuccessful card is replaced.
+
+Generator: gpt-6-luna/max. Built-in and separate final source auditors:
+gpt-6.2-astra/max. Four base worlds and twelve new configurations; five repairs
+maximum per complete chain. Every new revision gets the complete previous answer
+and concrete feedback in a fresh context. Model calls have no wall-time timeout.
+CPU bounds remain frozen. Raw responses are never manually repaired.
+
+## B2 versus B4
+
+Both generate the base and extension together in one Luna answer, allow the
+whole bundle to be repaired, and use CPU followed by Astra. B4 additionally
+provides a predeclared per-card physical vocabulary and checks subject invariants,
+post-terminal behavior, and WorldSpec/tool-chat transition parity. B4 therefore
+changes both generator inputs and validation; its result cannot be attributed
+solely to stricter CPU. This B2 release retains B2 validation rather than quietly
+adding the B4 interface. It makes the implementation portable, preserves completed
+responses and counters through recovery, and retains source-bound regression tests.
+
+Earlier B2 5/6 common candidate audits and B4 3/6 built-in completed chains are
+different endpoints. They do not establish a clean 5:3 final-acceptance advantage.
+The new random-five run has no paired B4 arm. See `B2_VS_B4.en.md`.
+
+## Verified failure analysis
+
+* E161 (bridge with a slowed traveler), 5/5 repairs: final syntax rejection.
+  Offline parsing finds six syntax errors initially and two after the fifth
+  repair. The compiler exposes the first error only. The model fixes several
+  errors, but the feedback wastes separate attempts revealing the next one.
+* E002 (regrouping into rooms), 4/5 repairs: syntax was eventually corrected.
+  Base CPU then stopped before simulating a joint candidate: 28,561 possible
+  joint choices exceed the frozen limit of 1,024. UNKNOWN is not a proof of
+  impossibility and does not authorize another defect repair.
+* E046 (bridge with private crossing times), 5/5 repairs: base preflight rejects
+  the initial ensemble. The checker counts immutable fields with empty
+  `visible_to`; the model gives binary times visible to their respective owners.
+  Feedback says "private immutable" without clearly stating this distinction.
+  This is a pipeline-interface mismatch; initially owner-visible private times
+  are consistent with the original card. The source and research-profile
+  requirements must be distinguished.
+* E154 (curling), 3/5 repairs: twelve physical success witnesses exist, but all
+  twelve graphs stop at 1,800 states. Full ordering and policy validation remain
+  UNKNOWN. In addition, `read_q2` and `read_r2` belong to A while the bound
+  observers are B and C; the source checker refuses that binding. This is not a
+  completed semantic rejection or proof that the task is unsolvable.
+* E027 (flipping and finishing enemies): initial CPU passed; Astra found that
+  waiting never consumes the recovery window. Revision 1 changes operations but
+  explicitly admits replacing elapsed time with work units. An independent
+  replay flips A, waits five legal rounds, and observes `enemyA=flipped` and
+  `windowA=3` throughout. The source explicitly requires a last valid round.
+  The selected kernel increments its round during wait without updating declared
+  state; the generated guards cannot read that round. This implementation fails
+  the timing requirement even though a successful physical CPU plan exists.
+  Final queue outcome is recorded separately in `summary.json`.
+
+## Concrete repair example
+
+E027 (flipping and finishing enemies), revision 0: the auditor's `a_report`
+trace flips A and performs four all-wait rounds. Expected window 0; actual 3.
+The executable test confirms the finding, and `feedback.json` cites that exact
+trace and the source requirement. The next complete Luna answer combines travel
+and attack and documents a work-unit interpretation. It passes ordinary CPU
+again. The independent `e027_r1_wait_probe.json` shows that five idle rounds still
+leave the recovery window at 3. Thus there was a real model change, but it did
+not repair the required elapsed-time behavior. CPU pass is not source acceptance.
+
+## Improvements supported by these logs
+
+1. Parse every expression and return all syntax errors, with expression text and
+   offset, in one feedback packet before spending a model repair.
+2. Define base hidden causes operationally: which fields, which visibility and
+   which four initial worlds. Do not use "private" for both owner-visible and
+   hidden-from-everyone fields. Check compatibility with the source before launch.
+3. Check required engine capabilities before generation. A task with autonomous
+   recovery needs a real clock/tick facility or an explicitly allowed adaptation.
+   Repeated whole-answer repairs cannot add a missing runtime feature.
+4. Report search bounds as UNKNOWN with explored counts and available witnesses.
+   Any enlarged CPU experiment must be a separate recorded check; do not silently
+   convert a resource stop into a generator defect or an accepted result.
+
+These are findings and proposed subsequent changes. Frozen inputs, runtime and
+acceptance criteria in this run were not changed to improve its pass count.
+
+## Records and accounting
+
+`parallel/ID/jobs/*/run` preserves prompts, raw replies, native receipts and
+archived sessions; revision artifacts are linked in the immutable manifest.
+`collect.py` uses the existing unique-response collector. Cached input is part of
+input; reasoning is part of output, never added twice. Experimental generation
+and audits are separated from packaging/review/controller usage. Historical costs
+remain in `carried_accounting.json`. No verified monetary tariff is available.
+
+`summary.json` is the latest accounting/state snapshot, not an acceptance override.
+`all_expression_syntax_diagnostic.json` and `e027_r1_wait_probe.json` are additional
+read-only diagnostics, with zero new model calls.
+
+## Completed run
+
+All five lanes terminated by 2026-12-03 18:28:53 Moscow, 39 minutes 55 seconds
+after launch. Accepted 0/5; no independent final-source calls were reached and
+no GIFs were produced. E027 (flipping and finishing enemies) stopped at
+STOP_SEMANTIC_UNKNOWN after one repair: Astra identified a missing runtime
+timing capability and an unrecoverable source/profile conflict, not a reason
+to spend the remaining four repairs. There were 18 repairs across the five
+chains: 5 + 4 + 3 + 5 + 1 in the frozen selection order.
+
+The experiment used 1577371 tokens in 25 responses: five initial
+generations, eighteen repairs, and two built-in semantic audits. By kind: initial
+generation 430699; repairs 873764; audits 272908. No unknown experimental receipts
+or active model calls remain.
+
+Accounting snapshot 2026-12-03T18:32:43.550556+03:00: management lower bound
+52909201 tokens, including 51630592 cached input; experimental plus
+management union 54486572. This includes one-time code packaging,
+scoped implementation/review and controller work; it is not the marginal cost
+of generating five environments. The active closing controller response is not
+yet fully counted. Earlier series are separate.
+
+All 204 frozen files were reverified; 860 preserved result/log files were hashed
+in final_preservation_manifest.json. Website: 42 Node tests and 3 Python checks
+passed, plus actual desktop/mobile browser checks. The new separate section is
+pushed to site main, commit0ec0b2d2849d2302d9cfd934d990a465f1944c99. Live deployment
+evidence is saved in site_verification/live_checks.json. No historical gallery
+or media was replaced.
+

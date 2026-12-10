@@ -1,0 +1,21 @@
+{
+  "base": "local HTTP preview",
+  "families": 7,
+  "diagrams": 14,
+  "stages": 154,
+  "tabs": 616,
+  "verifiedEvidence": 77,
+  "desktop": "1440x1000",
+  "mobile": "390x844",
+  "errors": [],
+  "deepLinks": true,
+  "escape": true,
+  "sourceHashes": true,
+  "recorded_at_msk_date": "2026-12-10",
+  "scope": "Historical site UI and exported evidence; no environment generation or model gameplay.",
+  "geometry": {
+    "diagrams": 14,
+    "edges_through_unrelated_cards": 0,
+    "routes_inside_canvas": true
+  }
+}

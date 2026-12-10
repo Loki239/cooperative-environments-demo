@@ -1,0 +1,9 @@
+{
+  "check_hash": "47bf1d2b976044392631d76ab07ee5a7d0ad8d1fb9e0cde7029db81158fe4467",
+  "reason": "complete unfiltered instance domain exceeds the 64-case capability",
+  "receipt_hash": "e4904fd3eebe7e7aba2c7cbab579247a90f062f6607ff63ac34d13dc2612253e",
+  "request_hash": "176cf53f342b490e4be5b48c4d3b2c328be3e6b51d71cc66b0138c4defe956f3",
+  "stage": "base",
+  "status": "UNSUPPORTED_CAPABILITY"
+}
+

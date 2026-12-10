@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Исторические схемы генерации сред: контексты моделей, CPU-проверки, ремонты и подтверждённые результаты запусков.">
+  <title>История пайплайнов — Среды для общения агентов</title>
+  <link rel="stylesheet" href="../skills/styles.css?v=c14a5c6"><link rel="stylesheet" href="styles.css?v=history1">
+  <script defer src="../skills/canvas.js?v=c14a5c6"></script><script defer src="app.js?v=history1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">К содержанию</a>
+  <header class="topbar"><a class="brand" href="../">Среды для общения агентов</a><nav class="top-links" aria-label="Разделы сайта"><a href="../skills/">Текущие скиллы</a><a href="../generation/">B2 minimal</a><a href="./" aria-current="page">История пайплайнов</a></nav></header>
+  <main id="workspace" class="history-shell" tabindex="-1">
+    <section id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading"><p class="archive-label">Архив запусков · 1–8 декабря 2026</p><h1 id="catalog-title">Как менялась генерация сред</h1><p>Семь семейств, четырнадцать схем. Откройте версию: на карте видны модельные вызовы, проверки и возвраты на ремонт. По клику — детали, сохранённый промпт и результаты.</p></div>
+      <div class="reading-note"><strong>Цвет — отдельный контекст, название — модель.</strong> Серый означает код или артефакт. Полосатый ремонт каждый раз запускает новый контекст. Схема процедуры не означает, что каждый запуск дошёл до всех её блоков.</div>
+      <div id="family-list" class="family-list"></div>
+      <p class="scope-footer">Это сохранённые результаты разных серий, а не рейтинг моделей. CPU UNKNOWN означает неполную проверку. Общий аудит конечного мира и завершение исходной цепочки учитываются раздельно. <a href="../skills/">Открыть текущий пайплайн карточка → среда → GIF</a>.</p>
+    </section>
+    <section id="explorer" hidden aria-labelledby="pipeline-title">
+      <div class="history-heading"><button id="back" class="back-link" type="button">← Все пайплайны</button><span id="date" class="archive-label"></span><div class="history-title-row"><h1 id="pipeline-title"></h1><select id="family-select" aria-label="Выбрать семейство"></select></div><div id="variants" class="mode-switch" role="group" aria-label="Версия пайплайна"></div><p id="pipeline-summary"></p></div>
+      <div class="run-strip"><strong id="metric"></strong><span id="budget"></span><button id="show-results" class="source-action" type="button">Что произошло в запусках</button></div>
+      <div class="history-layout">
+        <section class="graph-section" aria-labelledby="graph-title"><div class="section-heading compact-heading"><div><h2 id="graph-title">Этапы процесса</h2><p>Цвет и C1, C2… — свежие контексты. R1, R2… — отдельные ремонты.</p></div><button id="open-details" class="source-action" type="button" aria-controls="details-panel" aria-expanded="false">Об этапе</button></div>
+          <div id="toolbar" class="canvas-toolbar" aria-label="Масштаб схемы"><span class="canvas-hint">Перетаскивайте · Ctrl/⌘ + колесо — масштаб</span><button class="camera-button" data-camera="out" aria-label="Уменьшить масштаб">−</button><output data-camera-scale class="camera-scale" aria-label="Текущий масштаб">100%</output><button class="camera-button" data-camera="in" aria-label="Увеличить масштаб">+</button><button class="camera-button" data-camera="actual">100%</button><button class="camera-button" data-camera="fit">Вместить</button></div>
+          <div id="viewport" class="canvas-viewport" tabindex="0" aria-label="Схема пайплайна: перетаскивайте; Home вмещает; плюс и минус меняют масштаб"><div id="world" class="canvas-world"><svg id="edges" aria-hidden="true"></svg><div id="nodes"></div></div></div>
+          <div class="edge-legend"><span class="edge-key"><i class="edge-line"></i>Основной переход</span><span class="edge-key"><i class="edge-line repair"></i>Ремонт</span><span class="edge-key"><i class="edge-line conditional"></i>Условная ветвь</span><span>Мостик — пересечение без связи</span></div>
+        </section>
+        <aside id="details-panel" class="details-panel" aria-labelledby="detail-title" tabindex="-1" hidden><div class="detail-heading"><button id="close-details" class="close-inspector" aria-label="Закрыть сведения">×</button><p id="detail-role" class="detail-role"></p><h2 id="detail-title"></h2><p id="detail-summary" class="detail-summary"></p></div><div id="tabs" class="detail-tabs" role="tablist" aria-label="Сведения об этапе"><button class="detail-tab" role="tab" data-tab="description">Главное</button><button class="detail-tab" role="tab" data-tab="prompt">Промпт</button><button class="detail-tab" role="tab" data-tab="runs">Запуски</button><button class="detail-tab" role="tab" data-tab="flow">Переходы</button></div><div id="detail-content" class="detail-content" role="tabpanel" tabindex="0"></div></aside>
+      </div>
+    </section>
+    <p id="status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>

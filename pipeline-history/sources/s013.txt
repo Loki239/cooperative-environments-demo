@@ -1,0 +1,9 @@
+{
+  "check_hash": "7486ad97cc604372090e79835dc424f860e372efcd236e08430e9a1c6460044b",
+  "reason": "numeric reward/team semantics are not supported by this profile",
+  "receipt_hash": "cbbabd9583cbacee7194bbc494c64fb0ac2ebbf6e039412335037495a511a899",
+  "request_hash": "8f198ff6b33f5f6e16c40a080b30e1bee847733362de10b892abc7b0c8e828e1",
+  "stage": "base",
+  "status": "UNSUPPORTED_CAPABILITY"
+}
+

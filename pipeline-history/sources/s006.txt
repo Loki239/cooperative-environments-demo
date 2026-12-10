@@ -1,0 +1,40 @@
+# Corrected B2 five-card rerun — final observed results
+
+Observed on 2026-12-04; all chains had finished on 2026-12-03. No new generation, repair, audit or CPU search was launched for this status check.
+
+**Accepted: 0/5.** The parallel series ran from 20:31:08 to 21:22:54 Moscow, 51 minutes 46 seconds. Sixteen repairs were consumed. There were 23 completed model calls: five initial generations, sixteen repairs and two full semantic audits. No independent final source review was reached. No active call or missing receipt remains in the collector.
+
+| Card | Repairs | Final status | Experiment tokens |
+|---|---:|---|---:|
+| E002 | 1/5 | STOP_CPU_UNKNOWN | 116,083 |
+| E027 | 2/5 | STOP_SEMANTIC_UNKNOWN | 438,346 |
+| E046 | 5/5 | STOP_REPAIR_LIMIT | 381,343 |
+| E154 | 3/5 | STOP_CPU_UNKNOWN | 248,255 |
+| E161 | 5/5 | STOP_REPAIR_LIMIT | 402,393 |
+
+## Why the chains stopped
+
+- **E002:** Base CPU UNKNOWN after one repair: the information analysis leaves multiple_joint_roles_diverge unresolved and does not establish both sequential hidden causes. A lawful team witness exists; this is incomplete evidence, not proof of impossibility.
+- **E027:** CPU passed at r1 and r2. r1 audit supplied an executable exhausted-resource counterexample, enabling repair. r2 audit still claims all 12 late configurations force the same action sequence, but provides no linked failing test for that claim; semantic status remains UNKNOWN. No final independent source review was reached.
+- **E046:** Repair cap exhausted. r5 introduces an unmatched parenthesis in base/actions/5/guard. Earlier revisions also failed information/role checks and later no-text/prerequisite checks.
+- **E154:** Extension CPU UNKNOWN after three repairs: global team-policy CPU search hits its 60-second bound; source checks also leave configurations and successful-prerequisite obligations unexplored. This is a CPU bound, not a model timeout.
+- **E161:** Repair cap exhausted. The first COMPLETED_WHEN annotation is exactly 500 characters and ends inside a quoted literal in r5; r4 was also invalid. This metadata path is not covered by the new table-expression diagnostic resolver.
+
+## What the feedback fix actually achieved
+
+E002/r0 had four malformed extension expressions. Its saved feedback includes all four exact expressions and pointers. The next actual generated response, r1, clears those parser failures and reaches the base CPU information check, which returns UNKNOWN. This is a real finding → feedback → new response → recheck sequence, not a hypothetical benefit. Files: ../../data/b2_fixed_feedback_random5_20261203/E002/r0/feedback.json, parallel/E002/generator_r1.txt, and ../../data/b2_fixed_feedback_random5_20261203/E002/r1/bundle_cpu_result.json.
+
+Four of sixteen consumed repairs were triggered by the direct EXPRESSION_SYNTAX check; all had resolved expression feedback. The previous run had twelve of eighteen. This descriptive difference is not a controlled causal estimate: the fresh initial model outputs differ. Syntax can still regress: E154 repaired an expression and reintroduced its syntax error later; E046's final response introduced a syntax error after deeper checks.
+
+A remaining diagnostic gap is explicit: COMPLETED_WHEN is embedded inside the mechanism prose rather than a table-expression slot. E161/r4 and r5 fail there; the wrapper returns a generic SOURCE_COMPLETION_ANNOTATION with a wildcard path and no expression_locations. Both first-stage strings are exactly 500 characters, the schema maximum. r5 ends inside a quoted literal. The raw saved response itself is malformed; the wrapper also fails to identify the exact stage and expression. No claim is made that the transport truncated it. This gap was not fixed or rerun during the status check.
+
+## Cost and interpretation
+
+Experiment total: **1,586,420 tokens** = 1,069,367 input + 517,053 output. Input includes 176,640 cached tokens; output includes 404,173 reasoning tokens. Previous experiment: 1,577,371 tokens. Difference: +9,049 (+0.57%). Accepted count remains zero, so the repair has not demonstrated improved acceptance or lower total experiment cost.
+
+Management is separate and continues to accrue for status analysis; the latest lower-bound snapshot is in summary.json, deduplicated by unique response_id. Historical series are separate in carried_accounting.json. No price in dollars is inferred.
+
+Results/claims remain separate: CPU success is recorded only for E027, semantic acceptance is absent; UNKNOWN is incomplete verification and is not a proven unsolvable world. The auditor's unsupported claim is not automatically treated as an established defect. Remaining problems involve generated rules, a metadata diagnostic gap, bounded CPU evidence, and semantic evidence requirements.
+
+Sources: final_results.json; summary.json; per-card state.json/events.jsonl and saved receipts under parallel/; immutable candidate and CPU files under ../../data/b2_fixed_feedback_random5_20261203/. Prior results remain in their original directories and archive/previous_B2_results_and_logs.tar.gz. The optional compatibility analyzer was not part of this rerun.
+

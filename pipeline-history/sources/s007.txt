@@ -1,0 +1,32 @@
+# B2 repair-memory series: all processes stopped, 0/5 accepted
+
+Observed 2026-12-04 03:05-03:09 Europe/Moscow. All five workers stopped. All 28 model calls have receipts, with no active/unknown jobs. E154 evaluation remains incomplete because audit processing failed. No independent final source review was reached.
+
+| Card | Worker status | Repairs / cap | Full CPU | Experiment tokens |
+|---|---|---:|---|---:|
+| E161 | STOP_REPAIR_LIMIT | 5/5 | not reached | 354,901 |
+| E002 | STOP_CPU_UNKNOWN | 1/5 | UNKNOWN | 132,054 |
+| E154 | STOP_ERROR | 3/5 | PASS | 544,594 |
+| E046 | STOP_CPU_UNKNOWN | 5/5 | UNKNOWN | 352,775 |
+| E027 | STOP_SEMANTIC_UNKNOWN | 5/5 | PASS | 639,317 |
+
+E161 again lacks the required two private immutable binary base causes. The initial BASE_GRID_REQUIRES_4 finding returns at r3 and r5; intermediate repairs also introduced type/schema failures.
+
+E002 hits 2,401 joint choices against the 1,024 limit. UNKNOWN is incomplete checking, not an unsolvability proof.
+
+E046 violates scope in r1-r3; r4 finally restores the boundary but encounters an extension compiler error. At r5 the base passes; full extension/source analysis remains UNKNOWN under bounded search and CPU time limits.
+
+E154 passes full CPU at r2/r3. The second audit proposes replacement witnesses after r3 removes the window parameter from three actions. Processing raises `A replayable failing regression cannot be replaced`. The saved tests have no binding_unknown flag, one of the conditions checked before replacement; the error text alone does not establish that the revised source behavior is wrong. The worker is STOP_ERROR while the bundle remains AWAITING_AUDIT. The completed audit is preserved; two repair slots remain.
+
+E027 passes full CPU at r4/r5. One retained test, route_completion_persists, passes; four timing tests fail. The final audit requests STOP after five repairs. The worker label is STOP_SEMANTIC_UNKNOWN, while its executed audit is FINDINGS with no pending tests. Preserve both layers. The recorded behavior is concrete: legal all-wait rounds leave the recovery counters unchanged, and the audit traces win after their expected round deadlines. The task contract names movement time and recovery windows but does not explicitly define every all-wait/API round as one unit. That interpretation needs source/time-contract reconciliation; test execution alone does not settle it.
+
+Memory preserved evidence and detected violations, but acceptance and efficiency did not improve: 0/5 remains 0/5, repairs rose from 16 to 19, experiment tokens from 1,586,420 to 2,023,641 (+27.56%). Fresh candidates and simultaneous protocol changes prevent attributing this to memory alone. E154 also exposes an unresolved interaction between retained tests, changed signatures and replacement eligibility.
+
+The batched static-check update was isolated and NOT used here. Its 45-answer offline recheck and 314 tests remain a separate result: [report](../b2_static_batch_recheck_20261204/REPORT.en.md). No code, worker, saved response, verdict or counter was changed during this status check; no new model calls were started.
+
+Workers ran 00:51:46-01:44:41 Moscow, 52m55s. Calls: 5 initial generators, 19 repairs, 4 Astra audits. Experiment tokens: 1,519,568 input + 504,073 output = 2,023,641; 75,648 cached input is included in input and 312,642 reasoning is included in output. Management lower bound at 03:05:34: 9,676,892, including 9,471,488 cached input. This open controller window includes status work and the isolated static-check repair; do not add the separate repair-management slice again. Historical accounting stays separate; no verified dollar tariff.
+
+[Accounting](summary.json), [response IDs](usage_records.json), [stopped process snapshot](stopped_process_status.json), [E027 executed audit](../../data/b2_memory_random5_20261204/E027/r5/skill_audit_executable_r5.json), [E154 saved audit](../../data/b2_memory_random5_20261204/E154/r3/audit_wire.json).
+
+Next actionable blocker: inspect E154 saved replacement evidence and eligibility handling without regenerating the completed answer or resetting counters. This status check did not resume runs or change their frozen protocol.
+

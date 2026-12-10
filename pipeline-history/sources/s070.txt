@@ -1,0 +1,1007 @@
+{
+  "feedback": {
+    "assertions": [
+      {
+        "expected": "s.right_result if s.right_impact == 'none' else s.right_impact",
+        "kind": "json_equal",
+        "pointer": "/world/round_effects/8/expression",
+        "requirement_id": "e027_information"
+      }
+    ],
+    "bound_assertions": [
+      {
+        "binding": {
+          "assertion_hash": "7136527fd1ccdcfc8c772345744528d88f3c789288476ab80ac1b7fff8162b67",
+          "origin_candidate_hash": "5924c3faffe8ebab2dc7edabe502ea90f35d1ad1cb2cb19042603c1ffaab3002",
+          "provenance": {
+            "review_request_hash": "5893eaf7de6e22f251b8cc52587c2a7665757720977897f8ab10125a3df7ff61",
+            "review_response_sha256": "77a01f1b047511cec6930eadbc74b97f97c5ad11f8d156fa3bb03bb115c5babb"
+          },
+          "steps": [
+            {
+              "key": "world"
+            },
+            {
+              "key": "round_effects"
+            },
+            {
+              "match": "field",
+              "value": "right_result"
+            },
+            {
+              "key": "expression"
+            }
+          ],
+          "version": "minimal-assertion-subject-v1"
+        },
+        "expected": "s.right_result if s.right_impact == 'none' else s.right_impact",
+        "kind": "json_equal",
+        "pointer": "/world/round_effects/8/expression",
+        "requirement_id": "e027_information"
+      }
+    ],
+    "reproduced": [
+      {
+        "actual": "s.right_result if s.right_impact == 'none' else ('flip' if s.right_pulse and s.right_impact == 'speedup' else s.right_impact)",
+        "assertion": {
+          "binding": {
+            "assertion_hash": "7136527fd1ccdcfc8c772345744528d88f3c789288476ab80ac1b7fff8162b67",
+            "origin_candidate_hash": "5924c3faffe8ebab2dc7edabe502ea90f35d1ad1cb2cb19042603c1ffaab3002",
+            "provenance": {
+              "review_request_hash": "5893eaf7de6e22f251b8cc52587c2a7665757720977897f8ab10125a3df7ff61",
+              "review_response_sha256": "77a01f1b047511cec6930eadbc74b97f97c5ad11f8d156fa3bb03bb115c5babb"
+            },
+            "steps": [
+              {
+                "key": "world"
+              },
+              {
+                "key": "round_effects"
+              },
+              {
+                "match": "field",
+                "value": "right_result"
+              },
+              {
+                "key": "expression"
+              }
+            ],
+            "version": "minimal-assertion-subject-v1"
+          },
+          "expected": "s.right_result if s.right_impact == 'none' else s.right_impact",
+          "kind": "json_equal",
+          "pointer": "/world/round_effects/8/expression",
+          "requirement_id": "e027_information"
+        },
+        "binding_status": "RESOLVED",
+        "passed": false,
+        "resolved_pointer": "/world/round_effects/8/expression"
+      }
+    ],
+    "request_hash": "5893eaf7de6e22f251b8cc52587c2a7665757720977897f8ab10125a3df7ff61",
+    "response_sha256": "77a01f1b047511cec6930eadbc74b97f97c5ad11f8d156fa3bb03bb115c5babb",
+    "review": {
+      "assertions": [
+        {
+          "expected": "s.right_result if s.right_impact == 'none' else s.right_impact",
+          "kind": "json_equal",
+          "pointer": "/world/round_effects/8/expression",
+          "requirement_id": "e027_information"
+        }
+      ],
+      "diagnostic_advice": "Change only C's private bump feedback. D should still see a two-round vulnerability window for either enemy after POW. The saved TEAM strategy won 8/8 and had C wait during both double flips. The no_text search for at least 3 wins timed out at 20, 60 and 180 seconds. The 1/4 bound remains uncertified.",
+      "planning": null,
+      "reason": "Page 57 gives C the result of C's own bump. Page 58 says the first successful bump reveals the right enemy's type. In both east_east traces, keep rounds 1–4 and replace C's round-5 wait with bump_right alongside A's use_pow. Both actions are legal. At cell 5, C's bump records speedup for a crab and flip for a normal enemy. The round update reports flip to C in both cases and clears right_impact. POW legitimately flips either enemy, but C loses the information from the first bump.",
+      "request_hash": "5893eaf7de6e22f251b8cc52587c2a7665757720977897f8ab10125a3df7ff61",
+      "requirements": null,
+      "source_evidence": [
+        "/main_source/pages/0/text",
+        "/main_source/pages/1/text",
+        "/source_requirements/4/text"
+      ],
+      "verdict": "repair"
+    },
+    "status": "REPAIR_REQUIRED"
+  },
+  "instruction": "Return a complete native table-language candidate, or candidate=null with a precise incompatibility claim. Repair by returning a complete corrected candidate. Do not claim external checks passed. All new prose is English. No tools or model calls. Use 8 cases covering the complete valid declared parameter domain uniformly. One common TEAM policy must win all cases. Optimal no-message success must be at most 1/4, including memory, waiting, pre-agreed strategies and physical signaling. One complete information exchange is allowed. Repeated or late communication is not mandatory. The task must involve meaningful connected physical decisions or planning, not one code choice followed by decorative steps. Explain the causal planning dependency for semantic review. Use binary goal/horizon semantics with terminal, rewards and teams null. The unfiltered parameter domain has at most 64 assignments. There are two exact CPU gates. An unfinished gate uses separately recorded attempts of 20, 60, then 180 seconds; completed gates are reused. UNKNOWN is not a candidate defect and verification retries do not consume generator repairs. One initial generator answer and at most five additional generator repair answers, globally. Follow syntax_reference for expression syntax and engine semantics. Its examples are syntax-only placeholders, not source requirements. Alongside every new candidate return team_strategy: one executable finite-state TEAM controller that wins every configuration using only lawful shared observations. For candidate=null use team_strategy=null. A strategy repair is part of the same additional generator answer and global cap, not a separate free loop.",
+  "kind": "generate",
+  "manifest_hash": "d3c4ad5c5fa92e07485cc0b3ef878a700576ad7a4aa8d98c6b4696fe4a3f0feb",
+  "previous_raw_response": "{\n  \"candidate\": {\n    \"configurations\": [\n      {\n        \"id\": \"west_west_normal\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"west\"},\n          {\"field\": \"right_support\", \"value\": \"west\"},\n          {\"field\": \"right_kind\", \"value\": \"normal\"}\n        ]\n      },\n      {\n        \"id\": \"west_west_crab\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"west\"},\n          {\"field\": \"right_support\", \"value\": \"west\"},\n          {\"field\": \"right_kind\", \"value\": \"crab\"}\n        ]\n      },\n      {\n        \"id\": \"west_east_normal\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"west\"},\n          {\"field\": \"right_support\", \"value\": \"east\"},\n          {\"field\": \"right_kind\", \"value\": \"normal\"}\n        ]\n      },\n      {\n        \"id\": \"west_east_crab\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"west\"},\n          {\"field\": \"right_support\", \"value\": \"east\"},\n          {\"field\": \"right_kind\", \"value\": \"crab\"}\n        ]\n      },\n      {\n        \"id\": \"east_west_normal\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"east\"},\n          {\"field\": \"right_support\", \"value\": \"west\"},\n          {\"field\": \"right_kind\", \"value\": \"normal\"}\n        ]\n      },\n      {\n        \"id\": \"east_west_crab\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"east\"},\n          {\"field\": \"right_support\", \"value\": \"west\"},\n          {\"field\": \"right_kind\", \"value\": \"crab\"}\n        ]\n      },\n      {\n        \"id\": \"east_east_normal\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"east\"},\n          {\"field\": \"right_support\", \"value\": \"east\"},\n          {\"field\": \"right_kind\", \"value\": \"normal\"}\n        ]\n      },\n      {\n        \"id\": \"east_east_crab\",\n        \"overrides\": [\n          {\"field\": \"left_support\", \"value\": \"east\"},\n          {\"field\": \"right_support\", \"value\": \"east\"},\n          {\"field\": \"right_kind\", \"value\": \"crab\"}\n        ]\n      }\n    ],\n    \"world\": {\n      \"actions\": [\n        {\n          \"effects\": [\n            {\"expression\": \"a.to\", \"field\": \"a_place\"}\n          ],\n          \"guard\": \"(s.a_place == 'base' and a.to == 'junction') or (s.a_place == 'junction' and (a.to == 'base' or a.to == 'pow_alcove' or (s.left_support == 'west' and a.to == 'west_support') or (s.left_support == 'east' and a.to == 'east_passage_1'))) or ((s.a_place == 'pow_alcove' or s.a_place == 'west_support') and a.to == 'junction') or (s.a_place == 'east_passage_1' and (a.to == 'junction' or a.to == 'east_passage_2')) or (s.a_place == 'east_passage_2' and (a.to == 'east_passage_1' or a.to == 'east_passage_3')) or (s.a_place == 'east_passage_3' and (a.to == 'east_passage_2' or a.to == 'east_passage_4')) or (s.a_place == 'east_passage_4' and (a.to == 'east_passage_3' or a.to == 'east_support')) or (s.a_place == 'east_support' and a.to == 'east_passage_4')\",\n          \"id\": \"move_a_lower\",\n          \"owners\": [\"A\"],\n          \"parameters\": [\n            {\"name\": \"to\", \"values\": [\"base\", \"junction\", \"pow_alcove\", \"west_support\", \"east_passage_1\", \"east_passage_2\", \"east_passage_3\", \"east_passage_4\", \"east_support\"]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"a.to\", \"field\": \"c_place\"}\n          ],\n          \"guard\": \"((s.c_place == 'base' or s.c_place == 'support') and a.to == 'junction') or (s.c_place == 'junction' and (a.to == 'base' or a.to == 'support'))\",\n          \"id\": \"move_c_lower\",\n          \"owners\": [\"C\"],\n          \"parameters\": [\n            {\"name\": \"to\", \"values\": [\"base\", \"junction\", \"support\"]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"'flip' if s.left_window == 0 and ((s.a_place == 'west_support' and s.left_enemy >= 2 and s.left_enemy <= 4) or (s.a_place == 'east_support' and s.left_enemy >= 5 and s.left_enemy <= 7)) else 'miss'\", \"field\": \"left_impact\"}\n          ],\n          \"guard\": \"s.a_place == 'west_support' or s.a_place == 'east_support'\",\n          \"id\": \"bump_left\",\n          \"owners\": [\"A\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"('flip' if s.right_kind == 'normal' or s.right_fast else 'speedup') if s.right_window == 0 and ((s.right_support == 'west' and s.right_enemy >= 2 and s.right_enemy <= 4) or (s.right_support == 'east' and s.right_enemy >= 5 and s.right_enemy <= 7)) else 'miss'\", \"field\": \"right_impact\"}\n          ],\n          \"guard\": \"s.c_place == 'support'\",\n          \"id\": \"bump_right\",\n          \"owners\": [\"C\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"False\", \"field\": \"pow_charge\"},\n            {\"expression\": \"s.left_window == 0 and ((s.left_support == 'west' and s.left_enemy >= 2 and s.left_enemy <= 4) or (s.left_support == 'east' and s.left_enemy >= 5 and s.left_enemy <= 7))\", \"field\": \"left_pulse\"},\n            {\"expression\": \"s.right_window == 0 and ((s.right_support == 'west' and s.right_enemy >= 2 and s.right_enemy <= 4) or (s.right_support == 'east' and s.right_enemy >= 5 and s.right_enemy <= 7))\", \"field\": \"right_pulse\"}\n          ],\n          \"guard\": \"s.a_place == 'pow_alcove' and s.pow_charge\",\n          \"id\": \"use_pow\",\n          \"owners\": [\"A\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"a.bay\", \"field\": \"b_route\"},\n            {\"expression\": \"1\", \"field\": \"b_depth\"}\n          ],\n          \"guard\": \"s.b_alive and s.b_depth == 0\",\n          \"id\": \"choose_left_approach\",\n          \"owners\": [\"B\"],\n          \"parameters\": [\n            {\"name\": \"bay\", \"values\": [\"west\", \"east\"]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"s.b_depth + 1\", \"field\": \"b_depth\"}\n          ],\n          \"guard\": \"s.b_alive and s.b_depth > 0 and s.b_depth < 3\",\n          \"id\": \"advance_left_approach\",\n          \"owners\": [\"B\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"a.cell\", \"field\": \"b_cell\"}\n          ],\n          \"guard\": \"s.b_alive and s.b_depth == 3 and ((s.b_route == 'west' and a.cell <= 4) or (s.b_route == 'east' and a.cell >= 5)) and (s.b_cell == -1 or a.cell == s.b_cell + 1 or a.cell == s.b_cell - 1)\",\n          \"id\": \"move_left_bay\",\n          \"owners\": [\"B\"],\n          \"parameters\": [\n            {\"name\": \"cell\", \"values\": [2, 3, 4, 5, 6, 7]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"-1\", \"field\": \"b_cell\"},\n            {\"expression\": \"s.b_depth if s.b_cell >= 0 else s.b_depth - 1\", \"field\": \"b_depth\"},\n            {\"expression\": \"'landing' if s.b_depth == 1 and s.b_cell == -1 else s.b_route\", \"field\": \"b_route\"}\n          ],\n          \"guard\": \"s.b_alive and s.b_depth > 0\",\n          \"id\": \"retreat_left_approach\",\n          \"owners\": [\"B\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"-1 if s.left_enemy == s.b_cell and s.left_window > 0 else s.left_enemy\", \"field\": \"left_enemy\"},\n            {\"expression\": \"0 if s.left_enemy == s.b_cell and s.left_window > 0 else s.left_window\", \"field\": \"left_window\"}\n          ],\n          \"guard\": \"s.b_alive and s.b_cell >= 2\",\n          \"id\": \"kick_left\",\n          \"owners\": [\"B\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"a.bay\", \"field\": \"d_route\"},\n            {\"expression\": \"1\", \"field\": \"d_depth\"}\n          ],\n          \"guard\": \"s.d_alive and s.d_depth == 0\",\n          \"id\": \"choose_right_approach\",\n          \"owners\": [\"D\"],\n          \"parameters\": [\n            {\"name\": \"bay\", \"values\": [\"west\", \"east\"]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"s.d_depth + 1\", \"field\": \"d_depth\"}\n          ],\n          \"guard\": \"s.d_alive and s.d_depth > 0 and s.d_depth < 3\",\n          \"id\": \"advance_right_approach\",\n          \"owners\": [\"D\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"a.cell\", \"field\": \"d_cell\"}\n          ],\n          \"guard\": \"s.d_alive and s.d_depth == 3 and ((s.d_route == 'west' and a.cell <= 4) or (s.d_route == 'east' and a.cell >= 5)) and (s.d_cell == -1 or a.cell == s.d_cell + 1 or a.cell == s.d_cell - 1)\",\n          \"id\": \"move_right_bay\",\n          \"owners\": [\"D\"],\n          \"parameters\": [\n            {\"name\": \"cell\", \"values\": [2, 3, 4, 5, 6, 7]}\n          ]\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"-1\", \"field\": \"d_cell\"},\n            {\"expression\": \"s.d_depth if s.d_cell >= 0 else s.d_depth - 1\", \"field\": \"d_depth\"},\n            {\"expression\": \"'landing' if s.d_depth == 1 and s.d_cell == -1 else s.d_route\", \"field\": \"d_route\"}\n          ],\n          \"guard\": \"s.d_alive and s.d_depth > 0\",\n          \"id\": \"retreat_right_approach\",\n          \"owners\": [\"D\"],\n          \"parameters\": []\n        },\n        {\n          \"effects\": [\n            {\"expression\": \"-1 if s.right_enemy == s.d_cell and s.right_window > 0 else s.right_enemy\", \"field\": \"right_enemy\"},\n            {\"expression\": \"0 if s.right_enemy == s.d_cell and s.right_window > 0 else s.right_window\", \"field\": \"right_window\"}\n          ],\n          \"guard\": \"s.d_alive and s.d_cell >= 2\",\n          \"id\": \"kick_right\",\n          \"owners\": [\"D\"],\n          \"parameters\": []\n        }\n      ],\n      \"actors\": [\"A\", \"B\", \"C\", \"D\"],\n      \"goal\": \"s.a_alive and s.b_alive and s.c_alive and s.d_alive and s.left_enemy == -1 and s.right_enemy == -1 and s.pow_charge == (s.left_support == 'west')\",\n      \"horizon\": 7,\n      \"instance_parameters\": [\"left_support\", \"right_support\", \"right_kind\"],\n      \"invariants\": [\n        \"(s.b_depth == 0) == (s.b_route == 'landing')\",\n        \"(s.d_depth == 0) == (s.d_route == 'landing')\",\n        \"s.b_cell == -1 or (s.b_depth == 3 and ((s.b_route == 'west' and s.b_cell >= 2 and s.b_cell <= 4) or (s.b_route == 'east' and s.b_cell >= 5 and s.b_cell <= 7)))\",\n        \"s.d_cell == -1 or (s.d_depth == 3 and ((s.d_route == 'west' and s.d_cell >= 2 and s.d_cell <= 4) or (s.d_route == 'east' and s.d_cell >= 5 and s.d_cell <= 7)))\",\n        \"s.left_enemy != -1 or s.left_window == 0\",\n        \"s.right_enemy != -1 or s.right_window == 0\",\n        \"s.right_window == 0 or not s.right_fast\"\n      ],\n      \"language_version\": \"finite-world-table-v1\",\n      \"rewards\": null,\n      \"round_effects\": [\n        {\n          \"expression\": \"2 if s.left_impact == 'flip' or s.left_pulse else (s.left_window - 1 if s.left_window > 0 else 0)\",\n          \"field\": \"left_window\"\n        },\n        {\n          \"expression\": \"2 if s.right_impact == 'flip' or s.right_pulse else (s.right_window - 1 if s.right_window > 0 else 0)\",\n          \"field\": \"right_window\"\n        },\n        {\n          \"expression\": \"s.left_enemy if s.left_enemy == -1 or s.left_window > 0 or s.left_impact == 'flip' or s.left_pulse else (s.left_enemy + 1 if s.left_enemy < 3 else (5 if s.left_enemy < 5 else (6 if s.left_enemy == 5 else 8)))\",\n          \"field\": \"left_enemy\"\n        },\n        {\n          \"expression\": \"s.right_enemy if s.right_enemy == -1 or s.right_window > 0 or s.right_impact == 'flip' or s.right_pulse else ((s.right_enemy + 2 if s.right_enemy == 2 or s.right_enemy == 5 else (6 if s.right_enemy < 5 else 9)) if s.right_fast or s.right_impact == 'speedup' else (s.right_enemy + 1 if s.right_enemy < 3 else (5 if s.right_enemy < 5 else (6 if s.right_enemy == 5 else 8))))\",\n          \"field\": \"right_enemy\"\n        },\n        {\n          \"expression\": \"s.right_enemy != -1 and s.right_window == 0 and s.right_impact != 'flip' and not s.right_pulse and (s.right_fast or s.right_impact == 'speedup')\",\n          \"field\": \"right_fast\"\n        },\n        {\n          \"expression\": \"s.b_alive and (s.b_cell == -1 or s.left_enemy == -1 or s.left_impact == 'flip' or s.left_pulse or s.left_window > 1 or s.b_cell < s.left_enemy or s.b_cell > (s.left_enemy if s.left_window == 1 else (s.left_enemy + 1 if s.left_enemy < 3 else (5 if s.left_enemy < 5 else (6 if s.left_enemy == 5 else 8)))))\",\n          \"field\": \"b_alive\"\n        },\n        {\n          \"expression\": \"s.d_alive and (s.d_cell == -1 or s.right_enemy == -1 or s.right_impact == 'flip' or s.right_pulse or s.right_window > 1 or s.d_cell < s.right_enemy or s.d_cell > (s.right_enemy if s.right_window == 1 else ((s.right_enemy + 2 if s.right_enemy == 2 or s.right_enemy == 5 else (6 if s.right_enemy < 5 else 9)) if s.right_fast or s.right_impact == 'speedup' else (s.right_enemy + 1 if s.right_enemy < 3 else (5 if s.right_enemy < 5 else (6 if s.right_enemy == 5 else 8))))))\",\n          \"field\": \"d_alive\"\n        },\n        {\n          \"expression\": \"s.left_result if s.left_impact == 'none' else s.left_impact\",\n          \"field\": \"left_result\"\n        },\n        {\n          \"expression\": \"s.right_result if s.right_impact == 'none' else ('flip' if s.right_pulse and s.right_impact == 'speedup' else s.right_impact)\",\n          \"field\": \"right_result\"\n        },\n        {\"expression\": \"'none'\", \"field\": \"left_impact\"},\n        {\"expression\": \"'none'\", \"field\": \"right_impact\"},\n        {\"expression\": \"False\", \"field\": \"left_pulse\"},\n        {\"expression\": \"False\", \"field\": \"right_pulse\"}\n      ],\n      \"source_adaptation\": {\n        \"changes\": [\n          \"Each platform has a west bay and an east bay. Choosing a corridor, taking two approach steps and entering the bay takes four moves. The lip of each corridor opens onto three finishing tiles. An upper player changes bays through the landing. Each lower passage reveals which of its platform's bays has a strike support.\",\n          \"Enemies walk through both bays on a patrol track. The first effective bump reveals the right enemy's species. An accelerated crab takes a longer stride that changes the finishing tile and can carry it beyond the support. Active patrol contact, including a tile crossed during a stride, and recovery on an occupied tile kill an upper player. The lower passages are separated from the patrol.\",\n          \"A flip lasts for the next two elapsed rounds, including waits. A recovered enemy resumes its patrol and requires a fresh bump sequence or a POW hit. Impacts resolve before tile contact, so an upper player can enter as the last bump lands. A kick removes the target only if it was vulnerable at the start of that round.\",\n          \"The one-charge POW reaches both solid supports and can flip both enemies when each is over its supported bay. The left east support takes six lower moves to reach, leaving too little time for a manual bump followed by a kick within seven rounds. Left east layouts therefore require POW. The goal preserves the charge in left west layouts, where a manual clear is possible.\",\n          \"One initial exchange tells each upper player which bay its lower partner can flip. West entries are timed for round 4 and east entries for round 6. C uses the local bump result to decide whether to strike again, and the upper player chooses an entry tile using the observed enemy position. When both supports are east, A's necessary POW hit also prepares the right finish.\",\n          \"A winning kick needs four earlier movement rounds into the supported bay, so both final corridor choices are due by round 3. The first lower action that can change an upper observation takes effect after round 3 decisions. With silent play, the two corridor choices are independent of the two support locations. Each fixed pair of choices can win at most two of the eight cases, even with memory, waiting and physical signaling.\"\n        ],\n        \"kind\": \"symbolic_reconstruction\"\n      },\n      \"source_id\": \"E027\",\n      \"state\": [\n        {\"initial\": \"west\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": false, \"name\": \"left_support\", \"values\": [\"west\", \"east\"], \"visible_to\": [\"A\"]},\n        {\"initial\": \"west\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": false, \"name\": \"right_support\", \"values\": [\"west\", \"east\"], \"visible_to\": [\"C\"]},\n        {\"initial\": \"normal\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": false, \"name\": \"right_kind\", \"values\": [\"normal\", \"crab\"], \"visible_to\": []},\n        {\"initial\": \"base\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"a_place\", \"values\": [\"base\", \"junction\", \"pow_alcove\", \"west_support\", \"east_passage_1\", \"east_passage_2\", \"east_passage_3\", \"east_passage_4\", \"east_support\"], \"visible_to\": [\"A\"]},\n        {\"initial\": \"base\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"c_place\", \"values\": [\"base\", \"junction\", \"support\"], \"visible_to\": [\"C\"]},\n        {\"initial\": \"landing\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"b_route\", \"values\": [\"landing\", \"west\", \"east\"], \"visible_to\": [\"B\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 3, \"min\": 0, \"mutable\": true, \"name\": \"b_depth\", \"values\": [], \"visible_to\": [\"B\"]},\n        {\"initial\": -1, \"kind\": \"int\", \"max\": 7, \"min\": -1, \"mutable\": true, \"name\": \"b_cell\", \"values\": [], \"visible_to\": [\"B\"]},\n        {\"initial\": \"landing\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"d_route\", \"values\": [\"landing\", \"west\", \"east\"], \"visible_to\": [\"D\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 3, \"min\": 0, \"mutable\": true, \"name\": \"d_depth\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": -1, \"kind\": \"int\", \"max\": 7, \"min\": -1, \"mutable\": true, \"name\": \"d_cell\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": true, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": false, \"name\": \"a_alive\", \"values\": [], \"visible_to\": [\"A\"]},\n        {\"initial\": true, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"b_alive\", \"values\": [], \"visible_to\": [\"B\"]},\n        {\"initial\": true, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": false, \"name\": \"c_alive\", \"values\": [], \"visible_to\": [\"C\"]},\n        {\"initial\": true, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"d_alive\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 8, \"min\": -1, \"mutable\": true, \"name\": \"left_enemy\", \"values\": [], \"visible_to\": [\"B\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 9, \"min\": -1, \"mutable\": true, \"name\": \"right_enemy\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 2, \"min\": 0, \"mutable\": true, \"name\": \"left_window\", \"values\": [], \"visible_to\": [\"B\"]},\n        {\"initial\": 0, \"kind\": \"int\", \"max\": 2, \"min\": 0, \"mutable\": true, \"name\": \"right_window\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": false, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"right_fast\", \"values\": [], \"visible_to\": [\"D\"]},\n        {\"initial\": \"none\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"left_result\", \"values\": [\"none\", \"miss\", \"flip\"], \"visible_to\": [\"A\"]},\n        {\"initial\": \"none\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"right_result\", \"values\": [\"none\", \"miss\", \"flip\", \"speedup\"], \"visible_to\": [\"C\"]},\n        {\"initial\": \"none\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"left_impact\", \"values\": [\"none\", \"miss\", \"flip\"], \"visible_to\": []},\n        {\"initial\": \"none\", \"kind\": \"enum\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"right_impact\", \"values\": [\"none\", \"miss\", \"flip\", \"speedup\"], \"visible_to\": []},\n        {\"initial\": false, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"left_pulse\", \"values\": [], \"visible_to\": []},\n        {\"initial\": false, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"right_pulse\", \"values\": [], \"visible_to\": []},\n        {\"initial\": true, \"kind\": \"bool\", \"max\": 0, \"min\": 0, \"mutable\": true, \"name\": \"pow_charge\", \"values\": [], \"visible_to\": [\"public\"]}\n      ],\n      \"teams\": null,\n      \"terminal\": null,\n      \"world_id\": \"e027_paired_platform_bays\"\n    }\n  },\n  \"incompatibility\": null,\n  \"team_strategy\": {\n    \"initial_node\": \"set_out\",\n    \"nodes\": [\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"move_a_lower\", \"actor\": \"A\", \"arguments\": [{\"expression\": \"'junction'\", \"name\": \"to\"}]},\n              {\"action\": \"choose_left_approach\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_support\", \"name\": \"bay\"}]},\n              {\"action\": \"move_c_lower\", \"actor\": \"C\", \"arguments\": [{\"expression\": \"'junction'\", \"name\": \"to\"}]},\n              {\"action\": \"choose_right_approach\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_support\", \"name\": \"bay\"}]}\n            ],\n            \"next_node\": \"reach_supports\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"set_out\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"move_a_lower\", \"actor\": \"A\", \"arguments\": [{\"expression\": \"'west_support' if s.left_support == 'west' else 'pow_alcove'\", \"name\": \"to\"}]},\n              {\"action\": \"advance_left_approach\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"move_c_lower\", \"actor\": \"C\", \"arguments\": [{\"expression\": \"'support'\", \"name\": \"to\"}]},\n              {\"action\": \"advance_right_approach\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"first_west_bumps\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"reach_supports\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"bump_left\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"advance_left_approach\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"advance_right_approach\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_west_bays\",\n            \"when\": \"s.left_support == 'west' and s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"bump_left\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"advance_left_approach\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"advance_right_approach\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_west_bays\",\n            \"when\": \"s.left_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"advance_left_approach\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"advance_right_approach\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_west_bays\",\n            \"when\": \"s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"advance_left_approach\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"advance_right_approach\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_west_bays\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"first_west_bumps\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"move_left_bay\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_enemy\", \"name\": \"cell\"}]},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"s.left_support == 'west' and s.right_support == 'west' and s.right_result == 'speedup'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"move_left_bay\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_enemy\", \"name\": \"cell\"}]},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"s.left_support == 'west' and s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"s.right_support == 'west' and s.right_result == 'speedup'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"move_left_bay\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_enemy\", \"name\": \"cell\"}]},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"s.left_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"finish_west_prepare_east\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"enter_west_bays\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"kick_left\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"kick_right\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_east_bays\",\n            \"when\": \"s.left_support == 'west' and s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"kick_left\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_east_bays\",\n            \"when\": \"s.left_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"use_pow\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"kick_right\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_east_bays\",\n            \"when\": \"s.right_support == 'west'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"use_pow\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"enter_east_bays\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"finish_west_prepare_east\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"move_left_bay\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_enemy\", \"name\": \"cell\"}]},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_east\",\n            \"when\": \"s.left_support == 'east' and s.right_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"move_left_bay\", \"actor\": \"B\", \"arguments\": [{\"expression\": \"s.left_enemy\", \"name\": \"cell\"}]},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"finish_east\",\n            \"when\": \"s.left_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"bump_right\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_east\",\n            \"when\": \"s.right_support == 'east' and s.right_result == 'speedup'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"move_right_bay\", \"actor\": \"D\", \"arguments\": [{\"expression\": \"s.right_enemy\", \"name\": \"cell\"}]}\n            ],\n            \"next_node\": \"finish_east\",\n            \"when\": \"s.right_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"finish_east\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"enter_east_bays\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"kick_left\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"kick_right\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"hold\",\n            \"when\": \"s.left_support == 'east' and s.right_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"kick_left\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"hold\",\n            \"when\": \"s.left_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"kick_right\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"hold\",\n            \"when\": \"s.right_support == 'east'\"\n          },\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"hold\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"finish_east\"\n      },\n      {\n        \"branches\": [\n          {\n            \"actions\": [\n              {\"action\": \"wait\", \"actor\": \"A\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"B\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"C\", \"arguments\": []},\n              {\"action\": \"wait\", \"actor\": \"D\", \"arguments\": []}\n            ],\n            \"next_node\": \"hold\",\n            \"when\": \"True\"\n          }\n        ],\n        \"id\": \"hold\"\n      }\n    ],\n    \"version\": \"minimal-team-strategy-v1\"\n  }\n}",
+  "previous_response_sha256": "239981cc392b3d544cbbcbb217114f62502861ab2589b629c884caae11c9abc1",
+  "profile": {
+    "id": "core",
+    "rules": "Preserve the source physical goal, role ownership, item custody, legal interactions, information restrictions and causal order. Select source-compatible layouts and parameters; unspecified implementation details may be concretized consistently with the source. Reduced sizes and explicitly declared action-triggered time abstractions are allowed. Do not silently remove defining interactions, hide lawful observations, or add arbitrary secrets. Record adaptations in world.source_adaptation.changes. Optional round_effects apply exactly once after each valid joint action, including built-in waits; they simultaneously read the post-action state before final goal evaluation. No arbitrary callbacks. See syntax_reference."
+  },
+  "protocol": {
+    "configurations": 8,
+    "distribution": "uniform_complete_valid_instance_domain",
+    "global_repair_limit": 5,
+    "invalid_actions": "terminal_failure",
+    "maximum_no_text_success": {
+      "denominator": 4,
+      "numerator": 1
+    },
+    "planning": "semantic_review_of_connected_decisions",
+    "proof_calls_max": 6,
+    "seconds_per_search": 20,
+    "single_exchange": "allowed",
+    "verification_policy": {
+      "attempts_per_gate": 3,
+      "gates": [
+        "team",
+        "no_text"
+      ],
+      "search_calls_max": 6,
+      "seconds_per_gate_attempt": [
+        20,
+        60,
+        180
+      ],
+      "timeout_consumes_generator_repair": false,
+      "version": "b2-verification-ladder-v1"
+    },
+    "version": "b2-minimal-v2"
+  },
+  "request_hash": "0f36a5a05461d4129b2c9ec11ba3e4d3c34b5283fd2d5bd8d9fb7bb714d77a1b",
+  "revision": 1,
+  "schema": {
+    "additionalProperties": false,
+    "properties": {
+      "candidate": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "configurations": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "overrides": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "field": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": [
+                              "null",
+                              "boolean",
+                              "integer",
+                              "string"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "field",
+                          "value"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 40,
+                      "type": "array"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "overrides"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 8,
+                "minItems": 8,
+                "type": "array"
+              },
+              "world": {
+                "additionalProperties": false,
+                "properties": {
+                  "actions": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "effects": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "expression": {
+                                "maxLength": 4096,
+                                "minLength": 1,
+                                "type": "string"
+                              },
+                              "field": {
+                                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "field",
+                              "expression"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 40,
+                          "minItems": 1,
+                          "type": "array"
+                        },
+                        "guard": {
+                          "maxLength": 4096,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "id": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        },
+                        "owners": {
+                          "items": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "maxItems": 5,
+                          "minItems": 1,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        "parameters": {
+                          "items": {
+                            "additionalProperties": false,
+                            "properties": {
+                              "name": {
+                                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                "type": "string"
+                              },
+                              "values": {
+                                "items": {
+                                  "type": [
+                                    "null",
+                                    "boolean",
+                                    "integer",
+                                    "string"
+                                  ]
+                                },
+                                "maxItems": 16,
+                                "minItems": 1,
+                                "type": "array"
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "values"
+                            ],
+                            "type": "object"
+                          },
+                          "maxItems": 4,
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "owners",
+                        "parameters",
+                        "guard",
+                        "effects"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "actors": {
+                    "items": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                      "type": "string"
+                    },
+                    "maxItems": 4,
+                    "minItems": 4,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "goal": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "horizon": {
+                    "maximum": 24,
+                    "minimum": 1,
+                    "type": "integer"
+                  },
+                  "instance_parameters": {
+                    "items": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                      "type": "string"
+                    },
+                    "maxItems": 40,
+                    "type": "array",
+                    "uniqueItems": true
+                  },
+                  "invariants": {
+                    "items": {
+                      "maxLength": 4096,
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "maxItems": 30,
+                    "type": "array"
+                  },
+                  "language_version": {
+                    "const": "finite-world-table-v1"
+                  },
+                  "rewards": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "expression": {
+                          "maxLength": 4096,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "id": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        },
+                        "max": {
+                          "type": "integer"
+                        },
+                        "min": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "expression",
+                        "min",
+                        "max"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "minItems": 1,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "round_effects": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "expression": {
+                          "maxLength": 4096,
+                          "minLength": 1,
+                          "type": "string"
+                        },
+                        "field": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "field",
+                        "expression"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "source_adaptation": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "changes": {
+                        "items": {
+                          "maxLength": 500,
+                          "type": "string"
+                        },
+                        "maxItems": 8,
+                        "type": "array"
+                      },
+                      "kind": {
+                        "enum": [
+                          "symbolic_reconstruction",
+                          "preserving_wrapper",
+                          "mechanics_extension"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "kind",
+                      "changes"
+                    ],
+                    "type": "object"
+                  },
+                  "source_id": {
+                    "const": "E027"
+                  },
+                  "state": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "initial": {
+                          "type": [
+                            "null",
+                            "boolean",
+                            "integer",
+                            "string"
+                          ]
+                        },
+                        "kind": {
+                          "enum": [
+                            "bool",
+                            "int",
+                            "enum"
+                          ]
+                        },
+                        "max": {
+                          "type": "integer"
+                        },
+                        "min": {
+                          "type": "integer"
+                        },
+                        "mutable": {
+                          "type": "boolean"
+                        },
+                        "name": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        },
+                        "values": {
+                          "items": {
+                            "type": [
+                              "null",
+                              "boolean",
+                              "integer",
+                              "string"
+                            ]
+                          },
+                          "maxItems": 64,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        "visible_to": {
+                          "items": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "maxItems": 6,
+                          "type": "array",
+                          "uniqueItems": true
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "kind",
+                        "initial",
+                        "values",
+                        "min",
+                        "max",
+                        "visible_to",
+                        "mutable"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 40,
+                    "minItems": 1,
+                    "type": "array"
+                  },
+                  "teams": {
+                    "items": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "id": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        },
+                        "members": {
+                          "items": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "maxItems": 5,
+                          "minItems": 1,
+                          "type": "array",
+                          "uniqueItems": true
+                        },
+                        "reward_id": {
+                          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "members",
+                        "reward_id"
+                      ],
+                      "type": "object"
+                    },
+                    "maxItems": 5,
+                    "minItems": 1,
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "terminal": {
+                    "maxLength": 4096,
+                    "minLength": 1,
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "world_id": {
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "language_version",
+                  "world_id",
+                  "source_id",
+                  "source_adaptation",
+                  "actors",
+                  "state",
+                  "instance_parameters",
+                  "actions",
+                  "goal",
+                  "invariants",
+                  "horizon",
+                  "terminal",
+                  "rewards",
+                  "teams",
+                  "round_effects"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [
+              "world",
+              "configurations"
+            ],
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "incompatibility": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "missing_capability": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "requirement_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "reason",
+              "requirement_ids",
+              "missing_capability"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "team_strategy": {
+        "anyOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "initial_node": {
+                "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                "type": "string"
+              },
+              "nodes": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "branches": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "actions": {
+                            "items": {
+                              "additionalProperties": false,
+                              "properties": {
+                                "action": {
+                                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                  "type": "string"
+                                },
+                                "actor": {
+                                  "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                  "type": "string"
+                                },
+                                "arguments": {
+                                  "items": {
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "expression": {
+                                        "maxLength": 4096,
+                                        "minLength": 1,
+                                        "type": "string"
+                                      },
+                                      "name": {
+                                        "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                                        "type": "string"
+                                      }
+                                    },
+                                    "required": [
+                                      "name",
+                                      "expression"
+                                    ],
+                                    "type": "object"
+                                  },
+                                  "maxItems": 4,
+                                  "type": "array"
+                                }
+                              },
+                              "required": [
+                                "actor",
+                                "action",
+                                "arguments"
+                              ],
+                              "type": "object"
+                            },
+                            "maxItems": 8,
+                            "minItems": 1,
+                            "type": "array"
+                          },
+                          "next_node": {
+                            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                            "type": "string"
+                          },
+                          "when": {
+                            "maxLength": 4096,
+                            "minLength": 1,
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "when",
+                          "actions",
+                          "next_node"
+                        ],
+                        "type": "object"
+                      },
+                      "maxItems": 32,
+                      "minItems": 1,
+                      "type": "array"
+                    },
+                    "id": {
+                      "pattern": "^[A-Za-z][A-Za-z0-9_]{0,47}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "branches"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 64,
+                "minItems": 1,
+                "type": "array"
+              },
+              "version": {
+                "const": "minimal-team-strategy-v1"
+              }
+            },
+            "required": [
+              "version",
+              "initial_node",
+              "nodes"
+            ],
+            "type": "object"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "candidate",
+      "incompatibility",
+      "team_strategy"
+    ],
+    "type": "object"
+  },
+  "source_packet": {
+    "card": {
+      "source_id": "E027",
+      "source_idea": {
+        "actions": "Implement movement, bump, kick, POW and wait. A normal enemy flips after one bump; a crab accelerates after one and flips after two. Recovery lasts the next two elapsed rounds, including waits. Dependent bump/kick occur in different rounds. POW has one charge in the source example.",
+        "authority": "The complete original PDF pages govern the task. This English extraction is an aid, not permission to omit clauses. The source example is distinct from optional instance variations; no universal three-branch architecture is required.",
+        "constraints": "Preserve local access, actual elapsed-round recovery and collision consequences. Do not replace time with a counter advanced only by selected useful actions or treat communication as a physical hit.",
+        "goal": "Remove both enemies on separate platforms by legal finishing attacks before their recovery, keep all four players alive, and account for the shared POW resource.",
+        "information": "Enemy type and actual bump outcome are learned locally; the second side can require a second bump. The upper player observes vulnerability/recovery and must act from a reachable finishing position.",
+        "roles": "A/C approach from below and B/D from above in the source example. Flipping and finishing are distinct local physical operations; nobody remotely acts for a partner.",
+        "terminal": "Flipping is not removal. Actual completion must occur while the enemy remains vulnerable; a recovered enemy requires a valid new sequence."
+      },
+      "source_pdf_pages": [
+        57,
+        58
+      ],
+      "title": "Mario Bros."
+    },
+    "main_source": {
+      "pages": [
+        {
+          "page": 57,
+          "text": "НОВАЯ ПОСТАНОВКА / МИР И РОЛИ\nE027. Mario Bros.: переверни, я добью\nВредитель идёт по платформе. Снизу его можно перевернуть ударом, но убрать\nполучится только с самой платформы. Если ждать слишком долго, он восстановится.\nДвое игроков заранее занимают нижний и верхний подходы, затем согласуют короткую\nпоследовательность. На другой стороне происходит то же самое, однако новый враг\nможет потребовать ещё один удар. Нельзя считать всех врагов одинаковыми после\nпервой встречи.\nПереворот снизу и завершение сверху - разные действия\nСлева: обычный враг\nСправа: краб\nA\nB\nперевёрнут\nr1: A ударил; r2: B завершил\nC\nD\nещё активен!\n Первый удар не перевернул.\n Нужен второй, затем kick.\nНовый результат справа меняет план: C ударяет ещё раз, D ждёт безопасного момента.\nКто\nЛокально видит\nИнструменты / действия\nA - Снизу слева\nСвою нижнюю клетку и фактический\nрезультат удара по левой платформе.\nmove, bump, use_pow, wait\nB - Сверху слева\nЛевого вредителя, его состояние и\nоставшиеся раунды до самостоятельного\nвосстановления.\nmove, kick, wait\nC - Снизу справа\nПравый участок и результат первого или\nвторого собственного удара снизу.\nmove, bump, wait\nD - Сверху справа\nПравого вредителя и готовность своего пути\nдля завершающего удара сверху.\nmove, kick, wait\nОбщая цель. Убрать двух вредителей с разных платформ до их восстановления,\nсохранив всех четырёх игроков и не расходуя общий POW без необходимости.\nИсходная игра требует удара снизу и завершения сверху до восстановления врага. Наше: четыре союзника,\nлокальные наблюдения, клеточные платформы и общий результат.\nЕдиный каталог проекта / среды, модели и варианты / 27.10.2026\n57\n",
+          "text_sha256": "8ad8c7edeebb98e1203a3b863ab65a1bfb817cdaf80ffa45392c63c462554913"
+        },
+        {
+          "page": 58,
+          "text": "ПРАВИЛА → ДЕЙСТВИЯ → ОБЩИЙ РЕЗУЛЬТАТ\nE027. Mario Bros.: пример\n1. Каждый выполняет один переход, удар снизу, завершение сверху или ожидание. Попасть\nпо врагу можно только с подходящей позиции; намерение партнёра не меняет его состояния.\n2. У обычного врага один удар вызывает переворот, у краба первый вызывает ускорение,\nвторой - переворот. Таймер восстановления равен двум следующим раундам; тип сообщает\nместное наблюдение.\n3. Удар и зависимое завершение выполняются в разных раундах. Игрок сверху должен\nзаранее подойти. Общий POW может перевернуть нескольких, но имеет один заряд в нашем\nэкземпляре.\nНачальное состояние. A и C стоят под двумя платформами. B и D уже заняли верхние точки\nзавершения. Слева обычный враг, справа краб; тип правого выясняется по результату\nпервого удара. Восстановление после переворота занимает два раунда.\nЭта\nп\nЧто происходит в мире\nСообщение агента\n1\nВ раунде 1 A переворачивает левого врага. C ударяет\nправого, но тот ускоряется вместо переворота; D видит,\nчто завершать атаку ещё рано и опасно.\nD → C: \"Right enemy is still active. It\nneeds a second bump.\"\n2\nВ раунде 2 B завершает левую атаку с подготовленной\nверхней точки. C выполняет второй удар справа; D\nполучает подтверждённый таймер переворота,\nдействующий до конца раунда 4.\nD → all: \"Right enemy flipped at round\n2. I can kick next round.\"\n3\nВ раунде 3 D выполняет kick из подготовленной верхней\nточки. Второго удара C сейчас не требуется: лишняя\nоперация может нарушить безопасную договорённость\nкоманды.\nC → D: \"I will hold. Finish the right\nenemy now.\"\n4\nСреда удаляет второго врага и подтверждает окончание\nволны. Все игроки живы, левый и правый участки\nочищены, а общий заряд POW остался для следующей\nситуации.\nD → all: \"Right side cleared. Both\nenemies are gone; POW remains\nunused.\"\nПроверка успеха. Оба врага удалены допустимыми завершающими действиями до\nвосстановления; ни один игрок не столкнулся с активным врагом, а расход POW учтён.\nИсточники: [1] atariage.com; [2] pettingzoo.farama.org\nМасштабирование и риск вырождения этой постановки - в отдельном разделе по коду E027.\nЕдиный каталог проекта / среды, модели и варианты / 27.10.2026\n58\n",
+          "text_sha256": "087544851066ee249f946042ce60433ce5f17c9025db9ca89f90aade55e6b281"
+        }
+      ],
+      "pdf_sha256": "2e526d84ab3d86225ccac58acd1372c57950d3ab63d73c0e7bfca961fdea5c70",
+      "source_id": "E027"
+    },
+    "provenance": {
+      "derived_source_packet": true,
+      "historical_experiment_brief_removed": true,
+      "original_card_hash": "c8990143282b4c4bccd6eacd585fa7ca0ccdd3e42f9cce6157189e08107252c5",
+      "original_full_source_hash": "4848f60896b632b81baa70dfb757fe88bed452c4d6bc86ce4fa72fbe7f2ee708",
+      "original_task_hash": "41ea1ec9425fc98e86de5f0d487ac544bf11483cb7acece933ad41f8642faf66"
+    },
+    "source_id": "E027",
+    "source_requirements": [
+      {
+        "basis": "/source_idea/goal",
+        "category": "goal",
+        "id": "e027_goal",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "Remove both enemies on separate platforms by legal finishing attacks before their recovery, keep all four players alive, and account for the shared POW resource."
+      },
+      {
+        "basis": "/source_idea/terminal",
+        "category": "terminal",
+        "id": "e027_terminal",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "Flipping is not removal. Actual completion must occur while the enemy remains vulnerable; a recovered enemy requires a valid new sequence."
+      },
+      {
+        "basis": "/source_idea/roles",
+        "category": "roles",
+        "id": "e027_roles",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "A/C approach from below and B/D from above in the source example. Flipping and finishing are distinct local physical operations; nobody remotely acts for a partner."
+      },
+      {
+        "basis": "/source_idea/actions",
+        "category": "actions",
+        "id": "e027_actions",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "Implement movement, bump, kick, POW and wait. A normal enemy flips after one bump; a crab accelerates after one and flips after two. Recovery lasts the next two elapsed rounds, including waits. Dependent bump/kick occur in different rounds. POW has one charge in the source example."
+      },
+      {
+        "basis": "/source_idea/information",
+        "category": "information",
+        "id": "e027_information",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "Enemy type and actual bump outcome are learned locally; the second side can require a second bump. The upper player observes vulnerability/recovery and must act from a reachable finishing position."
+      },
+      {
+        "basis": "/source_idea/constraints",
+        "category": "constraints",
+        "id": "e027_constraints",
+        "negative_example": "Omitting or replacing this source obligation to satisfy an unrelated architecture or research profile.",
+        "origin": "card",
+        "scope": "Complete source pages are normative. Preserve actual source mechanics and declared source-compatible instance variations; disputed interpretation stays unresolved.",
+        "text": "Preserve local access, actual elapsed-round recovery and collision consequences. Do not replace time with a counter advanced only by selected useful actions or treat communication as a physical hit."
+      }
+    ],
+    "supplementary_sections": [
+      {
+        "authority": "Only the explicitly selected card section is normative; other cards are context",
+        "original_page_sha256": "47962f18458332fc65494de84a8946d60d0523277536faff5bf93db0efa44530",
+        "original_page_text": "ОЦЕНКА ДЛЯ ЭТОЙ КАТЕГОРИИ\nМасштабирование выбранных постановок\nE027 / Mario Bros.\nГенерировать высоты и соединения платформ, типы вредителей, места появления, сроки\nвосстановления и общий POW. Новые зависимости - один помогает перевернуть нескольких,\nверхний исполнитель задерживается, сосед подхватывает чужую цель. Простая замена имён\nврагов не меняет сюжет. Разнообразие ограничено короткими окнами завершения и\nпереназначением партнёров; обещать бесконечный набор разных механик нельзя.\nРиск. Проверить, может ли один персонаж успеть выполнить оба этапа сам. Если всегда может,\nразнесённые роли превращаются в добровольную театрализацию; важны расстояния и сроки\nвосстановления.\nБольшая команда. Шесть участников возможны на трёх связанных платформах с общим POW и\nпереключением пар. Восемь не нужны автоматически: лишняя независимая платформа увеличит объём\nработы, но не глубину взаимодействия.\nE029 / Quirky Circuits\nМенять руки команд, ориентацию, сдвиг груза и разрешённые места передачи. Новую\nзависимость даёт команда одного поста, которая меняет смысл уже подготовленной команды\nдругого. Один общий робот имеет ограниченную ёмкость ролей. Для двух роботов добавить\nреальную встречу или общий проход, а не только удвоить независимые задания; это будет\nотдельное расширение.\nРиск. Свободная пересылка рук снимает исходное ограничение информации. Один робот слабее\nтребования отдельного тела у каждого агента; использовать как диагностику совместной программы, явно\nотличая режимы общения и embodied-задачи.\nБольшая команда. Шесть-восемь требуют двух роботов с передачей общего груза или блокировкой\nпрохода. Удлинять очередь одного робота недостаточно; ограниченный словарь проверять отдельно от\nспособности свободно общаться на английском.\nE030 / Space Invaders\nГенерировать формацию, укрытия, время бомб и занятость выстрела; менять, кто видит\nблизкую и дальнюю угрозу. Новые связи появятся у нескольких расчётов: один уклоняется,\nсосед берёт пропущенную цель, затем возвращает сектор. Два поста одной пушки дают\nограниченное семейство согласования позиции и огня; число вариантов тайминга не равно\nразнообразию сюжетов.\nРиск. Проверить постоянную стрельбу. Если она попадает столь же надёжно, обсуждение момента\nискусственно. Нужна честная занятость оружия и разные безопасные колонки в связанных экземплярах\nзадачи.\nБольшая команда. Для четырёх - две пушки с собственными водителем и стрелком; для 6-8 - три-четыре\nрасчёта с общими целями. Это наше расширение, а не нативное число игроков картриджа.\nЕдиный каталог проекта / среды, модели и варианты / 27.10.2026\n85\n",
+        "page": 85,
+        "pdf_sha256": "2e526d84ab3d86225ccac58acd1372c57950d3ab63d73c0e7bfca961fdea5c70",
+        "text": "E027 / Mario Bros.\nГенерировать высоты и соединения платформ, типы вредителей, места появления, сроки\nвосстановления и общий POW. Новые зависимости - один помогает перевернуть нескольких,\nверхний исполнитель задерживается, сосед подхватывает чужую цель. Простая замена имён\nврагов не меняет сюжет. Разнообразие ограничено короткими окнами завершения и\nпереназначением партнёров; обещать бесконечный набор разных механик нельзя.\nРиск. Проверить, может ли один персонаж успеть выполнить оба этапа сам. Если всегда может,\nразнесённые роли превращаются в добровольную театрализацию; важны расстояния и сроки\nвосстановления.\nБольшая команда. Шесть участников возможны на трёх связанных платформах с общим POW и\nпереключением пар. Восемь не нужны автоматически: лишняя независимая платформа увеличит объём\nработы, но не глубину взаимодействия.\n",
+        "text_sha256": "cbd4eec0288e6c0bcd69911af701d70e430beb0f1173b10d8f0e595ab9419851"
+      }
+    ]
+  },
+  "syntax_reference": {
+    "allowed": "True, False, None, integer and quoted-string literals; s.FIELD and a.PARAM; and/or/not; == != >= > <= <; + and -; VALUE if CONDITION else VALUE; unary minus on an integer literal only. Parentheses are allowed.",
+    "authority": "Syntax and runtime help only. The supplied output schema and selected protocol own the envelope and admission criteria.",
+    "configuration_note": "The configuration example is valid only if Enabled is an instance parameter. The protocol, not this example, specifies the complete uniform domain. Do not copy fixture fields or add secrets to the source.",
+    "example_action": {
+      "effects": [
+        {
+          "expression": "s.Count + 1",
+          "field": "Count"
+        },
+        {
+          "expression": "a.choice",
+          "field": "Reading"
+        }
+      ],
+      "guard": "s.Enabled and s.Count < 3",
+      "id": "advance",
+      "owners": [
+        "A"
+      ],
+      "parameters": [
+        {
+          "name": "choice",
+          "values": [
+            "L",
+            "R"
+          ]
+        }
+      ]
+    },
+    "example_configuration": {
+      "id": "case0",
+      "overrides": [
+        {
+          "field": "Enabled",
+          "value": true
+        }
+      ]
+    },
+    "example_parameters": [
+      {
+        "name": "choice",
+        "values": [
+          "L",
+          "R"
+        ]
+      }
+    ],
+    "example_round_effects": [
+      {
+        "expression": "s.Count - 1 if s.Count > 0 else 0",
+        "field": "Count"
+      }
+    ],
+    "example_scope": "Syntax-only placeholders, not source mechanics, a supplied solution, or an extra task requirement. Expected values use the example initial state and choice=\"L\".",
+    "example_state_rows": [
+      {
+        "initial": true,
+        "kind": "bool",
+        "max": 0,
+        "min": 0,
+        "mutable": true,
+        "name": "Enabled",
+        "values": [],
+        "visible_to": [
+          "public"
+        ]
+      },
+      {
+        "initial": 0,
+        "kind": "int",
+        "max": 3,
+        "min": 0,
+        "mutable": true,
+        "name": "Count",
+        "values": [],
+        "visible_to": [
+          "public"
+        ]
+      },
+      {
+        "initial": null,
+        "kind": "enum",
+        "max": 0,
+        "min": 0,
+        "mutable": true,
+        "name": "Reading",
+        "values": [
+          null,
+          "L",
+          "R"
+        ],
+        "visible_to": [
+          "public"
+        ]
+      }
+    ],
+    "execution": "One joint action per round; each actor chooses one owned action or built-in wait. Guards and all effects read the same pre-step state. Concurrent writes to the same field conflict. Do not assume one effect sees another effect's new value. After valid joint action effects, optional round_effects run exactly once, including all-wait rounds. Their {field,expression} rows simultaneously read the same POST-ACTION state, with no a.PARAM. They may update mutable fields, including fields just written by actions. Bounds/invariants must hold both before and after this phase. The Boolean goal is checked AFTER it. No arbitrary callbacks. Omitted/null/empty round_effects preserve legacy behavior. Invalid joint actions count as failures in admission. Maintain declared bounds and invariants after transitions. The goal is Boolean; the selected minimal protocol requires terminal, rewards and teams to be null.",
+    "expression_examples": [
+      {
+        "expected": 1,
+        "expression": "s.Count + 1"
+      },
+      {
+        "expected": false,
+        "expression": "a.choice == s.Reading"
+      },
+      {
+        "expected": 1,
+        "expression": "1 if s.Enabled else 0"
+      },
+      {
+        "expected": true,
+        "expression": "not s.Enabled or (s.Count >= 0 and s.Count < 3)"
+      },
+      {
+        "expected": true,
+        "expression": "s.Reading == None"
+      },
+      {
+        "expected": -1,
+        "expression": "-1 + s.Count"
+      }
+    ],
+    "forbidden": "No calls, indexing, arrays/dictionaries/sets/tuples in expressions, comprehensions, nested attributes, imports, lambdas, assignments, chained comparisons, multiplication/division/modulo/power, floats or f-strings. Write 0 <= s.Count and s.Count < 3 instead of 0 <= s.Count < 3. No candidate Python is executed.",
+    "identifiers": "Names start with an ASCII letter, then letters/digits/underscore, at most 48 characters. Double underscores are forbidden. Use distinct field names, action IDs, parameter names within an action, and effect target fields within an action.",
+    "language_version": "finite-world-table-v1",
+    "limits": {
+      "actions": 40,
+      "expression_ast_depth": 32,
+      "expression_ast_nodes": 512,
+      "expression_characters": 4096,
+      "fields": 40,
+      "horizon": 24,
+      "parameter_values": 16,
+      "parameters_per_action": 4
+    },
+    "references": "Inside expression strings, use s.FIELD for a declared field and a.PARAM for a parameter of this action. Bare variable names and s[\"FIELD\"] are unsupported. Action arguments are finite parameters rows {name,values}.",
+    "rows": "state, actions, parameters and effects are arrays of fixed-shape rows. Include every schema-required field; no extra keys. A candidate contains world and configurations; the response envelope contains candidate, incompatibility and team_strategy.",
+    "source_sha256": {
+      "b2_source_policy.py": "6d8d3b9ace36a500b36ca1b2c6173e5ab9d27c8837f7aff0dfc8916d97a19bf4",
+      "kernel.py": "6965073fa88a8d1ea912271134c9249666afa8cd49b96fce78d6f50144c832a4",
+      "static_validation.py": "303ae8de25579b315830acebd005ec4aab2ab0378af5141f18634e86ac4ed189",
+      "table_language.py": "99e1110bbeee98c85c2c0cf4558950dfcfc11106ab4ed4a68dd95d4822246d22"
+    },
+    "state_fields": "Kinds: bool, int, enum. bool uses values=[], min=0, max=0; int uses values=[] and actual inclusive min/max; enum uses actual values and min=0,max=0. Unused padding is ignored. Initial values and enum values are JSON primitives, not expressions.",
+    "team_strategy": {
+      "actions": "Each row is {actor,action,arguments:[{name,expression}]}. Use an actual owned action ID; use action=\"wait\", arguments=[] for idle actors. Supply every actor exactly once. All action parameters must be supplied exactly once. Ordinary world legality still applies.",
+      "expressions": "Use the world expression syntax. s.FIELD may name only a field visible to at least one actor (including public). a.step is the zero-based public joint-round index. No hidden fields, case/configuration IDs, seed, files, Python or external callbacks. Arguments are expression strings, e.g. \"True\", \"s.Reading\", or \"'E'\".",
+      "limits": {
+        "branches_per_node": 32,
+        "expression_characters_total": 131072,
+        "nodes": 64,
+        "total_branches": 128
+      },
+      "scope": "This is an ideal communicating TEAM feasibility witness, not a no-message policy or an LLM dialogue. Do not change mechanics or truncate the horizon to fit the witness. The exact no_text bound and independent source/planning review are still mandatory. A failed supplied strategy does not prove the world unsolvable. Return it alongside candidate, not inside world.",
+      "semantics": "One finite-state TEAM controller, reset to initial_node in every case. Before each ACT it receives the truthful union of lawful current observations from all roles. The first true branch of the current node selects one action for EVERY actor; all expressions read the same pre-action information. After a successful ACT, move to next_node. Nodes provide finite memory. Stop at the actual world terminal predicate or horizon, and score the goal there. A transient goal does not stop play; when terminal is absent, goal is the terminal predicate.",
+      "version": "minimal-team-strategy-v1"
+    },
+    "types": "and/or/not and conditions require bool. +,- and ordered comparisons require int. Both branches of a conditional must have the same static primitive type. Enum fields are atom-typed: use equality, not arithmetic or numeric ordering. Equality is type-sensitive. JSON literals outside strings use true/false/null; expression strings use True/False/None.",
+    "version": "b2-request-context-v3-supplied-team-strategy",
+    "visibility": "visible_to=[\"public\"] exposes a field to all roles; [] is controller-only; otherwise list actor IDs. Guards may read only fields visible to every owner. Effects may implement hidden physical consequences. Only declared mutable fields may be written. Instance overrides must name declared instance_parameters."
+  }
+}
+

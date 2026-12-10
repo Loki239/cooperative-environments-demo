@@ -1,0 +1,44 @@
+# B4/C4 status after recovery
+Observed 2026-12-03T16:45:46.914072+03:00. Model work ended at 16:35:33 MSK; no new model calls were made for this status check.
+
+B4 completed three generation/CPU/built-in-review chains; C4 completed none. Corrected final CPU replay passes three of six B4 and five of six C4. CPU success is not source or frozen-contract acceptance. B4 used 18 repairs and C4 used 11; early frozen-stage stops explain the lower C4 repair count.
+
+| Card | B4: chain / repairs / corrected CPU | C4: chain / repairs / corrected CPU |
+|---|---|---|
+| E017 (robots, bridge and protective screen) | GENERATION_FINISHED_REVIEW_DEFERRED / 2 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW | STOP_SEMANTIC_UNKNOWN / 1 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW |
+| E043 (delivery of two capsules) | STOP_REPAIR_LIMIT / 5 / FULL_OUTPUT_NOT_EXECUTABLE | STOP_SEMANTIC_UNKNOWN / 4 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW |
+| E061 (linked puzzles) | STOP_REPAIR_LIMIT / 5 / REPAIR_REQUIRED | STOP_SEMANTIC_UNKNOWN / 1 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW |
+| E101 (freight trains and switches) | STOP_REPAIR_LIMIT / 5 / REPAIR_REQUIRED | STOP_CPU_UNKNOWN / 0 / INCOMPLETE_NO_FULL_WORLD |
+| E130 (moving furniture) | GENERATION_FINISHED_REVIEW_DEFERRED / 0 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW | STOP_SEMANTIC_UNKNOWN / 1 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW |
+| E133 (keys, supports and shared exit) | GENERATION_FINISHED_REVIEW_DEFERRED / 1 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW | STOP_SEMANTIC_UNKNOWN / 4 / CPU_PASS_NEEDS_SEMANTIC_AND_DIVERSITY_REVIEW |
+
+## Interpreter failure and CPU-only correction
+The recovery launcher resolved the venv Python symlink before launching the watcher. That invoked the Homebrew system interpreter, which does not have Z3. final_audit.py and its CPU subprocess inherited that interpreter. All ten common audit packets therefore had incomplete solver evidence; this is our launch error, not ten generator failures. The previous missing review.md packaging error remained fixed.
+
+The project venv reports Z3 5.3.3. recheck_cpu_venv.py refuses a wrong sys.prefix before preparing anything (reproduced with the system interpreter); it calls only the existing final CPU preparation, with model calls explicitly disabled. All ten saved full candidates were replayed under the correct venv into common_cpu_venv_recheck/. Eight pass CPU; two retain actual repair failures. The other two chains have no complete executable. All 532 original source hashes still match. No original results, semantic verdicts, repair counters or model responses were overwritten.
+
+The earlier common reviewers gave five FINDINGS and five REVIEW_PENDING. The missing-solver pending reason is now addressed by separate CPU evidence; their original review files are preserved. A common final acceptance decision still needs reconciliation of current CPU with the semantic reviews and stage-specific constraints. No automatic PASS promotion is applied.
+
+## Concrete failures
+- C4 E043 (delivery of two capsules): the existing verifier executed an audit trace that wins without C measuring the installed route. The corrected CPU still passes; this demonstrates the limit of current automatic checks.
+- C4 E130 (moving furniture): reproduced audit traces credit passage through a closed route with the gate still down and make a carry response prepare rolling. Corrected CPU also passes.
+- B4 E101 (freight trains and switches): the completion annotation cannot be parsed; audit traces additionally demonstrate premature delivery and outstanding movement authority.
+- B4 E061 (linked puzzles): the declared reading is not functionally distinguishing; an audit trace also shows a partner-unlock requirement violation.
+- B4 E043 (delivery of two capsules): the final saved output cannot compile because switch_route reads information hidden from its owner.
+- C4 E017 (robots, bridge and protective screen), C4 E061 (linked puzzles), C4 E130 (moving furniture), and C4 E133 (keys, supports and shared exit) were stopped by built-in review because proposed corrections conflict with frozen earlier stages. C4 E043 (delivery of two capsules) has an unresolved frozen sensing-order conflict. These are retained original review decisions, not newly adjudicated claims. C4 E101 (freight trains and switches) remains base CPU UNKNOWN.
+
+## Real repair example
+B4 E133 (keys, supports and shared exit), r0: the first completion predicate became true before a required ramp/ladder was installed, in eight of twelve extension configurations. Astra supplied feedback requesting completion only when passage_stage is accessible. The saved r1 answer changes the predicate accordingly and passes built-in review and corrected CPU. Exact before/after mechanism text and paths are in status_after_recovery.json; original feedback is data/pipeline_b4_c4_20261203/B4_E133/r0/feedback.json.
+
+## Accounting
+| Arm | Input | Cached input (subset) | Output | Reasoning (subset) | Total including common audit | Responses |
+|---|---:|---:|---:|---:|---:|---:|
+| B4 | 1992853 | 233344 | 529352 | 310484 | 2522205 | 34 |
+| C4 | 2796863 | 992768 | 671606 | 404364 | 3468469 | 47 |
+
+Known experiment total: 5990674 tokens / 81 unique responses. This includes 1,260,541 tokens for common audits with incomplete CPU packets; that cost is not removed. Two original empty network failures remain UNKNOWN, so these are known lower bounds, not a fully known provider bill. No completed model call is currently active.
+
+Shared B4/C4 management lower bound at 2026-12-03T16:45:46.820800+03:00: 12876701 tokens, including 12594560 cached input. This includes preparation, recovery and status analyses; it is not an arm-level bill. Existing collect.py deduplicates response_id; historical and overlapping series remain separate.
+
+Generation/repair finished by 16:10; common model reviews finished at 16:35, about 2h11m after initial launch, including the wrapper downtime. The corrected CPU replay completed separately; no new generations, audits or games were launched for it.
+

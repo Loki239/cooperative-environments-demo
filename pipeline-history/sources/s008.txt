@@ -1,0 +1,21 @@
+# B2 v8 after saved-answer wrapper continuation
+
+Observed 2026-12-05T01:19:33.112877+03:00; recorded 2026-12-05T01:21:12.935905+03:00. No model jobs or workers remain active. Accepted environments: 0/8. The three resumed workers stopped by 2026-12-04 22:47:07 Europe/Moscow. Ten repair responses were used across all eight chains; no chain exhausted its five-repair limit.
+
+| Card | Repairs | Current result |
+|---|---:|---|
+| E002 | 1/5 | Saved r1 passes CPU and retained positive controls. New audit finds late wins after the post-check deadline; STOP_SEMANTIC_UNKNOWN retains unsupported timing requirements. Audit also raises an occupant-only observation issue, supported by table inspection rather than a failing private-view assertion. |
+| E027 | 0/5 | Existing CPU pass with confirmed failed recovery-window traces; engine capability stop, unchanged. |
+| E046 | 3/5 | Exact rollback succeeded. Five integer domains still exceed the 64-value limit. Astra requests scope expansion, including a new field /world/state/30. The validator rejects that not-yet-existing path before routing the expansion request. No fourth repair issued. |
+| E081 | 1/5 | Existing source/engine incompatibility report and insufficient repair-scope stop, unchanged. |
+| E094 | 2/5 | Bounded CPU failure was routed through advice and repairs. Latest raw report transposes two characters in contract_hash. STOP_REPORT_STRUCTURE_INVALID; the r2 candidate has not passed CPU. No third repair issued. |
+| E117 | 0/5 | Saved candidate again reaches the unchanged 20-second CPU search timeout. |
+| E154 | 2/5 | Original excluded chain: CPU and full audit passed, independent source review contains substantive findings plus changed-source/requirement formatting errors. Not accepted; no resubmission or modification. |
+| E161 | 1/5 | Saved candidate again reaches the unchanged 20-second CPU search timeout. |
+
+The native report-schema fix allowed E002's same answer to be checked. E046's restoration-only contract removed its out-of-scope regression without arbitrary extra edits. These repairs worked at the wrapper level; they did not establish source fidelity. Remaining problems include engine expressiveness, finite-domain constraints, safe handling of proposed new paths, and fragile literal metadata copying. CPU timeout is not a proven mechanics defect. Exact bounded UNSAT concerns the fixed ensemble/horizon only.
+
+Accounting: the continuation used 449360 experiment tokens across 6 completed responses. The complete B2 v8 series used 2067493 across 28 unique responses; no active experiment usage remains pending. Whole-v8 management lower bound is 9812905, including 9155456 cached input. Combined lower bound is 11880398. Cached input is within input, reasoning is within output, and older pre-v8 work remains separate. Current controller reporting is not yet fully accounted. No monetary tariff assumed.
+
+This status check launched no models, changed no candidates or counters, and did not modify E154. Source evidence: current per-revision CPU/audit/advice/report JSON, per-lane states and receipts, and collect.py. snapshot.json contains exact paths and totals. Existing logs and snapshots remain saved.
+

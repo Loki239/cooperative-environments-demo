@@ -1,0 +1,104 @@
+{
+  "recorded_at_msk": "2026-12-06T17:28:33.757077+03:00",
+  "states": {
+    "A_E094": {
+      "status": "ACCEPTED",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T17:10:16.091041+03:00"
+    },
+    "A_E002": {
+      "status": "ACCEPTED",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:28:04.459824+03:00"
+    },
+    "A_AUTHORED_VOLLEYBALL": {
+      "status": "STOP_SOURCE_CONFLICT",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:17:25.560073+03:00"
+    },
+    "L_E002": {
+      "status": "STOPPED_REPAIR_LIMIT",
+      "returns_used": 2,
+      "generator_answers": 6,
+      "repairs_received": 2,
+      "observed_at_msk": "2026-12-06T16:48:02.094743+03:00"
+    },
+    "L_E094": {
+      "status": "STOPPED_REPAIR_LIMIT",
+      "returns_used": 2,
+      "generator_answers": 6,
+      "repairs_received": 2,
+      "observed_at_msk": "2026-12-06T17:28:32.809649+03:00"
+    },
+    "L_E044": {
+      "status": "WAITING_RUNNER_DIAGNOSTIC",
+      "returns_used": 0,
+      "generator_answers": 4,
+      "repairs_received": 0,
+      "error": "BLOCKED_INPUT_SIZE: full evidence retained; no model call or repair charged",
+      "observed_at_msk": "2026-12-06T16:14:46.393427+03:00"
+    },
+    "L_E081": {
+      "status": "STOPPED_REPAIR_LIMIT",
+      "returns_used": 2,
+      "generator_answers": 6,
+      "repairs_received": 2,
+      "observed_at_msk": "2026-12-06T17:17:27.399579+03:00"
+    },
+    "L_E027": {
+      "status": "STOPPED_REPAIR_LIMIT",
+      "returns_used": 2,
+      "generator_answers": 6,
+      "repairs_received": 2,
+      "observed_at_msk": "2026-12-06T17:02:24.908297+03:00"
+    },
+    "A_E081": {
+      "status": "ACCEPTED",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:58:56.689584+03:00"
+    },
+    "A_E044": {
+      "status": "WAITING_VERIFICATION_BUDGET",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:01:46.744074+03:00"
+    },
+    "L_AUTHORED_VOLLEYBALL": {
+      "status": "WAITING_RUNNER_DIAGNOSTIC",
+      "returns_used": 0,
+      "generator_answers": 4,
+      "repairs_received": 0,
+      "error": "BLOCKED_INPUT_SIZE: full evidence retained; no model call or repair charged",
+      "observed_at_msk": "2026-12-06T16:45:58.996001+03:00"
+    },
+    "A_E027": {
+      "status": "ACCEPTED",
+      "returns_used": 1,
+      "observed_at_msk": "2026-12-06T16:57:57.781911+03:00"
+    },
+    "L_E117": {
+      "status": "STOPPED_REPAIR_LIMIT",
+      "returns_used": 2,
+      "generator_answers": 6,
+      "repairs_received": 2,
+      "observed_at_msk": "2026-12-06T16:33:47.359245+03:00"
+    },
+    "A_E117": {
+      "status": "WAITING_VERIFICATION_BUDGET",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:18:47.818736+03:00"
+    },
+    "L_E046": {
+      "status": "WAITING_RUNNER_DIAGNOSTIC",
+      "returns_used": 1,
+      "generator_answers": 5,
+      "repairs_received": 1,
+      "error": "BLOCKED_INPUT_SIZE: full evidence retained; no model call or repair charged",
+      "observed_at_msk": "2026-12-06T16:17:57.927747+03:00"
+    },
+    "A_E046": {
+      "status": "ACCEPTED",
+      "returns_used": 0,
+      "observed_at_msk": "2026-12-06T16:00:53.494716+03:00"
+    }
+  }
+}

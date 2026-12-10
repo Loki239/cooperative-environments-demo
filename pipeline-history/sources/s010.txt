@@ -1,0 +1,32 @@
+# Launch and verification report
+
+A new authorized 2x8 Sol comparison started on 2026-12-06 at 15:46:00 Europe/Moscow. Coordinator PID 58588, sleep-prevention PID 58589. At 15:46:11, four real native threads had emitted thread.started and turn.started: A_E044, L_E044, A_E046 and L_E046. Their four workers and native Sol processes were independently observed alive. Twelve other chains were queued. No original queue or duplicate worker was observed. No new answer or acceptance was complete at that snapshot.
+
+## Implemented behavior
+
+The staged executable response now contains the immutable-contract proposal and an executable TEAM controller. Strategy failures share the two global repair responses left after the four initial stages. Six received generator answers is an independent hard stop. A retains initial + five repairs. Both arms use Sol/max and the same Astra/max reviewer, enforced review schema, full compact evidence and terminal-aware runtime. Best no-message success <=1/4 and source-grounded meaningful connected planning remain mandatory.
+
+The explicitly selected common_strategy profile routes strict V2 through append-only compilation and functional readout/order checks, followed by supplied-TEAM replay and exact no_text admission. The physical result cannot finalize an environment. Original legacy_ideal and tool_chat routes remain separate. Base constraints are checked before freezing. Updated English instructions describe actual round_effects, the full original-plus-new parameter domain, terminal scoring and the required executable strategy. No model-authored world was manually changed.
+
+The new runner binds raw responses to requests, receipts and hashes; it never duplicates an unresolved dispatch. Completed CPU gates and reviews survive recovery. A persisted evaluation also binds its exact world, strategy, source, result and evidence. Three confirmed no_text timeouts trigger a review of all partial evidence. Incomplete proof cannot become acceptance. L's final semantic review remains post-hoc, without a semantic repair loop; A retains its usual source repair loop.
+
+## Offline verification
+
+- 74 targeted existing regression tests passed (regression.log): legacy recovery, terminal semantics, supplied strategies, compact review transport, staged contracts/source gates, verification ladder and timeout review.
+- 10 new comparison controls passed (preflight.log): actual strict V2 physical checking; wrapped answer parsing; two-repair and six-answer ceilings; frozen source preservation; four-worker queue; concrete failed-strategy feedback; real positive/no_text gates and compact contract-bound review; full 20/60/180 timeout route; non-timeout UNKNOWN; interruption/reuse and changed-input rejection.
+- The complete saved E044 base/concept/contract/executable path was replayed in a disposable software-only fixture. An explicitly synthetic idle strategy induced a real failed-strategy repair. Original raw files were unchanged. Synthetic reviewer results are software tests, not research acceptances.
+- Seven saved A strategies independently replayed successfully under the new frozen runtime (E044 4/4; E046, E117, E002, E027, E081, E094 each 8/8). This repeats TEAM feasibility only and grants no new semantic or no_text acceptance.
+- All 460 frozen dependencies and 13,687 historical files matched their hashes before launch. The latter include original A/B/C, stopped Luna, old staged, rechecks and terminal CPU epochs. No historical tokens or counters were refunded.
+
+The first test execution exposed incomplete test fixtures (missing history and fake native receipts); these were corrected before all controls passed. Original failed log is preserved. No model call was made by preflight.
+
+## Comparison scope and accounting
+
+The full protocol is PROTOCOL.en.md. These are whole procedures: A keeps 4/16/8 cases and its binary-null terminal profile; L retains its three late branches and full original-plus-new domain (maximum 64), with custom binary terminal permitted. They share source packets, actors, communication threshold, strategy execution, reviewer and six-answer ceiling. This is not a staging-only causal ablation.
+
+At the launch snapshot, zero completed experimental response IDs were available; four in-flight calls had incomplete usage and must not be interpreted as zero spend. The existing collect.py helpers deduplicate response_id, include cached input inside input and reasoning inside output. Management for this task is separate from previous windows and is a lower bound while the turn is open. See summary.json and usage_records.json for measured counts.
+
+## Continuation
+
+Use observe.py for an updated snapshot; inspect queue_state.json, lane state, real receipt/raw files and logs for any stop. Do not rerun prepare.py or launch.py (launch is run.py launch); the launch guard refuses duplicates. Frozen code is under runtime/, staged chains under runtime/data/fast_generation_solpair_*, A chains under chains/. Any later runner fix must preserve this epoch and saved request/receipt provenance instead of editing the live frozen manifest. Current status snapshots do not authorize a new series.
+

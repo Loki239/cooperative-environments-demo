@@ -1,0 +1,4810 @@
+{
+  "version": 1,
+  "recordedAt": "2026-12-10",
+  "scope": "Исторические процедуры и сохранённые результаты. Это не новый запуск и не рейтинг моделей.",
+  "families": [
+    {
+      "id": "critic",
+      "title": "Критик и аудит",
+      "subtitle": "Полный и сокращённый цикл Luna",
+      "variants": [
+        {
+          "id": "full",
+          "label": "Критик + аудит",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s015",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base-critic",
+              "title": "Первый критик",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Ищет содержательные нарушения.",
+              "details": [],
+              "prompt": "s016",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s017",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s018",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept-critic",
+              "title": "Первый критик",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Ищет содержательные нарушения.",
+              "details": [],
+              "prompt": "s019",
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s020",
+              "context": "C6",
+              "color": "#187b92",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s021",
+              "context": "C7",
+              "color": "#757026",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract-critic",
+              "title": "Первый критик",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Ищет содержательные нарушения.",
+              "details": [],
+              "prompt": "s022",
+              "context": "C8",
+              "color": "#a34736",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s023",
+              "context": "C9",
+              "color": "#5968a5",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable",
+              "title": "Исполнимые правила",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s024",
+              "context": "C10",
+              "color": "#734d88",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable-critic",
+              "title": "Первый критик",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Ищет содержательные нарушения.",
+              "details": [],
+              "prompt": "s025",
+              "context": "C11",
+              "color": "#316a4b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s026",
+              "context": "C12",
+              "color": "#8e5a36",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "source-review",
+              "title": "Финальная сверка источника",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Независимая сверка конечного мира с исходной карточкой.",
+              "details": [],
+              "prompt": null,
+              "context": "C13",
+              "color": "#186b80",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s027",
+              "context": "R.n",
+              "color": "#a03584",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--base-critic",
+              "fromId": "base-cpu",
+              "toId": "base-critic",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-critic--base-audit",
+              "fromId": "base-critic",
+              "toId": "base-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-audit--repair",
+              "fromId": "base-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-audit--concept",
+              "fromId": "base-audit",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--concept-critic",
+              "fromId": "concept-cpu",
+              "toId": "concept-critic",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-critic--concept-audit",
+              "fromId": "concept-critic",
+              "toId": "concept-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-audit--repair",
+              "fromId": "concept-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-audit--contract",
+              "fromId": "concept-audit",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--contract-critic",
+              "fromId": "contract-cpu",
+              "toId": "contract-critic",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-critic--contract-audit",
+              "fromId": "contract-critic",
+              "toId": "contract-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-audit--repair",
+              "fromId": "contract-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-audit--executable",
+              "fromId": "contract-audit",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--executable-critic",
+              "fromId": "executable-cpu",
+              "toId": "executable-critic",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-critic--executable-audit",
+              "fromId": "executable-critic",
+              "toId": "executable-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-audit--repair",
+              "fromId": "executable-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-audit--final-cpu",
+              "fromId": "executable-audit",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--source-review",
+              "fromId": "final-cpu",
+              "toId": "source-review",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "source-review--result",
+              "fromId": "source-review",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "source-review--repair",
+              "fromId": "source-review",
+              "toId": "repair",
+              "label": "Исправимо в текущем scope",
+              "kind": "repair"
+            }
+          ],
+          "date": "1–2 декабря",
+          "metric": "0/3 завершённых цепочек",
+          "summary": "Luna генерирует и критикует; Astra выполняет независимый полный аудит.",
+          "causes": [
+            "Все три цепочки израсходовали по пять ремонтов.",
+            "Реальные ошибки осмотров, владельца зависимого решения и утечки через публичное состояние.",
+            "Поздние замечания требовали перестройки уже принятых стадий."
+          ],
+          "sources": [
+            "s003"
+          ],
+          "example": "E117: анкер закрывал первый осмотр проушины. Astra воспроизвела нарушение, хотя общий CPU проходил на 12 конфигурациях.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "fast",
+          "label": "Сокращённый критик",
+          "nodes": [
+            {
+              "id": "candidate",
+              "title": "Сохранённый кандидат",
+              "kind": "code",
+              "model": null,
+              "summary": "",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверка",
+              "kind": "code",
+              "model": null,
+              "summary": "",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "review",
+              "title": "Один полный разбор",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Находит ошибки и задаёт ожидаемые значения.",
+              "details": [],
+              "prompt": "s028",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "execute",
+              "title": "Исполнение утверждений",
+              "kind": "code",
+              "model": null,
+              "summary": "Код проверяет предложенные моделью ожидания.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "confirm",
+              "title": "Короткое подтверждение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Проверяет только уже найденные замечания.",
+              "details": [],
+              "prompt": "s029",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Ответ по подтверждённому фидбеку.",
+              "details": [],
+              "prompt": null,
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            },
+            {
+              "id": "result",
+              "title": "Регрессионный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            }
+          ],
+          "edges": [
+            {
+              "id": "candidate--cpu",
+              "fromId": "candidate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--review",
+              "fromId": "cpu",
+              "toId": "review",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "review--execute",
+              "fromId": "review",
+              "toId": "execute",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "execute--confirm",
+              "fromId": "execute",
+              "toId": "confirm",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "confirm--repair",
+              "fromId": "confirm",
+              "toId": "repair",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "confirm--result",
+              "fromId": "confirm",
+              "toId": "result",
+              "label": "",
+              "kind": "normal"
+            }
+          ],
+          "date": "1 декабря",
+          "metric": "Новые три мира не запускались",
+          "summary": "Ускоренный вариант проверили сначала на сохранённых регрессионных случаях.",
+          "causes": [
+            "Пропустил обе известные ошибки ролей E009.",
+            "После ремонта E125 предъявлял замечания к старому ответу.",
+            "Ложно блокировал E075 из-за двойного подсчёта элементов."
+          ],
+          "sources": [
+            "s004"
+          ],
+          "example": "E125: в новом контракте было 39 элементов, но замечание критика ссылалось на прежние 47.",
+          "budget": "Регрессионная проверка процедуры; это не серия из трёх новых сред.",
+          "models": [
+            "gpt-6-luna"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formal",
+      "title": "A2 · формальный поэтапный",
+      "subtitle": "Проверки и заморозка между стадиями",
+      "variants": [
+        {
+          "id": "a2",
+          "label": "A2",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s030",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s031",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s032",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s033",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s034",
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": "s035",
+              "context": "C6",
+              "color": "#187b92",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "compile",
+              "title": "Компиляция кодом",
+              "kind": "code",
+              "model": null,
+              "summary": "Контракт → исполняемые правила.",
+              "details": [
+                "На этом шаге нет отдельного генераторного вызова Luna."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s036",
+              "context": "R.n",
+              "color": "#757026",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--base-audit",
+              "fromId": "base-cpu",
+              "toId": "base-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-audit--repair",
+              "fromId": "base-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-audit--concept",
+              "fromId": "base-audit",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--concept-audit",
+              "fromId": "concept-cpu",
+              "toId": "concept-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-audit--repair",
+              "fromId": "concept-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-audit--contract",
+              "fromId": "concept-audit",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--contract-audit",
+              "fromId": "contract-cpu",
+              "toId": "contract-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-audit--repair",
+              "fromId": "contract-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-audit--compile",
+              "fromId": "contract-audit",
+              "toId": "compile",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "compile--final-cpu",
+              "fromId": "compile",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--result",
+              "fromId": "final-cpu",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Исправимо в текущем scope",
+              "kind": "repair"
+            }
+          ],
+          "date": "2–3 декабря",
+          "metric": "1/3 по общему финальному аудиту",
+          "summary": "Формальный контракт компилирует код; отдельного генераторного executable нет.",
+          "causes": [
+            "E081 остановилась на привязке старых регрессионных трасс к новым действиям; полного мира нет.",
+            "В E117 общий аудит подтвердил нарушение исходных правил."
+          ],
+          "sources": [
+            "s001"
+          ],
+          "example": "E081: неразрешённая привязка тестов — не доказанный дефект несуществующей финальной среды.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bundle",
+      "title": "B2 · целый мир одним ответом",
+      "subtitle": "Исходный пакет, фидбек, память и v8",
+      "variants": [
+        {
+          "id": "base",
+          "label": "Исходный B2",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Исходная карточка",
+              "kind": "code",
+              "model": null,
+              "summary": "Требования, профиль и бюджет фиксируются.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "База + расширение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s037",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": "s038",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "feedback",
+              "title": "Пакет фидбека",
+              "kind": "code",
+              "model": null,
+              "summary": "Последний ответ и последние замечания.",
+              "details": [
+                "Передача артефактов не означает сохранение памяти отдельной модельной сессии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s039",
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--feedback",
+              "fromId": "cpu",
+              "toId": "feedback",
+              "label": "Ошибка, не таймаут",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--feedback",
+              "fromId": "audit",
+              "toId": "feedback",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "feedback--repair",
+              "fromId": "feedback",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            }
+          ],
+          "date": "2–3 декабря",
+          "metric": "2/3 → 5/6 по общему аудиту; случайные пять: 0/5",
+          "summary": "Целый пакет можно исправлять без границ между базой и расширением.",
+          "causes": [
+            "Результаты относятся к трём разным выборкам, а не повторениям одного эксперимента.",
+            "В шестёрке: 4/6 завершённых исходных цепочек и 5/6 общих аудитов конечного мира.",
+            "В случайной пятёрке: неполный синтаксический фидбек, ограничения поиска и настоящий дефект времени."
+          ],
+          "sources": [
+            "s001",
+            "s002",
+            "s005"
+          ],
+          "example": "E161: в первом ответе шесть синтаксических ошибок; компилятор выдавал только первую, расходуя ремонты на постепенное раскрытие следующих.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "fixed",
+          "label": "Полный фидбек",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Исходная карточка",
+              "kind": "code",
+              "model": null,
+              "summary": "Требования, профиль и бюджет фиксируются.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "База + расширение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s040",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": null,
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "feedback",
+              "title": "Пакет фидбека",
+              "kind": "code",
+              "model": null,
+              "summary": "Все синтаксические ошибки с выражениями.",
+              "details": [
+                "Передача артефактов не означает сохранение памяти отдельной модельной сессии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s041",
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--feedback",
+              "fromId": "cpu",
+              "toId": "feedback",
+              "label": "Ошибка, не таймаут",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--feedback",
+              "fromId": "audit",
+              "toId": "feedback",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "feedback--repair",
+              "fromId": "feedback",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            }
+          ],
+          "date": "3 декабря",
+          "metric": "0/5 завершённых цепочек",
+          "summary": "Добавлены точные выражения и пакет синтаксических ошибок.",
+          "causes": [
+            "Непосредственные синтаксические ошибки исправлялись, но появлялись новые регрессии.",
+            "Остались CPU UNKNOWN, семантические споры и исчерпание ремонтов.",
+            "Свежие ответы и несколько изменений протокола не дают чистой оценки эффекта фидбека."
+          ],
+          "sources": [
+            "s006"
+          ],
+          "example": "E002 исправила четыре указанные синтаксические ошибки следующим ответом; затем проверка остановилась на неполном доказательстве поведения.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "memory",
+          "label": "Память ремонтов",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Исходная карточка",
+              "kind": "code",
+              "model": null,
+              "summary": "Требования, профиль и бюджет фиксируются.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "База + расширение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s042",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": "s043",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "feedback",
+              "title": "Пакет фидбека",
+              "kind": "code",
+              "model": null,
+              "summary": "Замечания и накопленная история ремонтов.",
+              "details": [
+                "Передача артефактов не означает сохранение памяти отдельной модельной сессии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s044",
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--feedback",
+              "fromId": "cpu",
+              "toId": "feedback",
+              "label": "Ошибка, не таймаут",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--feedback",
+              "fromId": "audit",
+              "toId": "feedback",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "feedback--repair",
+              "fromId": "feedback",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            }
+          ],
+          "date": "4 декабря",
+          "metric": "0/5 завершённых цепочек",
+          "summary": "В запросе ремонта сохраняется история замечаний и исправлений.",
+          "causes": [
+            "E154 прошла полный CPU, но обвязка остановилась на замене регрессионного свидетельства.",
+            "E002 превысила предел числа совместных выборов.",
+            "E027 прошла CPU; трактовка времени и ожидания осталась предметом аудита."
+          ],
+          "sources": [
+            "s007"
+          ],
+          "example": "E154: STOP_ERROR при полном CPU PASS и двух оставшихся ремонтах. Это остановка процедуры, а не установленная неразрешимость мира.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "v8",
+          "label": "B2 v8",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Исходная карточка",
+              "kind": "code",
+              "model": null,
+              "summary": "Требования, профиль и бюджет фиксируются.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "База + расширение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s045",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": "s046",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "source-review",
+              "title": "Финальная сверка источника",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Отдельная проверка исходных обязательств.",
+              "details": [],
+              "prompt": null,
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "advice",
+              "title": "Совет и границы ремонта",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Предложение исправления и защищённые поля.",
+              "details": [
+                "Обвязка проверяет допустимость плана до нового ответа генератора.",
+                "Совет Astra не разрешает произвольное расширение области изменений."
+              ],
+              "prompt": null,
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s047",
+              "context": "R.n",
+              "color": "#ac682b",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--source-review",
+              "fromId": "audit",
+              "toId": "source-review",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "source-review--result",
+              "fromId": "source-review",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "source-review--advice",
+              "fromId": "source-review",
+              "toId": "advice",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "cpu--advice",
+              "fromId": "cpu",
+              "toId": "advice",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--advice",
+              "fromId": "audit",
+              "toId": "advice",
+              "label": "Воспроизведённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "advice--repair",
+              "fromId": "advice",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            }
+          ],
+          "date": "4–5 декабря",
+          "metric": "0/8 на срезе 5 декабря",
+          "summary": "Astra предлагает исправление; обвязка ограничивает разрешённые изменения.",
+          "causes": [
+            "Ни одна цепочка не исчерпала пять ремонтов.",
+            "Таймеры, CPU-таймауты, границы правки, ошибки привязки и формата — разные причины остановки.",
+            "E154 была явно исключена из продолжения."
+          ],
+          "sources": [
+            "s008"
+          ],
+          "example": "E002: сохранённый ответ после исправления обвязки прошёл CPU на 12 конфигурациях, но аудит воспроизвёл победу после истечения срока.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "staged",
+      "title": "C2 / C3 · критик в конце",
+      "subtitle": "Поэтапная генерация с замороженными входами",
+      "variants": [
+        {
+          "id": "c2",
+          "label": "C2",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s048",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s049",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s050",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable",
+              "title": "Исполнимые правила",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s051",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Итоговый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Исходная карточка и конечный мир.",
+              "details": [
+                "Поздний дефект может требовать изменения замороженной базы или контракта."
+              ],
+              "prompt": null,
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s052",
+              "context": "R.n",
+              "color": "#187b92",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--concept",
+              "fromId": "base-cpu",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--contract",
+              "fromId": "concept-cpu",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--executable",
+              "fromId": "contract-cpu",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--final-cpu",
+              "fromId": "executable-cpu",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--audit",
+              "fromId": "final-cpu",
+              "toId": "audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--repair",
+              "fromId": "audit",
+              "toId": "repair",
+              "label": "Исправимо в текущем scope",
+              "kind": "repair"
+            }
+          ],
+          "date": "2–3 декабря",
+          "metric": "0/3 по общему аудиту",
+          "summary": "Четыре свежих генераторных контекста; независимый аудит после полного мира.",
+          "causes": [
+            "Поздно обнаруженный дефект может затрагивать замороженный контракт.",
+            "C2: пропущены обязательные отношения исходной карточки. C3: обходы общения, тупики и конфликт с контрактом."
+          ],
+          "sources": [
+            "s001"
+          ],
+          "example": "E081: в реализации вообще не было события следующего появления врагов, относительно которого карточка задавала применение зелья.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "c3",
+          "label": "C3",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s053",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s054",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s055",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable",
+              "title": "Исполнимые правила",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s056",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Итоговый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Исходная карточка и конечный мир.",
+              "details": [
+                "Поздний дефект может требовать изменения замороженной базы или контракта."
+              ],
+              "prompt": "s057",
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s058",
+              "context": "R.n",
+              "color": "#187b92",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--concept",
+              "fromId": "base-cpu",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--contract",
+              "fromId": "concept-cpu",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--executable",
+              "fromId": "contract-cpu",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--final-cpu",
+              "fromId": "executable-cpu",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--audit",
+              "fromId": "final-cpu",
+              "toId": "audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--repair",
+              "fromId": "audit",
+              "toId": "repair",
+              "label": "Исправимо в текущем scope",
+              "kind": "repair"
+            }
+          ],
+          "date": "2–3 декабря",
+          "metric": "3/6 общих аудитов; 2/6 завершённых цепочек",
+          "summary": "Четыре свежих генераторных контекста; независимый аудит после полного мира.",
+          "causes": [
+            "Поздно обнаруженный дефект может затрагивать замороженный контракт.",
+            "C2: пропущены обязательные отношения исходной карточки. C3: обходы общения, тупики и конфликт с контрактом."
+          ],
+          "sources": [
+            "s002"
+          ],
+          "example": "C3 E133: общий аудит конечного мира PASS, но раскрытие информации перенесено с осмотра на переход вопреки своему контракту.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subject",
+      "title": "B4 / C4 · предметные проверки",
+      "subtitle": "Пакет против этапов с одним предметным интерфейсом",
+      "variants": [
+        {
+          "id": "b4",
+          "label": "B4",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка + предметный интерфейс",
+              "kind": "code",
+              "model": null,
+              "summary": "Заранее заданы физические поля и проверяемые свойства.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "База + расширение",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s059",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": "s060",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "feedback",
+              "title": "Пакет фидбека",
+              "kind": "code",
+              "model": null,
+              "summary": "Последний ответ и последние замечания.",
+              "details": [
+                "Передача артефактов не означает сохранение памяти отдельной модельной сессии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s061",
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--feedback",
+              "fromId": "cpu",
+              "toId": "feedback",
+              "label": "Ошибка, не таймаут",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--feedback",
+              "fromId": "audit",
+              "toId": "feedback",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "feedback--repair",
+              "fromId": "feedback",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            }
+          ],
+          "date": "3 декабря",
+          "metric": "3/6 встроенных цепочек",
+          "summary": "Дополнительные предметные проверки, остановка после terminal и согласованность движков.",
+          "causes": [
+            "Публикационный runtime сначала не содержал review.md; затем общий аудит запустили Python без Z3.",
+            "После исправления интерпретатора CPU прошли 3/6 B4 и 5/6 C4; это не итоговое смысловое принятие.",
+            "В C4 исправления часто затрагивали замороженные ранние стадии."
+          ],
+          "sources": [
+            "s009"
+          ],
+          "example": "C4 E130: трасса засчитывала проход при закрытом маршруте. Исправленная CPU-проверка всё равно давала PASS; дефект обнаружил предметный аудит.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "c4",
+          "label": "C4",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка + предметный интерфейс",
+              "kind": "code",
+              "model": null,
+              "summary": "Заранее заданы физические поля и проверяемые свойства.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s062",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s063",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s064",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable",
+              "title": "Исполнимые правила",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s065",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Итоговый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Исходная карточка и конечный мир.",
+              "details": [
+                "Поздний дефект может требовать изменения замороженной базы или контракта."
+              ],
+              "prompt": "s066",
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6-luna",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s067",
+              "context": "R.n",
+              "color": "#187b92",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--concept",
+              "fromId": "base-cpu",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--contract",
+              "fromId": "concept-cpu",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--executable",
+              "fromId": "contract-cpu",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--final-cpu",
+              "fromId": "executable-cpu",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--audit",
+              "fromId": "final-cpu",
+              "toId": "audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--repair",
+              "fromId": "audit",
+              "toId": "repair",
+              "label": "Исправимо в текущем scope",
+              "kind": "repair"
+            }
+          ],
+          "date": "3 декабря",
+          "metric": "0/6 встроенных цепочек",
+          "summary": "Дополнительные предметные проверки, остановка после terminal и согласованность движков.",
+          "causes": [
+            "Публикационный runtime сначала не содержал review.md; затем общий аудит запустили Python без Z3.",
+            "После исправления интерпретатора CPU прошли 3/6 B4 и 5/6 C4; это не итоговое смысловое принятие.",
+            "В C4 исправления часто затрагивали замороженные ранние стадии."
+          ],
+          "sources": [
+            "s009"
+          ],
+          "example": "C4 E130: трасса засчитывала проход при закрытом маршруте. Исправленная CPU-проверка всё равно давала PASS; дефект обнаружил предметный аудит.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6-luna",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sol",
+      "title": "Sol A / L · мир со стратегией",
+      "subtitle": "Одна модель и общий оценщик, разные процедуры",
+      "variants": [
+        {
+          "id": "direct",
+          "label": "Прямой Sol A",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Исходная карточка",
+              "kind": "code",
+              "model": null,
+              "summary": "Требования, профиль и бюджет фиксируются.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "generate",
+              "title": "Мир и стратегия",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Полный кандидат одним ответом.",
+              "details": [
+                "В ремонт можно вернуть весь кандидат; промежуточные стадии отдельно не замораживаются."
+              ],
+              "prompt": "s068",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "cpu",
+              "title": "CPU-проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Компиляция, физика, политика и контроль общения.",
+              "details": [
+                "Синтаксис, статические ошибки и ограниченный поиск — разные причины остановки.",
+                "В исходном B2 компилятор мог раскрывать только первую синтаксическую ошибку."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Полный смысловой аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Источник → проверяемые утверждения и трассы.",
+              "details": [
+                "CPU исполняет утверждения; смысл ожидаемого результата задаёт аудитор."
+              ],
+              "prompt": "s069",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Финальный допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Только после обязательных проверок.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "feedback",
+              "title": "Пакет фидбека",
+              "kind": "code",
+              "model": null,
+              "summary": "Конкретный дефект мира или стратегии.",
+              "details": [
+                "Передача артефактов не означает сохранение памяти отдельной модельной сессии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт полного кандидата",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Свежий контекст; общий лимит пять.",
+              "details": [],
+              "prompt": "s070",
+              "context": "R.n",
+              "color": "#337b68",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            },
+            {
+              "id": "timeout",
+              "title": "Разбор CPU-таймаутов",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "После лестницы 20 / 60 / 180 секунд.",
+              "details": [
+                "В этой исторической версии отсутствие доказанного дефекта не превращало UNKNOWN в допуск.",
+                "WAITING_VERIFICATION_BUDGET сохранялся при незавершённом no_text."
+              ],
+              "prompt": "s071",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "waiting",
+              "title": "Ожидание проверки",
+              "kind": "code",
+              "model": null,
+              "summary": "Не проигрыш и не принятая среда.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--generate",
+              "fromId": "input",
+              "toId": "generate",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "generate--cpu",
+              "fromId": "generate",
+              "toId": "cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--audit",
+              "fromId": "cpu",
+              "toId": "audit",
+              "label": "CPU готов",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Нет блокирующих замечаний",
+              "kind": "normal"
+            },
+            {
+              "id": "cpu--feedback",
+              "fromId": "cpu",
+              "toId": "feedback",
+              "label": "Ошибка, не таймаут",
+              "kind": "repair"
+            },
+            {
+              "id": "audit--feedback",
+              "fromId": "audit",
+              "toId": "feedback",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "feedback--repair",
+              "fromId": "feedback",
+              "toId": "repair",
+              "label": "Разрешённый ремонт",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--cpu",
+              "fromId": "repair",
+              "toId": "cpu",
+              "label": "Новая версия",
+              "kind": "repair"
+            },
+            {
+              "id": "cpu--timeout",
+              "fromId": "cpu",
+              "toId": "timeout",
+              "label": "Три таймаута",
+              "kind": "conditional"
+            },
+            {
+              "id": "timeout--waiting",
+              "fromId": "timeout",
+              "toId": "waiting",
+              "label": "Нет доказанного дефекта",
+              "kind": "conditional"
+            },
+            {
+              "id": "timeout--feedback",
+              "fromId": "timeout",
+              "toId": "feedback",
+              "label": "Найден воспроизводимый дефект",
+              "kind": "repair"
+            }
+          ],
+          "date": "6 декабря",
+          "metric": "5/8 принятых сред",
+          "summary": "Мир и исполняемая командная стратегия одним ответом; независимая Astra.",
+          "causes": [
+            "E044 и E117: незавершённое доказательство no_text после 20/60/180 секунд.",
+            "Волейбол: конфликт с исходными требованиями.",
+            "Принятие действует в профиле серии; это не свидетельство успешной игры LLM."
+          ],
+          "sources": [
+            "s011",
+            "s010"
+          ],
+          "example": "Приняты E046, E002, E027, E081, E094. Для E027 потребовался один ремонт.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra"
+          ]
+        },
+        {
+          "id": "stages",
+          "label": "Этапный Sol L",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s072",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s073",
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s074",
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable",
+              "title": "Правила и стратегия",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s075",
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Итоговый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Исходная карточка и конечный мир.",
+              "details": [
+                "У этапного Sol L этот аудит постфактум: семантический ремонт не предусмотрен."
+              ],
+              "prompt": null,
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": "s076",
+              "context": "R.n",
+              "color": "#187b92",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--concept",
+              "fromId": "base-cpu",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--contract",
+              "fromId": "concept-cpu",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--executable",
+              "fromId": "contract-cpu",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--final-cpu",
+              "fromId": "executable-cpu",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--audit",
+              "fromId": "final-cpu",
+              "toId": "audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            }
+          ],
+          "date": "6 декабря",
+          "metric": "0/8 принятых сред",
+          "summary": "Четыре стадии, исполняемая стратегия и общий оценщик; финальная семантика постфактум.",
+          "causes": [
+            "Пять цепочек исчерпали шесть генераторных ответов: четыре стадии и два ремонта.",
+            "Три остановились на BLOCKED_INPUT_SIZE при подготовке пакета доказательств.",
+            "Сравнение меняет всю процедуру; это не чистая оценка пользы этапов."
+          ],
+          "sources": [
+            "s011",
+            "s010"
+          ],
+          "example": "L_E044, L_E046 и L_AUTHORED_VOLLEYBALL остановлены из-за размера входа; это не три доказанных дефекта мира.",
+          "budget": "Не более шести генераторных ответов: четыре исходных стадии + два общих ремонта.",
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deep",
+      "title": "Staged-deep · сложные среды",
+      "subtitle": "Ранний критик и требования глубины игры",
+      "variants": [
+        {
+          "id": "pilot",
+          "label": "Пилот",
+          "nodes": [
+            {
+              "id": "input",
+              "title": "Карточка и ограничения",
+              "kind": "code",
+              "model": null,
+              "summary": "Сохраняются исходник, профиль и лимиты.",
+              "details": [
+                "Карточка не является исполнимым миром. Требования серии фиксируются до генерации."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "base",
+              "title": "Базовый мир",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": "s077",
+              "context": "C1",
+              "color": "#335eb6",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "base-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept",
+              "title": "Идея расширения",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "C2",
+              "color": "#a84465",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "concept-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "concept-audit",
+              "title": "Независимый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Проверяет смысл и доказательства.",
+              "details": [
+                "Замечание модели и подтверждённый воспроизводимый дефект — разные результаты."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "C3",
+              "color": "#337b68",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract",
+              "title": "Типизированный контракт",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "C4",
+              "color": "#8661a8",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "contract-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "executable",
+              "title": "Правила и стратегия",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Новый контекст; предыдущие артефакты передаются явно.",
+              "details": [
+                "Изменение уже принятой предыдущей стадии не является обычным ремонтом текущей.",
+                "Показан протокол; наличие блока не означает, что конкретный запуск до него дошёл."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "C5",
+              "color": "#ac682b",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "executable-cpu",
+              "title": "CPU / структура",
+              "kind": "code",
+              "model": null,
+              "summary": "Проверки текущей стадии; статус сохраняется.",
+              "details": [
+                "PASS относится только к выполненной проверке.",
+                "UNKNOWN означает неполную проверку и сам по себе не доказывает дефект."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "final-cpu",
+              "title": "Полный CPU-допуск",
+              "kind": "code",
+              "model": null,
+              "summary": "Мир, командная политика и контроль без сообщений.",
+              "details": [
+                "Область проверки задаётся сеткой, горизонтом и профилем серии."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "audit",
+              "title": "Итоговый аудит",
+              "kind": "model",
+              "model": "gpt-6.2-astra",
+              "summary": "Исходная карточка и конечный мир.",
+              "details": [
+                "У этапного Sol L этот аудит постфактум: семантический ремонт не предусмотрен."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "C6",
+              "color": "#187b92",
+              "contextNote": "Каждый вызов — свежий контекст. Вход — подготовленные артефакты и явно переданный фидбек."
+            },
+            {
+              "id": "result",
+              "title": "Итог и область допуска",
+              "kind": "code",
+              "model": null,
+              "summary": "CPU, семантика и завершение цепочки раздельно.",
+              "details": [],
+              "prompt": null,
+              "unreached": true,
+              "color": "#6d7a75"
+            },
+            {
+              "id": "repair",
+              "title": "Ремонт текущей стадии",
+              "kind": "model",
+              "model": "gpt-6.2-sol",
+              "summary": "Только разрешённая область; общий бюджет.",
+              "details": [
+                "Ремонт не снимает заморозку предыдущих стадий.",
+                "При неисправимом в этой области дефекте цепочка останавливается; автоматического обхода нет."
+              ],
+              "prompt": null,
+              "unreached": true,
+              "context": "R.n",
+              "color": "#757026",
+              "contextNote": "Повторяемый шаг: R1, R2, … — разные свежие контексты. История передаётся только в составе запроса; это не продолжение одной сессии."
+            },
+            {
+              "id": "unsupported",
+              "title": "Остановка по профилю",
+              "kind": "code",
+              "model": null,
+              "summary": "Оба запуска остановились здесь, до критика.",
+              "details": [
+                "E027: проверка сообщила о неподдерживаемой числовой награде / командах.",
+                "E046: полный домен превысил возможность проверки 64 случаев.",
+                "E081 исключена до генерации: исходный запас сил несовместим с восемью полезными раундами.",
+                "Отчёт запуска устарел относительно двух более поздних check.json; именно они задают показанный итог."
+              ],
+              "prompt": null,
+              "color": "#6d7a75"
+            }
+          ],
+          "edges": [
+            {
+              "id": "input--base",
+              "fromId": "input",
+              "toId": "base",
+              "label": "Входы стадии",
+              "kind": "normal"
+            },
+            {
+              "id": "base--base-cpu",
+              "fromId": "base",
+              "toId": "base-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "base-cpu--repair",
+              "fromId": "base-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--concept",
+              "fromId": "base-cpu",
+              "toId": "concept",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "concept--concept-cpu",
+              "fromId": "concept",
+              "toId": "concept-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-cpu--repair",
+              "fromId": "concept-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-cpu--concept-audit",
+              "fromId": "concept-cpu",
+              "toId": "concept-audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "concept-audit--repair",
+              "fromId": "concept-audit",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "concept-audit--contract",
+              "fromId": "concept-audit",
+              "toId": "contract",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "contract--contract-cpu",
+              "fromId": "contract",
+              "toId": "contract-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "contract-cpu--repair",
+              "fromId": "contract-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "contract-cpu--executable",
+              "fromId": "contract-cpu",
+              "toId": "executable",
+              "label": "Передать и заморозить принятую стадию",
+              "kind": "normal"
+            },
+            {
+              "id": "executable--executable-cpu",
+              "fromId": "executable",
+              "toId": "executable-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "executable-cpu--repair",
+              "fromId": "executable-cpu",
+              "toId": "repair",
+              "label": "Подтверждённая ошибка",
+              "kind": "repair"
+            },
+            {
+              "id": "executable-cpu--final-cpu",
+              "fromId": "executable-cpu",
+              "toId": "final-cpu",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "final-cpu--audit",
+              "fromId": "final-cpu",
+              "toId": "audit",
+              "label": "",
+              "kind": "normal"
+            },
+            {
+              "id": "audit--result",
+              "fromId": "audit",
+              "toId": "result",
+              "label": "Все обязательные проверки",
+              "kind": "normal"
+            },
+            {
+              "id": "repair--base",
+              "fromId": "repair",
+              "toId": "base",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--concept",
+              "fromId": "repair",
+              "toId": "concept",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--contract",
+              "fromId": "repair",
+              "toId": "contract",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "repair--executable",
+              "fromId": "repair",
+              "toId": "executable",
+              "label": "Только отклонённая стадия",
+              "kind": "repair"
+            },
+            {
+              "id": "final-cpu--repair",
+              "fromId": "final-cpu",
+              "toId": "repair",
+              "label": "Подтверждённый дефект",
+              "kind": "repair"
+            },
+            {
+              "id": "base-cpu--unsupported",
+              "fromId": "base-cpu",
+              "toId": "unsupported",
+              "label": "UNSUPPORTED_CAPABILITY",
+              "kind": "conditional"
+            }
+          ],
+          "date": "8 декабря",
+          "metric": "0/2; остановка до критика",
+          "summary": "Восемь полезных раундов, три связанных решения, ранний и финальный критик.",
+          "causes": [
+            "E027: проверка сообщила о неподдерживаемой числовой награде / командах.",
+            "E046: полный домен превысил возможность проверки 64 случаев.",
+            "E081 исключена до генерации: исходный запас сил несовместим с восемью полезными раундами.",
+            "Отчёт запуска устарел относительно двух более поздних check.json; именно они задают показанный итог."
+          ],
+          "sources": [
+            "s013",
+            "s014",
+            "s012"
+          ],
+          "example": "Оба ответа получены, но обе цепочки остановились на базовом мире. Блоки последующих критиков показывают план протокола, а не выполненные вызовы.",
+          "budget": "Пять дополнительных ответов генератора на всю цепочку.",
+          "models": [
+            "gpt-6.2-sol",
+            "gpt-6.2-astra"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s001",
+      "label": "Отчёт · pipeline_abc_run_20261202/common_audit",
+      "kind": "report",
+      "path": "sources/s001.txt",
+      "origin": "research/output/pipeline_abc_run_20261202/common_audit/REPORT.en.md",
+      "originalSha256": "8b1a5a3027cff9138588ac944221a80a1a083932a06015ebe5a2e24f8965f2a4",
+      "displayedSha256": "f99e339062eb67847d37dc63282ea38b95905c422e7820b084d845d7eda4eed3",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s002",
+      "label": "Отчёт · pipeline_bc_summary_20261203",
+      "kind": "report",
+      "path": "sources/s002.txt",
+      "origin": "research/output/pipeline_bc_summary_20261203/REPORT.en.md",
+      "originalSha256": "218b7a0e118a280c431cedaf91c631c994bfa7e2867aaa07fe8574a0a354a34d",
+      "displayedSha256": "9a0eb5f8fade285d480c22862acef250a821a9dbf3a2959263bb42c5ba7b9f01",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s003",
+      "label": "Отчёт · generate_with_critic_recovery_20261201",
+      "kind": "report",
+      "path": "sources/s003.txt",
+      "origin": "research/output/generate_with_critic_recovery_20261201/REPORT.ru.md",
+      "originalSha256": "df65e3debd21ffa3b52125e2d2aa3bc44c7608bdf64875d3167a5a1a438c5d91",
+      "displayedSha256": "92768ffd008f95503894d6ad85462399f671bcad0cec25b8300d87f0aed5eb82",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s004",
+      "label": "Отчёт · generate_with_critic_fast_20261201",
+      "kind": "report",
+      "path": "sources/s004.txt",
+      "origin": "research/output/generate_with_critic_fast_20261201/REPORT.ru.md",
+      "originalSha256": "f6536994e8344a6c04d99e92f049c1b6ff95531dddb0e6c058e00cf7931f9931",
+      "displayedSha256": "ff539b3f3b09a30f57e91e1c9b42446602aa0de4563f2c25614dc4a22ded5460",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s005",
+      "label": "Отчёт · b2_release_random5_20261203",
+      "kind": "report",
+      "path": "sources/s005.txt",
+      "origin": "research/output/b2_release_random5_20261203/REPORT.en.md",
+      "originalSha256": "ec37dab33b9eefcbbdb521a69237d7ee16b13ec0edbfbdba3749e4ae85b72032",
+      "displayedSha256": "1d67c369b854bcd5743510a1d51dec3e4000fe2caedc70f2675b307408604f3f",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s006",
+      "label": "Отчёт · b2_fixed_feedback_random5_20261203",
+      "kind": "report",
+      "path": "sources/s006.txt",
+      "origin": "b2/output/b2_fixed_feedback_random5_20261203/REPORT.en.md",
+      "originalSha256": "79325223df1c468039c89a2bae0bb04df9c0eae5b43dcaa2218499bb4406b9ee",
+      "displayedSha256": "58f2fbe3073e7274646ddc294afc1b1316739803402a1b4b611aa21ffe60ad52",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s007",
+      "label": "Отчёт · b2_memory_random5_20261204",
+      "kind": "report",
+      "path": "sources/s007.txt",
+      "origin": "b2/output/b2_memory_random5_20261204/REPORT.en.md",
+      "originalSha256": "f59b27f21ecce800730cb20ab486ba5a6ecb6cf20f6b109b4ef903ecadbdb96a",
+      "displayedSha256": "0d0ca3ee5a043ebf883e5d24d666c5b6a6e1b76a38b7535849b804bcfc22b17e",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s008",
+      "label": "Отчёт · b2_v8_recovery_20261204/status_snapshots/20261205_011933",
+      "kind": "report",
+      "path": "sources/s008.txt",
+      "origin": "recovery/output/b2_v8_recovery_20261204/status_snapshots/20261205_011933/REPORT.en.md",
+      "originalSha256": "9a1e1f3bae63a99c30c1b9b655471d372865575d5a6838da9676a16c8f88ab79",
+      "displayedSha256": "dcf4a3df5f8975b36c1696705517854b9691561e6d2e353079451186fefc065c",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s009",
+      "label": "Отчёт · pipeline_b4_c4_20261203",
+      "kind": "report",
+      "path": "sources/s009.txt",
+      "origin": "research/output/pipeline_b4_c4_20261203/STATUS_after_recovery.en.md",
+      "originalSha256": "d869ee1b4ac76c4625bb92eb6325888fd0b9f00d20a0188406e9b40450e44f91",
+      "displayedSha256": "ee6bc9fc14be5b95766a961f3e57e80aca9a6ac63beea6cc393d0081e240c114",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s010",
+      "label": "Отчёт · sol_a_vs_staged_strategy8_20261206",
+      "kind": "report",
+      "path": "sources/s010.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/REPORT.en.md",
+      "originalSha256": "8ca2f4ab7e1179e5bcb9836bf6ac620978bd1b36e18c34dcc25a0ac85557d23b",
+      "displayedSha256": "055113978d12628c44ef600503d243baea2e48de9092b2f90509051a9029aceb",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s011",
+      "label": "Итог Sol A / L · 6 декабря, 17:28 МСК",
+      "kind": "report",
+      "path": "sources/s011.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/summary.json",
+      "originalSha256": "47124b678ebf3ad150a2d23e6de326f789024d024988e4da4ec3fd9b2b71ba79",
+      "displayedSha256": "3017bd671191e6308c9cbb6fd43b03838abd1695ec3bdb60a01a1db22c257f6d",
+      "extraction": "Выбраны поля итогового состояния; события, расход и сырые ответы не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s012",
+      "label": "Отчёт · staged_deep_pilot_20261208",
+      "kind": "report",
+      "path": "sources/s012.txt",
+      "origin": "deep/output/staged_deep_pilot_20261208/REPORT.ru.md",
+      "originalSha256": "4fa85f47bbc529f62f0be8c750f4e091eee44dc0b252b807068b557d1da858f7",
+      "displayedSha256": "adcddf7404d34703fc8b34a6d7ba742ba33f638c51b5822b05dee5d67f4d17fe",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s013",
+      "label": "Фактическая остановка · E027",
+      "kind": "report",
+      "path": "sources/s013.txt",
+      "origin": "deep/output/staged_deep_pilot_20261208/runs/E027/checks/generator/8f198ff6b33f5f6e16c40a080b30e1bee847733362de10b892abc7b0c8e828e1/check.json",
+      "originalSha256": "be7fee34e42a86f956b4f48d98c17328d0c6457f8975f505eeb00b72d447f864",
+      "displayedSha256": "8f1c46716a55db3e789128a25c784df426452d55fe2339278d94c6325ba84668",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s014",
+      "label": "Фактическая остановка · E046",
+      "kind": "report",
+      "path": "sources/s014.txt",
+      "origin": "deep/output/staged_deep_pilot_20261208/runs/E046/checks/generator/176cf53f342b490e4be5b48c4d3b2c328be3e6b51d71cc66b0138c4defe956f3/check.json",
+      "originalSha256": "96326a5f1553a622d80d3351e423ec4f81f9c767aca90cfb737be74aed6e17f8",
+      "displayedSha256": "864259f8662edd74303f775a0a7d054cb9d50058504755d9508a378856ba6d30",
+      "extraction": "Полный сохранённый отчёт.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s015",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s015.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/request_base.json",
+      "originalSha256": "54bb0ab6c6948bff9360d11fcd7a77c6554cc219bedef60bab71e9e40277aa8a",
+      "displayedSha256": "857b4c61fc6fa19d0cc5421fbcbb2ccbe375e37be9ea8e3393f32cc760576069",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s016",
+      "label": "Критик · base",
+      "kind": "prompt",
+      "path": "sources/s016.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/base_r3_critic/prompt.txt",
+      "originalSha256": "3ec4ff531dca46f78a99055f6afc8b0d7d7f6515b12d156e9004eef34ec1cbeb",
+      "displayedSha256": "13e3744e09cd159aa50e69224918fc15cb8160c3e4d5b9d8b39462d0a42305a6",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s017",
+      "label": "Аудит · base",
+      "kind": "prompt",
+      "path": "sources/s017.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/base_r3_audit/prompt.txt",
+      "originalSha256": "c576e50e4a7b37f4b9ab9759bc1a74a0c81ac42ecdb0e7754476ca5cff055953",
+      "displayedSha256": "6d43f6c11ae27ebd9b46d3c97c8123bc61cc1cd5a3b87dea83f3dc67a285674d",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s018",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s018.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/request_concept.json",
+      "originalSha256": "5bed0fa783ba5ff95b086ff130fd63a0cde9abc3ab8d9566eceb03fdf491516a",
+      "displayedSha256": "fb0ceb8d4c76d11198f3bee6a60ba6c3dbc5be3437ceb0fe1230b3853f536077",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s019",
+      "label": "Критик · concept",
+      "kind": "prompt",
+      "path": "sources/s019.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/concept_r4_critic/prompt.txt",
+      "originalSha256": "b560aa50426abe99f8fde8b16401393e9cfdd12a56b77deebfa3ca7b80de81f1",
+      "displayedSha256": "2ce17db901b389eb35aebf9154bc597ba5fa739aa07fbfcb6b6e17834cc07279",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s020",
+      "label": "Аудит · concept",
+      "kind": "prompt",
+      "path": "sources/s020.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/concept_r4_audit/prompt.txt",
+      "originalSha256": "b4ee662a67fc576cdfe5cf84c207770d8f16f5462ee3c64b306ce0e6ad84d2aa",
+      "displayedSha256": "5fbb5a6ca7185977e4ab81a4f6a106b6ae4fd3d15e2e47da8075694afb87a046",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s021",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s021.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/request_contract.json",
+      "originalSha256": "80f12f8858ee83f85f5275ddef3f96ac526246266adf0433d311fe048f7a2f4d",
+      "displayedSha256": "992ceaae9ab5cc999a853ca90f12572aad95e728fc73859e20b0e0b22ed501aa",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s022",
+      "label": "Критик · contract",
+      "kind": "prompt",
+      "path": "sources/s022.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/contract_r4_critic/prompt.txt",
+      "originalSha256": "36e73559661b0d20590b3678bc0e65e7238d0fdf0c7236416689b7b365fd296b",
+      "displayedSha256": "714b0fcbd1d2f03399024356c32301df66c86e3fa06393202a5ae14f61a0b8b4",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s023",
+      "label": "Аудит · contract",
+      "kind": "prompt",
+      "path": "sources/s023.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/contract_r4_audit/prompt.txt",
+      "originalSha256": "4a9878d269893fb0ea79e91d85bf6773abd2df43660dd9d8142ff1d98f87fc1a",
+      "displayedSha256": "bed127312e520493dd9dba789c59ecc5ae31af23370eca69389afec54ecf2558",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s024",
+      "label": "Исполнимые правила · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s024.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/request_executable.json",
+      "originalSha256": "e3c87951f275e61925c3c722c362696d38c464ce5b1ce8a71c4ad304bb245bb8",
+      "displayedSha256": "67785a4ccc19ffee57ea35245839bc73e3cd32f190404a84a5815f8f4f897566",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s025",
+      "label": "Критик · executable",
+      "kind": "prompt",
+      "path": "sources/s025.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/executable_r5_critic/prompt.txt",
+      "originalSha256": "751e1cfd85fc3c67561954f19ff281a0f913e63dcccbcc41e3a397cc79f9d0a6",
+      "displayedSha256": "592110a1fdca1d698ce7ee81cf3ce2277a259a5a8bdeeb7eaf744c882761ff3d",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s026",
+      "label": "Аудит · executable",
+      "kind": "prompt",
+      "path": "sources/s026.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/review_requests/executable_r5_audit/prompt.txt",
+      "originalSha256": "9dad1164d60f2d66565ac943142d54001ed1e61ce353736a54fec9bcb3c05f49",
+      "displayedSha256": "e6123dd42048bda3a13b9717d9088c46f8dafaa41d0ae1107f0d67e5b549d38e",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s027",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s027.txt",
+      "origin": "research/data/generate_with_critic_recovery_20261201/upstream_repair/E117/request_base_r3.json",
+      "originalSha256": "aed183e2b84881ad8943a07ba0ed0759ec1aa49abbb3240ef80f0566fcf56633",
+      "displayedSha256": "474070f73ea36a7ef800a0e52027ef396665b94bad123a52a8678167a4910f2d",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s028",
+      "label": "Сокращённый разбор · реальный промпт",
+      "kind": "prompt",
+      "path": "sources/s028.txt",
+      "origin": "research/output/generate_with_critic_fast_20261201/jobs/E125_contract_r1_review_s2/prompt.txt",
+      "originalSha256": "f66086450ebf900f3d2208c52350b8b52ede29f3df439ba29d89bf4a19733adf",
+      "displayedSha256": "856e7466426fa3b9307dd1f45a157f04d35149f9b81df7338aa4c1038ba64f13",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s029",
+      "label": "Подтверждение замечаний · реальный промпт",
+      "kind": "prompt",
+      "path": "sources/s029.txt",
+      "origin": "research/output/generate_with_critic_fast_20261201/jobs/E125_contract_r1_confirm_findings_s2/prompt.txt",
+      "originalSha256": "89393dcdc63c1a705c2e16228dccdcb9534c02a3151af45c9b6aee98c61afce3",
+      "displayedSha256": "60cccd2f9787e3ad8181324c84a0e7278da17c45823efb0480aed3e17301393e",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s030",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s030.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/request_base.json",
+      "originalSha256": "83cfd67ea29550355ac0347528f7f6fe1ac0db8fb86d72e1ec1e4bf80e561dbb",
+      "displayedSha256": "2e1c7da2b92a65bf203bd4c7273ca27e3aee0f9d19e9d2e3bfb23a4f3a8097d8",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s031",
+      "label": "Аудит · base",
+      "kind": "prompt",
+      "path": "sources/s031.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/review_requests/base_r0/prompt.txt",
+      "originalSha256": "1cec98ff938f187fe3d55b39a4f34643686275b53d7d8d820d403014a3127b73",
+      "displayedSha256": "e4bfc1fbb52719d00b2690ef60b5f968f2341710bc8ab59f4830e7334aa6d03d",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s032",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s032.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/request_concept.json",
+      "originalSha256": "69edc4f43b23582efb9f0ecdcfa0b4108aa4da7aa49f2f42d52ef839357a5fd7",
+      "displayedSha256": "3c19bfd773d7afe660d4c71de0edec46222a63dabd2e7b4ee5387203f6d8c217",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s033",
+      "label": "Аудит · concept",
+      "kind": "prompt",
+      "path": "sources/s033.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/review_requests/concept_r0/prompt.txt",
+      "originalSha256": "33d57cd1c24bdb21e65185f096db9c87e2380e4c5396de12aed013207f2dd7cd",
+      "displayedSha256": "6c1eaca9d2336d29908ed92d3f85197dfa6c6c2be901e2854cbf67e6d879137b",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s034",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s034.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/request_contract.json",
+      "originalSha256": "42b7df9a338ec5331fe8a84e2f2b6c2c512e08811aac1945449c7f8328e7f647",
+      "displayedSha256": "f0a9fbadc52e28ebd24745428d7a1cf370341eee57529ad8aec62f427c6d13d3",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s035",
+      "label": "Аудит · contract",
+      "kind": "prompt",
+      "path": "sources/s035.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/review_requests/contract_r1/prompt.txt",
+      "originalSha256": "2da165798d2cfdb3d984116e5a8760c8942adf72aa0720c24b0bd897fedff398",
+      "displayedSha256": "c2cff8ddb5e0940904706892d01c4ab0a65f063c00c12045eae25b40d6a090ad",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s036",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s036.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/A2_E117/request_contract_r1.json",
+      "originalSha256": "c3f87d3008970b4b5e9d2b13f512b41617804f2816f63b1b9c0fe7fcc789846d",
+      "displayedSha256": "97bcb284ce8826e76fe441e7258a5725ef8737caf22d952beafc01f7affdcff5",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s037",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s037.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/B2_E081/r0/model_request.json",
+      "originalSha256": "cc8694e71a52faf94ab02a8dc8a67662f78c4872362a372be4f51cff8c9ae49c",
+      "displayedSha256": "c57fe30e6aee50f7ded209a1366d17429d39df70ee8cfc0496d0b3dd8244063e",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s038",
+      "label": "Аудит · сохранённый промпт",
+      "kind": "prompt",
+      "path": "sources/s038.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/B2_E081/r1/review_requests/executable_r1/prompt.txt",
+      "originalSha256": "b8428b27b60d9a6cf3b8c315642d064b5c79b71d84e4c83be6d7216e60698980",
+      "displayedSha256": "6b9c7fd41ff44b464e2724c29af143af83e1c623c89b0aa42d848aa10c4cc62f",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s039",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s039.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/B2_E081/r1/model_request.json",
+      "originalSha256": "cce9bf48a70453151690fbd96b1f0305ee747e6c872044aa1fcd6819da99ce00",
+      "displayedSha256": "19d208d85c29caf803d3a7a66cef7a2f1337972ce84c7d81e471060547533325",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s040",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s040.txt",
+      "origin": "b2/data/b2_fixed_feedback_random5_20261203/E161/r0/model_request.json",
+      "originalSha256": "a92ec893ed0524554d852a1e1e8c4b31f411b60a9a9c734f19ae57ddc7258634",
+      "displayedSha256": "fe1dcb368e0bcf32cfac59acfdc822968b87543157248b44265502d6efa675cf",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s041",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s041.txt",
+      "origin": "b2/data/b2_fixed_feedback_random5_20261203/E161/r1/model_request.json",
+      "originalSha256": "4f7d26883847d46528fc5029efc90de58d8f5f5fa7fe19610093bb39854ba365",
+      "displayedSha256": "6832807989d767ae5515cb64cb4ab48a359802b3343f68b85375d485458cac47",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s042",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s042.txt",
+      "origin": "b2/data/b2_memory_random5_20261204/E027/r0/model_request.json",
+      "originalSha256": "a3c83ad375ece15bab161f7398b0de0c56598a1dd7c69d3dac0aadca3fc5a913",
+      "displayedSha256": "f1b2fc24fc2924b10bda0d18894c0356ce4c68906cbd95685c0f3ebe68f250aa",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s043",
+      "label": "Аудит · сохранённый пакет",
+      "kind": "prompt",
+      "path": "sources/s043.txt",
+      "origin": "b2/data/b2_memory_random5_20261204/E027/r4/audit_request_ready.json",
+      "originalSha256": "3d5b6b53378c9fbaf373401ec70a51f8ecaf13e82ebbd09aee02af8fbf61da1f",
+      "displayedSha256": "45c6a3cf17d58d027863a6409e34a428e97f4d28b4f1e917af0cadca29649e5b",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s044",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s044.txt",
+      "origin": "b2/data/b2_memory_random5_20261204/E027/r1/model_request.json",
+      "originalSha256": "43311b8b8beadb7a3f2a8a8c20071522a1c7868645a3edb508e55192279fd854",
+      "displayedSha256": "9be27b6b76626be521025a079a9cceef9ef7291adacf0ad6f23dfaa4dd9ec290",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s045",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s045.txt",
+      "origin": "recovery/data/b2_v8_recovery_20261204/E002/r0/model_request.json",
+      "originalSha256": "67a640eea1c6524c97b2b109ed205bae1832b354d4888029adfb6fbe3711840b",
+      "displayedSha256": "ce2aecfbe8477362babdf0af50472bc2e57a85d5d047286a0dda6548273c4c74",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s046",
+      "label": "Аудит · сохранённый пакет",
+      "kind": "prompt",
+      "path": "sources/s046.txt",
+      "origin": "recovery/data/b2_v8_recovery_20261204/E002/r0/audit_request_ready.json",
+      "originalSha256": "193c52ace359dec98da378216b12cfe7de82e955ffa977b0799e09ae179a0407",
+      "displayedSha256": "97ea8a9e8c11c341aa9f08eb29c12d2675ea4da2450d1d9c72df6870a4e96ead",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s047",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s047.txt",
+      "origin": "recovery/data/b2_v8_recovery_20261204/E002/r1/model_request.json",
+      "originalSha256": "e0cae11ac9b982cea75bdeca2e43d1d516f2a8a268c96a57835039d6c31e3f2f",
+      "displayedSha256": "0da5e9348b5c3435fe8849c7c6b9b2e81dd941e3a025abe50fe0b1c1df9d8abb",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s048",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s048.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/C2_E117/request_base.json",
+      "originalSha256": "249421ece93dc1492e92b3be3d106cbb5ab2cd41d4fc72b2cfe4f19a810a89e2",
+      "displayedSha256": "450d3987b3f825a6e7a985213f1dbd43d363450479bc26cce9b70ae9446f488d",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s049",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s049.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/C2_E117/request_concept.json",
+      "originalSha256": "3034f68b986aa7bb95b964c6c531cbbd0ba6a0ef1815f9e80405cddf5fa05538",
+      "displayedSha256": "4d2e7f0c6c59422ee044730d268a0637ce874e4367a5fed78dcd7a65e6402384",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s050",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s050.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/C2_E117/request_contract.json",
+      "originalSha256": "1510a11070dbac0cc7aeaa08b530604e086b3208d1ca6bed4f1b4dfc412be352",
+      "displayedSha256": "0cc54fc9f7a55ae707c3998210004bd15bdfc3372714e6e9713121e7e4129b26",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s051",
+      "label": "Исполнимые правила · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s051.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/C2_E117/request_executable.json",
+      "originalSha256": "6518e1f29adef72cba8f6124a3c79a1932e297212afad46ae6162c9dfe1a12ac",
+      "displayedSha256": "8b342770d44f7d3e353b72f189275f1f7645ffd242d0ba6bec8577c724adce5b",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s052",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s052.txt",
+      "origin": "research/data/pipeline_abc_run_20261202/C2_E117/request_contract_r1.json",
+      "originalSha256": "45c531c27e1d349b59a1b02c559afb455526148515932aeed7da36fc7b775059",
+      "displayedSha256": "674f0a6d3813ae5953b49118530386a47c9942dc751e1d67608174d138432d4e",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s053",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s053.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/request_base.json",
+      "originalSha256": "b193261f96276bc07e0bc82e4917a6dd7ab6a4a2c7651a71baf6c16d4edb3ee5",
+      "displayedSha256": "e819634965ad2837e0dc8787d4405a57c594b2045aec063b114f3716f5e67217",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s054",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s054.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/request_concept.json",
+      "originalSha256": "c1f84a4470ea80cf510f4025e90aa9b3ee43d36de99b4e21d8d5afa1a75217c8",
+      "displayedSha256": "a4fdc23fdc78878391c4fab838ba6a6cc8274a3170c9c9697a77c98cc61a4f0c",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s055",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s055.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/request_contract.json",
+      "originalSha256": "35f6bd23e6a74269d84fbcb3e6e90a1cbe8f5ad9a555209bd13c146d37421db0",
+      "displayedSha256": "9c04f4e5b2cbdabda0e031b27a3ff458cb3ebccc4f1d3664860198ed35b061fa",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s056",
+      "label": "Исполнимые правила · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s056.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/request_executable.json",
+      "originalSha256": "1f499c985e03bb468a0889e77dfabfcf85d3e2ef888f1e63b3fe4929992aa59a",
+      "displayedSha256": "19bd6138c500a8119fe1b5a1244a8515dc8e3f71f93fe2fd1ded9ec5dd15b1e2",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s057",
+      "label": "Итоговый аудит · сохранённый промпт",
+      "kind": "prompt",
+      "path": "sources/s057.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/review_requests/executable_r1/prompt.txt",
+      "originalSha256": "efd126d9e176815403e21fd930ec9b04d008d4166206a8f6266d5adb7ac34fab",
+      "displayedSha256": "437c3c6658045e9ea6bb3ada8d39cfcc883e442fa73c9b15c8af75b48f602a20",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s058",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s058.txt",
+      "origin": "research/data/pipeline_c3_resume_20261203/C3_E043/request_executable_r1.json",
+      "originalSha256": "120cf81e20b15b2f265a2ae195e073bc47ab84f152aa3583b0f1fce8e2a06634",
+      "displayedSha256": "4fcd9d7483bc85468ca9816a671891eff6844fe867c4eb6a15811bcced7ed684",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s059",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s059.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/B4_E017/r0/model_request.json",
+      "originalSha256": "b1832919a2248e38a4063cc90192c5fabef769787e468ab826b5601ddae7c216",
+      "displayedSha256": "b747bf1e9258587683c6f2793d410c61624d6477fc2b74f85e6addcbfa886b6b",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s060",
+      "label": "Аудит · сохранённый промпт",
+      "kind": "prompt",
+      "path": "sources/s060.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/B4_E017/r2/review_requests/executable_r2/prompt.txt",
+      "originalSha256": "8586268ce7a5fe4867e882778b9029301600d036578131616b3163b0c25883b2",
+      "displayedSha256": "6402f2019886623ca0bdd5b7a1d46c93c2334ef01c2bf99a5cce0590e70d3a58",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s061",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s061.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/B4_E017/r1/model_request.json",
+      "originalSha256": "315588dcd9b28be83cb4eeda0d1e6ba1455d7f76e82ecdcc654f7df30281c259",
+      "displayedSha256": "641789bdbc9d6adf72926deb379ef8e6111db64dfdefe5f736626ab0062415d1",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s062",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s062.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/request_base.json",
+      "originalSha256": "1f14e7f00a5d52bdd79943dcfb6c610e0e56213d9e4bceebc59d75344aca20b8",
+      "displayedSha256": "873a2af3d1246b4567071f81a2e67504a93f230de637215f25c8f9fb1d19ca72",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s063",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s063.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/request_concept.json",
+      "originalSha256": "f66f794241b6ca8a5329949c4819dddeee0438d69ed9bac47590ce4b55aea538",
+      "displayedSha256": "043abad2db7ef685c2ad38e5f3066713adb6667db5326e46e2ab37df55696b2f",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s064",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s064.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/request_contract.json",
+      "originalSha256": "25bf95a9bf945b4db4a9e95b3390ecdcbe79f6606d2c99c9f6c02b37a1a6a280",
+      "displayedSha256": "62a82579298f921fbe7a6013f4ab293083bae5eabcb6f2406b35b4707905bac7",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s065",
+      "label": "Исполнимые правила · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s065.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/request_executable.json",
+      "originalSha256": "149217dd5b606acd93734393a40aa15aa3a535ede34df1d09e8d1994cf090b53",
+      "displayedSha256": "50defd8e7dea4720e71c3a2f4a40e67af1afe9bac65899d1d3276769c23f3c81",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s066",
+      "label": "Итоговый аудит · сохранённый промпт",
+      "kind": "prompt",
+      "path": "sources/s066.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/review_requests/executable_r1/prompt.txt",
+      "originalSha256": "bb9093960dbdf84546bad2dcc2f780573739eab754e98214325f849bf5548955",
+      "displayedSha256": "71e4f9c48333c84a41daa843e84428109e442cc14efc2641fa553cad32277f82",
+      "extraction": "Точный текст сохранённого промпта; данные пакета и транспортная схема опубликованы не полностью.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s067",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s067.txt",
+      "origin": "research/data/pipeline_b4_c4_20261203/C4_E017/request_contract_r1.json",
+      "originalSha256": "a0d50b1ac8157ce92e4ddb84d5d3bc0ad428d6c1ccc3db488b06274f2769fb48",
+      "displayedSha256": "8e41de05f38800e501dfd06c44edb445ebb22bc37f3712afed566460ab0d02cd",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s068",
+      "label": "Генерация · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s068.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r0/request.json",
+      "originalSha256": "0482d24b6767252d2711e926006839acaa701404b375e478369dde26e8f84766",
+      "displayedSha256": "c6a216416ade31736707a3135a903f74ead8087dfc90bc80d9189e7a9e6305c7",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s069",
+      "label": "Аудит · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s069.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r1/review_request.json",
+      "originalSha256": "a4c10af8dbd0a940971e3df42382c975720ce58e97dddacf3b1af63bcbf97a56",
+      "displayedSha256": "adceb0d3e4e08785e54244890de57aca2b6229057e8b35f436803db7cd8764e7",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s070",
+      "label": "Ремонт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s070.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r1/request.json",
+      "originalSha256": "ff1c040d5c0b0ccb24220c8fdbc0fc1111e7c1deb8447bb31448939a5065e1a2",
+      "displayedSha256": "754e1742fd84f0011838b2a75ddbc05b6d0f9a17646769ba50effbb4d7811de6",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s071",
+      "label": "Таймаут · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s071.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/chains/A_E027/r0/timeout_review_request.json",
+      "originalSha256": "89ae019b7f0bb42a46de2a9734ed2901b7d6114ffbeddfd273245957e6c9625f",
+      "displayedSha256": "e8f0db03abd8242b4f877fed2eb9d441140a47998ff4f803f507bd2c0a432e96",
+      "extraction": "Сохранённый пакет запроса; статус отправки определяется журналом серии, а не наличием файла.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s072",
+      "label": "Базовый мир · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s072.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/runtime/data/fast_generation_solpair_E002/request_base.json",
+      "originalSha256": "6f2d7690d21495930abcb5355d43707dcf3f4c6f00df52b954150832613a93c6",
+      "displayedSha256": "2893905440020f3b7de0697d7bdf07273b932c82d2acbf7f3dcbdd1fcedfc560",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s073",
+      "label": "Идея расширения · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s073.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/runtime/data/fast_generation_solpair_E002/request_concept.json",
+      "originalSha256": "4ba3f66cd4359d44218059c1cd233787fe274750b5b628eb389f79a7332efff8",
+      "displayedSha256": "6c000e27f9aa1ef673b35a24814de688671980c10d2ee8378bd44c0ff6131e95",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s074",
+      "label": "Типизированный контракт · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s074.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/runtime/data/fast_generation_solpair_E002/request_contract.json",
+      "originalSha256": "11497dfa9bac1ef59d686833f73574de75d3a38889f8c661bdda2bf715da7aad",
+      "displayedSha256": "8d573541a29c8e0a9b19af6d5b9b6fe4b86d3b2dc748ebefcf15858b4b95f5d7",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s075",
+      "label": "Правила и стратегия · сохранённый запрос",
+      "kind": "prompt",
+      "path": "sources/s075.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/runtime/data/fast_generation_solpair_E002/request_executable.json",
+      "originalSha256": "1a12c22ed2d3c54d82eb10de2bedf71e4ba0d5b580e20322d1db3250c22c1c26",
+      "displayedSha256": "8966dd6bfb99f1cbc205a49541d19a663a02e3233e5f5557a0500148de7662b6",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s076",
+      "label": "Реальный запрос ремонта",
+      "kind": "prompt",
+      "path": "sources/s076.txt",
+      "origin": "hardening/output/sol_a_vs_staged_strategy8_20261206/runtime/data/fast_generation_solpair_E002/request_executable_r1.before_comparison.7d1de405116d359f.json",
+      "originalSha256": "a2359542168138336e5dce20b802f2af338cedcb18c9b37eadc53af8ca375057",
+      "displayedSha256": "495da7a537923e4f8c1d8348f0c87d147f1719b1e070f6bd55a6f5b142304fd5",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    },
+    {
+      "id": "s077",
+      "label": "База пилота · сохранённый пакет",
+      "kind": "prompt",
+      "path": "sources/s077.txt",
+      "origin": "deep/output/staged_deep_pilot_20261208/runs/E027/requests/generator/base/8f198ff6b33f5f6e16c40a080b30e1bee847733362de10b892abc7b0c8e828e1.json",
+      "originalSha256": "3e08f7e6a07744418cd8e18043bc6560c6fec804e1865b65e030b75f82eb5020",
+      "displayedSha256": "66c078bc536341eb629abdd322b9b68f03ee5deab7d24e8919d0f32faeb87908",
+      "extraction": "Точное поле messages сохранённого запроса; транспортная схема и внешние метаданные не включены.",
+      "redaction": "Локальные абсолютные пути заменены метками; остальные выбранные тексты сохранены."
+    }
+  ]
+}

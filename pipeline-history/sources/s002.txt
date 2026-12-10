@@ -1,0 +1,42 @@
+# B2 versus C3: completed common audits
+Observed: 2026-12-03T15:03:31.654325+03:00. No model calls, repairs or live runner changes were made by this analysis.
+
+The common final-artifact criterion favors B2 on these six cards: five CPU-and-common-audit passes versus three for C3; 15 versus 22 repairs; 2,785,527 versus 4,717,338 experimental tokens including final audits. These are six tasks with one chain per arm, not a population-wide ranking.
+
+B2 generates the base and extension together; C3 freezes a base, concept, contract and executable in stages. Both use Luna/max and Astra/max reviews, 12 extension configurations, and a five-repair whole-chain limit. C3 reused its original bases after the wrapper correction; the two base repairs remain counted.
+
+| Card | B2 common result / repairs | C3 common result / repairs |
+|---|---|---|
+| E017 (robots, bridge and protective screen) | PASS_SCOPED / 5 | FINDINGS / 5 |
+| E043 (delivery of two capsules) | PASS_SCOPED / 1 | PASS_SCOPED / 2 |
+| E061 (linked puzzles) | PASS_SCOPED / 2 | REVIEW_PENDING / 5 |
+| E101 (freight trains and switches) | NO_FULL_COMPILED_CANDIDATE / 5 | FINDINGS / 5 |
+| E130 (moving furniture) | PASS_SCOPED / 2 | PASS_SCOPED / 3 |
+| E133 (keys, supports and shared exit) | PASS_SCOPED / 0 | PASS_SCOPED / 2 |
+
+## Interpretation and boundaries
+- B2 E043 (delivery of two capsules): the first audit found a real ownership error. Saved feedback asked for B to control the second fork. The next answer changed choose_second_route from D to B, preserving its guard and effects. CPU passes; the common audit passes 28 assertions and five traces. The old retained-regression replay still reports UNKNOWN; this is not evidence that the generator failed to apply the requested repair. No old state was overwritten.
+- C3 E133 (keys, supports and shared exit): the common audit passes 26 assertions and four traces, but it deliberately excludes variant-specific intermediate promises. The frozen contract says movement changes only the carrier position and hub inspection exposes the hub. Compiled movement exposes it; inspection instead requires it already exposed and only writes the reading. The frozen predecessor also requires a non-unexposed hub before the inspection that requires unexposed. This independently supports the original freeze conflict. Common PASS is not completion of the original C3 chain.
+- Completed original chains: four B2 and two C3. Common final-artifact passes: five B2 and three C3. These are distinct metrics, and no new final acceptance files were manufactured.
+- C3 E017 (robots, bridge and protective screen): confirmed contextual no-text bypass, plus a reproduced winning release after leaving the button location. C3 E101 (freight trains and switches): contextual bypass, delayed-train dead end, and unavailable occupied-track authority revocation. Common audit findings include assertions/traces evaluated by the existing verifier.
+- C3 E061 (linked puzzles): UNKNOWN remains for the FreeReleaseShaft partner-unlock obligation. The common auditor did not confirm a generator defect or justify a repair. B2 E101 (freight trains and switches) exhausted repairs without a final compiled world.
+- Original parameters stay at defaults in the 12-world extension grid. Source-bound checks supplement that limited grid. Model game performance and universal text necessity are not established.
+
+## Usage and elapsed time
+| Arm | Input | Cached input (subset) | Output | Reasoning (subset) | Total | Responses |
+|---|---:|---:|---:|---:|---:|---:|
+| B2 | 2176506 | 0 | 609021 | 334985 | 2785527 | 35 |
+| C3 | 3735283 | 1310848 | 982055 | 684247 | 4717338 | 60 |
+
+B2 ran from 11:55:56 to common-audit completion at 13:19 (about 83 minutes). C3 continuation ran from 13:23 to common-audit completion at 14:47 (about 85 minutes), after earlier base generation and a wrapper-related pause; total wall time from original launch was about 172 minutes. These intervals are not clean independent latency benchmarks.
+
+Experimental union: 7502865 tokens / 95 unique responses; no unfinished or unknown experimental receipts in B2/C3. Raw shared management lower bound at 2026-12-03T14:59:25.720092+03:00: 24314039 tokens, including 23510144 cached input. This includes other work and is not an arm-level bill. Historical costs remain in the original carried_accounting files; money is not estimated without tariffs.
+
+## B4/C4 is a separate, incomplete experiment
+At the latest recorded snapshot, seven candidates have CPU PASS but cannot prepare the model audit because the isolated runtime lacks data/skills/generate-with-critic/references/review.md (three B4, four C4). This is a packaging error in our wrapper, not seven generator failures. Two other native jobs ended with infrastructure UNKNOWN, one B4 chain exhausted five repairs, one C4 base is CPU UNKNOWN, and one B4 generator remains active. The watcher is alive. No run was restarted or modified during this summary.
+
+B4 known model usage: 946384; C4: 1157306. The unfinished and two UNKNOWN calls mean usage is incomplete, not zero. B4/C4 shared management lower bound 8071201 overlaps the larger controller tally above; do not add them.
+
+## Evidence
+comparison.json includes exact result paths, original states, unique-response totals, read-only discrepancy checks, and the B4/C4 snapshot. All 199 original B2 common-audit source hashes and 448 C3 hashes match. Common final audits finished without new generation; existing verdicts, frozen artifacts and counters were preserved.
+
