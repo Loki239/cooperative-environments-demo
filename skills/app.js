@@ -254,6 +254,17 @@
     });
     box.append(button);
   }
+  function renderModeFocus(graph) {
+    const host = $("#mode-focus");
+    host.replaceChildren();
+    host.hidden = !graph.focus;
+    if (!graph.focus) return;
+    for (const [label, value] of [["На входе", graph.focus.input], ["Задача редактора", graph.focus.editor], ["На выходе", graph.focus.result]]) {
+      const item = text("div", "mode-focus-item");
+      item.append(text("strong", "", label), text("span", "", value));
+      host.append(item);
+    }
+  }
   function renderProcess() {
     const skill = selectedSkill();
     document.body.classList.toggle("is-process", Boolean(skill));
@@ -271,13 +282,14 @@
     $("#breadcrumb").textContent = `Карта навыков / ${skill.title}${graph.label ? ` / ${graph.label}` : ""}`;
     $("#process-role").textContent = skill.role;
     $("#process-title").textContent = skill.title;
-    $("#process-summary").textContent = skill.id === "mikhail" ? "Sol создаёт и ремонтирует. Astra разбирает только CPU-таймаут своей проверки." : skill.detail || skill.summary;
+    $("#process-summary").textContent = skill.id === "mikhail" ? "Sol создаёт и ремонтирует. Astra разбирает только CPU-таймаут своей проверки." : graph.processSummary || skill.detail || skill.summary;
     $("#model-note").textContent = skill.modelNote || "";
     $("#model-note").hidden = !skill.modelNote;
-    $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : skill.input;
-    $("#process-output").textContent = skill.output;
+    $("#process-input").textContent = skill.id === "mikhail" && state.route.mode === "mode2" ? "Замороженный исходный мир + source contract" : graph.input || skill.input;
+    $("#process-output").textContent = graph.output || skill.output;
     $("#mode-description").textContent = skill.id === "mikhail" ? "Слева направо — этапы. В колонке — создание, проверка и возвраты." : graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
     renderModeSwitch(skill);
+    renderModeFocus(graph);
     renderBudget(skill);
     renderStages(display, displaySelected);
     renderDetails(skill, selected.id === "repair" && !localRepair ? graph : display, displaySelected);
@@ -478,7 +490,8 @@
     section.append(list); panel.append(section);
   }
   function renderDescriptionTab(panel, node) {
-    appendList(panel, node.kind === "model" ? "Особенности промпта" : "Важные условия шага", node.promptHighlights);
+    if (node.criteria) renderCriteria(panel, node);
+    else appendList(panel, node.kind === "model" ? "Особенности промпта" : "Важные условия шага", node.promptHighlights);
     const detail = text("p", "", node.note || node.summary);
     panel.append(detail);
     if (node.context) panel.append(text("p", "detail-callout", `Контекст: ${node.context}`));
@@ -486,6 +499,27 @@
     appendList(panel, "Выходы", node.outputs);
     if (node.promptStatus) panel.append(text("p", "detail-callout warning", node.promptStatus));
     if (!node.sources || !node.sources.length) panel.append(text("p", "source-empty", "Подтверждённого промпта или инструкции для этого узла нет."));
+  }
+  function renderCriteria(panel, node) {
+    const section = text("section", "critic-rubric");
+    section.append(text("h4", "", "Как складывается оценка /7"));
+    section.append(text("p", "rubric-intro", "Каждый пункт даёт 0 или 1 балл. Ноль — за конкретный существенный пробел; критик указывает причину и минимальное уточнение. Откройте пункт, чтобы увидеть условия и пример."));
+    if (node.rubricFocus) section.append(text("p", "detail-callout", node.rubricFocus));
+    for (const criterion of node.criteria) {
+      const item = text("details", "criterion");
+      item.dataset.criterionId = criterion.id;
+      const summary = text("summary", "");
+      summary.append(text("strong", "", `${criterion.id} · ${criterion.title}`), text("span", "criterion-question", criterion.question));
+      item.append(summary);
+      for (const [label, value, className] of [["1 балл", criterion.pass, "criterion-pass"], ["0 баллов", criterion.fail, "criterion-fail"], ["Пример", criterion.example, "criterion-example"]]) {
+        const row = text("p", className);
+        row.append(text("strong", "", `${label}. `), document.createTextNode(value));
+        item.append(row);
+      }
+      section.append(item);
+    }
+    section.append(text("p", "rubric-scope", "Это оценка качества карточки: сложность, длина и число сообщений не приносят баллов. Точные лимиты ходов и чисел не обязательны, если их не требует исходник. Неприменимый аспект нужно объяснить. Даже 7/7 не доказывает разрешимость среды или необходимость общения."));
+    panel.append(section);
   }
   function statusDescription(source) {
     if (source.translation) return "Английская редакция для нашего проекта; оригинал сохранён отдельно для сверки.";
@@ -505,7 +539,8 @@
   function renderPromptTab(panel, node, showHighlights = true) {
     const highlights = text("details", "prompt-highlights");
     highlights.append(text("summary", "", "Важные особенности этого шага"));
-    appendList(highlights, "Что важно сохранить", node.promptHighlights);
+    if (node.criteria) renderCriteria(highlights, node);
+    else appendList(highlights, "Что важно сохранить", node.promptHighlights);
     if (showHighlights) panel.append(highlights);
     const sources = allSources(node);
     if (!sources.length) {

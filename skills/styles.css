@@ -243,6 +243,22 @@ body { height: 100vh; height: 100dvh; overflow: hidden; }
 .prompt-highlights { margin-bottom: 10px; font-size: .78rem; }
 .prompt-highlights > summary { cursor: pointer; color: #435fa1; font-weight: 650; }
 .source-text { max-height: none; }
+.mode-focus { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; margin-top: 7px; padding: 8px 11px; border: 1px solid var(--line); border-left: 3px solid var(--green); border-radius: 6px; background: #fff; }
+.mode-focus-item { min-width: 0; font-size: .73rem; line-height: 1.4; }
+.mode-focus-item strong { display: block; color: var(--green-dark); font-size: .67rem; margin-bottom: 2px; }
+.critic-rubric h4 { margin: 0 0 7px; font-size: .9rem; }
+.critic-rubric .rubric-intro, .critic-rubric .rubric-scope { font-size: .78rem; }
+.criterion { margin: 9px 0; padding: 9px 10px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.criterion summary { cursor: pointer; font-size: .82rem; color: #284f3d; }
+.criterion summary:focus-visible { outline: 3px solid #e4a746; outline-offset: 3px; }
+.criterion-question { display: block; margin-top: 3px; color: #52665a; font-size: .76rem; font-weight: 400; }
+.criterion[open] { background: #f8faf8; }
+.criterion[open] summary { margin-bottom: 10px; }
+.criterion p { font-size: .78rem; margin-bottom: 7px; }
+.criterion p:last-child { margin-bottom: 0; }
+.criterion-pass strong { color: #20694a; }
+.criterion-fail strong { color: #8a4c29; }
+.criterion-example { padding-top: 7px; border-top: 1px solid var(--line); }
 
 /* The generator is read by phase; all repair cards share one Sol budget. */
 .phase-canvas { padding: 0; }
@@ -278,6 +294,9 @@ body { height: 100vh; height: 100dvh; overflow: hidden; }
   .process-title-row { flex-wrap: wrap; gap: 5px; }
   .process-title-row .intro { display: none; }
   .process-title-row h2 { font-size: 1.1rem; }
+  .mode-focus { grid-template-columns: 1fr; gap: 5px; padding: 6px 9px; }
+  .mode-focus-item { font-size: .7rem; }
+  .mode-focus-item strong { display: inline; margin-right: 5px; }
   .process-context { max-height: 110px; }
   .io-summary { grid-template-columns: 1fr; }
   .breadcrumb { display: none; }
