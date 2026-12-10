@@ -295,6 +295,7 @@ body { height: 100vh; height: 100dvh; overflow: hidden; }
 .phase-canvas .edge-connection .process-edge { stroke-width: 2; }
 
 @media (max-width: 900px) {
+  .mode-switch { flex-wrap: wrap; max-width: 100%; }
   .page-shell { padding: 7px 9px 8px; }
   .topbar { padding: 0 12px; gap: 10px; }
   .brand { font-size: .78rem; }
