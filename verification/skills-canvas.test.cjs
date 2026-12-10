@@ -63,7 +63,8 @@ for (const mode of generator.modes) {
   assert.ok(projection.layout.width <= 1500 && projection.layout.height <= 530, `${mode.id} stays in the compact world bounds`);
   const canonicalRepair = mode.nodes.find(node => node.id === 'repair');
   for (const alias of aliases) {
-    assert.equal(alias.modelId, 'gpt-6.2-sol', `${alias.id} keeps the Sol color mapping`);
+    assert.equal(alias.modelId, 'gpt-6.2-sol', `${alias.id} keeps the Sol model label`);
+    assert.equal(alias.contextId, canonicalRepair.contextId, `${alias.id} shares the global sequence of fresh repair contexts`);
     assert.deepEqual(alias.sources, canonicalRepair.sources, `${alias.id} opens the canonical repair prompt sources`);
     assert.equal(projection.edges.filter(edge => edge.from === alias.id || edge.to === alias.id).length > 1, true, `${alias.id} owns a local repair loop`);
   }

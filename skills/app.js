@@ -58,6 +58,40 @@
     if (node.kind === "model" || /модель не закреплена/i.test(node.role || "")) return models.find((item) => item.id === "unspecified");
     return models.find((item) => item.id === "none");
   }
+  function contextFor(node, graph) {
+    return (graph.contexts || []).find(item => item.id === node.contextId) || null;
+  }
+  function contextLabel(context) {
+    const policy = {fresh:"новый контекст", current:"текущий контекст", shared:"тот же исполнитель", independent:"отдельный рецензент", repeat:"новый при каждом вызове"};
+    return `${context.code} · ${policy[context.policy]}`;
+  }
+  function contextColors(context) {
+    return context ? context.members || [context] : [];
+  }
+  function contextSwatches(context) {
+    const row = text("span", "context-swatches");
+    for (const member of contextColors(context)) {
+      const chip = text("span", "context-chip", member.code);
+      chip.style.setProperty("--context-color", member.color);
+      chip.style.setProperty("--context-fill", member.fill);
+      chip.title = member.id;
+      row.append(chip);
+    }
+    if (context.code.endsWith(".n")) row.append(text("span", "", "…"));
+    return row;
+  }
+  function renderContextLegend(graph) {
+    const host = $("#context-legend-content");
+    host.replaceChildren();
+    host.append(text("p", "", "ID и цвета относятся к контекстам выбранной схемы, не к семейству модели и не к журналу запуска. Один контекст сохраняет цвет; новый вызов со свежей историей получает другой. Подготовленные файлы могут передаваться между ними."));
+    for (const context of graph.contexts || []) {
+      const row = text("div", "context-legend-row");
+      row.append(contextSwatches(context), text("span", "", `${context.title} · ${contextLabel(context)}`));
+      row.title = context.note;
+      host.append(row);
+    }
+    host.append(text("p", "", "Серые блоки — программные операции, работа с файлами или шаги, для которых контекст не назначен. Многоцветная полоса — повторяемый блок с несколькими новыми контекстами. Подробности — по клику на этап."));
+  }
   function text(tag, className, value) {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -148,12 +182,7 @@
   function renderLegend() {
     const host = $("#model-legend");
     host.replaceChildren();
-    for (const model of state.data.models.filter((item) => item.id !== "none")) {
-      const chip = text("span", "legend-chip");
-      chip.style.setProperty("--model-color", model.color);
-      chip.append(text("span", "legend-dot"), text("span", "", model.label));
-      host.append(chip);
-    }
+    host.append(text("span", "legend-chip", "Внутри схем: цвет = контекст"), text("span", "legend-chip", "Sol / Astra = модель"));
   }
   function renderOverview() {
     const host = $("#overview-grid");
@@ -171,10 +200,6 @@
         const calls = (skill.nodes || []).filter(node => node.kind === "model");
         const labels = [...new Set(calls.map(node => modelFor(node).label))];
         const badge = text("span", "skill-model", `${labels.join(" · ")} · ${calls.length} вызова`);
-        if (calls.length) {
-          badge.style.color = modelFor(calls[0]).color;
-          button.style.borderLeftColor = modelFor(calls[0]).color;
-        }
         button.append(badge);
       }
       if (skill.id === "mikhail") button.append(text("span", "skill-model", "gpt-6.2-sol · gpt-6.2-astra при таймауте CPU"));
@@ -290,6 +315,7 @@
     $("#mode-description").textContent = skill.id === "mikhail" ? "Слева направо — этапы. В колонке — создание, проверка и возвраты." : graph.description || "Выберите этап; переходы показывают подтверждённые артефакты и условия.";
     renderModeSwitch(skill);
     renderModeFocus(graph);
+    renderContextLegend(graph);
     renderBudget(skill);
     renderStages(display, displaySelected);
     renderDetails(skill, selected.id === "repair" && !localRepair ? graph : display, displaySelected);
@@ -333,14 +359,24 @@
     };
     for (const node of graph.nodes || []) {
       const model = modelFor(node);
+      const context = contextFor(node, graph);
+      const repeated = context?.policy === "repeat";
+      const color = context && !repeated ? context.color : "#687580";
+      const fill = context && !repeated ? context.fill : "#f2f4f5";
       const button = text("button", "stage-button", "");
       button.type = "button";
       button.dataset.stageId = node.id;
       button.dataset.canonicalId = node.canonicalId || node.id;
-      button.style.setProperty("--model-color", model.color);
-      button.style.setProperty("--model-fill", model.fill);
+      button.style.setProperty("--context-color", color);
+      button.style.setProperty("--context-fill", fill);
+      if (context) button.dataset.contextId = context.id;
+      button.classList.toggle("repeated-context", repeated);
+      if (repeated) {
+        const colors = contextColors(context);
+        button.style.setProperty("--context-stripe", `linear-gradient(to bottom, ${colors.map((item, index) => `${item.color} ${index * 100 / colors.length}% ${(index + 1) * 100 / colors.length}%`).join(", ")})`);
+      }
       button.setAttribute("aria-current", String(node.id === (selected && selected.id)));
-      button.setAttribute("aria-label", `${node.title}. ${node.role}. ${node.summary}`);
+      button.setAttribute("aria-label", `${node.title}. ${node.role}. ${context ? contextLabel(context) + ". " : ""}${node.summary}`);
       const position = layout.positions.get(node.id);
       if (columns) {
         Object.assign(button.style, {left:`${position.x}px`, top:`${position.y}px`, width:`${position.width}px`, height:`${position.height}px`});
@@ -352,16 +388,17 @@
         button.style.gridRow = String(position.row + 1);
       }
       const meta = text("span", "stage-meta", "");
-      if (columns) meta.append(text("span", "", node.modelId === "gpt-6.2-sol" ? "Sol" : node.modelId === "gpt-6.2-astra" ? "Astra" : node.kind === "cpu" ? "CPU / код" : node.role));
+      if (context) meta.append(text("span", "", `${context.code} · ${node.modelId === "gpt-6.2-sol" ? "Sol" : node.modelId === "gpt-6.2-astra" ? "Astra" : "модель не задана"}`));
+      else if (columns) meta.append(text("span", "", node.kind === "cpu" ? "CPU / код" : node.role));
       else meta.append(text("span", "", node.role));
-      if (!columns && (node.modelId || node.kind === "model")) meta.append(text("span", "", model.label));
+      if (!context && !columns && (node.modelId || node.kind === "model")) meta.append(text("span", "", model.label));
       else if (!columns && node.kind === "cpu") meta.append(text("span", "", model.label));
-      else if (!columns && node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
-      else if (!columns && (node.kind === "agent" || node.kind === "mixed")) meta.append(text("span", "", "Содержательная проверка"));
+      else if (!context && !columns && node.role && /модель не закреплена/i.test(node.role)) meta.append(text("span", "", "Модель не закреплена"));
+      else if (!context && !columns && (node.kind === "agent" || node.kind === "mixed")) meta.append(text("span", "", "Содержательная проверка"));
       const copy = columns ? node.canonicalId ? ["Ремонт", "По фидбеку"] : node.modelId === "gpt-6.2-astra" ? ["Разбор таймаута", "PASS шага / фидбек"] : compactCopy[node.id] : null;
-      const highlight = copy ? copy[1] : node.promptHighlights?.[0] || node.summary;
+      const highlight = repeated ? "Каждый раз новый" : context ? contextLabel(context) : copy ? copy[1] : node.promptHighlights?.[0] || node.summary;
       button.append(meta, text("span", "stage-title", copy ? copy[0] : node.title), text("span", "stage-summary", highlight));
-      button.title = [node.title, ...(node.promptHighlights || [node.summary])].join("\n");
+      button.title = [node.title, ...(context ? [contextLabel(context), context.note] : []), ...(node.promptHighlights || [node.summary])].join("\n");
       button.addEventListener("click", () => navigate({ ...state.route, stage: node.canonicalId || node.id, phase:node.repairTarget || null, tab: state.route.tab || "description", source: null }, { focusDetails: true }));
       button.addEventListener("pointerenter", () => traceConnections(node.id));
       button.addEventListener("pointerleave", () => traceConnections(state.inspectorOpen ? state.route.stage : null));
@@ -470,13 +507,27 @@
       return;
     }
     const model = modelFor(node);
-    $("#detail-role").textContent = `${node.role}${node.modelId ? ` · ${model.label}` : ""}${node.effort ? ` · ${node.effort}` : ""}`;
+    const context = contextFor(node, graph);
+    $("#detail-role").textContent = `${context ? context.code + " · " : ""}${node.role}${node.modelId ? ` · ${model.label}` : ""}${node.effort ? ` · ${node.effort}` : ""}`;
     $("#detail-title").textContent = node.title;
     $("#detail-summary").textContent = node.summary;
     $(".detail-tab[data-tab='skill']").hidden = skill.id !== "mikhail";
     $(".detail-tab[data-tab='prompt']").hidden = skill.id === "mikhail" && node.kind !== "model";
     for (const name of ["description", "prompt", "skill", "flow"]) tabButton(name, name);
     panel.replaceChildren();
+    if (context) {
+      const info = text("section", "context-info");
+      info.append(contextSwatches(context), text("strong", "", contextLabel(context)), text("p", "", context.note));
+      for (const id of context.sources || []) {
+        const source = state.sources.get(id);
+        if (!source) continue;
+        const link = text("a", "", sourceNames[id] || "Инструкция о контексте");
+        link.href = `sources/${source.path}`;
+        link.target = "_blank"; link.rel = "noopener";
+        info.append(link);
+      }
+      panel.append(info);
+    }
     if (state.route.tab === "skill") renderPromptTab(panel, {...node, sources:projectSkillSources}, false);
     else if (state.route.tab === "prompt") renderPromptTab(panel, node);
     else if (state.route.tab === "flow") renderFlowTab(panel, graph, node);

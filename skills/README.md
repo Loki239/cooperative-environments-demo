@@ -24,6 +24,10 @@ The linked real Mode 1 example is COURT_RAW_001 (подбор статьи к с
 
 ## Canvas
 
+Stage colors represent execution contexts, independently of `modelId`. The model name remains text. Each graph's `contexts` registry records identity, lifecycle and evidence; nodes reference it through `contextId`. The two preprocessing agents and each generator stage have separate colors. Semantic review uses the existing Sol context, not a new reviewer. GIF ownership and reviewer identities remain stable across their respective corrections.
+
+A repeated stage is not drawn as one persistent agent: repair aliases share a multicolor R1–R5 palette for the global repair sequence; each actual repair starts a fresh context. Timeout review has a separate T1.n/T2.n sequence per gate; the displayed swatches are examples, not a call limit. A saved decision for the same packet is reused. Context IDs describe the procedure, not real dispatched child IDs. Gray means code/file operations or an unassigned context; it never implies a shared agent. Exact prompts and call policies are unchanged.
+
 Drag a diagram to pan. The `−`, `+`, `100%`, and `Fit` buttons change zoom. The mouse wheel pans; Ctrl/⌘ + wheel zooms around the pointer. When a canvas has focus, arrow keys pan, `+`/`−` zoom, `0` restores 100%, and `Home` fits the full diagram. Selecting a stage opens its details beside the diagram, or in a closable bottom panel on narrow screens. Panel text does not scale with the diagram.
 
 Edges use separate ports and routing lanes. A bridge and gap in the lower path mark a crossing without a connection. Hover, keyboard focus, or stage selection highlights the stage's direct connections and dims unrelated edges. Arrowhead size and line width remain stable as the canvas zooms out.

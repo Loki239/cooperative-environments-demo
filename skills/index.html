@@ -6,9 +6,9 @@
   <meta name="description" content="Интерактивная карта пяти навыков для подготовки, генерации, проверки и визуализации кооперативных сред.">
   <meta name="color-scheme" content="light">
   <title>Карта пяти навыков — Среды для общения агентов</title>
-  <link rel="stylesheet" href="styles.css?v=criteria20261210">
+  <link rel="stylesheet" href="styles.css?v=contexts20261210">
   <script defer src="canvas.js?v=columns20261210"></script>
-  <script defer src="app.js?v=criteria20261210"></script>
+  <script defer src="app.js?v=contexts20261210"></script>
 </head>
 <body>
   <a class="skip-link" href="#workspace">К содержанию</a>
@@ -33,7 +33,7 @@
           <h2 id="overview-title">От карточки до среды и GIF</h2>
           <p>Откройте скилл, затем этап — его особенности и точный промпт.</p>
         </div>
-        <span id="model-legend" class="model-legend" aria-label="Цвета исполнителей"></span>
+        <span id="model-legend" class="model-legend" aria-label="Обозначения контекстов и моделей"></span>
       </div>
       <div id="overview-toolbar" class="canvas-toolbar" aria-label="Масштаб общей карты"></div>
       <div id="overview-viewport" class="canvas-viewport" tabindex="0" aria-label="Полотно карты скиллов. Перетаскивайте для перемещения; плюс и минус меняют масштаб, Home вмещает карту.">
@@ -58,6 +58,10 @@
           <div id="mode-switch" class="mode-switch" role="group" aria-label="Режим обработки" hidden></div>
         </div>
         <div id="mode-focus" class="mode-focus" aria-label="Что делает выбранный режим" hidden></div>
+        <details id="context-legend" class="context-legend">
+          <summary>Цвет — отдельный контекст · Sol/Astra — модель · Легенда</summary>
+          <div id="context-legend-content"></div>
+        </details>
         <details class="process-context">
           <summary>Вход, результат и условия скилла</summary>
           <p id="model-note" class="model-note" hidden></p>

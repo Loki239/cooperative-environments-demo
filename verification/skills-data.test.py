@@ -11,6 +11,49 @@ MANIFEST = SITE / "skills" / "sources" / "manifest.json"
 
 
 class SkillMapContractTests(unittest.TestCase):
+    def test_context_identity_is_separate_from_model_and_repeat_stage(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        source_ids = {s["id"] for s in json.loads(MANIFEST.read_text())["sources"]}
+        skills = {s["id"]: s for s in data["skills"]}
+        for skill in data["skills"]:
+            for graph in [skill, *skill.get("modes", [])]:
+                contexts = {c["id"]: c for c in graph.get("contexts", [])}
+                colors = []
+                for context in contexts.values():
+                    self.assertTrue(context["note"])
+                    self.assertTrue(set(context["sources"]).issubset(source_ids))
+                    members = context.get("members", [context])
+                    colors.extend(c["color"] for c in members)
+                    self.assertEqual(len({c["id"] for c in members}), len(members))
+                    if context["policy"] == "repeat":
+                        self.assertNotIn("color", context, "a repeated block is not one agent")
+                        self.assertGreater(len(members), 1)
+                self.assertEqual(len(colors), len(set(colors)), graph["id"])
+                for node in graph["nodes"]:
+                    if node.get("modelId"):
+                        self.assertIn(node.get("contextId"), contexts, node["id"])
+                    if node.get("contextId"):
+                        self.assertIn(node["contextId"], contexts)
+                    if node["kind"] == "cpu":
+                        self.assertNotIn("contextId", node)
+        for mode in skills["enrich"]["modes"]:
+            nodes = {n["id"]: n for n in mode["nodes"]}
+            self.assertEqual(nodes["editor"]["modelId"], nodes["critic"]["modelId"])
+            self.assertNotEqual(nodes["editor"]["contextId"], nodes["critic"]["contextId"])
+            self.assertTrue(all(c["policy"] == "fresh" for c in mode["contexts"]))
+        for mode in skills["mikhail"]["modes"]:
+            contexts = {c["id"]: c for c in mode["contexts"]}
+            nodes = {n["id"]: n for n in mode["nodes"]}
+            self.assertEqual(contexts[nodes["semantic-review"]["contextId"]]["policy"], "current")
+            repair = contexts[nodes["repair"]["contextId"]]
+            self.assertEqual(repair["policy"], "repeat")
+            self.assertEqual([c["code"] for c in repair["members"]], [f"R{i}" for i in range(1, 6)])
+        gif = {n["id"]: n for n in skills["gif"]["nodes"]}
+        owner = gif["adapt-player"]["contextId"]
+        for stage in ["preview", "recheck", "encoded-check"]:
+            self.assertEqual(gif[stage]["contextId"], owner)
+        self.assertNotEqual(gif["review"]["contextId"], owner)
+
     def test_prompt_highlights_cover_every_graph_node(self):
         data = json.loads(DATA.read_text(encoding="utf-8"))
         for skill in data["skills"]:
