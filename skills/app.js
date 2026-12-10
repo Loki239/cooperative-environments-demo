@@ -15,9 +15,16 @@
     "generate-environment-timeout-critic": "Шаблон Astra · таймаут CPU",
     "mikhail-repair-instruction": "Ремонт · шаблон инструкции",
     "enrich-skill": "Инструкция предобработки",
-    "enrich-critic-template": "Шаблон критика",
-    "enrich-editor-template": "Шаблон редактора",
-    "enrich-card-contract": "Общий файловый контракт",
+    "enrich-critic-template": "Финальный критик /7 · режим 1",
+    "enrich-editor-template": "Шаблон редактора · режим 1",
+    "enrich-card-contract": "Контракт карточки · режим 1",
+    "enrich-mode2-critic-template": "Финальный критик /7 · режим 2",
+    "enrich-mode2-editor-template": "Шаблон редактора · режим 2",
+    "enrich-mode2-card-contract": "Контракт карточки · режим 2",
+    "enrich-court-card-example": "Итоговая карточка · суд",
+    "enrich-court-critic-example": "Реальная оценка 7/7 · суд",
+    "enrich-pump-card-example": "Итоговая карточка · ремонт насоса",
+    "enrich-pump-critic-example": "Реальная оценка 7/7 · ремонт насоса",
     "pump-source-card": "Исходная карточка насоса",
     "pump-constraints": "Условия сохранённого примера",
     "pump-critic-request": "Отправленный запрос критику · насос",
@@ -160,7 +167,16 @@
       button.setAttribute("aria-label", `${skill.title}. ${skill.summary} Открыть маршрут.`);
       button.append(text("span", "card-kicker", skill.role));
       button.append(text("h3", "card-title", skill.title));
-      if (skill.id === "enrich") button.append(text("span", "skill-model", "gpt-6.2-sol"));
+      if (skill.id === "enrich") {
+        const calls = (skill.nodes || []).filter(node => node.kind === "model");
+        const labels = [...new Set(calls.map(node => modelFor(node).label))];
+        const badge = text("span", "skill-model", `${labels.join(" · ")} · ${calls.length} вызова`);
+        if (calls.length) {
+          badge.style.color = modelFor(calls[0]).color;
+          button.style.borderLeftColor = modelFor(calls[0]).color;
+        }
+        button.append(badge);
+      }
       if (skill.id === "mikhail") button.append(text("span", "skill-model", "gpt-6.2-sol · gpt-6.2-astra при таймауте CPU"));
       if (skill.status === "not-found") button.append(text("span", "card-status", "Источник не подтверждён"));
       button.append(text("p", "card-summary", skill.summary));
@@ -209,11 +225,16 @@
     host.replaceChildren();
     const modes = skill.modes || [];
     host.hidden = modes.length < 2;
+    host.setAttribute("aria-label", skill.id === "enrich" ? "Режим предобработки карточки" : "Режим генератора");
     for (const mode of modes) {
       const button = text("button", "mode-button", mode.label);
       button.type = "button";
       button.setAttribute("aria-pressed", String(mode.id === state.route.mode));
-      button.addEventListener("click", () => navigate({ ...state.route, mode: mode.id, stage: mode.nodes[0] && mode.nodes[0].id, source: null }));
+      button.addEventListener("click", () => {
+        const stage = skill.id === "enrich" && mode.nodes.some(node => node.id === state.route.stage)
+          ? state.route.stage : mode.nodes[0] && mode.nodes[0].id;
+        navigate({ ...state.route, mode: mode.id, stage, source: null });
+      });
       host.append(button);
     }
   }
@@ -468,11 +489,14 @@
   }
   function statusDescription(source) {
     if (source.translation) return "Английская редакция для нашего проекта; оригинал сохранён отдельно для сверки.";
+    if (source.status === "observed-example") return "Реальный сохранённый пример предобработки: карточка и оценка получены отдельными вызовами Astra. Это текстовая оценка, не проверка среды.";
+    if (source.status === "historical-example") return "Исторический пример Astra по шаблонам режима 2. Он получен до введения нумерации режимов; новый запуск для сайта не выполнялся.";
     if (source.sourceKind === "project-skill") return "Наш поддерживаемый скилл: генерация, ремонт и обычный смысловой разбор на gpt-6.2-sol; gpt-6.2-astra только после фактического таймаута CPU. Пять ремонтов общие на всю цепочку. Скилл и процедуры — на английском.";
     if (source.status === "sent-example") return "Отправленный запрос из сохранённого примера обработки карточки насоса; это исторический пример.";
     if (source.status === "current-unsent") return "Актуальная стартовая инструкция; это не отправленный запрос.";
     if (source.sourceKind === "builder-instruction-excerpt") return "Точный фиксированный фрагмент сборщика запроса. Полный запрос собирается с данными запуска; этот текст не является сохранённым отправленным запросом.";
     if (source.id === "generate-environment-timeout-critic") return "Точный шаблон Astra. Полный запрос дополняется кандидатом, требованиями и CPU-отчётом; это не сохранённый отправленный запрос.";
+    if (source.sourceKind === "prompt-template" && source.id.startsWith("enrich-")) return "Точный шаблон выбранного режима предобработки. Перед отправкой в нём заполняются пути к файлам; это не ответ модели.";
     if (source.sourceKind === "prompt-template") return "Точный текущий шаблон из локальной инструкции. Он отличается от отправленного запроса сохранённого примера.";
     if (source.sourceKind === "skill-instruction") return "Точная инструкция скилла; это не отправленный запрос модели.";
     const kinds = { "shared-input-contract":"Общий файловый контракт", "example-input":"Вход сохранённого примера", "prepared-request":"Подготовленный запрос", "model-response":"Ответ модели", "verification-summary":"Сводка проверок", "workflow-template":"Шаблон процесса", "starter-prompt":"Стартовая инструкция" };

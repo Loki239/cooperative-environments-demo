@@ -1,0 +1,21 @@
+{
+  "source_id": "CARD_PUMP_RU",
+  "title": "Pump Repair",
+  "source_pdf_pages": [],
+  "source_idea": {
+    "premise": "Three teammates are repairing a pump with a faulty, replaceable part.",
+    "objective": "Restore the pump and check that it runs.",
+    "roles": {
+      "A": "The mechanic opens the pump housing and installs the replacement.",
+      "B": "The diagnostician gets a reading only after A opens the housing. Only B observes it directly. B may share it with either teammate.",
+      "C": "The storekeeper knows which spares are in stock and sends the requested replacement."
+    },
+    "added_assumption": "B can tell from the reading which type of spare the pump needs.",
+    "example_request": "B can use the reading to ask C directly for the matching spare. C then knows which spare to send to A for installation.",
+    "opening_exchange": "C can share the stock list at the start, saving a later stock inquiry. If several spares remain plausible, B can use the later reading to identify which one to request. If the list alone identifies the right spare, A can request it at the start and B can skip a later report. The initial list and request still count as communication.",
+    "constraints": [
+      "A, B and C are the only participants.",
+      "Leave any time limit, the number of spares, other numerical parameters and the executable rules to the generator."
+    ]
+  }
+}

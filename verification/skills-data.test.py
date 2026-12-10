@@ -28,7 +28,8 @@ class SkillMapContractTests(unittest.TestCase):
                         f"missing prompt highlights for {graph_name}/{node['id']}",
                     )
                     self.assertGreaterEqual(len(highlights), 1 if is_domain else 2, node["id"])
-                    self.assertLessEqual(len(highlights), 2 if is_domain else 4, node["id"])
+                    max_highlights = 2 if is_domain else 7 if skill["id"] == "enrich" and node["id"] == "critic" else 4
+                    self.assertLessEqual(len(highlights), max_highlights, node["id"])
                     self.assertTrue(
                         all(isinstance(item, str) and item.strip() for item in highlights),
                         node["id"],
@@ -127,6 +128,92 @@ class SkillMapContractTests(unittest.TestCase):
             self.assertTrue(nodes)
             self.assertTrue(all(node.get("modelId") is None for node in nodes))
 
+    def test_enrich_has_two_astra_preprocessing_modes_and_exact_scoring_refs(self):
+        data = json.loads(DATA.read_text(encoding="utf-8"))
+        manifest = {item["id"]: item for item in json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]}
+        enrich = next(item for item in data["skills"] if item["id"] == "enrich")
+        modes = {mode["id"]: mode for mode in enrich.get("modes", [])}
+        self.assertEqual(set(modes), {"mode1", "mode2"})
+        self.assertEqual(
+            [modes[name]["label"] for name in ("mode1", "mode2")],
+            ["1 · Конкретизировать черновик", "2 · Подготовить заданную идею"],
+        )
+        expected_nodes = ["prepare", "editor", "json-check", "critic", "score-check", "handoff"]
+        expected_refs = {
+            "mode1": {
+                "enrich-editor-template": ("enrich/editor-template.md", "6de4fe9099aab95575d3312816b8c5cfc96ff0005fc2c715eb2af6481b082c35"),
+                "enrich-critic-template": ("enrich/critic-template.md", "d3fb7103c44387c3eed780e156f17ec4b88f87d0f5f8f123619c57cf5d1938de"),
+                "enrich-card-contract": ("enrich/card-contract.md", "7e2bb7fc1cde59ea115a228142c74471d149797bc0c8d25f48897e9cebeaf992"),
+            },
+            "mode2": {
+                "enrich-mode2-editor-template": ("enrich/mode-2/editor-prompt.md", "81473b592665cee930e160c44c328cb50bece2179a264937d415c407967ba46e"),
+                "enrich-mode2-critic-template": ("enrich/mode-2/critic-prompt.md", "b4a1fe7ebb72e25b1970592d7e77516a84b911315973ef41f4ddb0286d258068"),
+                "enrich-mode2-card-contract": ("enrich/mode-2/card-contract.md", "f7339eb8aafb1647503bea92bc4850794eebd399dfeac9ff8573c91bc8ee2090"),
+            },
+        }
+        for mode_id, mode in modes.items():
+            nodes = {node["id"]: node for node in mode["nodes"]}
+            self.assertEqual([node["id"] for node in mode["nodes"]], expected_nodes, mode_id)
+            self.assertEqual([edge["from"] for edge in mode["edges"]], expected_nodes[:-1], mode_id)
+            self.assertEqual([edge["to"] for edge in mode["edges"]], expected_nodes[1:], mode_id)
+            self.assertIn("предобработ", enrich.get("detail", "").lower())
+            self.assertIn("генератор", enrich.get("detail", "").lower())
+            self.assertEqual(nodes["editor"]["modelId"], "gpt-6.2-astra")
+            self.assertEqual(nodes["critic"]["modelId"], "gpt-6.2-astra")
+            self.assertEqual(nodes["critic"]["title"], "Финальный критик · /7")
+            self.assertEqual(nodes["editor"]["effort"], "max")
+            self.assertEqual(nodes["critic"]["effort"], "max")
+            self.assertIn("Score: X/7", " ".join(nodes["critic"]["outputs"]))
+            self.assertIn("critic.md", " ".join(nodes["critic"]["outputs"]))
+            self.assertNotIn("changes.md", " ".join(nodes["critic"]["inputs"]))
+            self.assertNotIn("critic.md", " ".join(nodes["editor"]["inputs"]))
+            self.assertNotIn("critic", [edge["to"] for edge in mode["edges"] if edge["from"] == "editor"])
+            self.assertIn("--card", " ".join(nodes["handoff"]["outputs"]))
+            self.assertTrue(any("автоматическ" in text.lower() and "ремонт" in text.lower() for text in nodes["score-check"]["promptHighlights"]))
+            for source_id, (expected_path, expected_sha) in expected_refs[mode_id].items():
+                source = manifest[source_id]
+                self.assertEqual(source["path"], expected_path)
+                self.assertEqual(source["sourceSha256"], expected_sha)
+                shown = SITE / "skills" / "sources" / expected_path
+                self.assertEqual(hashlib.sha256(shown.read_bytes()).hexdigest(), expected_sha)
+                self.assertEqual(source["publishedSha256"], expected_sha)
+                self.assertIn(source_id, nodes["editor"]["sources"] + nodes["critic"]["sources"])
+            critic_source_id = expected_refs[mode_id][f"enrich{'-mode2' if mode_id == 'mode2' else ''}-critic-template"][0]
+            critic_path = SITE / "skills" / "sources" / critic_source_id
+            critic_text = critic_path.read_text(encoding="utf-8")
+            criterion_rows = re.findall(r"^\| (C[1-7]) \|", critic_text, flags=re.MULTILINE)
+            seven_rows = [f"C{i}" for i in range(1, 8)]
+            self.assertEqual(criterion_rows, seven_rows * 2, mode_id)
+            self.assertIn("C1–C7", nodes["critic"].get("note", ""))
+            self.assertEqual(nodes["critic"]["promptHighlights"], [
+                "C1 — сохранение требований источника.",
+                "C2 — ясность предметной задачи, ролей и действий.",
+                "C3 — причинная согласованность.",
+                "C4 — связь информации с решением.",
+                "C5 — честный анализ обхода коммуникации.",
+                "C6 — обоснованность и маркировка дополнений.",
+                "C7 — самодостаточность карточки для генератора.",
+            ])
+            self.assertIn("changes.md", nodes["critic"].get("context", ""))
+            example_prefix = "enrich-court" if mode_id == "mode1" else "enrich-pump"
+            expected_example_ids = {f"{example_prefix}-card-example", f"{example_prefix}-critic-example"}
+            self.assertTrue(expected_example_ids.issubset(set(nodes["score-check"]["sources"])))
+            for source_id in expected_example_ids:
+                source = manifest[source_id]
+                content = (SITE / "skills" / "sources" / source["path"]).read_text(encoding="utf-8")
+                if source_id.endswith("critic-example"):
+                    self.assertIn("Score: 7/7", content, source_id)
+                    rows = re.findall(r"^\| (C[1-7]) \|", content, flags=re.MULTILINE)
+                    self.assertEqual(rows, [f"C{i}" for i in range(1, 8)], source_id)
+                else:
+                    expected_card_id = "COURT_RAW_001" if mode_id == "mode1" else "CARD_PUMP_RU"
+                    self.assertIn(f'"source_id": "{expected_card_id}"', content, source_id)
+        self.assertIn("порог не задан", enrich.get("modelNote", "").lower())
+        self.assertIn("mode 1", enrich["modes"][0]["description"].lower())
+        self.assertIn("mode 2", enrich["modes"][1]["description"].lower())
+        self.assertIn("нет нового запуска режима 2", enrich["modes"][1].get("note", "").lower())
+        self.assertIn("выполнен 10.12.2026", enrich["modes"][1]["nodes"][4].get("note", "").lower())
+
     def test_russian_interface_keeps_english_project_skill(self):
         data = json.loads(DATA.read_text())
         manifest = {s["id"]: s for s in json.loads(MANIFEST.read_text())["sources"]}
@@ -184,8 +271,8 @@ class SkillMapContractTests(unittest.TestCase):
         self.assertEqual(models["cpu"]["color"], "#687580")
         enrich = skills["enrich"]
         enrich_nodes = {item["id"]: item for item in enrich["nodes"]}
-        self.assertEqual(enrich_nodes["critic"]["modelId"], "gpt-6.2-sol")
-        self.assertEqual(enrich_nodes["editor"]["modelId"], "gpt-6.2-sol")
+        self.assertEqual(enrich_nodes["critic"]["modelId"], "gpt-6.2-astra")
+        self.assertEqual(enrich_nodes["editor"]["modelId"], "gpt-6.2-astra")
         self.assertEqual(enrich_nodes["critic"]["effort"], "max")
         self.assertEqual(enrich_nodes["editor"]["effort"], "max")
 

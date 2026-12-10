@@ -1,65 +1,75 @@
 {
-  "capturedAt": "2026-12-09",
+  "capturedAt": "2026-12-10",
   "sources": [
     {
       "id": "enrich-skill",
       "path": "enrich/SKILL.md",
       "sourceKind": "skill-instruction",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/SKILL.md",
-      "revision": "English project edition, 2026-12-09",
-      "status": "source",
-      "sourceSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
-      "publishedSha256": "69a4a661de99da01a82064e114805a2c04ae7785d8ca60314e99b073031fc0d3",
-      "translation": {
-        "language": "en",
-        "originalPath": "archive/enrich/SKILL.md",
-        "originalSha256": "f9fd025228554ab1478c112c8c9d01dd00f5dba8a4548ca1e4b69f0240fc5d59",
-        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
-      },
-      "origin": {
-        "provenance": "local: ~/.codex/skills/comm-card-enrich/SKILL.md",
-        "revision": "installed 2026-12-09"
-      }
+      "revision": "installed 2026-12-10",
+      "status": "current-template",
+      "sourceSha256": "f276de6a6edcd25d61ad246b9da6cd3b41f14800b53c0d70023b107da9002a8a",
+      "publishedSha256": "f276de6a6edcd25d61ad246b9da6cd3b41f14800b53c0d70023b107da9002a8a"
     },
     {
       "id": "enrich-critic-template",
       "path": "enrich/critic-template.md",
       "sourceKind": "prompt-template",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/references/critic-prompt.md",
-      "revision": "installed 2026-12-09",
-      "status": "source",
-      "sourceSha256": "1c60e13a9362718e2f0def6701c5332948e4480a6eb021665f7e2b024c6418b0",
-      "publishedSha256": "1c60e13a9362718e2f0def6701c5332948e4480a6eb021665f7e2b024c6418b0"
+      "revision": "installed 2026-12-10; selected Mode 1 ref",
+      "status": "current-template",
+      "sourceSha256": "d3fb7103c44387c3eed780e156f17ec4b88f87d0f5f8f123619c57cf5d1938de",
+      "publishedSha256": "d3fb7103c44387c3eed780e156f17ec4b88f87d0f5f8f123619c57cf5d1938de"
     },
     {
       "id": "enrich-editor-template",
       "path": "enrich/editor-template.md",
       "sourceKind": "prompt-template",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/references/editor-prompt.md",
-      "revision": "installed 2026-12-09",
-      "status": "source",
-      "sourceSha256": "1300adc35df792f9a49cdb576fa79e13d163624916cc20abf691ec8f9af6bcc2",
-      "publishedSha256": "1300adc35df792f9a49cdb576fa79e13d163624916cc20abf691ec8f9af6bcc2"
+      "revision": "installed 2026-12-10; selected Mode 1 ref",
+      "status": "current-template",
+      "sourceSha256": "6de4fe9099aab95575d3312816b8c5cfc96ff0005fc2c715eb2af6481b082c35",
+      "publishedSha256": "6de4fe9099aab95575d3312816b8c5cfc96ff0005fc2c715eb2af6481b082c35"
     },
     {
       "id": "enrich-card-contract",
       "path": "enrich/card-contract.md",
       "sourceKind": "shared-input-contract",
       "provenance": "local: ~/.codex/skills/comm-card-enrich/references/card-contract.md",
-      "revision": "English project edition, 2026-12-09",
-      "status": "source",
-      "sourceSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
-      "publishedSha256": "e210beba03d97578bf436e83a29562523eb634924999e609b8dd654dfe68752b",
-      "translation": {
-        "language": "en",
-        "originalPath": "archive/enrich/card-contract.md",
-        "originalSha256": "749232e669c5889e2c670c289f34af13152975ec6f94fcb7de896c52bc2319df",
-        "note": "English project-owned wording replacing the prior Mikhail ownership phrasing."
-      },
-      "origin": {
-        "provenance": "local: ~/.codex/skills/comm-card-enrich/references/card-contract.md",
-        "revision": "installed 2026-12-09"
-      }
+      "revision": "installed 2026-12-10; selected Mode 1 ref",
+      "status": "current-template",
+      "sourceSha256": "7e2bb7fc1cde59ea115a228142c74471d149797bc0c8d25f48897e9cebeaf992",
+      "publishedSha256": "7e2bb7fc1cde59ea115a228142c74471d149797bc0c8d25f48897e9cebeaf992"
+    },
+    {
+      "id": "enrich-mode2-editor-template",
+      "path": "enrich/mode-2/editor-prompt.md",
+      "sourceKind": "prompt-template",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/mode-2/editor-prompt.md",
+      "revision": "installed 2026-12-10; selected Mode 2 ref",
+      "status": "current-template",
+      "sourceSha256": "81473b592665cee930e160c44c328cb50bece2179a264937d415c407967ba46e",
+      "publishedSha256": "81473b592665cee930e160c44c328cb50bece2179a264937d415c407967ba46e"
+    },
+    {
+      "id": "enrich-mode2-critic-template",
+      "path": "enrich/mode-2/critic-prompt.md",
+      "sourceKind": "prompt-template",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/mode-2/critic-prompt.md",
+      "revision": "installed 2026-12-10; selected Mode 2 ref",
+      "status": "current-template",
+      "sourceSha256": "b4a1fe7ebb72e25b1970592d7e77516a84b911315973ef41f4ddb0286d258068",
+      "publishedSha256": "b4a1fe7ebb72e25b1970592d7e77516a84b911315973ef41f4ddb0286d258068"
+    },
+    {
+      "id": "enrich-mode2-card-contract",
+      "path": "enrich/mode-2/card-contract.md",
+      "sourceKind": "shared-input-contract",
+      "provenance": "local: ~/.codex/skills/comm-card-enrich/references/mode-2/card-contract.md",
+      "revision": "installed 2026-12-10; selected Mode 2 ref",
+      "status": "current-template",
+      "sourceSha256": "f7339eb8aafb1647503bea92bc4850794eebd399dfeac9ff8573c91bc8ee2090",
+      "publishedSha256": "f7339eb8aafb1647503bea92bc4850794eebd399dfeac9ff8573c91bc8ee2090"
     },
     {
       "id": "pump-source-card",
@@ -427,6 +437,48 @@
       "status": "source",
       "sourceSha256": "6e85089ebb5c8dc6667c0322440b3aba666dc8f2691b94b107c43418b7b317ed",
       "publishedSha256": "6e85089ebb5c8dc6667c0322440b3aba666dc8f2691b94b107c43418b7b317ed"
+    },
+    {
+      "id": "enrich-court-card-example",
+      "path": "enrich/examples/mode1/court/enriched_card.json",
+      "sourceKind": "model-response",
+      "provenance": "output/card_concretization_20261210_023229/court/enriched_card.json",
+      "revision": "saved Mode 1 run, observed 2026-12-10",
+      "status": "observed-example",
+      "sourceSha256": "ede7277206dbc97501b01cef7c1e9e7e1b4270589d63c14d7d96f30cb27a38f3",
+      "publishedSha256": "ede7277206dbc97501b01cef7c1e9e7e1b4270589d63c14d7d96f30cb27a38f3"
+    },
+    {
+      "id": "enrich-court-critic-example",
+      "path": "enrich/examples/mode1/court/critic.md",
+      "sourceKind": "model-response",
+      "provenance": "output/card_concretization_20261210_023229/court/critic.md",
+      "revision": "saved Mode 1 run, observed 2026-12-10",
+      "status": "observed-example",
+      "sourceSha256": "034951f7e91d8c7aa29c6927ae29be76c905fdafacc1c41f622f2b00cc479d26",
+      "publishedSha256": "b5f3ad2a287e0edff65480af99b43370e90f9fba66a2b5364595aeb1758a0d8f",
+      "redaction": "The public copy replaces the user-local scored-artifact path with this site-relative path; sourceSha256 hashes the original, publishedSha256 hashes the displayed copy."
+    },
+    {
+      "id": "enrich-pump-card-example",
+      "path": "enrich/examples/mode2/pump/enriched_card.json",
+      "sourceKind": "model-response",
+      "provenance": "output/card_enrich_astra_score7_20261209/check/enriched_card.json",
+      "revision": "saved pre-numbering Mode 2 Astra run; completion observed 2026-12-10; selected prompt identity verified 2026-12-10",
+      "status": "historical-example",
+      "sourceSha256": "b86bb031830fdc078083c7ab47af5130bded5e8d0d06fd60438b1e89f2681435",
+      "publishedSha256": "b86bb031830fdc078083c7ab47af5130bded5e8d0d06fd60438b1e89f2681435"
+    },
+    {
+      "id": "enrich-pump-critic-example",
+      "path": "enrich/examples/mode2/pump/critic.md",
+      "sourceKind": "model-response",
+      "provenance": "output/card_enrich_astra_score7_20261209/check/critic.md",
+      "revision": "saved pre-numbering Mode 2 Astra run; completion observed 2026-12-10; selected prompt identity verified 2026-12-10",
+      "status": "historical-example",
+      "sourceSha256": "a39d87e93d340ed3a8ea70dc6a8673e6bd8fb941838c3a48b06ba373ecc0ea80",
+      "publishedSha256": "30a62e4d727d8c8065aaf0f161bdc33efccf4968d4b8c08ed713ccde57055054",
+      "redaction": "The public copy replaces the user-local scored-artifact path with this site-relative path; sourceSha256 hashes the original, publishedSha256 hashes the displayed copy."
     }
   ],
   "archivedSources": [
