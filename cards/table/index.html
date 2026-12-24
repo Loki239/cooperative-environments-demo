@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#ffffff">
   <title>Таблица карточек</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="sheet.css">
-  <script defer src="sheet.js"></script>
+  <link rel="stylesheet" href="sheet.css?v=block1">
+  <script defer src="sheet.js?v=block1"></script>
 </head>
 <body>
   <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -21,7 +21,7 @@
     <div class="top">
       <div><h1>Состояние карточек</h1><p id="subtitle">Читаем таблицу…</p></div>
       <div class="bar">
-        <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="ID или название" aria-label="Поиск по ID, названию, версии или сборке"></label>
+        <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="ID, название, блокер" aria-label="Поиск по ID, названию, версии, сборке или описанию блокера"></label>
         <button id="download" class="primary" disabled><svg><use href="#i-down"/></svg>Скачать CSV</button>
       </div>
     </div>

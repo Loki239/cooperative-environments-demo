@@ -114,12 +114,15 @@ function row(c,v,index){
   const verCount=c.versions.length;
   const originHtml=v?`<span class="originline">${esc(origin||'—')}</span>${build?`<span class="originline buildline">${esc(build)}</span>`:''}${verCount>1?`<span class="originline">${verCount} версии</span>`:''}`:dash;
   const comm=label(labels.comm,v?.comm),initial=label(labels.initial,v?.initial),block=label(labels.block,v?.block);
+  const blocker=v?.blockerText
+    ?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(v.blockerText)}"><span class="excerpt">${esc(v.blockerText)}</span></button>`
+    :v?`<span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>`:dash;
   return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}</td><td>${originHtml}</td>
     <td>${p!==''?esc(p):dash}</td><td>${v&&v.score!=null?`<span class="scorebox">${esc(scoreText(v))}</span>`:dash}</td>
     ${cpuCell(c,v,'on')}${cpuCell(c,v,'off')}
     <td>${v?`<span class="chip ${esc(v.comm||'unknown')}">${esc(comm)}</span>`:dash}</td>
     <td>${v?`<span class="${v.initial==='unknown'?'muted':''}">${esc(initial)}</span>`:dash}</td>
-    <td>${v?`<span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>`:dash}</td>
+    <td>${blocker}</td>
     <td>${grade(c)}</td></tr>`;
 }
 function refreshFooter(){
@@ -137,7 +140,7 @@ function paint(keep=false){
     const v=version(c);
     if(owner&&!v)continue;
     if(terms.length){
-      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block)].join(' '));
+      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText].join(' '));
       if(!terms.every(q=>search.includes(q)))continue;
     }
     if(!activeFilters.every(k=>{
@@ -177,6 +180,7 @@ function updateFilterUrl(){
   if(owner&&(owner.startsWith('gen:')||seriesAliases.some(x=>x[0]===owner)||db.some(c=>c.versions.some(v=>v.series===owner))))url.searchParams.set('series',owner);
   else url.searchParams.delete('series');
   if(tab==='accepted')url.searchParams.set('green','1');else url.searchParams.delete('green');
+  if(tab==='block')url.searchParams.set('block','1');else url.searchParams.delete('block');
   history.replaceState(null,'',url);
 }
 function reset(){
@@ -203,8 +207,11 @@ function showCard(id,index){
   const c=byId.get(id);if(!c||!hasVersions(c))return;
   if(index==null)index=c.versions.indexOf(version(c));
   selected=id;activeVersion=Math.min(Math.max(Number(index)||0,0),c.versions.length-1);
-  const versions=c.versions,rows=comparisonRows(c);
-  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div><p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const versions=c.versions,rows=comparisonRows(c),currentVersion=versions[activeVersion];
+  const blocker=currentVersion?.blockerText
+    ?`<div class="blocker"><strong>Блокеры · ${esc(versionLabel(currentVersion,activeVersion))}</strong><p>${esc(currentVersion.blockerText)}</p></div>`
+    :'';
+  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('context').innerHTML=html;
   if(!$('detail').open){openedFrom=document.activeElement;$('detail').showModal()}
   const panel=$('context').querySelector('.comparison-scroll');
@@ -228,7 +235,7 @@ function saveAs(filename,data,type){
 }
 function download(){
   const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Итог из 4']];
-  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),scores.get(c.id)]);
+  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),scores.get(c.id)]);
   const cell=x=>'"'+String(x??'').replace(/^(\s*[=@+\-])/,"'$1").replaceAll('"','""')+'"';
   saveAs('Карточки.csv','\uFEFF'+data.map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
 }
@@ -259,6 +266,7 @@ function cleanData(data){
     prep:Array.isArray(c.prep)?c.prep.filter(Boolean).map(p=>({date:p.date,score:p.score,label:p.label})):c.prep&&typeof c.prep==='object'?{date:c.prep.date,score:c.prep.score,label:c.prep.label}:null,
     versions:Array.isArray(c.versions)?c.versions.map(v=>({
       title:v.title,kind:v.kind,score:v.score,block:v.block,comm:v.comm,initial:v.initial,label:v.label,published:v.published===true,
+      blockerText:v.block==='yes'&&typeof v.blockerText==='string'?v.blockerText.trim():'',
       cpu:{on:v.cpu?.on,off:v.cpu?.off},series:v.series,pre:v.pre,generator:v.generator,selected:v.selected,progress:v.progress,atAndrey:v.atAndrey===true
     })):[]
   }));
@@ -272,7 +280,7 @@ async function init(){
   $('subtitle').textContent=(data.asOf?'Срез на '+String(data.asOf)+' · ':'')+db.length+' карточек';
   $('headers').innerHTML='<th scope="col">№</th>'+cols.map(([k,t])=>`<th scope="col"><button data-sort="${k}"><span>${t}</span><span class="arrow" aria-hidden="true"></span></button></th>`).join('');
   filterOptions();
-  const params=new URLSearchParams(location.search);if(params.get('green')==='1')tab='accepted';
+  const params=new URLSearchParams(location.search);if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';
   const selectedSeries=params.get('series');if(selectedSeries&&[...$('owner').options].some(o=>o.value===selectedSeries))$('owner').value=selectedSeries;
   readRatings();setupFilters();paint();openHash();
   $('q').addEventListener('input',()=>paint());

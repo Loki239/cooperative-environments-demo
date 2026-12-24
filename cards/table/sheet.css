@@ -88,3 +88,8 @@ header{justify-content:flex-start;gap:12px}
   .comparison th,.comparison td{min-width:148px;max-width:172px;padding:8px}
   .comparison th:first-child{min-width:104px;max-width:113px}
 }
+
+.desc .excerpt{color:var(--red)}
+.blocker{margin:12px 0;padding:10px 14px;border-left:3px solid var(--red);background:#fff6f3;overflow-wrap:anywhere}
+.blocker strong{font-size:13px;color:var(--red)}
+.blocker p{margin-top:4px;color:var(--ink);white-space:pre-line}
