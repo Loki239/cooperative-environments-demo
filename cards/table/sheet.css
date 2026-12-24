@@ -33,7 +33,7 @@ td .originline.ongoing{white-space:normal;line-height:1.16;font-weight:600}
 @media(min-width:1051px) and (max-width:1380px){#tabs{column-gap:12px}}
 @media(max-width:760px){
   #tabs{gap:0}
-  #tabs button{flex:1 1 33.33%;justify-content:center;min-height:35px;font-size:clamp(10px,2.85vw,12px);padding-inline:0;gap:3px}
+  #tabs button{flex:1 1 50%;justify-content:center;min-height:35px;font-size:clamp(10px,2.85vw,12px);padding-inline:0;gap:3px}
   #tabs button[data-tab=all]{flex-basis:18%}
   #tabs button[data-tab=accepted]{flex-basis:31%}
   #tabs button[data-tab=yes]{flex-basis:22%}

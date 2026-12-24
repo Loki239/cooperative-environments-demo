@@ -114,7 +114,7 @@ function row(c,v,index){
   const verCount=c.versions.length;
   const originHtml=v?`<span class="originline">${esc(origin||'—')}</span>${build?`<span class="originline buildline">${esc(build)}</span>`:''}${verCount>1?`<span class="originline">${verCount} версии</span>`:''}`:dash;
   const comm=label(labels.comm,v?.comm),initial=label(labels.initial,v?.initial),block=label(labels.block,v?.block);
-  const explanation=v?.block==='yes'&&v.blockerText?v.blockerText:'';
+  const explanation=v?.blockerText||v?.minorText||'';
   const full=explanation?block+'. '+explanation:'Подробности проверки';
   const blocker=v?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(full)}"><span class="excerpt"><span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>${explanation?' · '+esc(explanation):''}</span></button>`:dash;
   return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}</td><td>${originHtml}</td>
@@ -140,7 +140,7 @@ function paint(keep=false){
     const v=version(c);
     if(owner&&!v)continue;
     if(terms.length){
-      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText].join(' '));
+      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText,v?.minorText].join(' '));
       if(!terms.every(q=>search.includes(q)))continue;
     }
     if(!activeFilters.every(k=>{
@@ -149,7 +149,7 @@ function paint(keep=false){
     }))continue;
     group.push({c,v});
   }
-  const tests=[['all','Все',()=>true],['accepted','Принятые',x=>accepted(x.v)],['yes','Брали',x=>!!x.v],['no','Не брали',x=>!x.v],['generating','На генерации',x=>generating(x.v)],['reviewing','На проверке',x=>!!x.v?.progress&&!generating(x.v)],['block','Блокеры',x=>x.v?.block==='yes']];
+  const tests=[['all','Все',()=>true],['accepted','Принятые',x=>accepted(x.v)],['yes','Брали',x=>!!x.v],['no','Не брали',x=>!x.v],['generating','На генерации',x=>generating(x.v)],['reviewing','На проверке',x=>!!x.v?.progress&&!generating(x.v)],['block','Блокеры',x=>x.v?.block==='yes'],['minor','Замечания',x=>!!x.v?.minorText]];
   $('tabs').innerHTML=tests.map(([k,t,f])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}<span class="tabnum">${group.filter(f).length}</span></button>`).join('');
   visible=group.filter(tests.find(x=>x[0]===tab)[2]);
   if(sort)visible.sort((a,b)=>{
@@ -181,6 +181,7 @@ function updateFilterUrl(){
   else url.searchParams.delete('series');
   if(tab==='accepted')url.searchParams.set('green','1');else url.searchParams.delete('green');
   if(tab==='block')url.searchParams.set('block','1');else url.searchParams.delete('block');
+  if(tab==='minor')url.searchParams.set('minor','1');else url.searchParams.delete('minor');
   history.replaceState(null,'',url);
 }
 function reset(){
@@ -209,7 +210,8 @@ function showCard(id,index){
   selected=id;activeVersion=Math.min(Math.max(Number(index)||0,0),c.versions.length-1);
   const versions=c.versions,rows=comparisonRows(c),currentVersion=versions[activeVersion];
   const explanation=currentVersion.blockerText||(currentVersion.block==='no'?'В доступных проверках блокирующих ошибок не найдено.':currentVersion.block==='yes'?'Описание ошибки на проверке.':'Нет отдельного заключения об ошибках.');
-  const blocker=`<section class="blocker"><h3>Блокирующие ошибки · ${esc(label(labels.block,currentVersion.block).toLowerCase())}</h3><p>${esc(explanation)}</p></section>`;
+  const note=currentVersion.minorText;
+  const blocker=`<section class="blocker"><h3>Блокирующие ошибки · ${esc(label(labels.block,currentVersion.block).toLowerCase())}</h3>${note?`<p class="minor"><strong>Замечание</strong> · ${esc(note)}</p>`:`<p>${esc(explanation)}</p>`}</section>`;
   let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('context').innerHTML=html;
   if(!$('detail').open){openedFrom=document.activeElement;$('detail').showModal()}
@@ -233,8 +235,8 @@ function saveAs(filename,data,type){
   a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function download(){
-  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Итог из 4']];
-  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),scores.get(c.id)]);
+  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Замечания','Итог из 4']];
+  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),v?.minorText,scores.get(c.id)]);
   const cell=x=>'"'+String(x??'').replace(/^(\s*[=@+\-])/,"'$1").replaceAll('"','""')+'"';
   saveAs('Карточки.csv','\uFEFF'+data.map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
 }
@@ -265,6 +267,7 @@ function cleanData(data){
     prep:Array.isArray(c.prep)?c.prep.filter(Boolean).map(p=>({date:p.date,score:p.score,label:p.label})):c.prep&&typeof c.prep==='object'?{date:c.prep.date,score:c.prep.score,label:c.prep.label}:null,
     versions:Array.isArray(c.versions)?c.versions.map(v=>({
       title:v.title,kind:v.kind,score:v.score,block:v.block,comm:v.comm,initial:v.initial,label:v.label,published:v.published===true,
+      minorText:v.block==='no'&&!v.progress&&typeof v.minorText==='string'?v.minorText.trim():'',
       blockerText:v.block==='yes'&&typeof v.blockerText==='string'?v.blockerText.trim():'',
       cpu:{on:v.cpu?.on,off:v.cpu?.off},series:v.series,pre:v.pre,generator:v.generator,selected:v.selected,progress:v.progress,atAndrey:v.atAndrey===true
     })):[]
@@ -279,7 +282,7 @@ async function init(){
   $('subtitle').textContent=(data.asOf?'Срез на '+String(data.asOf)+' · ':'')+db.length+' карточек';
   $('headers').innerHTML='<th scope="col">№</th>'+cols.map(([k,t])=>`<th scope="col"><button data-sort="${k}"><span>${t}</span><span class="arrow" aria-hidden="true"></span></button></th>`).join('');
   filterOptions();
-  const params=new URLSearchParams(location.search);if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';
+  const params=new URLSearchParams(location.search);if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';else if(params.get('minor')==='1')tab='minor';
   const selectedSeries=params.get('series');if(selectedSeries&&[...$('owner').options].some(o=>o.value===selectedSeries))$('owner').value=selectedSeries;
   readRatings();setupFilters();paint();openHash();
   $('q').addEventListener('input',()=>paint());
