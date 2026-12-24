@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Таблица карточек</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="sheet.css">
+  <script defer src="sheet.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="17" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </defs></svg>
+  <header><div class="brand"><img src="mark.svg" width="28" height="28" alt=""><span>Среды для общения агентов</span></div><span class="slash">/</span><span class="here">Таблица</span></header>
+  <main>
+    <div class="top">
+      <div><h1>Состояние карточек</h1><p id="subtitle">Читаем таблицу…</p></div>
+      <div class="bar">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" placeholder="ID или название" aria-label="Поиск по ID, названию, версии или сборке"></label>
+        <button id="download" class="primary" disabled><svg><use href="#i-down"/></svg>Скачать CSV</button>
+      </div>
+    </div>
+    <section class="sheet" aria-label="Список карточек">
+      <div class="controls">
+        <div id="tabs" role="group" aria-label="Отбор карточек"></div>
+        <div class="options">
+          <button id="clear" hidden>Сбросить</button>
+          <select id="owner" aria-label="Источник и версия"><option value="">Все источники</option></select>
+          <button id="toggle" aria-expanded="false" aria-controls="filters"><svg><use href="#i-filter"/></svg>Фильтры<span id="nf"></span></button>
+        </div>
+      </div>
+      <div id="filters" hidden></div>
+      <div id="grid" tabindex="0" role="region" aria-label="Таблица с прокруткой">
+        <table aria-label="Состояние карточек">
+          <colgroup><col class="number"><col class="name"><col class="used"><col class="origin"><col class="pre"><col class="score"><col class="cpu"><col class="cpu"><col class="comm"><col class="start"><col class="error"><col class="rating"></colgroup>
+          <thead><tr id="headers"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" hidden><strong>Карточки не найдены</strong><p>Измените запрос или фильтры.</p><button id="reset">Показать все</button></div>
+      </div>
+      <footer>
+        <span id="count" aria-live="polite"></span>
+        <span class="storage"><span id="saved"></span><button data-show="manage">Мои оценки</button></span>
+      </footer>
+    </section>
+    <div id="failure" hidden role="alert">Таблица не загрузилась. <button onclick="location.reload()">Повторить</button></div>
+  </main>
+  <dialog id="detail" aria-labelledby="heading"><div class="close"><button aria-label="Закрыть" data-close><svg><use href="#i-x"/></svg></button></div><div id="context"></div></dialog>
+  <dialog id="manage" aria-labelledby="manageTitle">
+    <div class="close"><button aria-label="Закрыть" data-close><svg><use href="#i-x"/></svg></button></div>
+    <h2 id="manageTitle">Мои оценки</h2>
+    <p id="storeInfo"></p>
+    <div class="filetools"><button id="backup" class="primary">Скачать копию</button><button id="load">Загрузить копию</button></div>
+    <input type="file" id="file" accept=".json,application/json" hidden>
+    <div id="confirm" hidden><p id="summary"></p><button id="apply" class="primary">Применить оценки</button></div>
+    <p id="message" aria-live="polite"></p>
+  </dialog>
+</body>
+</html>
