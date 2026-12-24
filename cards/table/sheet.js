@@ -30,6 +30,7 @@ const title=(c,v)=>v?.title||c.title;
 const prepItems=c=>Array.isArray(c.prep)?c.prep.filter(Boolean):c.prep?[c.prep]:[];
 const prep=(c,v)=>v?.pre||(!v?prepItems(c)[0]?.score:'')||'';
 const scoreText=v=>v?.score==null?'':String(v.score).includes('/')?String(v.score):String(v.score)+'/7';
+const trainingText=v=>typeof v?.trainingText==='string'?v.trainingText:'';
 const dash='<span class="off">—</span>';
 const dashText='—';
 function label(dict,value){return value==null||value===''?dashText:(dict[value]||dashText)}
@@ -117,7 +118,9 @@ function row(c,v,index){
   const explanation=v?.blockerText||v?.minorText||'';
   const full=explanation?block+'. '+explanation:'Подробности проверки';
   const blocker=v?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(full)}"><span class="excerpt"><span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>${explanation?' · '+esc(explanation):''}</span></button>`:dash;
-  return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}</td><td>${originHtml}</td>
+  const training=trainingText(v);
+  const trainingCell=training?`<button class="training-note-trigger" data-open="${id}" aria-haspopup="dialog" aria-label="Комментарий к приёму для ${id}: ${esc(training)}" title="Показать комментарий к приёму">Комментарий</button>`:dash;
+  return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}${training?`<div class="training-comment">${trainingCell}</div>`:''}</td><td>${originHtml}</td>
     <td>${p!==''?esc(p):dash}</td><td>${v&&v.score!=null?`<span class="scorebox">${esc(scoreText(v))}</span>`:dash}</td>
     ${cpuCell(c,v,'on')}${cpuCell(c,v,'off')}
     <td>${v?`<span class="chip ${esc(v.comm||'unknown')}">${esc(comm)}</span>`:dash}</td>
@@ -140,7 +143,7 @@ function paint(keep=false){
     const v=version(c);
     if(owner&&!v)continue;
     if(terms.length){
-      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText,v?.minorText].join(' '));
+      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText,v?.minorText,trainingText(v)].join(' '));
       if(!terms.every(q=>search.includes(q)))continue;
     }
     if(!activeFilters.every(k=>{
@@ -212,7 +215,9 @@ function showCard(id,index){
   const explanation=currentVersion.blockerText||(currentVersion.block==='no'?'В доступных проверках блокирующих ошибок не найдено.':currentVersion.block==='yes'?'Описание ошибки на проверке.':'Нет отдельного заключения об ошибках.');
   const note=currentVersion.minorText;
   const blocker=`<section class="blocker"><h3>Блокирующие ошибки · ${esc(label(labels.block,currentVersion.block).toLowerCase())}</h3>${note?`<p class="minor"><strong>Замечание</strong> · ${esc(note)}</p>`:`<p>${esc(explanation)}</p>`}</section>`;
-  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  const training=trainingText(currentVersion);
+  const trainingSection=training?`<section class="training-note"><h3>Принята для обучения</h3><p>${esc(training)}</p></section>`:'';
+  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}${trainingSection}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('context').innerHTML=html;
   if(!$('detail').open){openedFrom=document.activeElement;$('detail').showModal()}
   const panel=$('context').querySelector('.comparison-scroll');
@@ -235,8 +240,8 @@ function saveAs(filename,data,type){
   a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function download(){
-  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Замечания','Итог из 4']];
-  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),v?.minorText,scores.get(c.id)]);
+  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Замечания','Итог из 4','Комментарий к приёму']];
+  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),v?.minorText,scores.get(c.id),trainingText(v)]);
   const cell=x=>'"'+String(x??'').replace(/^(\s*[=@+\-])/,"'$1").replaceAll('"','""')+'"';
   saveAs('Карточки.csv','\uFEFF'+data.map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
 }
@@ -268,6 +273,7 @@ function cleanData(data){
     versions:Array.isArray(c.versions)?c.versions.map(v=>({
       title:v.title,kind:v.kind,score:v.score,block:v.block,comm:v.comm,initial:v.initial,label:v.label,published:v.published===true,
       minorText:v.block==='no'&&!v.progress&&typeof v.minorText==='string'?v.minorText.trim():'',
+      trainingText:accepted(v)&&v.atAndrey===true&&v.block==='no'&&typeof v.trainingText==='string'?v.trainingText.trim():'',
       blockerText:v.block==='yes'&&typeof v.blockerText==='string'?v.blockerText.trim():'',
       cpu:{on:v.cpu?.on,off:v.cpu?.off},series:v.series,pre:v.pre,generator:v.generator,selected:v.selected,progress:v.progress,atAndrey:v.atAndrey===true
     })):[]
