@@ -4,9 +4,9 @@ const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;
 const fold=s=>String(s).toLowerCase().replace(/ё/g,'е');
 const cmp=new Intl.Collator('ru',{numeric:true,sensitivity:'base'});
 const labels={origin:{main:'Основной',light:'Лёгкий',pub:'Публикации Миши'},comm:{text:'Нужен чат',signal:'Сигналы',plan:'Не нужна',unknown:'Неясно',unreachable:'Недостижим'},initial:{yes:'Да',no:'Нет',na:'Без чата',unknown:'Неясно'},block:{yes:'Есть',no:'Нет',unknown:'Неясно'}};
-const cols=[['id','Карточка'],['used','Брали'],['origin','Источник<br>и версия'],['pre','Предобработка'],['score','Среда<br>из 7'],['on','<small>CPU</small>С доставкой'],['off','<small>CPU</small>Без доставки'],['comm','Связь для<br>максимума'],['initial','Хватит связи<br>в начале?'],['block','Блокеры'],['grade','Итог<br>из 4']];
+const cols=[['id','Карточка'],['used','Брали'],['origin','Источник<br>и версия'],['pre','Предобработка'],['score','Среда<br>из 7'],['on','<small>CPU</small>С доставкой'],['off','<small>CPU</small>Без доставки'],['comm','Связь для<br>максимума'],['initial','Хватит связи<br>в начале?'],['block','Блокирующие ошибки'],['grade','Итог<br>из 4']];
 const allGrades=[0,1,2,3,4],key='coop-card-review.1.';
-const filterNames={pre:'Предобработка',score:'Оценка среды',comm:'Связь для максимума',initial:'Начального обмена хватит?',block:'Блокеры',grade:'Моя оценка'};
+const filterNames={pre:'Предобработка',score:'Оценка среды',comm:'Связь для максимума',initial:'Начального обмена хватит?',block:'Блокирующие ошибки',grade:'Моя оценка'};
 const seriesAliases=[
   ['next20_20261224',['next20_20261224'],'20 новых сред · 9e7fc109'],
   ['comm5_20261223',['comm5_20261223'],'Общение · 5 задач'],
@@ -114,9 +114,9 @@ function row(c,v,index){
   const verCount=c.versions.length;
   const originHtml=v?`<span class="originline">${esc(origin||'—')}</span>${build?`<span class="originline buildline">${esc(build)}</span>`:''}${verCount>1?`<span class="originline">${verCount} версии</span>`:''}`:dash;
   const comm=label(labels.comm,v?.comm),initial=label(labels.initial,v?.initial),block=label(labels.block,v?.block);
-  const blocker=v?.blockerText
-    ?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(v.blockerText)}"><span class="excerpt">${esc(v.blockerText)}</span></button>`
-    :v?`<span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>`:dash;
+  const explanation=v?.block==='yes'&&v.blockerText?v.blockerText:'';
+  const full=explanation?block+'. '+explanation:'Подробности проверки';
+  const blocker=v?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(full)}"><span class="excerpt"><span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>${explanation?' · '+esc(explanation):''}</span></button>`:dash;
   return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}</td><td>${originHtml}</td>
     <td>${p!==''?esc(p):dash}</td><td>${v&&v.score!=null?`<span class="scorebox">${esc(scoreText(v))}</span>`:dash}</td>
     ${cpuCell(c,v,'on')}${cpuCell(c,v,'off')}
@@ -208,9 +208,8 @@ function showCard(id,index){
   if(index==null)index=c.versions.indexOf(version(c));
   selected=id;activeVersion=Math.min(Math.max(Number(index)||0,0),c.versions.length-1);
   const versions=c.versions,rows=comparisonRows(c),currentVersion=versions[activeVersion];
-  const blocker=currentVersion?.blockerText
-    ?`<div class="blocker"><strong>Блокеры · ${esc(versionLabel(currentVersion,activeVersion))}</strong><p>${esc(currentVersion.blockerText)}</p></div>`
-    :'';
+  const explanation=currentVersion.blockerText||(currentVersion.block==='no'?'В доступных проверках блокирующих ошибок не найдено.':currentVersion.block==='yes'?'Описание ошибки на проверке.':'Нет отдельного заключения об ошибках.');
+  const blocker=`<section class="blocker"><h3>Блокирующие ошибки · ${esc(label(labels.block,currentVersion.block).toLowerCase())}</h3><p>${esc(explanation)}</p></section>`;
   let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('context').innerHTML=html;
   if(!$('detail').open){openedFrom=document.activeElement;$('detail').showModal()}
