@@ -25,6 +25,7 @@ const hasVersions=c=>c.versions.length>0;
 const generating=v=>['Идёт генерация','На генерации'].includes(v?.progress);
 const ready=v=>!!v&&v.selected!==false&&v.block==='no'&&!v.progress&&v.score!=null&&v.comm!=='unreachable';
 const accepted=v=>ready(v)&&(v.published||v.atAndrey);
+const isPendingTransfer=v=>!!v&&v.pendingTransfer===true&&v.block==='no'&&v.comm==='text'&&!v.progress&&v.atAndrey!==true;
 const statusOf=v=>!v?'Не брали':generating(v)?'На генерации':v.progress?'На проверке':ready(v)?'Готова':v.selected===false?'Не отобрана':'Завершена';
 const title=(c,v)=>v?.title||c.title;
 const prepItems=c=>Array.isArray(c.prep)?c.prep.filter(Boolean):c.prep?[c.prep]:[];
@@ -46,6 +47,16 @@ function source(v){
   return [labels.origin[v.kind]||'',v.published&&v.kind!=='pub'?'Опубликована':'',v.atAndrey?'У Андрея':''].filter(Boolean).join(' · ');
 }
 function seriesValues(owner){return seriesAliases.find(x=>x[0]===owner)?.[1]||[owner]}
+function versionMatchesOwner(c,v,owner){
+  if(!owner)return true;
+  if(owner==='us')return v.kind!=='pub';
+  if(owner==='pub')return v.published||v.kind==='pub';
+  if(owner==='both')return c.versions.some(x=>x.published||x.kind==='pub')&&c.versions.some(x=>x.kind!=='pub')&&v.kind!=='pub';
+  if(owner==='andrey')return v.atAndrey===true;
+  if(owner.startsWith('kind:'))return v.kind===owner.slice(5);
+  if(owner.startsWith('gen:'))return v.generator===owner.slice(4);
+  return seriesValues(owner).includes(v.series);
+}
 function version(c){
   const o=$('owner').value,vs=c.versions;
   if(!o)return vs[0];
@@ -103,33 +114,36 @@ function grade(c){
   const x=scores.get(c.id)??'';
   return `<select class="grade ${x!==''?'filled':''}" data-score="${esc(c.id)}" aria-label="Итог из 4 для ${esc(c.id)} (${esc(c.title)})"><option value="">—</option>${allGrades.map(n=>`<option value="${n}"${n===x?' selected':''}>${n}</option>`).join('')}</select>`;
 }
-function cpuCell(c,v,mode){
+const openAttrs=(id,versionIndex)=>`data-open="${esc(id)}" data-open-version="${versionIndex}"`;
+function cpuCell(c,v,mode,versionIndex){
   const x=v?.cpu?.[mode];
-  return `<td class="cpu">${v?`<button data-open="${esc(c.id)}" aria-label="Сравнить версии: CPU ${mode==='on'?'с доставкой':'без доставки'}">${esc(x??'')||dash}</button>`:dash}</td>`;
+  return `<td class="cpu">${v?`<button ${openAttrs(c.id,versionIndex)} aria-label="Сравнить версии: CPU ${mode==='on'?'с доставкой':'без доставки'}">${esc(x??'')||dash}</button>`:dash}</td>`;
 }
-function row(c,v,index){
+function row(c,v,index,versionIndex){
   const id=esc(c.id),p=prep(c,v),origin=source(v),build=buildText(v);
-  const use=v?`<span class="yes">Да${ready(v)||v.progress?`<span class="originline">${esc(statusOf(v))}</span>`:''}</span>`:'<span class="no">Нет</span>';
+  const use=v?`<span class="yes">Да${ready(v)||v.progress||isPendingTransfer(v)?`<span class="originline">${esc(statusOf(v))}</span>`:''}</span>`:'<span class="no">Нет</span>';
+  const transferLabel=isPendingTransfer(v)?'<span class="pending-label">К передаче</span>':'';
   const titleCell=`<span class="cid">${id}</span> (${esc(title(c,v))})`;
-  const titleMarkup=hasVersions(c)?`<button data-open="${id}" title="Сравнить версии">${titleCell}</button>`:titleCell;
+  const titleMarkup=hasVersions(c)?`<button ${openAttrs(c.id,versionIndex)} title="Сравнить версии">${titleCell}</button>`:titleCell;
   const verCount=c.versions.length;
-  const originHtml=v?`<span class="originline">${esc(origin||'—')}</span>${build?`<span class="originline buildline">${esc(build)}</span>`:''}${verCount>1?`<span class="originline">${verCount} версии</span>`:''}`:dash;
+  const originHtml=v?`<span class="originline">${esc(origin||'—')}</span>${build?`<span class="originline buildline">${esc(build)}</span>`:''}${verCount>1?`<span class="originline" data-version-label>Версия ${versionIndex+1} из ${verCount}</span>`:''}`:dash;
   const comm=label(labels.comm,v?.comm),initial=label(labels.initial,v?.initial),block=label(labels.block,v?.block);
   const explanation=v?.blockerText||v?.minorText||'';
   const full=explanation?block+'. '+explanation:'Подробности проверки';
-  const blocker=v?`<button class="desc" data-open="${id}" aria-haspopup="dialog" title="${esc(full)}"><span class="excerpt"><span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>${explanation?' · '+esc(explanation):''}</span></button>`:dash;
+  const blocker=v?`<button class="desc" ${openAttrs(c.id,versionIndex)} aria-haspopup="dialog" title="${esc(full)}"><span class="excerpt"><span class="${v.block==='yes'?'issue':v.block==='no'?'ok':'muted'}">${esc(block)}</span>${explanation?' · '+esc(explanation):''}</span></button>`:dash;
   const training=trainingText(v);
-  const trainingCell=training?`<button class="training-note-trigger" data-open="${id}" aria-haspopup="dialog" aria-label="Комментарий к приёму для ${id}: ${esc(training)}" title="Показать комментарий к приёму">Комментарий</button>`:dash;
-  return `<tr data-id="${id}"${accepted(v)?' class="ready"':''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}${training?`<div class="training-comment">${trainingCell}</div>`:''}</td><td>${originHtml}</td>
+  const trainingCell=training?`<button class="training-note-trigger" ${openAttrs(c.id,versionIndex)} aria-haspopup="dialog" aria-label="Комментарий к приёму для ${id}: ${esc(training)}" title="Показать комментарий к приёму">Комментарий</button>`:dash;
+  const classes=[isPendingTransfer(v)?'pending':'',accepted(v)?'ready':''].filter(Boolean).join(' ');
+  return `<tr data-id="${id}" data-version="${versionIndex}"${classes?` class="${classes}"`:''}><td>${index+1}</td><th scope="row">${titleMarkup}</th><td>${use}${transferLabel}${training?`<div class="training-comment">${trainingCell}</div>`:''}</td><td>${originHtml}</td>
     <td>${p!==''?esc(p):dash}</td><td>${v&&v.score!=null?`<span class="scorebox">${esc(scoreText(v))}</span>`:dash}</td>
-    ${cpuCell(c,v,'on')}${cpuCell(c,v,'off')}
+    ${cpuCell(c,v,'on',versionIndex)}${cpuCell(c,v,'off',versionIndex)}
     <td>${v?`<span class="chip ${esc(v.comm||'unknown')}">${esc(comm)}</span>`:dash}</td>
     <td>${v?`<span class="${v.initial==='unknown'?'muted':''}">${esc(initial)}</span>`:dash}</td>
     <td>${blocker}</td>
     <td>${grade(c)}</td></tr>`;
 }
 function refreshFooter(){
-  $('count').textContent='Показано '+visible.length+' из '+db.length;
+  $('count').textContent=tab==='yellow'?`Версий — ${visible.length} · карточек — ${new Set(visible.map(x=>x.c.id)).size}`:'Показано '+visible.length+' из '+db.length;
   $('saved').textContent=storageOK?'Оценено в браузере — '+scores.size:'Оценки только до перезагрузки';
   $('saved').classList.toggle('issue',!storageOK);
   $('storeInfo').textContent=(storageOK?'Оценено — ':'Оценки только до перезагрузки — ')+scores.size;
@@ -138,22 +152,30 @@ function sortNumber(x){if(typeof x==='number')return x;return numeric(x)}
 function paint(keep=false){
   const terms=fold($('q').value.trim()).split(/\s+/).filter(Boolean),owner=$('owner').value;
   const activeFilters=Object.keys(filterNames).filter(k=>$sel(k).value);
-  let group=[];
-  for(const c of db){
-    const v=version(c);
-    if(owner&&!v)continue;
-    if(terms.length){
-      const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText,v?.minorText,trainingText(v)].join(' '));
-      if(!terms.every(q=>search.includes(q)))continue;
+  const collect=allPendingVersions=>{
+    const rows=[];
+    for(const c of db){
+      const current=version(c);
+      const candidates=allPendingVersions
+        ?c.versions.map((v,versionIndex)=>({v,versionIndex})).filter(({v})=>isPendingTransfer(v)&&versionMatchesOwner(c,v,owner))
+        :(owner&&!current?[]:[{v:current,versionIndex:Math.max(0,c.versions.indexOf(current))}]);
+      for(const {v,versionIndex} of candidates){
+        if(terms.length){
+          const search=fold([c.id,c.title,title(c,v),v?.label,v?.series,statusOf(v),source(v),buildText(v),prep(c,v),scoreText(v),label(labels.comm,v?.comm),label(labels.initial,v?.initial),label(labels.block,v?.block),v?.blockerText,v?.minorText,trainingText(v),isPendingTransfer(v)?'К передаче':''].join(' '));
+          if(!terms.every(q=>search.includes(q)))continue;
+        }
+        if(!activeFilters.every(k=>{
+          const x=String(value(c,v,k)),f=$sel(k).value;
+          return f==='blank'?x==='':f==='filled'?x!=='':x===f;
+        }))continue;
+        rows.push({c,v,versionIndex});
+      }
     }
-    if(!activeFilters.every(k=>{
-      const x=String(value(c,v,k)),f=$sel(k).value;
-      return f==='blank'?x==='':f==='filled'?x!=='':x===f;
-    }))continue;
-    group.push({c,v});
-  }
-  const tests=[['all','Все',()=>true],['accepted','Принятые',x=>accepted(x.v)],['yes','Брали',x=>!!x.v],['no','Не брали',x=>!x.v],['generating','На генерации',x=>generating(x.v)],['reviewing','На проверке',x=>!!x.v?.progress&&!generating(x.v)],['block','Блокеры',x=>x.v?.block==='yes'],['minor','Замечания',x=>!!x.v?.minorText]];
-  $('tabs').innerHTML=tests.map(([k,t,f])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}<span class="tabnum">${group.filter(f).length}</span></button>`).join('');
+    return rows;
+  };
+  const cardGroup=collect(false),yellowGroup=collect(true),group=tab==='yellow'?yellowGroup:cardGroup;
+  const tests=[['all','Все',()=>true],['accepted','Принятые',x=>accepted(x.v)],['yes','Брали',x=>!!x.v],['no','Не брали',x=>!x.v],['generating','На генерации',x=>generating(x.v)],['reviewing','На проверке',x=>!!x.v?.progress&&!generating(x.v)],['block','Блокеры',x=>x.v?.block==='yes'],['minor','Замечания',x=>!!x.v?.minorText],['yellow','К передаче',x=>isPendingTransfer(x.v)]];
+  $('tabs').innerHTML=tests.map(([k,t,f])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}<span class="tabnum">${(k==='yellow'?yellowGroup:cardGroup).filter(f).length}</span></button>`).join('');
   visible=group.filter(tests.find(x=>x[0]===tab)[2]);
   if(sort)visible.sort((a,b)=>{
     let x=value(a.c,a.v,sort),y=value(b.c,b.v,sort);
@@ -171,7 +193,7 @@ function paint(keep=false){
     b.parentNode.setAttribute('aria-sort',active?(sign>0?'ascending':'descending'):'none');
     b.querySelector('.arrow').textContent=active?(sign>0?'↑':'↓'):'↕';
   });
-  $('rows').innerHTML=visible.map(({c,v},i)=>row(c,v,i)).join('');
+  $('rows').innerHTML=visible.map(({c,v,versionIndex},i)=>row(c,v,i,versionIndex)).join('');
   $('download').disabled=!visible.length;$('empty').hidden=!!visible.length;
   $('clear').hidden=!(terms.length||activeFilters.length||owner||tab!=='all'||sort);
   $('nf').textContent=activeFilters.length?String(activeFilters.length):'';
@@ -185,6 +207,7 @@ function updateFilterUrl(){
   if(tab==='accepted')url.searchParams.set('green','1');else url.searchParams.delete('green');
   if(tab==='block')url.searchParams.set('block','1');else url.searchParams.delete('block');
   if(tab==='minor')url.searchParams.set('minor','1');else url.searchParams.delete('minor');
+  if(tab==='yellow')url.searchParams.set('yellow','1');else url.searchParams.delete('yellow');
   history.replaceState(null,'',url);
 }
 function reset(){
@@ -215,9 +238,10 @@ function showCard(id,index){
   const explanation=currentVersion.blockerText||(currentVersion.block==='no'?'В доступных проверках блокирующих ошибок не найдено.':currentVersion.block==='yes'?'Описание ошибки на проверке.':'Нет отдельного заключения об ошибках.');
   const note=currentVersion.minorText;
   const blocker=`<section class="blocker"><h3>Блокирующие ошибки · ${esc(label(labels.block,currentVersion.block).toLowerCase())}</h3>${note?`<p class="minor"><strong>Замечание</strong> · ${esc(note)}</p>`:`<p>${esc(explanation)}</p>`}</section>`;
+  const transferSection=isPendingTransfer(currentVersion)?'<section class="pending-note"><h3>К передаче</h3><p>Эта версия пока не передана Андрею. Для максимума нужен чат.</p></section>':'';
   const training=trainingText(currentVersion);
   const trainingSection=training?`<section class="training-note"><h3>Принята для обучения</h3><p>${esc(training)}</p></section>`:'';
-  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}${trainingSection}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span></button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  let html=`<h2 id="heading">${esc(id)} (${esc(title(c,versions[activeVersion]))})</h2><div class="line"><label>Моя оценка / 4 ${grade(c)}</label></div>${blocker}${transferSection}${trainingSection}<p class="small">CPU показывает, на скольких стартах программа достигла максимальной награды с доставкой сообщений и без неё.</p><div class="comparison-scroll"><table class="comparison"><thead><tr><th scope="col">Сведения</th>${versions.map((v,i)=>`<th scope="col" class="${i===activeVersion?'active-version':''}"><button class="version-select" data-v="${i}" aria-pressed="${i===activeVersion}" aria-label="Выбрать ${esc(versionLabel(v,i))}">${esc(versionLabel(v,i))}<span class="version-title">${esc(title(c,v))}</span>${isPendingTransfer(v)?'<span class="pending-tag">К передаче</span>':''}</button></th>`).join('')}</tr></thead><tbody>${rows.map(([name,get])=>`<tr><th scope="row">${esc(name)}</th>${versions.map((v,i)=>`<td class="${i===activeVersion?'active-version':''}">${esc(get(v))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   $('context').innerHTML=html;
   if(!$('detail').open){openedFrom=document.activeElement;$('detail').showModal()}
   const panel=$('context').querySelector('.comparison-scroll');
@@ -240,8 +264,8 @@ function saveAs(filename,data,type){
   a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function download(){
-  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Замечания','Итог из 4','Комментарий к приёму']];
-  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),v?.minorText,scores.get(c.id),trainingText(v)]);
+  const data=[['ID','Карточка','Брали','Источник','Версия','Сборка','Предобработка','Среда из 7','CPU с доставкой','CPU без доставки','Связь для максимума','Хватит связи в начале','Блокеры','Замечания','Итог из 4','К передаче','Комментарий к приёму']];
+  for(const {c,v} of visible)data.push([c.id,title(c,v),v?'Да':'Нет',source(v),v?.label,buildText(v),prep(c,v),v?scoreText(v):'',v?.cpu?.on,v?.cpu?.off,label(labels.comm,v?.comm),label(labels.initial,v?.initial),v?.blockerText||label(labels.block,v?.block),v?.minorText,scores.get(c.id),isPendingTransfer(v)?'Да':'',trainingText(v)]);
   const cell=x=>'"'+String(x??'').replace(/^(\s*[=@+\-])/,"'$1").replaceAll('"','""')+'"';
   saveAs('Карточки.csv','\uFEFF'+data.map(r=>r.map(cell).join(';')).join('\r\n')+'\r\n','text/csv;charset=utf-8');
 }
@@ -275,7 +299,7 @@ function cleanData(data){
       minorText:v.block==='no'&&!v.progress&&typeof v.minorText==='string'?v.minorText.trim():'',
       trainingText:accepted(v)&&v.atAndrey===true&&v.block==='no'&&typeof v.trainingText==='string'?v.trainingText.trim():'',
       blockerText:v.block==='yes'&&typeof v.blockerText==='string'?v.blockerText.trim():'',
-      cpu:{on:v.cpu?.on,off:v.cpu?.off},series:v.series,pre:v.pre,generator:v.generator,selected:v.selected,progress:v.progress,atAndrey:v.atAndrey===true
+      cpu:{on:v.cpu?.on,off:v.cpu?.off},series:v.series,pre:v.pre,generator:v.generator,selected:v.selected,progress:v.progress,atAndrey:v.atAndrey===true,pendingTransfer:v.pendingTransfer===true
     })):[]
   }));
   const safeGenerators={};
@@ -288,7 +312,7 @@ async function init(){
   $('subtitle').textContent=(data.asOf?'Срез на '+String(data.asOf)+' · ':'')+db.length+' карточек';
   $('headers').innerHTML='<th scope="col">№</th>'+cols.map(([k,t])=>`<th scope="col"><button data-sort="${k}"><span>${t}</span><span class="arrow" aria-hidden="true"></span></button></th>`).join('');
   filterOptions();
-  const params=new URLSearchParams(location.search);if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';else if(params.get('minor')==='1')tab='minor';
+  const params=new URLSearchParams(location.search);if(params.get('yellow')==='1')tab='yellow';else if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';else if(params.get('minor')==='1')tab='minor';
   const selectedSeries=params.get('series');if(selectedSeries&&[...$('owner').options].some(o=>o.value===selectedSeries))$('owner').value=selectedSeries;
   readRatings();setupFilters();paint();openHash();
   $('q').addEventListener('input',()=>paint());
@@ -311,7 +335,7 @@ async function init(){
     if('close' in d)b.closest('dialog').close();
     if(d.tab){tab=d.tab;updateFilterUrl();paint();$('tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
     if(d.sort){sign=sort===d.sort?-sign:['score','pre','grade','used','on','off'].includes(d.sort)?-1:1;sort=d.sort;paint()}
-    if(d.open)showCard(d.open);
+    if(d.open)showCard(d.open,d.openVersion==null?undefined:Number(d.openVersion));
     if(d.v!=null)showCard(selected,Number(d.v));
   });
   $('detail').onclose=()=>{history.replaceState(null,'',location.pathname+location.search);if(openedFrom?.isConnected)openedFrom.focus({preventScroll:true})};

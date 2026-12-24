@@ -25,9 +25,17 @@ tbody tr.ready:is(:hover,:focus-within){--paper:#caf0d4}
 tbody tr.ready td:first-child{background:var(--paper);color:#29653c}
 tbody tr.ready th{border-left:3px solid #289456;padding-left:8px}
 
+tbody tr.pending{--paper:#fff8df;--grid:#ecddb0;--muted:#715d2b}
+tbody tr.pending:is(:hover,:focus-within){--paper:#fff0bd}
+tbody tr.pending td:first-child{background:var(--paper);color:#745c1d}
+tbody tr.pending:not(.ready) th{border-left:3px solid #d5ab45;padding-left:8px}
+tbody tr.pending.ready th{border-left-color:#289456}
+
 #tabs{max-width:100%;flex-wrap:wrap;row-gap:0}
 #tabs button[data-tab=accepted] .tabnum{background:#e0f6e5;color:#23613b}
 #tabs button[data-tab=accepted][aria-pressed=true] .tabnum{background:#21784a;color:#fff}
+#tabs button[data-tab=yellow][aria-pressed=true]{color:#755b16;border-color:#c49c38}
+#tabs button[data-tab=yellow] .tabnum{background:#fff1c4;color:#755b16}
 #tabs button[data-tab=generating][aria-pressed=true]{color:#80520a;border-color:#ac7014}
 td .originline.ongoing{white-space:normal;line-height:1.16;font-weight:600}
 @media(min-width:1051px) and (max-width:1380px){#tabs{column-gap:12px}}
@@ -95,3 +103,8 @@ header{justify-content:flex-start;gap:12px}
 .training-note{border:1px solid #cfe1d4;background:#f3f9f4;border-radius:8px;padding:2px 14px 13px;margin:17px 0}
 .training-note h3{color:#23613b}
 .training-note p{overflow-wrap:anywhere;white-space:pre-wrap}
+.pending-note{border:1px solid #eadba9;background:#fff9e6;border-radius:8px;padding:2px 14px 13px;margin:17px 0}
+.pending-note h3{color:#755b16}
+.pending-note p{overflow-wrap:anywhere}
+.pending-tag{display:inline-block;margin-top:5px;padding:2px 6px;border-radius:4px;background:#fff1c4;color:#755b16;font-size:11px;font-weight:650}
+.pending-label{display:block;color:#805b09;font-weight:650;font-size:11px;line-height:1.35;margin-top:3px;white-space:nowrap}
