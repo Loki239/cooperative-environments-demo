@@ -42,11 +42,15 @@ function buildLabel(g){
   return g.short+(hash&&!g.short.includes(hash)?' · '+hash:'');
 }
 function buildText(v){const g=releaseOf(v);return g?buildLabel(g):''}
+// A light series is a run profile. The same build also powered other series.
+const lightSeries=['zk','lq','px','vf','yr','qj'].map(id=>'light40_20261227_'+id);
+const lightRun=v=>v?.generator==='concurrent-9e7fc109'&&lightSeries.includes(v.series);
 function source(v){
   if(!v)return '';
-  return [labels.origin[v.kind]||'',v.published&&v.kind!=='pub'?'Опубликована':'',v.atAndrey?'У Андрея':''].filter(Boolean).join(' · ');
+  const origin=lightRun(v)?'Лёгкая серия '+v.series.split('_').at(-1).toUpperCase():labels.origin[v.kind];
+  return [origin||'',v.published&&v.kind!=='pub'?'Опубликована':'',v.atAndrey?'У Андрея':''].filter(Boolean).join(' · ');
 }
-function seriesValues(owner){return seriesAliases.find(x=>x[0]===owner)?.[1]||[owner]}
+function seriesValues(owner){return owner==='light40'?lightSeries:seriesAliases.find(x=>x[0]===owner)?.[1]||[owner]}
 function versionMatchesOwner(c,v,owner){
   if(!owner)return true;
   if(owner==='us')return v.kind!=='pub';
@@ -72,14 +76,14 @@ function version(c){
 function filterOptions(){
   const seriesSet=new Set(db.flatMap(c=>c.versions.map(v=>v.series).filter(Boolean)));
   const handled=new Set();
-  const seriesItems=[];
+  const seriesItems=lightSeries.some(id=>seriesSet.has(id))?[['light40','Лёгкие серии · 9e7fc109']]:[];
   for(const [alias,values,labelText] of seriesAliases){
     const present=values.filter(x=>seriesSet.has(x));
     if(present.length){seriesItems.push([alias,labelText]);present.forEach(x=>handled.add(x))}
   }
   for(const series of [...seriesSet].sort(cmp.compare))if(!handled.has(series))seriesItems.push([series,series]);
   if(seriesItems.length)$('owner').insertAdjacentHTML('beforeend','<optgroup label="Серии">'+options(seriesItems)+'</optgroup>');
-  const kinds=[['us','Наши запуски'],['pub','Публикации Миши'],['both','Наши и Миши'],['andrey','У Андрея'],['kind:main','Основной генератор'],['kind:light','Лёгкий генератор']];
+  const kinds=[['us','Наши запуски'],['pub','Публикации Миши'],['both','Наши и Миши'],['andrey','У Андрея'],['kind:main','Основные сборки'],['kind:light','Лёгкая сборка · v1.0.0']];
   $('owner').insertAdjacentHTML('beforeend','<optgroup label="Источники">'+options(kinds)+'</optgroup>');
   const builds=Object.entries(generators).map(([id,g])=>['gen:'+id,buildLabel(g)]);
   if(builds.length)$('owner').insertAdjacentHTML('beforeend','<optgroup label="Сборки">'+options(builds)+'</optgroup>');
@@ -121,7 +125,8 @@ function cpuCell(c,v,mode,versionIndex){
 }
 function row(c,v,index,versionIndex){
   const id=esc(c.id),p=prep(c,v),origin=source(v),build=buildText(v);
-  const use=v?`<span class="yes">Да${ready(v)||v.progress||isPendingTransfer(v)?`<span class="originline">${esc(statusOf(v))}</span>`:''}</span>`:'<span class="no">Нет</span>';
+  const use=v?`<span class="yes">Да<span class="originline">${esc(statusOf(v))}</span></span>`
+    :`<span class="no">Нет${p?'<span class="originline">Оценена карточка</span>':''}</span>`;
   const transferLabel=isPendingTransfer(v)?'<span class="pending-label">К передаче</span>':'';
   const titleCell=`<span class="cid">${id}</span> (${esc(title(c,v))})`;
   const titleMarkup=hasVersions(c)?`<button ${openAttrs(c.id,versionIndex)} title="Сравнить версии">${titleCell}</button>`:titleCell;
@@ -142,8 +147,50 @@ function row(c,v,index,versionIndex){
     <td>${blocker}</td>
     <td>${grade(c)}</td></tr>`;
 }
+function setupTotals(data){
+  const n=data.counts;
+  const valid=n&&[n.catalog,n.extra].every(x=>Number.isSafeInteger(x)&&x>=0)&&n.catalog+n.extra===db.length;
+  const subtitle=$('subtitle');
+  if(valid)subtitle.append(' · '+n.catalog+' из каталога + '+n.extra+' дополнительных');
+  const box=document.createElement('span');
+  box.className='storage';box.style.display='inline-flex';
+  box.innerHTML='<button data-show="totals" aria-haspopup="dialog" style="text-decoration:underline;text-underline-offset:3px">Как сходятся числа</button>';
+  subtitle.append(' ',box);
+  const dlg=document.createElement('dialog');
+  dlg.id='totals';dlg.setAttribute('aria-labelledby','totals-title');
+  dlg.innerHTML=$('detail').querySelector('.close').outerHTML+'<div id="totals-content"></div>';
+  document.body.append(dlg);
+}
+function showTotals(cards,queue){
+  // Partition the selected versions. History is still available in the transfer tab.
+  const key=v=>!v?'no':generating(v)?'generating':v.progress?'reviewing':accepted(v)?'accepted':
+    isPendingTransfer(v)?'yellow':v.block==='yes'?'block':v.block!=='no'?'unknown':'other';
+  const labels=[['generating','На генерации'],['reviewing','На проверке'],['accepted','Принятые'],
+    ['yellow','К передаче'],['block','Есть блокер'],['unknown','Неясно, есть ли блокер'],['other','Без блокеров, вне очереди и приёмки']];
+  const count=fn=>cards.filter(fn).length;
+  const total=cards.length,used=count(x=>!!x.v),unused=total-used;
+  const notes=count(x=>x.v?.minorText),unstarted=count(x=>!x.v&&prepItems(x.c).length);
+  const stat=(title,n)=>`<div style="display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)"><span>${title}</span><b>${n}</b></div>`;
+  const body=labels.map(([k,t])=>stat(t,count(x=>key(x.v)===k))).join('');
+  const acceptedNotes=count(x=>x.v?.minorText&&accepted(x.v));
+  const pendingNotes=count(x=>x.v?.minorText&&isPendingTransfer(x.v));
+  const light=db.filter(c=>c.versions.some(lightRun)).length;
+  const lightSummary=light?`<p>В лёгких сериях от 27 декабря — ${light} отдельных карточек.</p>`:'';
+  const versions=db.reduce((n,c)=>n+c.versions.length,0);
+  const extra=queue.length===count(x=>key(x.v)==='yellow')?'':` Вкладка «К передаче» учитывает и историю. В ней версий — ${queue.length}.`;
+  $('totals-content').innerHTML=`<h2 id="totals-title">Как сходятся числа</h2>
+    <p>Во всей таблице <b>${db.length}</b> разных ID. Повторные запуски хранятся в той же строке. Всего записей о версиях — ${versions}.</p>${lightSummary}
+    <div class="line"><strong>С учётом поиска и фильтров</strong></div>
+    ${stat('Все карточки',total)}${stat('Не брали',unused)}${stat('Брали',used)}
+    <p class="small">Брали, если есть запуск или публикация. Среди карточек без запуска у ${unstarted} есть оценка предобработки.</p>
+    <div class="line"><strong>Статусы в группе «Брали» · ${used}</strong></div>
+    ${body}
+    <p class="small">Здесь у каждой карточки один статус по выбранной версии.${extra}</p>
+    <p><b>Замечания — ${notes}.</b> Эти карточки уже посчитаны выше. Принятых — ${acceptedNotes}, к передаче — ${pendingNotes}, с другими статусами — ${notes-acceptedNotes-pendingNotes}.</p>`;
+}
 function refreshFooter(){
   $('count').textContent=tab==='yellow'?`Версий — ${visible.length} · карточек — ${new Set(visible.map(x=>x.c.id)).size}`:'Показано '+visible.length+' из '+db.length;
+  if(tab==='no')$('count').textContent='Без запуска или публикации — '+visible.length+' · с предобработкой — '+visible.filter(({c})=>prepItems(c).length).length;
   $('saved').textContent=storageOK?'Оценено в браузере — '+scores.size:'Оценки только до перезагрузки';
   $('saved').classList.toggle('issue',!storageOK);
   $('storeInfo').textContent=(storageOK?'Оценено — ':'Оценки только до перезагрузки — ')+scores.size;
@@ -175,6 +222,7 @@ function paint(keep=false){
   };
   const cardGroup=collect(false),yellowGroup=collect(true),group=tab==='yellow'?yellowGroup:cardGroup;
   const tests=[['all','Все',()=>true],['accepted','Принятые',x=>accepted(x.v)],['yes','Брали',x=>!!x.v],['no','Не брали',x=>!x.v],['generating','На генерации',x=>generating(x.v)],['reviewing','На проверке',x=>!!x.v?.progress&&!generating(x.v)],['block','Блокеры',x=>x.v?.block==='yes'],['minor','Замечания',x=>!!x.v?.minorText],['yellow','К передаче',x=>isPendingTransfer(x.v)]];
+  if($('totals'))showTotals(cardGroup,yellowGroup);
   $('tabs').innerHTML=tests.map(([k,t,f])=>`<button data-tab="${k}" aria-pressed="${tab===k}">${t}<span class="tabnum">${(k==='yellow'?yellowGroup:cardGroup).filter(f).length}</span></button>`).join('');
   visible=group.filter(tests.find(x=>x[0]===tab)[2]);
   if(sort)visible.sort((a,b)=>{
@@ -202,12 +250,14 @@ function paint(keep=false){
 }
 function updateFilterUrl(){
   const url=new URL(location.href),owner=$('owner').value;
-  if(owner&&(owner.startsWith('gen:')||seriesAliases.some(x=>x[0]===owner)||db.some(c=>c.versions.some(v=>v.series===owner))))url.searchParams.set('series',owner);
+  if(owner)url.searchParams.set('series',owner);
   else url.searchParams.delete('series');
   if(tab==='accepted')url.searchParams.set('green','1');else url.searchParams.delete('green');
   if(tab==='block')url.searchParams.set('block','1');else url.searchParams.delete('block');
   if(tab==='minor')url.searchParams.set('minor','1');else url.searchParams.delete('minor');
   if(tab==='yellow')url.searchParams.set('yellow','1');else url.searchParams.delete('yellow');
+  if(tab==='no'||tab==='yes')url.searchParams.set('used',tab==='yes'?'1':'0');else url.searchParams.delete('used');
+  if(tab==='generating'||tab==='reviewing')url.searchParams.set('stage',tab);else url.searchParams.delete('stage');
   history.replaceState(null,'',url);
 }
 function reset(){
@@ -311,12 +361,15 @@ async function init(){
   const data=await response.json();cleanData(data);
   $('subtitle').textContent=(data.asOf?'Срез на '+String(data.asOf)+' · ':'')+db.length+' карточек';
   $('headers').innerHTML='<th scope="col">№</th>'+cols.map(([k,t])=>`<th scope="col"><button data-sort="${k}"><span>${t}</span><span class="arrow" aria-hidden="true"></span></button></th>`).join('');
-  filterOptions();
+  setupTotals(data);filterOptions();
   const params=new URLSearchParams(location.search);if(params.get('yellow')==='1')tab='yellow';else if(params.get('green')==='1')tab='accepted';else if(params.get('block')==='1')tab='block';else if(params.get('minor')==='1')tab='minor';
+  else if(params.get('used')==='0')tab='no';
+  else if(params.get('used')==='1')tab='yes';
+  else if(['generating','reviewing'].includes(params.get('stage')))tab=params.get('stage');
   const selectedSeries=params.get('series');if(selectedSeries&&[...$('owner').options].some(o=>o.value===selectedSeries))$('owner').value=selectedSeries;
   readRatings();setupFilters();paint();openHash();
   $('q').addEventListener('input',()=>paint());
-  $('owner').onchange=()=>{updateFilterUrl();if(tab==='no')tab='all';paint()};
+  $('owner').onchange=()=>{if(tab==='no'&&$('owner').value)tab='all';updateFilterUrl();paint()};
   $('filters').onchange=()=>paint();
   $('toggle').onclick=()=>{$('filters').hidden=!$('filters').hidden;$('toggle').setAttribute('aria-expanded',String(!$('filters').hidden))};
   $('clear').onclick=$('reset').onclick=reset;$('download').onclick=download;
@@ -331,7 +384,7 @@ async function init(){
   });
   document.addEventListener('click',e=>{
     const b=e.target.closest('button');if(!b)return;const d=b.dataset;
-    if(d.show){if(d.show==='manage'){$('message').textContent='';$('confirm').hidden=true;pending=null;$('backup').disabled=!scores.size}$ (d.show).showModal()}
+    if(d.show){if(d.show==='totals')$('totals').scrollTop=0;if(d.show==='manage'){$('message').textContent='';$('confirm').hidden=true;pending=null;$('backup').disabled=!scores.size}$ (d.show).showModal()}
     if('close' in d)b.closest('dialog').close();
     if(d.tab){tab=d.tab;updateFilterUrl();paint();$('tabs').querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'})}
     if(d.sort){sign=sort===d.sort?-sign:['score','pre','grade','used','on','off'].includes(d.sort)?-1:1;sort=d.sort;paint()}
